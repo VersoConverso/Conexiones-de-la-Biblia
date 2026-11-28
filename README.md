@@ -12,6 +12,19 @@ Escribe uno o varios pasajes en «Pasajes a estudiar» y toca **Ver**. Por ejemp
 - `Juan 3` (capítulo completo)
 - `Is 53:4-6; Hch 5:14` (varios pasajes)
 
+### Buscar por palabras
+
+Si no recuerdas la cita, escribe en el mismo cuadro las palabras que recuerdes del versículo, por ejemplo `no os congojéis` o `Jehová es mi pastor`, y toca **Ver**.
+
+- No importan los acentos ni las mayúsculas.
+- Las palabras de 4 letras o más también hallan las que empiezan igual (`congoj` halla «congojéis»); las de 1 a 3 letras cuentan solo completas.
+- Primero salen los versículos con la frase tal cual, luego los que tienen todas las palabras. Si son pocos o ninguno, siguen los que tienen varias de ellas, por si la recuerdas de otra versión.
+- Se busca en la Reina-Valera 1909. Si una palabra no aparece en ella, la página lo indica.
+- Si escribes solo el nombre de un libro (`Romanos`), se toma como cita. Para buscarlo como palabra, ponlo entre comillas: `"Romanos"`.
+- Al tocar un resultado, se estudia ese versículo con sus referencias, y «←» regresa a la búsqueda.
+
+### Ver las referencias
+
 Al abrir la página, cada referencia aparece con su texto, también al buscar un capítulo completo. El versículo que estudias se queda arriba mientras bajas, y sus referencias van un poco a la derecha. En el menú ⋮, «Ver compacto» muestra las referencias en fichas y se mantiene en las búsquedas siguientes (un versículo suelto se sigue viendo con textos); al tocar un versículo, se abre con los textos.
 
 - **Tocar** una referencia la abre como nuevo pasaje de estudio; «←» regresa al anterior.
