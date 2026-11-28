@@ -36,7 +36,7 @@ Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verb
 
 - **Referencias cruzadas:** [OpenBible.info, «Cross References»](https://www.openbible.info/labs/cross-references/), licencia Creative Commons Attribution (CC BY), versión de febrero de 2016. Se basan en el *Treasury of Scripture Knowledge*.
 - **Texto bíblico:** Reina-Valera 1909, dominio público, tomado de [open-bibles](https://github.com/seven1m/open-bibles).
-- **Tipografía:** EB Garamond, de Google Fonts (SIL Open Font License).
+- **Tipografía:** Literata, de Google Fonts (SIL Open Font License).
 
 ## Autor
 
