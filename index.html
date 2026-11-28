@@ -70,8 +70,7 @@ button { cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { max-width: 1560px; margin: 0 auto; padding: 22px 16px 44px; display: grid; gap: 16px; }
-h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
-.lede { margin: 0; max-width: 66ch; color: var(--ink-2); font-size: 15px; }
+h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 
 /* Barra de controles: una sola fila sobre lo que filtran */
@@ -344,7 +343,6 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 }
 /* ---------- lista con textos, versículo fijo, ir y copiar ---------- */
 .has-res header h1 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 0; }
-.has-res .lede { display: none; }
 .ls-top h3 { min-width: 0; overflow-wrap: break-word; hyphens: auto; }   /* «1 Tesalonicenses 4:16» en pantallas de 320 px: no empuja los botones fuera de la tarjeta */
 .ls-back { display: block; max-width: 100%; height: 30px; margin: -4px 0 6px -6px; padding: 0 8px 0 6px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font-size: 13.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .ls-back:hover { background: var(--grid); color: var(--ink); }
@@ -407,7 +405,6 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <div class="wrap">
   <header>
     <h1>Conexiones de la Biblia</h1>
-    <p class="lede">Referencias cruzadas de toda la Biblia, con el texto de la Reina-Valera 1909.</p>
   </header>
 
   <form class="card toolbar" id="toolbar" autocomplete="off" aria-label="Controles">
