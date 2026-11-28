@@ -105,6 +105,7 @@ select { padding-right: 6px; }
 .menu-pop button { display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 12px 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: left; white-space: nowrap; cursor: pointer; }
 .menu-pop button:hover:not(:disabled), .menu-pop button:focus-visible { background: var(--grid); outline: none; }
 .menu-pop button:disabled { opacity: 0.45; cursor: default; }
+.menu-pop button[hidden] { display: none; }
 .menu-pop svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #jumpMsg:empty { display: none; }   /* sin aviso no deja hueco bajo el buscador */
 .hint.err { color: var(--ink); }
@@ -366,7 +367,10 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .lv-row:first-child { border-top: 0; }
 .lv-go { display: grid; grid-template-columns: calc(76px * var(--fsr)) minmax(0, 1fr); column-gap: 12px; padding: 10px 2px 11px 0; color: var(--ink); text-decoration: none; border-radius: 8px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 @media (hover: hover) { .lv-go:hover { background: var(--page); } }
-.lv-row.trunc .lv-go, .lv-row.open .lv-go { padding-right: 34px; }
+.lv-row.trunc:not(.open) .lv-go { padding-right: 34px; }
+.lv-row.open.trunc .lv-txt::after { content: ''; display: inline-block; width: 22px; }   /* lugar para ⌃ al final del texto */
+#listBody.full .lv-exp { display: none; }   /* con «Ver textos completos» no hacen falta los ⌃: todo el ancho es para el texto */
+#listBody.full .lv-txt::after { content: none; }
 .lv-ref { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 1px; font-size: calc(13px * var(--fsr)); line-height: 1.25; font-variant-numeric: tabular-nums; }
 .lv-rv { display: flex; flex-direction: column; }
 .lv-rv b { font-size: calc(14px * var(--fsr)); font-weight: 600; }
@@ -376,7 +380,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .lv-row.open .lv-txt { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
 .lv-txt.wait { color: var(--ink-2); font: 13px/1.45 var(--font-body); }
 .lv-txt sup { margin: 0 3px 0 1px; font: 600 calc(10px * var(--fsr)) /1 var(--font-body); color: var(--ink-2); vertical-align: 0.45em; }
-.lv-txt mark.hl { padding: 0 1px; border-radius: 3px; background: rgba(250, 190, 40, 0.30); color: inherit; }
+.lv-txt mark.hl { padding: 0 1px; border-radius: 3px; background: linear-gradient(rgba(250, 190, 40, 0.30), rgba(250, 190, 40, 0.30)) center / 100% calc(100% - 0.2em) no-repeat; color: inherit; }
 .lv-exp { position: absolute; right: -4px; bottom: 5px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
 .lv-exp:hover { background: var(--grid); color: var(--ink); }
 .lv-exp[hidden] { display: none; }
@@ -394,7 +398,9 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
   .ls-body { padding: 4px 12px 14px; }
   .lv-head { margin: 0 -12px; padding: 9px 12px; }
   .lv-vt { font-size: calc(16.5px * var(--fs)); }
-  .lv-go { grid-template-columns: calc(70px * var(--fsr)) minmax(0, 1fr); column-gap: 10px; }
+  .lv-go { display: flow-root; }   /* la cita flota a la izquierda: el texto expandido sigue por debajo de ella */
+  .lv-ref { float: left; width: calc(70px * var(--fsr)); margin-right: 10px; }
+  .lv-row.open .lv-ref { min-height: calc(43.5px * var(--fs) + 2px); margin-bottom: 4px; }   /* las 3 primeras líneas siguen junto a la cita, como al estar contraído */
   .lv-txt { font-size: calc(15px * var(--fs)); }
   .lv-more { margin-left: calc(70px * var(--fsr) + 10px); }
 }
@@ -477,6 +483,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
                   <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Expandir todo</span></button>
                   <button type="button" role="menuitem" id="lsCopy" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar lista</span></button>
                   <button type="button" role="menuitem" id="lsView" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver compacto</span></button>
+                  <button type="button" role="menuitem" id="lsFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver textos completos</span></button>
                 </div>
               </div>
             </div>
@@ -1190,7 +1197,7 @@ function wireCites() {
 }
 
 /* ---------- lista de conexiones del capítulo, agrupada por versículo ---------- */
-const ls = { sort: 'votos', book: 'all', cur: null, open: true, view: 'auto', showAll: new Set() };
+const ls = { sort: 'votos', book: 'all', cur: null, open: true, view: 'auto', showAll: new Set(), full: false };
 /* open: «Expandir/Contraer todo» se conserva al reordenar o filtrar; book: 'all', 'g:<sección>' o 'b:<libro>';
    view: 'auto', 'txt' (con textos) o 'chips' (compacta); showAll: versículos con «Ver las N» abierto */
 const nav = { stack: [] };                             /* pasajes de los que se vino con «ir», para «Volver» */
@@ -1376,6 +1383,7 @@ function syncViewItem() {
   b.disabled = !cur;
   b.querySelector('span').textContent = next === 'txt' ? 'Ver con textos' : 'Ver compacto';
   b.querySelector('svg').innerHTML = VIEW_ICONS[next];
+  syncFullItem();
 }
 /* «Contraer/Expandir todo» y la flecha de cada versículo */
 function setGroup(g, open) { g.classList.toggle('closed', !open); const t = g.querySelector('.ls-tog'); if (t) t.setAttribute('aria-expanded', String(open)); }
@@ -1449,6 +1457,7 @@ function groupToggle(n, boxId) {
 /* una referencia con su texto: a la izquierda la cita, los votos y la clase; a la derecha el texto (3 líneas y ⌄) */
 function rowFor(it) {
   const li = el('li', 'lv-row'), a = el('a', 'lv-go'), full = refText(it.ov, it.ox), bk = chapBook[it.oc];
+  li.dataset.want = ls.full ? '1' : '';                /* con «Ver textos completos» nace expandida */
   a.href = hashFor(it.ov, it.ox); a.dataset.go = full;
   a.dataset.v = String(it.ov); a.dataset.x = String(it.ox); a.dataset.mv = String(it.mv); a.dataset.mx = String(it.mx);
   const ref = el('span', 'lv-ref'), rv = el('span', 'lv-rv');
@@ -1555,12 +1564,50 @@ function fillRows(root) {
   }
   requestAnimationFrame(() => { measureRows(root); checkSticky(root); });
 }
-/* ⌄ solo donde el texto no cabe en 3 líneas (se mide todo junto: un solo cálculo de diseño) */
+/* ⌄ solo donde el texto no cabe en 3 líneas (se mide todo junto: un solo cálculo de diseño).
+   Cada fila se mide tal como está, sin cambiarla: contraída, si el texto se corta; expandida, si pasa de 3 líneas.
+   Las 3 primeras líneas tienen el mismo ancho en los dos casos, así que la respuesta es la misma. */
 function measureRows(root) {
   const rows = [...root.querySelectorAll('.lv-row')];
-  for (const li of rows) if (!li.classList.contains('open')) li.classList.remove('trunc');
-  const over = rows.map((li) => { const t = li.querySelector('.lv-txt'); return li.classList.contains('open') || t.scrollHeight > t.clientHeight + 2; });
-  rows.forEach((li, k) => { if (!li.classList.contains('open')) li.classList.toggle('trunc', over[k]); li.querySelector('.lv-exp').hidden = !over[k]; });
+  for (const li of rows) li.classList.remove('trunc');
+  const over = rows.map((li) => {
+    const t = li.querySelector('.lv-txt');
+    if (!li.classList.contains('open')) return t.scrollHeight > t.clientHeight + 2;
+    return t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight) * 3 + 2;
+  });
+  rows.forEach((li, k) => {
+    const open = over[k] && li.dataset.want === '1';
+    li.classList.toggle('trunc', over[k]); li.classList.toggle('open', open);
+    li.querySelector('.lv-exp').hidden = !over[k]; setExp(li, open);
+  });
+}
+function setExp(li, open) {
+  const ex = li.querySelector('.lv-exp'), full = li.querySelector('a.lv-go').dataset.go;
+  ex.setAttribute('aria-expanded', String(open));
+  ex.setAttribute('aria-label', (open ? 'Ver menos texto de ' : 'Ver todo el texto de ') + full);
+}
+/* «Ver textos completos» (menú ⋮): todas las filas expandidas; cada dispositivo recuerda la elección */
+const FULL_KEY = 'conexiones-biblia-textos';
+function savedFull() { try { return localStorage.getItem(FULL_KEY) === 'completos'; } catch (_) { return false; } }
+function setFull(on) {
+  ls.full = on;
+  try { localStorage.setItem(FULL_KEY, on ? 'completos' : 'tres-lineas'); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ }
+  syncFullItem();
+  const body = $('listBody');
+  body.classList.toggle('full', on);
+  for (const li of body.querySelectorAll('.lv-row')) li.dataset.want = on ? '1' : '';
+  measureRows(body);
+  sr.textContent = on ? 'Textos completos.' : 'Textos en 3 líneas.';
+}
+const FULL_ICONS = {
+  on: '<path d="M4 6h16M4 11h16M4 16h9"/><path d="M15 15.5l2.5 2.5 2.5-2.5"/>',
+  off: '<path d="M4 6h16M4 11h16M4 16h9"/><path d="M15 18l2.5-2.5 2.5 2.5"/>'
+};
+function syncFullItem() {
+  const b = $('lsFull'), cur = ls.cur;
+  b.hidden = !(cur && cur.view === 'txt');            /* solo en la vista con textos */
+  b.querySelector('span').textContent = ls.full ? 'Ver textos en 3 líneas' : 'Ver textos completos';
+  b.querySelector('svg').innerHTML = ls.full ? FULL_ICONS.off : FULL_ICONS.on;
 }
 /* el versículo estudiado se queda arriba al bajar, salvo que sea tan largo que tape media pantalla */
 function checkSticky(root) {
@@ -1571,10 +1618,10 @@ function checkSticky(root) {
 }
 function remeasure() { if (ls.cur && ls.cur.view === 'txt') { const b = $('listBody'); measureRows(b); checkSticky(b); } }
 function toggleRow(li) {
-  const open = !li.classList.contains('open'), ex = li.querySelector('.lv-exp'), full = li.querySelector('a.lv-go').dataset.go;
+  const open = !li.classList.contains('open');
+  li.dataset.want = open ? '1' : '';
   li.classList.toggle('open', open);
-  ex.setAttribute('aria-expanded', String(open));
-  ex.setAttribute('aria-label', (open ? 'Ver menos texto de ' : 'Ver todo el texto de ') + full);
+  setExp(li, open);
   if (!open) {                                          /* al contraer, la fila puede quedar arriba de la pantalla: se deja a la vista */
     const hd = li.closest('.ls-grp').querySelector('.lv-head'), off = hd && !hd.classList.contains('nostick') ? hd.offsetHeight : 0, r = li.getBoundingClientRect();
     if (r.top < off) window.scrollBy(0, r.top - off - 6);
@@ -1761,7 +1808,7 @@ function copyPassage(a) {
 function setMenu(open, focusFirst) {
   const m = $('lsMenu'), b = $('lsMenuBtn');
   m.hidden = !open; b.setAttribute('aria-expanded', String(open));
-  if (open) { hideVtip(); setSizeMenu(false); if (focusFirst) { const f = m.querySelector('button:not(:disabled)'); if (f) f.focus(); } }
+  if (open) { hideVtip(); setSizeMenu(false); if (focusFirst) { const f = m.querySelector('button:not(:disabled):not([hidden])'); if (f) f.focus(); } }
 }
 function wireMenu() {
   const m = $('lsMenu'), b = $('lsMenuBtn');
@@ -1769,9 +1816,9 @@ function wireMenu() {
   m.addEventListener('click', (e) => { const it = e.target.closest('button'); if (it && !it.disabled) setMenu(false); });
   document.addEventListener('click', (e) => { if (!m.hidden && !(e.target.closest && e.target.closest('.menu'))) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) setMenu(false); });
-  b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !m.hidden) { e.preventDefault(); const f = m.querySelector('button:not(:disabled)'); if (f) f.focus(); } });
+  b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !m.hidden) { e.preventDefault(); const f = m.querySelector('button:not(:disabled):not([hidden])'); if (f) f.focus(); } });
   m.addEventListener('keydown', (e) => {
-    const items = [...m.querySelectorAll('button:not(:disabled)')], i = items.indexOf(document.activeElement);
+    const items = [...m.querySelectorAll('button:not(:disabled):not([hidden])')], i = items.indexOf(document.activeElement);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault(); const n = items.length; if (!n) return;
       const d = e.key === 'ArrowDown' ? 1 : -1; items[i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n].focus();
@@ -1790,6 +1837,8 @@ function wireLista() {
   $('lsOpen').addEventListener('click', () => setAllGroups(true));
   $('lsClose').addEventListener('click', () => setAllGroups(false));
   $('lsCopy').addEventListener('click', onCopy);
+  ls.full = savedFull(); $('listBody').classList.toggle('full', ls.full);
+  $('lsFull').addEventListener('click', () => setFull(!ls.full));
   $('lsView').addEventListener('click', () => {
     if (!ls.cur) return;
     ls.view = ls.cur.view === 'txt' ? 'chips' : 'txt';
