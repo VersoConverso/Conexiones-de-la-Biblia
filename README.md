@@ -23,6 +23,14 @@ Con un versículo o un pasaje corto, cada referencia aparece con su texto. El ve
 
 Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verbal** o **temática**. Se asignan con un cálculo automático que compara las palabras de los dos textos en la RV1909. El método completo está en «Fuentes y método», al pie de la página.
 
+## Instalar como app
+
+La página se puede instalar en el teléfono o en la computadora, con su propio ícono. Después de abrirla una vez con internet, funciona sin conexión.
+
+- **Android (Chrome):** menú ⋮ → instalar la app.
+- **iPhone (Safari):** Compartir → **Agregar a inicio**.
+- **Computadora (Chrome o Edge):** botón de instalar en la barra de direcciones.
+
 ## Archivos
 
 | Archivo | Contenido |
@@ -32,6 +40,9 @@ Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verb
 | `data/refs-cap.b64.txt` | Conexiones dentro de un mismo capítulo |
 | `data/refs-clase.b64.txt` | Tipo de cada conexión |
 | `data/rv1909.txt` | Texto de la Reina-Valera 1909, una línea por versículo |
+| `manifest.webmanifest` | Nombre, colores e íconos para instalarla como app |
+| `sw.js` | Guarda la página y los datos para usarla sin conexión |
+| `icons/` | Ícono de la app en varios tamaños |
 
 ## Fuentes y licencias
 

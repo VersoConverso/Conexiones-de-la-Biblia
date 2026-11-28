@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Ismael Pérez Valdez">
+<meta name="description" content="Referencias cruzadas de toda la Biblia con el texto de la Reina-Valera 1909.">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Conexiones">
 <title>Conexiones de la Biblia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1989,6 +1997,13 @@ function prefetchVerseText() {
   if (nc && (nc.saveData || /(^|-)2g$/.test(nc.effectiveType || ''))) return;
   setTimeout(loadVerseText, 700);
 }
+/* Instalable como app: sw.js guarda la página y los datos para abrirla sin conexión. Se registra unos segundos
+   después de cargar, cuando los datos ya están en la caché del navegador, para no bajarlos dos veces. */
+function registerOffline() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (_) { /* sin permiso (dentro de un marco, por ejemplo): la página funciona igual */ }
+}
+window.addEventListener('load', () => setTimeout(registerOffline, 4000));
 init();
 })();
 </script>
