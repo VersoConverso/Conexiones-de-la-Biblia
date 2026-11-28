@@ -2,7 +2,7 @@
 
 Escudriñando la Biblia: referencias cruzadas de toda la Biblia, con el texto de la Reina-Valera 1909.
 
-**Página:** https://xtremgod.github.io/Conexiones-de-la-Biblia/
+**Página:** https://xtremegod.github.io/Conexiones-de-la-Biblia/
 
 ## Cómo se usa
 
@@ -18,7 +18,8 @@ Con un versículo o un pasaje corto, cada referencia aparece con su texto. El ve
 - **Mantener pulsada** una referencia copia la cita con su texto.
 - **Ordenar:** más votados primero, orden bíblico o por tipo de relación.
 - **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro).
-- **Menú ⋮:** contraer o expandir todo, copiar la lista y cambiar entre la vista con textos y la compacta.
+- **Aa:** tamaño de letra; cada dispositivo recuerda el suyo.
+- **Menú ⋮:** contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas.
 
 Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verbal** o **temática**. Se asignan con un cálculo automático que compara las palabras de los dos textos en la RV1909. El método completo está en «Fuentes y método», al pie de la página.
 
