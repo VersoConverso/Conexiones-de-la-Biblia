@@ -2,7 +2,7 @@
 
 Escudriñando la Biblia: referencias cruzadas de toda la Biblia, con el texto de la Reina-Valera 1909.
 
-**Página:** https://xtremegod.github.io/Conexiones-de-la-Biblia/
+**Página:** https://versoconverso.github.io/Conexiones-de-la-Biblia/
 
 ## Cómo se usa
 
