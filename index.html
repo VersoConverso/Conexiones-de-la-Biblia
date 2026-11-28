@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ismael Pérez Valdez">
+<title>Conexiones de la Biblia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: papel y tinta neutros; el color lo ponen solo los datos (tres tipos de conexión = casillas 1-3 de la paleta validada).
+   Una sola vista: el buscador arriba y la lista de conexiones a todo el ancho. */
+:root {
+  color-scheme: light;
+  --dark: 0;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #666666;
+  --axis: #c2c2c2;
+  --grid: #e7e7e7;
+  --border: rgba(11, 11, 11, 0.10);
+  --series-1: #257de0; /* entre AT y NT */
+  --series-2: #f47230; /* dentro del AT */
+  --series-3: #00b894; /* dentro del NT */
+  --focus: #257de0;
+  --font-display: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --dark: 1;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --axis: #474747;
+    --grid: #303030;
+    --border: rgba(255, 255, 255, 0.10);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --focus: #338ced;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --dark: 1;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --ink: #efefef;
+  --ink-2: #9c9c9c;
+  --axis: #474747;
+  --grid: #303030;
+  --border: rgba(255, 255, 255, 0.10);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --focus: #338ced;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 14px/1.45 var(--font-body); -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 1560px; margin: 0 auto; padding: 22px 16px 44px; display: grid; gap: 16px; }
+h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
+.lede { margin: 0; max-width: 66ch; color: var(--ink-2); font-size: 15px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+
+/* Barra de controles: una sola fila sobre lo que filtran */
+.toolbar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; padding: 14px 16px; margin: 0; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.field > label, .field > legend { font-size: 12px; color: var(--ink-2); padding: 0; }
+.field output { color: var(--ink); font-weight: 600; margin-left: 4px; }
+input[type="text"], select { height: 34px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); padding: 0 10px; min-width: 0; }
+select { padding-right: 6px; }
+.jumprow { display: flex; gap: 6px; }
+.jumprow input { width: 190px; }
+.toolbar .field.grow { flex: 1 1 380px; max-width: 680px; }
+.jumpbox { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
+#jump { flex: 1 1 auto; width: 100%; padding-right: 36px; }
+#jump:placeholder-shown { padding-right: 10px; }   /* vacío no hay ×: el ejemplo usa todo el ancho */
+.jclear { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); font-size: 20px; line-height: 1; cursor: pointer; }
+.jclear:hover { background: var(--grid); color: var(--ink); }
+.jclear:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.jclear[hidden] { display: none; }
+.ord-row { display: flex; align-items: flex-end; gap: 8px; }
+.ord-row #fltBtn { height: 34px; }
+#resCard[hidden] { display: none; }
+.toolbar .flt { flex: 1 1 100%; margin: 0; padding: 4px 0 0; border-bottom: 0; }
+.flt .slider { padding: 10px 0 2px; }
+.ls-tools { display: flex; gap: 6px; flex: none; margin-top: 2px; }
+.menu { position: relative; }
+#lsMenuBtn { display: grid; place-items: center; width: 36px; padding: 0; }
+#lsMenuBtn svg { width: 18px; height: 18px; fill: currentColor; }
+#lsMenuBtn[aria-expanded="true"] { background: var(--grid); }
+.menu-pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: flex; flex-direction: column; min-width: 200px; padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
+.menu-pop[hidden] { display: none; }
+.menu-pop button { display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 12px 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: left; white-space: nowrap; cursor: pointer; }
+.menu-pop button:hover:not(:disabled), .menu-pop button:focus-visible { background: var(--grid); outline: none; }
+.menu-pop button:disabled { opacity: 0.45; cursor: default; }
+.menu-pop svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#jumpMsg:empty { display: none; }   /* sin aviso no deja hueco bajo el buscador */
+.hint.err { color: var(--ink); }
+.hint.err::before { content: '⚠ '; }
+.ls-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ls-top .pnav { flex: none; }
+.ls-top .pnav[hidden] { display: none; }
+.legend .linkbtn { font-size: 12.5px; }
+.btn { height: 34px; padding: 0 14px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); }
+.btn:hover { background: var(--grid); }
+.hint { font-size: 12px; color: var(--ink-2); min-height: 16px; }
+.slider input[type="range"] { width: 220px; max-width: 100%; margin: 6px 0 0; accent-color: var(--ink); }
+.segbtns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
+.segbtns input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.segbtns label { height: 32px; display: grid; place-items: center; padding: 0 13px; cursor: pointer; font-size: 13px; white-space: nowrap; background: var(--surface); }
+.segbtns label + input + label { border-left: 1px solid var(--axis); }
+.segbtns input:checked + label { background: var(--ink); color: var(--surface); }
+.segbtns input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -3px; }
+
+.main { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+
+/* Cabecera y tipos de conexión */
+.plot-head { padding: 16px 16px 4px; }
+.plot-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.plot-head p { margin: 2px 0 0; color: var(--ink-2); font-size: 13px; max-width: 80ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 8px 16px 10px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--axis); border-radius: 999px; background: var(--surface); font-size: 13px; }
+.chip[aria-pressed="false"] { opacity: 0.5; }
+.chip .key { width: 18px; height: 3px; border-radius: 2px; background: var(--c, var(--ink-2)); }
+.chip .n { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.scale { display: inline-flex; align-items: flex-start; gap: 10px; margin-left: 6px; font-size: 11px; color: var(--ink-2); }
+.scale .t { align-self: center; font-size: 12px; }
+.scale .sw { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.scale .sw i { display: block; width: 26px; height: 8px; border-radius: 2px; }
+/* Panel de detalle */
+.panel { padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (min-width: 1180px) { .panel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; } }
+.pkick { font-size: 12px; color: var(--ink-2); }
+.phead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.phead h2 { margin: 2px 0 0; font: 600 34px/1 var(--font-display); letter-spacing: -0.01em; }
+.psub { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+.pnav { display: flex; gap: 6px; }
+.pnav .btn { width: 36px; padding: 0; font-size: 16px; }
+.readlink { display: inline-block; font-size: 13px; color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--axis); }
+.readlink:hover { text-decoration-color: var(--ink); }
+.pstats { display: grid; gap: 6px; }
+.pstats .sum { font-size: 14px; }
+.pstats .sum b { font-weight: 600; }
+.pstats .line { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-2); }
+.pstats .line span { display: inline-flex; align-items: center; gap: 6px; }
+.pstats .line i { width: 14px; height: 3px; border-radius: 2px; background: var(--c, var(--ink-2)); }
+.panel h3 { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.02em; text-transform: uppercase; }
+.refs { list-style: none; margin: 0; padding: 0; display: grid; }
+.refs li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--grid); }
+.refs li:first-child { border-top: 0; }
+.refs .k { width: 14px; height: 3px; border-radius: 2px; background: var(--c); align-self: center; }
+.refs a { color: var(--ink); text-decoration-color: var(--axis); text-underline-offset: 3px; }
+.refs a:hover { text-decoration-color: var(--ink); }
+.refs a.cite[aria-describedby] { background: var(--grid); box-shadow: 0 0 0 3px var(--grid); border-radius: 2px; text-decoration-color: var(--ink); }
+/* al tocar una cita: sin el recuadro de toque del navegador ni la vista previa del enlace al mantenerla presionada */
+a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.refs .ar { color: var(--ink-2); margin: 0 4px; }
+.refs .v { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
+.refs .v b { color: var(--ink); font-weight: 600; }
+.bk { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 10px; padding: 7px 0; border-top: 1px solid var(--grid); align-items: baseline; }
+.bk:first-child { border-top: 0; }
+.bk .bn { font-size: 13px; font-weight: 600; }
+.bk .bm { display: block; font-weight: 400; font-size: 11.5px; color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cc { height: 26px; min-width: 30px; padding: 0 7px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); font-size: 12.5px; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 5px; }
+.cc small { color: var(--ink-2); font-size: 10.5px; }
+.cc:hover { background: var(--grid); }
+.empty { color: var(--ink-2); font-size: 13px; margin: 0; }
+.phint { margin: -8px 0 0; color: var(--ink-2); font-size: 12px; }
+
+/* Ventana con el texto de una cita (Reina-Valera 1909, dominio público) */
+.vtip { position: fixed; z-index: 60; left: 0; top: 0; width: max-content; min-width: 230px; max-width: min(420px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); }
+.vtip[hidden] { display: none; }
+.vtip .vt { font: 600 19px/1.15 var(--font-display); margin-bottom: 7px; }
+.vtip .vs { margin: 0 0 7px; font: 400 17px/1.5 var(--font-display); }
+.vtip .vs sup { margin-right: 4px; font: 600 10.5px/1 var(--font-body); color: var(--ink-2); font-variant-numeric: tabular-nums; vertical-align: 0.5em; }
+.vtip .vmsg { margin: 0 0 7px; color: var(--ink-2); font-size: 13px; }
+/* comparación: arriba el versículo del capítulo, abajo el pasaje conectado */
+.vtip .vsep { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; color: var(--ink-2); font-size: 12px; line-height: 1; }
+.vtip .vsep::before, .vtip .vsep::after { content: ''; flex: 1; border-top: 1px solid var(--grid); }
+.vtip .vsrc { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--grid); font-size: 11.5px; color: var(--ink-2); }
+.vtip .vsrc a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--axis); }
+/* navegación dentro de la ventana: ‹ anterior · posición · siguiente ›, y cerrar */
+.vtip .vnav { display: flex; align-items: center; gap: 6px; margin: -4px -6px 8px 0; }
+.vtip .vnb, .vtip .vx { display: inline-grid; place-items: center; height: 30px; min-width: 36px; padding: 0 8px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: 600 18px/1 var(--font-body); cursor: pointer; }
+.vtip .vnb:hover:not(:disabled), .vtip .vx:hover { background: var(--grid); }
+.vtip .vnb:disabled { opacity: 0.35; cursor: default; }
+.vtip .vpos { min-width: 64px; text-align: center; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.vtip .vx { margin-left: auto; border-color: transparent; background: transparent; color: var(--ink-2); font-size: 22px; font-weight: 400; }
+.vtip .vnote { margin: -3px 0 6px; font-size: 12px; }
+@media (any-pointer: coarse) { .vtip .vnb, .vtip .vx { height: 38px; min-width: 46px; } }
+
+.about { color: var(--ink-2); font-size: 13px; max-width: 110ch; }
+.about summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.about p { margin: 8px 0 0; }
+.about a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--axis); }
+
+.credit { margin: 0; padding-top: 14px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 12px; letter-spacing: 0.01em; text-align: right; }
+
+/* Lista de conexiones del capítulo, agrupada por versículo */
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn:disabled:hover { background: var(--surface); }
+.ls-head { padding: 16px 16px 4px; }
+.ls-head h3 { margin: 0; font: 600 30px/1.05 var(--font-display); letter-spacing: -0.01em; }
+.ls-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; max-width: 80ch; }
+.ls-head .ls-hint { font-size: 12px; }
+.ls-ctl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; padding: 10px 16px 6px; }
+.ls-ctl .btn { height: 32px; padding: 0 12px; font-size: 13px; }
+.ls-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.ls-msg { margin: 4px 0 0; padding: 0 16px; color: var(--ink-2); font-size: 12.5px; }
+.ls-msg:empty { display: none; }
+.ls-fb { display: block; width: calc(100% - 32px); min-height: 120px; margin: 8px 16px 0; padding: 8px 10px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: 12.5px/1.45 var(--font-body); }
+.ls-fb[hidden] { display: none; }
+.ls-body { padding: 6px 16px 16px; }
+.ls-grp { padding: 11px 0 13px; border-top: 1px solid var(--grid); }
+.ls-grp:first-child { border-top: 0; }
+.ls-grp > summary { display: flex; align-items: baseline; gap: 10px; cursor: pointer; list-style: none; }
+.ls-grp > summary::-webkit-details-marker { display: none; }
+.ls-vn { flex: 0 0 30px; text-align: right; font: 600 14px/1.45 var(--font-body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ls-vt { flex: 1 1 auto; min-width: 0; font: 400 17px/1.45 var(--font-display); color: var(--ink); }
+.ls-vt em { margin-right: 6px; font: 600 11px/1 var(--font-body); font-style: normal; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ls-vc { flex: none; display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ls-grp > summary:hover .ls-vc { color: var(--ink); }
+.ls-chev { width: 7px; height: 7px; margin: 0 2px 2px 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.12s; }
+.ls-grp[open] .ls-chev { transform: rotate(45deg); }
+.ls-refs { list-style: none; margin: 9px 0 0 40px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ls-refs li { display: inline-flex; align-items: center; gap: 6px; }
+.ls-own { color: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ls-ref { display: inline-flex; align-items: baseline; gap: 7px; padding: 3px 9px 3px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 13px; line-height: 1.35; text-decoration: none; }
+@media (hover: hover) { .ls-ref:hover { background: var(--grid); } }
+.ls-ref[aria-describedby] { background: var(--grid); }              /* la cita cuya ventana está abierta */
+.ls-ref small { color: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+/* ---------- vista «Pasajes» ---------- */
+.ps-form { padding: 16px 16px 12px; border-bottom: 1px solid var(--grid); }
+.ps-form[hidden] { display: none; }
+.ps-form > label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--ink-2); }
+.ps-row input { flex: 1 1 auto; width: auto; font-size: 15px; }
+.ps-help { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
+.ps-ex { height: 26px; margin: 5px 6px 0 0; padding: 0 10px; border: 1px solid var(--axis); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; cursor: pointer; }
+.ps-ex:hover { background: var(--grid); }
+.ps-msg { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.ps-msg:empty { display: none; }
+.ps-msg.err { color: var(--ink); }
+.ps-msg.err::before { content: '⚠ '; }
+.ls-head h3.long { font-size: 22px; line-height: 1.2; }
+.ps-h { margin: 14px 0 0; font: 600 20px/1.2 var(--font-display); }
+.ps-h small { margin-left: 8px; font: 400 12.5px var(--font-body); color: var(--ink-2); }
+.ps-h + .ls-grp { border-top: 0; }
+.ls-vn.wide { flex-basis: 46px; }
+.ls-none { margin: 6px 0 0 40px; color: var(--ink-2); font-size: 12.5px; }
+@media (max-width: 640px) {
+  .ls-head h3 { font-size: 26px; }
+  .ls-grp > summary { gap: 8px; }
+  .ls-vn { flex-basis: 24px; }
+  .ls-vt { font-size: 16px; }
+  .ls-refs { margin-left: 32px; }
+  .ls-actions { margin-left: 0; }
+  .ls-ctl .field { flex: 1 1 100%; }
+  .ps-form { padding: 14px 12px 10px; }
+  .ps-row input { font-size: 16px; }                 /* 16 px: el iPhone no acerca la página al escribir */
+  .ps-h { font-size: 18px; }
+  .ls-none { margin-left: 32px; }
+}
+
+@media (max-width: 640px) {
+  .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px; }
+  .field.grow, .slider { grid-column: 1 / -1; }
+  .toolbar > * { grid-column: 1 / -1; }
+  .ord-row .field { flex: 1 1 auto; }
+  .ord-row select { width: 100%; }
+  /* Color y Vista a todo lo ancho: con tres opciones, «Lista» no cabía en media columna y quedaba recortada */
+  .toolbar fieldset.field { grid-column: 1 / -1; }
+  .segbtns label { height: 36px; padding: 0 6px; }
+  .jumprow input { width: 100%; flex: 1; }
+  #jump { font-size: 16px; }                         /* 16 px: el iPhone no acerca la página al escribir */
+  .field.grow .hint { min-height: 0; }
+  select { width: 100%; }
+  .slider input[type="range"] { width: 100%; }
+  .slider .hint { display: none; }
+  .legend { gap: 6px 8px; }
+  .legend .lg-t { flex-basis: 100%; }
+  .chip { padding: 0 10px; font-size: 12.5px; gap: 6px; }
+  .bk { grid-template-columns: 1fr; }
+  .phead h2 { font-size: 30px; }
+}
+/* Etiquetas de coincidencia textual, filtro y cuadro «Fuentes y método» */
+.field[hidden] { display: none; }
+.linkbtn { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; cursor: pointer; }
+.linkbtn:hover { text-decoration-color: var(--ink); }
+.ls-k { display: inline-block; padding: 0 7px; border: 1px solid var(--ink-2); border-radius: 999px; font: 600 10.5px/16px var(--font-body); white-space: nowrap; color: var(--ink); background: transparent; }
+.ls-k.k2, .ls-k.k3 { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.ls-k.k1 { border-style: dashed; }
+.legend .lg-t { margin-right: 2px; color: var(--ink-2); font-size: 12.5px; }
+.legend + .legend { padding-top: 0; }
+.legend[hidden] { display: none; }
+.flt { margin: 0 16px 6px; padding: 4px 0 8px; border-top: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
+.flt[hidden] { display: none; }
+.flt .legend { padding: 8px 0 2px; }
+.flt .legend + .legend { padding-top: 6px; }
+.flt-book { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 10px 0 4px; }
+.flt-book label { color: var(--ink-2); font-size: 12.5px; }
+#fltBtn[aria-expanded="true"] { background: var(--grid); }
+.chip .km { width: 16px; height: 9px; border: 1px solid var(--ink); border-radius: 999px; }
+.chip .km.k3, .chip .km.k2 { background: var(--ink); }
+.chip .km.k1 { border-style: dashed; }
+.vtip mark.hl { padding: 0 1px; border-radius: 3px; background: rgba(250, 190, 40, 0.38); color: inherit; }
+.refs .v .ls-k { margin-left: 6px; }
+.ls-tags .ls-k { margin: 0 2px; }
+.vtip .vcoin { margin: -2px 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--grid); font-size: 12.5px; line-height: 1.45; }
+.vtip .vcoin b { font-weight: 600; }
+.srcnote { margin: 0; color: var(--ink-2); font-size: 12.5px; }
+.src { width: min(760px, calc(100vw - 20px)); max-height: calc(100vh - 20px); padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); overscroll-behavior: contain; }
+.src::backdrop { background: rgba(0, 0, 0, 0.45); }
+.src-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+.src-head h2 { margin: 0; font: 600 28px/1.1 var(--font-display); letter-spacing: -0.01em; }
+.src-x { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); font-size: 22px; line-height: 1; }
+.src-x:hover { background: var(--grid); }
+.src-body { padding: 4px 18px 20px; font-size: 14px; line-height: 1.5; }
+.src-body h3 { margin: 20px 0 4px; font: 600 12px/1.3 var(--font-body); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2); }
+.src-body p { margin: 6px 0; }
+.src-body ul { margin: 6px 0; padding-left: 20px; }
+.src-body li { margin: 4px 0; }
+.src-body a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--axis); }
+.src-lead { font-size: 15px; }
+.src-cite { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--grid); border-radius: 8px; background: var(--page); font-size: 13px; user-select: all; }
+.src-ver { color: var(--ink-2); font-size: 12.5px; }
+@media (max-width: 640px) {
+  .src { width: calc(100vw - 12px); max-height: calc(100vh - 12px); }
+  .src-head h2 { font-size: 24px; }
+  .src-body { padding: 2px 14px 18px; }
+}
+/* ---------- lista con textos, versículo fijo, ir y copiar ---------- */
+.has-res header h1 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 0; }
+.has-res .lede { display: none; }
+.ls-top h3 { min-width: 0; overflow-wrap: break-word; hyphens: auto; }   /* «1 Tesalonicenses 4:16» en pantallas de 320 px: no empuja los botones fuera de la tarjeta */
+.ls-back { display: block; max-width: 100%; height: 30px; margin: -4px 0 6px -6px; padding: 0 8px 0 6px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font-size: 13.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.ls-back:hover { background: var(--grid); color: var(--ink); }
+.ls-back[hidden] { display: none; }
+.ls-sum { display: flex; align-items: baseline; gap: 10px; }
+.ls-go { display: flex; flex: 1 1 auto; align-items: baseline; gap: 10px; min-width: 0; color: inherit; text-decoration: none; border-radius: 6px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+@media (hover: hover) { .ls-go:hover .ls-vt { text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 4px; } }
+.ls-tog { height: 30px; margin: -4px 0; padding: 0 2px 0 8px; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.ls-tog:hover { color: var(--ink); }
+.ls-grp:not(.closed) .ls-chev { transform: rotate(45deg); }
+.ls-grp.closed > .ls-box { display: none; }
+.ls-grp.lv { padding: 0 0 8px; border-top: 0; }
+.ls-grp.lv + .ls-grp.lv { margin-top: 14px; }
+.lv-head { position: sticky; top: 0; z-index: 4; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+.lv-head.nostick { position: static; }
+.lv-h1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; }
+.lv-hr { font: 600 13px/1.3 var(--font-body); color: var(--ink-2); }
+.lv-vt { display: block; max-width: 860px; margin: 2px 0 0; font: 400 18px/1.45 var(--font-display); color: var(--ink); border-radius: 6px; -webkit-touch-callout: none; }
+.lv-refs { max-width: 920px; margin: 0; padding: 0; list-style: none; }
+.lv-row { position: relative; border-top: 1px solid var(--grid); }
+.lv-row:first-child { border-top: 0; }
+.lv-go { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 12px; padding: 10px 2px 11px 0; color: var(--ink); text-decoration: none; border-radius: 8px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+@media (hover: hover) { .lv-go:hover { background: var(--page); } }
+.lv-row.trunc .lv-go, .lv-row.open .lv-go { padding-right: 34px; }
+.lv-ref { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 1px; font-size: 13px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.lv-rv { display: flex; flex-direction: column; }
+.lv-rv b { font-size: 14px; font-weight: 600; }
+.lv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; margin-top: 3px; }
+.lv-meta small, .lv-own { color: var(--ink-2); font-size: 11.5px; }
+.lv-txt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; align-self: start; min-width: 0; font: 400 16.5px/1.45 var(--font-display); overflow-wrap: break-word; }
+.lv-row.open .lv-txt { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.lv-txt.wait { color: var(--ink-2); font: 13px/1.45 var(--font-body); }
+.lv-txt sup { margin: 0 3px 0 1px; font: 600 10px/1 var(--font-body); color: var(--ink-2); vertical-align: 0.45em; }
+.lv-txt mark.hl { padding: 0 1px; border-radius: 3px; background: rgba(250, 190, 40, 0.30); color: inherit; }
+.lv-exp { position: absolute; right: -4px; bottom: 5px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.lv-exp:hover { background: var(--grid); color: var(--ink); }
+.lv-exp[hidden] { display: none; }
+.lv-exp svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.12s; }
+.lv-row.open .lv-exp svg { transform: rotate(180deg); }
+.lv-more { display: block; margin: 6px 0 2px 88px; height: 32px; padding: 0 12px; font-size: 13px; }
+.ls-grp.lv .ls-none { margin: 10px 0 2px; }
+.lv-go.pressed, .ls-go.pressed, .lv-vt.pressed, a.cite.pressed { background: var(--grid); }
+@media (pointer: coarse) { .lv-go, .ls-go, .lv-vt { -webkit-user-select: none; user-select: none; } }
+.vtip .vgo { display: block; width: 100%; height: 36px; margin: 4px 0 2px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: 600 13.5px var(--font-body); cursor: pointer; }
+.vtip .vgo:hover { background: var(--grid); }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 70; max-width: calc(100vw - 32px); transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); pointer-events: none; }
+.toast[hidden] { display: none; }
+@media (max-width: 640px) {
+  .ls-body { padding: 4px 12px 14px; }
+  .lv-head { margin: 0 -12px; padding: 9px 12px; }
+  .lv-vt { font-size: 17px; }
+  .lv-go { grid-template-columns: 70px minmax(0, 1fr); column-gap: 10px; }
+  .lv-txt { font-size: 16px; }
+  .lv-more { margin-left: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Conexiones de la Biblia</h1>
+    <p class="lede">Referencias cruzadas de toda la Biblia, con el texto de la Reina-Valera 1909.</p>
+  </header>
+
+  <form class="card toolbar" id="toolbar" autocomplete="off" aria-label="Controles">
+    <div class="field grow">
+      <label for="jump">Pasajes a estudiar</label>
+      <div class="jumprow">
+        <div class="jumpbox">
+          <input id="jump" type="text" placeholder="Ej.: Juan 3 · Is 53:4-6; Hch 5:14" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="jumpMsg">
+          <button class="jclear" type="button" id="jumpClear" aria-label="Borrar el texto del buscador" title="Borrar" hidden>×</button>
+        </div>
+        <button class="btn" type="submit" id="jumpGo">Ver</button>
+      </div>
+      <div class="hint" id="jumpMsg" role="status"></div>
+    </div>
+    <div class="ord-row">
+      <div class="field"><label for="lsort">Ordenar</label>
+        <select id="lsort">
+          <option value="votos" selected>Más votados primero</option>
+          <option value="orden">Orden bíblico</option>
+          <option value="relacion">Por tipo de relación</option>
+        </select>
+      </div>
+      <button class="btn" type="button" id="fltBtn" aria-expanded="false" aria-controls="fltBox">Filtros</button>
+    </div>
+    <div class="flt" id="fltBox" hidden>
+      <div class="field slider">
+        <label for="votes" title="Más votos, más respaldo de la comunidad de OpenBible.info.">Votos mínimos<output id="votesOut" for="votes"></output></label>
+        <input id="votes" type="range" min="0" max="12" step="1" value="2">
+      </div>
+      <div class="legend" id="kinds" role="group" aria-label="Relación entre los textos (toca una para mostrarla u ocultarla)" hidden></div>
+      <div class="field flt-book"><label for="lsBook">Libros</label><select id="lsBook"></select></div>
+    </div>
+  </form>
+
+  <div class="main">
+    <section class="card" id="resCard" aria-labelledby="lsTitle" hidden>
+      <div id="listArea">
+        <div class="ls-head">
+          <button class="ls-back" type="button" id="lsBack" hidden></button>
+          <div class="ls-top">
+            <h3 id="lsTitle">Cargando conexiones…</h3>
+            <div class="ls-tools">
+              <div class="pnav" id="chNav" hidden>
+                <button class="btn" type="button" id="prev" aria-label="Capítulo anterior">←</button>
+                <button class="btn" type="button" id="next" aria-label="Capítulo siguiente">→</button>
+              </div>
+              <div class="menu">
+                <button class="btn" type="button" id="lsMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="lsMenu" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+                <div class="menu-pop" id="lsMenu" role="menu" aria-label="Opciones de la lista" hidden>
+                  <button type="button" role="menuitem" id="lsClose"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg><span>Contraer todo</span></button>
+                  <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Expandir todo</span></button>
+                  <button type="button" role="menuitem" id="lsCopy" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar lista</span></button>
+                  <button type="button" role="menuitem" id="lsView" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver compacto</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="lsSub"></p>
+        </div>
+        <p class="ls-msg" id="lsMsg" role="status"></p>
+        <textarea class="ls-fb" id="lsFallback" readonly hidden aria-label="Texto de la lista, para copiar"></textarea>
+        <div class="ls-body" id="listBody"></div>
+      </div>
+    </section>
+  </div>
+
+  <p class="srcnote">Conexiones: OpenBible.info (CC BY) · Texto: Reina-Valera 1909 (dominio público) · <button type="button" class="linkbtn" data-src>Fuentes y método</button></p>
+
+  <footer class="credit">Hecho por Ismael Pérez Valdez</footer>
+</div>
+<dialog class="src" id="fuentes" aria-labelledby="srcTitle">
+  <div class="src-head">
+    <h2 id="srcTitle">Fuentes y método</h2>
+    <button class="src-x" type="button" id="srcX" aria-label="Cerrar">×</button>
+  </div>
+  <div class="src-body">
+    <p class="src-lead">Esta página ayuda a encontrar pasajes relacionados; no es una edición crítica ni un comentario. Para un trabajo formal, úsala como punto de partida y comprueba cada conexión en las fuentes que se indican abajo.</p>
+
+    <h3>De dónde vienen las conexiones</h3>
+    <p>De <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener noreferrer">OpenBible.info, «Cross References»</a> (licencia Creative Commons Attribution; versión de febrero de 2016). Se basan sobre todo en el <i>Treasury of Scripture Knowledge</i> (hacia 1830, dominio público), con votos iniciales tomados del Topical Bible y del Twitter Bible Search de OpenBible.info y votos posteriores de la comunidad del sitio. Los votos miden el respaldo que tiene una conexión entre los usuarios de ese sitio; no son una valoración académica.</p>
+
+    <h3>Qué se hizo con ellas</h3>
+    <ul>
+      <li>El archivo trae 343,609 filas, con la numeración de capítulos y versículos de la King James.</li>
+      <li>Se quitó 1 fila que apuntaba a un versículo que no existe en esa numeración.</li>
+      <li>Se unieron 40,023 conexiones repetidas en sentido inverso (A→B y B→A), conservando la de más votos. La página las lee en ambos sentidos y no indica cuál texto cita al otro.</li>
+      <li>Quedaron 288,507 conexiones entre capítulos distintos y 12,054 dentro de un mismo capítulo (de 15,078 filas se quitaron 2,958 repetidas en sentido inverso y 66 cuyo rango incluye al propio versículo).</li>
+      <li>Una conexión puede abarcar varios versículos. Una marca con «↔» y números (por ejemplo, «↔ 1–12») junto a una referencia indica que la conexión abarca esos versículos del pasaje estudiado, no solo aquel bajo el que aparece.</li>
+    </ul>
+
+    <h3>Cita, paralelo, eco verbal o temática</h3>
+    <p>Cada conexión se clasifica de forma automática comparando las palabras de los dos textos en la Reina-Valera 1909. No se distinguen mayúsculas ni acentos, y se toman como iguales las formas que empiezan con las mismas cinco letras («llamará» y «llamarás»). Cada palabra pesa más cuanto más rara es en la Biblia; las 54 más frecuentes («y», «de», «Jehová», «tierra»…) casi no cuentan. Si una conexión abarca muchos versículos, se compara por tramos de hasta tres y se toma el mejor.</p>
+    <ul>
+      <li><b>Cita</b> (solo entre el AT y el NT). Hay dos casos. En el primero, el versículo del NT trae una fórmula como «escrito está», «para que se cumpliese» o «dice el Señor» seguida de dos puntos, y lo que sigue se parece a este texto del AT más que a los demás textos unidos a ese versículo (o al menos llega al 80&nbsp;% del mejor). En el segundo, los dos textos coinciden casi palabra por palabra. 258 conexiones.</li>
+      <li><b>Paralelo</b> (dentro de un mismo testamento): casi las mismas palabras y en el mismo orden, en al menos el 45&nbsp;% del texto más corto (cada palabra cuenta según su peso). Son relatos paralelos (los Evangelios; Samuel y Reyes con Crónicas), textos repetidos o fórmulas. 3,860 conexiones entre capítulos y 995 dentro de un mismo capítulo.</li>
+      <li><b>Eco verbal</b>: comparten una expresión poco común (tres palabras seguidas que aparecen en muy pocos versículos) o varias palabras poco comunes. Puede ser una alusión intencional o solo vocabulario parecido; el cálculo no lo distingue. 32,536 y 3,893.</li>
+      <li><b>Temática</b>: el resto (251,853 y 7,166). La relación es de tema, de contexto o de una sola palabra clave, según quienes compilaron las referencias.</li>
+    </ul>
+    <p><b>Cómo se comprobó.</b> Con una lista de control de 82 citas del AT en el NT ampliamente reconocidas: 48 quedaron como «Cita», 19 como «Eco verbal» y 15 como «Temática». Con 15 pasajes paralelos conocidos: 12 como «Paralelo» y 3 como «Eco verbal». También se revisaron a mano muestras al azar de cada clase. La mayoría de las etiquetas «Cita» y «Paralelo» eran correctas; los errores típicos son un texto vecino del que en realidad se cita y fórmulas que se repiten.</p>
+    <p><b>Lo que la clasificación no dice.</b> No mide la importancia teológica de una conexión ni la intención del autor. Una cita real puede quedar como «Eco verbal» o «Temática» cuando la RV1909 tradujo con palabras distintas el pasaje del AT y su cita en el NT (el NT suele citar la Septuaginta); por ejemplo, Mateo 4:7 y Deuteronomio 6:16. Para que puedas juzgar por ti mismo, la lista con textos y la ventana de cada cita resaltan las palabras poco comunes que comparten los dos textos.</p>
+
+    <h3>Texto de las citas</h3>
+    <p>La Reina-Valera 1909, de dominio público, tomada del repositorio <a href="https://github.com/seven1m/open-bibles" target="_blank" rel="noopener noreferrer">open-bibles</a>, que la lista como dominio público, y cotejada con la edición de <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener noreferrer">scrollmapper</a>. Conserva la ortografía de 1909 y se quitaron las notas finales de las epístolas. La RV1909 numera distinto de la King James en unos pocos pasajes (Números 13 y 30, 1 Samuel 24, 1 Reyes 22, 1 Crónicas 21, 2 Crónicas 33, Job 38–40, Oseas 12, Jonás 2 y 2 Corintios 13): el texto se realineó con la numeración de la página, y si la RV1909 junta varios versículos en uno, se muestra el rango que abarca. En algunos finales de capítulo (ciertos salmos y epístolas) el corte entre dos versículos podría no coincidir del todo. Los enlaces abren la RVR1960 en BibleGateway; esa versión tiene derechos de autor, por eso solo se enlaza.</p>
+
+    <h3>Para un trabajo formal</h3>
+    <ul>
+      <li>Contrasta las conexiones que uses con el aparato de referencias del <i>Novum Testamentum Graece</i> (Nestle-Aland, apéndice «Loci citati vel allegati») y con obras especializadas, como el <i>Commentary on the New Testament Use of the Old Testament</i> (Beale y Carson).</li>
+      <li>Verifica el texto en hebreo y griego antes de apoyar un argumento en una coincidencia de palabras.</li>
+      <li>Indica siempre la fuente de los datos y el texto bíblico que usaste.</li>
+    </ul>
+
+    <h3>Cómo citar</h3>
+    <p class="src-cite" id="srcCite"></p>
+    <p><button class="btn" type="button" id="srcCopy">Copiar cita</button> <span class="src-ver">Agrega la dirección en la que publiques esta página. Última actualización: 27 de noviembre de 2026.</span></p>
+  </div>
+</dialog>
+<div class="sr" id="sr" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const NF = new Intl.NumberFormat('es-MX');
+const fmt = (n) => NF.format(n);
+const plural = (n, one, many) => fmt(n) + ' ' + (n === 1 ? one : many);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* nombre, abreviatura, nombre en inglés (para enlaces), grupo, capítulos */
+const BOOKS = [
+['Génesis','Gn','Genesis',0,50],['Éxodo','Éx','Exodus',0,40],['Levítico','Lv','Leviticus',0,27],['Números','Nm','Numbers',0,36],['Deuteronomio','Dt','Deuteronomy',0,34],
+['Josué','Jos','Joshua',1,24],['Jueces','Jue','Judges',1,21],['Rut','Rt','Ruth',1,4],['1 Samuel','1 S','1 Samuel',1,31],['2 Samuel','2 S','2 Samuel',1,24],['1 Reyes','1 R','1 Kings',1,22],['2 Reyes','2 R','2 Kings',1,25],['1 Crónicas','1 Cr','1 Chronicles',1,29],['2 Crónicas','2 Cr','2 Chronicles',1,36],['Esdras','Esd','Ezra',1,10],['Nehemías','Neh','Nehemiah',1,13],['Ester','Est','Esther',1,10],
+['Job','Job','Job',2,42],['Salmos','Sal','Psalms',2,150],['Proverbios','Pr','Proverbs',2,31],['Eclesiastés','Ec','Ecclesiastes',2,12],['Cantares','Cnt','Song of Solomon',2,8],
+['Isaías','Is','Isaiah',3,66],['Jeremías','Jer','Jeremiah',3,52],['Lamentaciones','Lm','Lamentations',3,5],['Ezequiel','Ez','Ezekiel',3,48],['Daniel','Dn','Daniel',3,12],['Oseas','Os','Hosea',3,14],['Joel','Jl','Joel',3,3],['Amós','Am','Amos',3,9],['Abdías','Abd','Obadiah',3,1],['Jonás','Jon','Jonah',3,4],['Miqueas','Miq','Micah',3,7],['Nahúm','Nah','Nahum',3,3],['Habacuc','Hab','Habakkuk',3,3],['Sofonías','Sof','Zephaniah',3,3],['Hageo','Hag','Haggai',3,2],['Zacarías','Zac','Zechariah',3,14],['Malaquías','Mal','Malachi',3,4],
+['Mateo','Mt','Matthew',4,28],['Marcos','Mr','Mark',4,16],['Lucas','Lc','Luke',4,24],['Juan','Jn','John',4,21],['Hechos','Hch','Acts',4,28],
+['Romanos','Ro','Romans',5,16],['1 Corintios','1 Co','1 Corinthians',5,16],['2 Corintios','2 Co','2 Corinthians',5,13],['Gálatas','Gá','Galatians',5,6],['Efesios','Ef','Ephesians',5,6],['Filipenses','Fil','Philippians',5,4],['Colosenses','Col','Colossians',5,4],['1 Tesalonicenses','1 Ts','1 Thessalonians',5,5],['2 Tesalonicenses','2 Ts','2 Thessalonians',5,3],['1 Timoteo','1 Ti','1 Timothy',5,6],['2 Timoteo','2 Ti','2 Timothy',5,4],['Tito','Tit','Titus',5,3],['Filemón','Flm','Philemon',5,1],['Hebreos','He','Hebrews',5,13],['Santiago','Stg','James',5,5],['1 Pedro','1 P','1 Peter',5,5],['2 Pedro','2 P','2 Peter',5,3],['1 Juan','1 Jn','1 John',5,5],['2 Juan','2 Jn','2 John',5,1],['3 Juan','3 Jn','3 John',5,1],['Judas','Jud','Jude',5,1],
+['Apocalipsis','Ap','Revelation',6,22]
+];
+const NB = BOOKS.length, NCH = 1189, NT_FIRST = 39;
+const GROUPS = ['Pentateuco','Históricos','Poéticos','Profetas','Evangelios y Hechos','Cartas','Apocalipsis'];
+const TYPES = [
+  { id: 0, name: 'AT ↔ NT', title: 'Entre el Antiguo y el Nuevo Testamento' },
+  { id: 1, name: 'Dentro del AT', title: 'Entre capítulos del Antiguo Testamento' },
+  { id: 2, name: 'Dentro del NT', title: 'Entre capítulos del Nuevo Testamento' }
+];
+const STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 100];
+const BIN_LO = [1, 3, 5, 8, 13, 21, 35, 61];
+const BIN_LABELS = ['1–2', '3–4', '5–7', '8–12', '13–20', '21–34', '35–60', '61+'];
+const binOf = (v) => { let k = 7; while (k > 0 && v < BIN_LO[k]) k--; return k; };
+const RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0f4a96', '#0e3d7e']; /* azul, pasos 100-700 */
+const DEFAULTS = { minIdx: 2, mode: 'tipo', view: 'pasajes' };
+const LIMIT = 20, TXT_MAX = 6, PRESS_MS = 500;   /* 20 referencias por versículo antes de «Ver las N»; textos si se consultan hasta 6 versículos; medio segundo = mantener pulsado */
+/* Filtro «Libros»: el libro del otro extremo de la conexión, por testamento, sección o libro */
+const BGROUPS = [
+  { id: 'at', name: 'Antiguo Testamento', en: 'el Antiguo Testamento', a: 0, z: 38 },
+  { id: 'nt', name: 'Nuevo Testamento', en: 'el Nuevo Testamento', a: 39, z: 65 },
+  { id: 'pent', name: 'Pentateuco', en: 'el Pentateuco', a: 0, z: 4 },
+  { id: 'hist', name: 'Históricos', en: 'los libros históricos', a: 5, z: 16 },
+  { id: 'poet', name: 'Poéticos', en: 'los libros poéticos', a: 17, z: 21 },
+  { id: 'pmay', name: 'Profetas mayores', en: 'los profetas mayores', a: 22, z: 26 },
+  { id: 'pmen', name: 'Profetas menores', en: 'los profetas menores', a: 27, z: 38 },
+  { id: 'evan', name: 'Evangelios', en: 'los Evangelios', a: 39, z: 42 },
+  { id: 'pablo', name: 'Cartas de Pablo', en: 'las cartas de Pablo', a: 44, z: 56 },
+  { id: 'gen', name: 'Cartas generales', en: 'las cartas generales', a: 57, z: 64 },
+  { id: 'apoc', name: 'Apocalipsis', en: 'Apocalipsis', a: 65, z: 65 }
+];
+
+/* ---------- datos ---------- */
+let TOTAL = 0, NT_CH = 0, nrefs = 0;
+let qN = 0, qf = null, qt = null, qv = null, qr = null, capState = 'idle';   /* referencias dentro de un mismo capítulo: solo «Pasajes» y «Capítulo» */
+let chapVerses, chapStart, chapBook, chapNum, bookFirst, verseChap;
+let rf, rt, rv, rr, cf, ct;
+let tk = new Uint8Array(0), qk = new Uint8Array(0), tipState = 'idle';   /* clase de cada conexión: 0 temática, 1 eco verbal, 2 paralelo, 3 cita */
+let ready = false;
+
+async function loadData() {
+  const res = await fetch('data/refs.b64.txt');
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const bin = atob((await res.text()).trim());          /* binario compacto en base64 */
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const buf = bytes.buffer;
+  const dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x46455258) throw new Error('Formato inesperado');
+  nrefs = dv.getUint32(8, true);
+  chapVerses = new Uint8Array(buf, 12, NCH);
+  let off = 12 + NCH; off += (4 - off % 4) % 4;
+  rf = new Uint16Array(buf, off, nrefs); off += 2 * nrefs;
+  rt = new Uint16Array(buf, off, nrefs); off += 2 * nrefs;
+  rv = new Uint16Array(buf, off, nrefs); off += 2 * nrefs;
+  rr = new Uint8Array(buf, off, nrefs);
+  chapStart = new Uint32Array(NCH + 1);
+  for (let c = 0; c < NCH; c++) chapStart[c + 1] = chapStart[c] + chapVerses[c];
+  TOTAL = chapStart[NCH];
+  verseChap = new Uint16Array(TOTAL);
+  for (let c = 0; c < NCH; c++) verseChap.fill(c, chapStart[c], chapStart[c + 1]);
+  chapBook = new Uint8Array(NCH); chapNum = new Uint8Array(NCH); bookFirst = new Uint16Array(NB + 1);
+  let c = 0;
+  for (let b = 0; b < NB; b++) {
+    bookFirst[b] = c;
+    for (let k = 1; k <= BOOKS[b][4]; k++) { chapBook[c] = b; chapNum[c] = k; c++; }
+  }
+  bookFirst[NB] = c;
+  if (c !== NCH) throw new Error('Capítulos inconsistentes');
+  NT_CH = bookFirst[NT_FIRST];
+  cf = new Uint16Array(nrefs); ct = new Uint16Array(nrefs); tk = new Uint8Array(nrefs);
+  for (let i = 0; i < nrefs; i++) { cf[i] = verseChap[rf[i]]; ct[i] = verseChap[rt[i]]; }
+}
+/* Referencias dentro de un mismo capítulo: archivo aparte y pequeño (el mapa no las usa).
+   Si no llega, «Pasajes» y «Capítulo» siguen funcionando con las demás y lo avisan. */
+function parseSameChapter(text) {
+  try {
+    if (text == null) throw new Error('sin datos');
+    const bin = atob(text.trim()), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const dv = new DataView(bytes.buffer);
+    if (bytes.length < 12 || dv.getUint32(0, true) !== 0x43535258) throw new Error('formato');   /* "XRSC" */
+    const n = dv.getUint32(8, true);
+    if (bytes.length !== 12 + 7 * n) throw new Error('tamaño');
+    let off = 12;
+    const f = new Uint16Array(bytes.buffer, off, n); off += 2 * n;
+    const t = new Uint16Array(bytes.buffer, off, n); off += 2 * n;
+    const v = new Uint16Array(bytes.buffer, off, n); off += 2 * n;
+    const r = new Uint8Array(bytes.buffer, off, n);
+    for (let i = 0; i < n; i++) if (f[i] >= TOTAL || t[i] >= TOTAL || verseChap[f[i]] !== verseChap[t[i]]) throw new Error('datos');
+    qf = f; qt = t; qv = v; qr = r; qN = n; qk = new Uint8Array(n); capState = 'ready';
+  } catch (_) { qN = 0; capState = 'error'; }
+}
+
+/* Clase de cada conexión (archivo aparte y pequeño: 2 bits por conexión, primero las de capítulos distintos y luego las del
+   mismo capítulo, en el orden de refs y refs-cap). Si no llega, la lista funciona sin etiquetas y lo avisa. */
+function parseClase(text) {
+  try {
+    if (text == null) throw new Error('sin datos');
+    const bin = atob(text.trim()), n = bin.length, bytes = new Uint8Array(n);
+    for (let i = 0; i < n; i++) bytes[i] = bin.charCodeAt(i);
+    const dv = new DataView(bytes.buffer);
+    if (n < 16 || dv.getUint32(0, true) !== 0x534c4358 || dv.getUint16(4, true) !== 1) throw new Error('formato');   /* "XCLS" v1 */
+    const n1 = dv.getUint32(8, true), n2 = dv.getUint32(12, true);
+    if (n1 !== nrefs || n !== 16 + Math.ceil((n1 + n2) / 4) || (capState === 'ready' && n2 !== qN)) throw new Error('tamaño');
+    const get = (j) => (bytes[16 + (j >> 2)] >> (2 * (j & 3))) & 3;
+    for (let i = 0; i < n1; i++) tk[i] = get(i);
+    if (capState === 'ready') for (let i = 0; i < n2; i++) qk[i] = get(n1 + i);
+    tipState = 'ready';
+  } catch (_) { tk.fill(0); qk.fill(0); tipState = 'error'; }
+}
+
+const typeOf = (a, b) => { const ta = a < NT_CH ? 0 : 1, tb = b < NT_CH ? 0 : 1; return ta !== tb ? 0 : (ta === 0 ? 1 : 2); };
+
+/* ---------- estado ---------- */
+const state = { sel: -1, hover: -1, minIdx: DEFAULTS.minIdx, types: [true, true, true], kinds: [true, true, true, true], mode: DEFAULTS.mode, view: DEFAULTS.view };
+const minVotes = () => STEPS[state.minIdx];
+
+/* ---------- utilidades de pasajes ---------- */
+const chapLabel = (c) => BOOKS[chapBook[c]][0] + ' ' + chapNum[c];
+const verseNo = (v) => v - chapStart[verseChap[v]] + 1;
+function refText(v, extra) {
+  const c = verseChap[v]; let s = chapLabel(c) + ':' + verseNo(v);
+  if (extra > 0) {
+    const e = Math.min(TOTAL - 1, v + extra), c2 = verseChap[e];
+    s += c2 === c ? '-' + verseNo(e) : '-' + chapNum[c2] + ':' + verseNo(e);
+  }
+  return s;
+}
+function bgUrl(c, v, extra) {
+  const b = chapBook[c]; let q = BOOKS[b][2] + ' ' + chapNum[c];
+  if (v != null) {
+    q += ':' + verseNo(v);
+    if (extra > 0) {
+      const e = Math.min(TOTAL - 1, v + extra), c2 = verseChap[e];
+      q += c2 === c ? '-' + verseNo(e) : '-' + chapNum[c2] + ':' + verseNo(e);
+    }
+  }
+  return 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(q) + '&version=RVR1960';
+}
+const strip = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const bookKeys = BOOKS.map((b, i) => ({ i, name: strip(b[0]).replace(/ /g, ''), abbr: strip(b[1]).replace(/ /g, '') }));
+function findBook(q) {
+  let h = bookKeys.find((k) => k.abbr === q || k.name === q);
+  if (!h) h = bookKeys.find((k) => k.name.startsWith(q));
+  if (!h) h = bookKeys.find((k) => k.abbr.startsWith(q));
+  return h ? h.i : -1;
+}
+const slug = (c) => strip(BOOKS[chapBook[c]][0]).replace(/ /g, '-') + '-' + chapNum[c];
+
+/* ---------- consulta de pasajes: «Juan 1:1-5, Hechos 5:14 y Ap. 21:10» ----------
+   Cada trozo (separado por coma, punto y coma, «y» o «e») puede traer libro o heredar el anterior:
+   «Juan 3:16-18, 36» = Juan 3:16-18 y Juan 3:36; «Mt 5:3-12; 6:9-13» = dos pasajes de Mateo; «Judas 3» = Judas 1:3. */
+const PAS_MAX = 300;
+const BOOK_ALIAS = { mc: 'Marcos', mrc: 'Marcos', flp: 'Filipenses', jc: 'Jueces', sl: 'Salmos', jr: 'Jeremías', jb: 'Job', rm: 'Romanos', gl: 'Gálatas', hb: 'Hebreos', stgo: 'Santiago' };
+const PAS_SPLIT = /\s*(?:[;,]|\by\b|\be\b)\s*/i;
+const SEG_RE = /^(?:((?:[1-3]\s*(?:ra|era|a|o|ro|er)?|i{1,3}\s)\s*[a-z]+|[a-z]+)\s*)?(.*)$/;
+const NUM_RE = /^(\d{1,3})(?::(\d{1,3}))?(?:-(\d{1,3})(?::(\d{1,3}))?)?$/;
+function normQuery(t) {
+  return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/cantar de los cantares/g, 'cantares').replace(/\b(?:san|s)\.?\s+(juan|mateo|marcos|lucas)\b/g, '$1')
+    .replace(/[–—−]/g, '-').replace(/(\d)\s*\.\s*(\d)/g, '$1:$2')
+    .replace(/[^a-z0-9:\-\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function resolveBook(t) {
+  if (BOOK_ALIAS[t]) return BOOKS.findIndex((b) => b[0] === BOOK_ALIAS[t]);
+  if (t.replace(/^\d/, '').length < 2 && !bookKeys.some((k) => k.abbr === t)) return -1;
+  return findBook(t);
+}
+function parsePassages(text) {
+  const out = { blocks: [], errors: [], notes: [] };
+  let ctx = null;
+  for (const raw of String(text || '').split(PAS_SPLIT)) {
+    const seg = raw.trim(), q = normQuery(seg);
+    if (!q) continue;
+    const m = SEG_RE.exec(q);
+    let b = -1;
+    if (m[1]) {
+      const t = m[1].replace(/^(i{1,3})\s+/, (_, r) => String(r.length)).replace(/^([1-3])\s*(?:ra|era|a|o|ro|er)?\s*/, '$1').replace(/\s+/g, '');
+      b = resolveBook(t);
+      if (b < 0) { out.errors.push('No reconozco el libro en «' + seg + '».'); ctx = null; continue; }
+    } else if (!ctx) { out.errors.push('Falta el libro en «' + seg + '».'); continue; }
+    else b = ctx.b;
+    /* dos números separados por espacio = capítulo y versículo («Juan 3 16» = Juan 3:16); «3 - 4» sigue siendo un rango de capítulos */
+    const spec = (m[2] || '').trim().replace(/^(\d{1,3})\s+(\d{1,3})/, '$1:$2').replace(/\s+/g, ''), nCh = BOOKS[b][4], name = BOOKS[b][0];
+    let c1, c2, v1 = 0, v2 = 0, verse = false;
+    if (!spec) {
+      if (nCh !== 1) { out.errors.push('Falta el capítulo en «' + seg + '» (por ejemplo, «' + name + ' 1»).'); continue; }
+      c1 = c2 = 1;                                                     /* Abdías, Filemón, 2 y 3 Juan, Judas */
+    } else {
+      const k = NUM_RE.exec(spec);
+      if (!k) { out.errors.push('No entendí «' + seg + '».'); continue; }
+      const n1 = +k[1], n3 = k[3] ? +k[3] : 0;
+      if (k[2]) { c1 = n1; v1 = +k[2]; verse = true; if (k[4]) { c2 = n3; v2 = +k[4]; } else if (k[3]) { c2 = c1; v2 = n3; } else { c2 = c1; v2 = v1; } }
+      else if (k[4]) { c1 = n1; v1 = 1; c2 = n3; v2 = +k[4]; verse = true; }
+      else if (!m[1] && ctx && ctx.verse) { c1 = c2 = ctx.c; v1 = n1; v2 = k[3] ? n3 : n1; verse = true; }   /* «…3:16, 18» */
+      else if (nCh === 1) { c1 = c2 = 1; v1 = n1; v2 = k[3] ? n3 : n1; verse = true; }                   /* «Judas 3» */
+      else { c1 = n1; c2 = k[3] ? n3 : n1; }                                                              /* capítulos */
+    }
+    if (c2 < c1 || (c2 === c1 && v2 < v1)) { [c1, c2] = [c2, c1]; [v1, v2] = [v2, v1]; }
+    if (c1 < 1 || c1 > nCh) { out.errors.push('«' + seg + '» no existe: ' + name + ' tiene ' + plural(nCh, 'capítulo', 'capítulos') + '.'); continue; }
+    if (c2 > nCh) { out.notes.push(name + ' tiene ' + plural(nCh, 'capítulo', 'capítulos') + '; se tomó hasta el ' + nCh + '.'); c2 = nCh; if (verse) v2 = chapVerses[bookFirst[b] + nCh - 1]; }
+    const h1 = bookFirst[b] + c1 - 1, h2 = bookFirst[b] + c2 - 1;
+    let a, z;
+    if (verse) {
+      if (v1 < 1 || v1 > chapVerses[h1]) { out.errors.push('«' + seg + '» no existe: ' + chapLabel(h1) + ' tiene ' + plural(chapVerses[h1], 'versículo', 'versículos') + '.'); continue; }
+      if (v2 > chapVerses[h2]) { out.notes.push(chapLabel(h2) + ' tiene ' + plural(chapVerses[h2], 'versículo', 'versículos') + '; se tomó hasta el ' + chapVerses[h2] + '.'); v2 = chapVerses[h2]; }
+      a = chapStart[h1] + v1 - 1; z = chapStart[h2] + v2 - 1;
+    } else { a = chapStart[h1]; z = chapStart[h2] + chapVerses[h2] - 1; }
+    const label = verse ? refText(a, z - a) : nCh === 1 ? name : c1 === c2 ? chapLabel(h1) : name + ' ' + c1 + '-' + c2;
+    if (!out.blocks.some((x) => x.v0 === a && x.v1 === z)) out.blocks.push({ v0: a, v1: z, label, whole: !verse });
+    ctx = { b, c: c2, verse };
+  }
+  let total = 0; const kept = [];
+  for (const blk of out.blocks) {
+    const n = blk.v1 - blk.v0 + 1;
+    if (total + n > PAS_MAX) {
+      const left = PAS_MAX - total;
+      if (left > 0) kept.push({ v0: blk.v0, v1: blk.v0 + left - 1, label: refText(blk.v0, left - 1), whole: false });
+      out.notes.push('La consulta es muy larga: se analizan los primeros ' + PAS_MAX + ' versículos.');
+      break;
+    }
+    kept.push(blk); total += n;
+  }
+  out.blocks = kept;
+  return out;
+}
+const pasLabel = (blocks) => blocks.map((b) => b.label).join('; ');
+/* enlace: #juan-1:1-5,hechos-5:14 o #isaias-53 (también se entienden #pasajes/… y #isaias-53/lista de enlaces anteriores) */
+function pasHash(blocks) {
+  return blocks.map((b) => {
+    const name = BOOKS[chapBook[verseChap[b.v0]]][0], spec = b.label.length > name.length ? b.label.slice(name.length + 1) : '';
+    return strip(name).replace(/ /g, '-') + (spec ? '-' + spec : '');
+  }).join(',');
+}
+function pasHashText() {
+  let t = (location.hash || '').replace(/^#/, '');
+  if (!t || t === 'fuentes') return null;
+  try { t = decodeURIComponent(t); } catch (_) { /* se usa tal cual */ }
+  t = t.replace(/^pasajes\/?/, '').replace(/\/[a-z]+$/, '');
+  if (!t) return null;
+  return t.split(',').map((p) => { const k = /^([a-z0-9-]+?)(?:-(\d[\d:-]*))?$/.exec(p.trim()); return k ? k[1].replace(/-/g, ' ') + (k[2] ? ' ' + k[2] : '') : p.trim(); }).filter(Boolean).join('; ');
+}
+
+/* ---------- tokens de color (desde el CSS) ---------- */
+let tokens = null;
+function readTokens() {
+  const cs = getComputedStyle(document.documentElement);
+  const g = (n) => cs.getPropertyValue(n).trim();
+  tokens = { dark: g('--dark') === '1' };
+  tokens.ramp = tokens.dark ? RAMP.slice().reverse() : RAMP.slice();
+}
+const cssColorFor = (type, maxVotes) => state.mode === 'tipo' ? 'var(--series-' + (type + 1) + ')' : tokens.ramp[binOf(maxVotes)];
+
+/* ---------- textos y leyenda ---------- */
+let viewCounts = [0, 0, 0];                              /* referencias de la consulta actual por tipo (con los votos mínimos; los tipos ocultos también cuentan) */
+function renderPlotHead() {        /* número de votos mínimos junto al control */
+  const v = minVotes();
+  $('votesOut').textContent = v;
+  $('votes').setAttribute('aria-valuetext', v === 1 ? '1 voto o más' : v + ' votos o más');
+}
+function updateLegendCounts() {
+  document.querySelectorAll('#kinds .chip').forEach((b) => { const n = b.querySelector('.n'); if (n) n.textContent = fmt(kindCounts[+b.dataset.k]); });
+}
+/* Relación entre los dos textos: se calcula fuera de la página (ver «Fuentes y método») y aquí solo se muestra y se filtra */
+const KINDS = [
+  { id: 3, name: 'Cita', tag: 'cita', plural: 'citas', txt: 'el Nuevo Testamento reproduce palabras de este texto del Antiguo.' },
+  { id: 2, name: 'Paralelo', tag: 'paralelo', plural: 'paralelos', txt: 'los dos textos dicen casi lo mismo: relato paralelo, texto repetido o fórmula.' },
+  { id: 1, name: 'Eco verbal', tag: 'eco', plural: 'ecos verbales', txt: 'comparten palabras o una expresión poco común. Puede ser una alusión o solo vocabulario parecido.' },
+  { id: 0, name: 'Temática', tag: '', plural: 'temáticas', txt: 'no comparten palabras suficientes; la relación es de tema o de contexto.' }
+];
+const KBY = []; for (const k of KINDS) KBY[k.id] = k;
+let kindCounts = [0, 0, 0, 0];
+const joinY = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a.join(''));
+const kindsFilterText = () => (tipState === 'ready' && !state.kinds.every(Boolean) ? 'solo ' + joinY(KINDS.filter((k) => state.kinds[k.id]).map((k) => k.plural)) : '');
+function renderKinds() {
+  const box = $('kinds'), hadFocus = box.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  box.textContent = '';
+  box.hidden = tipState !== 'ready';
+  if (box.hidden) return;
+  box.append(el('span', 'lg-t', 'Relación'));
+  for (const k of KINDS) {
+    const b = el('button', 'chip'); b.type = 'button'; b.dataset.k = String(k.id);
+    b.setAttribute('aria-pressed', String(state.kinds[k.id]));
+    b.title = k.name + ': ' + k.txt + (state.kinds[k.id] ? ' Clic para ocultar.' : ' Clic para mostrar.');
+    if (k.tag) b.append(el('span', 'km k' + k.id));
+    b.append(el('span', null, k.name), el('span', 'n', fmt(kindCounts[k.id])));
+    b.addEventListener('click', () => {
+      state.kinds[k.id] = !state.kinds[k.id];
+      if (!state.kinds.some(Boolean)) state.kinds[k.id] = true;
+      renderKinds(); refreshView();
+      const nb = box.querySelector('.chip[data-k="' + k.id + '"]'); if (nb) nb.focus();
+    });
+    box.append(b);
+  }
+  const q = el('button', 'linkbtn', '¿Qué significa?'); q.type = 'button'; q.addEventListener('click', openSources);
+  box.append(q);
+  if (hadFocus != null) { const nb = box.querySelector('.chip[data-k="' + hadFocus + '"]'); if (nb) nb.focus(); }
+}
+function renderLegend() { renderKinds(); }   /* «Testamentos» se cambió por el filtro «Libros» */
+
+/* ---------- texto de las citas (Reina-Valera 1909, dominio público) ---------- */
+let vtext = null, vstate = 'idle', vprom = null;
+function loadVerseText() {
+  if (!vprom) {
+    vstate = 'loading';
+    vprom = fetch('data/rv1909.txt')
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then((t) => { const a = t.split('\n'); if (a.length !== TOTAL) throw new Error('texto incompleto'); vtext = a; vstate = 'ready'; })
+      .catch(() => { vstate = 'error'; });
+  }
+  return vprom;
+}
+/* etiqueta de un grupo de versículos KJV que la RV1909 trae en una sola fila (a..b, índices globales) */
+function rowLabel(a, b, prevCh) {
+  const ca = verseChap[a], cb = verseChap[b];
+  let s = (ca !== prevCh ? chapNum[ca] + ':' : '') + verseNo(a);
+  if (b > a) s += '–' + (cb !== ca ? chapNum[cb] + ':' : '') + verseNo(b);
+  return s;
+}
+function buildVerses(v, x, maxRows = 8, maxChars = 700) {
+  const e = Math.min(TOTAL - 1, v + x);
+  let s = v;
+  while (s > 0 && !vtext[s] && v - s < 14) s--;          /* si la RV1909 lo junta con el anterior, se parte de esa fila */
+  const frag = document.createDocumentFragment();
+  let prevCh = verseChap[v], used = 0, shown = 0, i = s, cut = -1;
+  while (i <= e) {
+    let j = i + 1;
+    while (j < TOTAL && !vtext[j]) j++;
+    const txt = vtext[i];
+    if (!txt) { i = j; continue; }
+    if (shown > 0 && (shown >= maxRows || used + txt.length > maxChars)) { cut = i; break; }
+    const p = el('p', 'vs');
+    p.append(el('sup', null, rowLabel(i, j - 1, prevCh)), document.createTextNode(txt));
+    frag.append(p);
+    prevCh = verseChap[j - 1]; used += txt.length; shown++; i = j;
+  }
+  if (!shown) frag.append(el('p', 'vmsg', 'La RV1909 no tiene texto propio para este versículo.'));
+  if (cut >= 0) frag.append(el('p', 'vmsg', '… y ' + plural(e - cut + 1, 'versículo más', 'versículos más') + '.'));
+  return frag;
+}
+const vtip = el('div', 'vtip'); vtip.id = 'vtip'; vtip.setAttribute('role', 'tooltip'); vtip.hidden = true;
+document.body.append(vtip);
+let vFor = null, vTimer = 0, vShow = 0, vShownAt = 0;   /* vTimer: cerrar con retraso; vShow: abrir con retraso (al pasar el cursor) */
+/* La ventana muestra juntos los dos extremos de la conexión para compararlos: arriba el versículo del capítulo
+   (el que se analiza) y abajo el pasaje conectado. Si el lado del capítulo es un rango largo, se muestra solo su inicio. */
+function fillVtip(a) {
+  vtip.textContent = '';
+  /* barra: ‹ anterior · posición · siguiente › (entre las citas de la misma lista) y cerrar */
+  const seq = navSeq(a), k = seq ? seq.indexOf(a) : -1, bar = el('div', 'vnav');
+  if (seq && seq.length > 1 && k >= 0) {
+    const pb = el('button', 'vnb', '‹'), nb = el('button', 'vnb', '›');
+    pb.type = nb.type = 'button'; pb.dataset.d = '-1'; nb.dataset.d = '1';
+    pb.setAttribute('aria-label', 'Cita anterior'); nb.setAttribute('aria-label', 'Cita siguiente');
+    pb.disabled = k === 0; nb.disabled = k === seq.length - 1;
+    bar.append(pb, el('span', 'vpos', fmt(k + 1) + ' de ' + fmt(seq.length)), nb);
+  }
+  const xb = el('button', 'vx', '×'); xb.type = 'button'; xb.setAttribute('aria-label', 'Cerrar');
+  bar.append(xb); vtip.append(bar);
+  const coin = vstate === 'ready' && tipState === 'ready' && a.dataset.k !== undefined ? el('p', 'vcoin') : null;   /* clase de la conexión, siempre a la vista */
+  if (coin) vtip.append(coin);
+  const me = { v: +a.dataset.v, x: +a.dataset.x, t: a.dataset.t || a.textContent, cls: 'vblk me', own: !!a.dataset.mine };
+  const parts = [me];
+  if (a.dataset.pv !== undefined) {
+    const pv = +a.dataset.pv, px = +a.dataset.px;
+    const pair = { v: pv, x: px, t: refText(pv, px), cls: 'vblk pair', own: !a.dataset.mine };
+    if (a.dataset.gv !== undefined) {           /* en «Pasajes»: se compara con el versículo consultado, aunque la conexión abarque más */
+      const gv = +a.dataset.gv;
+      Object.assign(pair, { v: gv, x: 0, t: refText(gv, 0), note: 'La conexión abarca ' + refText(pv, px) + '.' });
+    }
+    if (pair.own) parts.unshift(pair); else parts.push(pair);
+  }
+  const ready = vstate === 'ready', blks = [];
+  parts.forEach((q, i) => {
+    if (i) { const sep = el('div', 'vsep', '↔'); sep.setAttribute('aria-hidden', 'true'); vtip.append(sep); }
+    const d = el('div', q.cls);
+    d.append(el('div', 'vt', q.t));
+    if (q.note) d.append(el('p', 'vmsg vnote', q.note));
+    if (ready) d.append(q.own && q.x > 0 ? buildVerses(q.v, q.x, 3, 360) : buildVerses(q.v, q.x));
+    vtip.append(d); blks.push(d);
+  });
+  if (coin) {
+    const k = KBY[+a.dataset.k] || KBY[0], nh = ready && blks.length === 2 ? markShared(blks[0], blks[1]) : 0;
+    coin.append(el('b', null, k.name), document.createTextNode(' · ' + k.txt + (nh ? ' Palabras en común resaltadas.' : '')));
+  }
+  if (!ready) vtip.append(el('p', 'vmsg', vstate === 'error' ? 'No se pudo cargar el texto. Usa el enlace para leer el pasaje en la RVR1960.' : 'Cargando el texto…'));
+  const go = el('button', 'vgo', 'Ir a ' + me.t); go.type = 'button'; go.dataset.go = me.t;   /* abre ese pasaje con sus propias referencias */
+  vtip.append(go);
+  const src = el('div', 'vsrc');
+  const link = el('a', null, 'Leer en la RVR1960 ↗'); link.href = a.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  src.append(el('span', null, 'Reina-Valera 1909 · dominio público'), link);
+  vtip.append(src);
+}
+/* Con el panel a la derecha, la ventana va a su izquierda (sobre la lista) para no tapar las demás citas.
+   En una sola columna va arriba de la cita, porque la lista se recorre hacia abajo; si arriba no cabe, abajo. */
+function placeVtip(a) {
+  const r = a.getBoundingClientRect();
+  const panel = a.closest('.panel'), pr = panel ? panel.getBoundingClientRect() : null;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight, GAP = 12;
+  vtip.hidden = false; vtip.style.left = '0px'; vtip.style.top = '0px'; vtip.style.maxWidth = ''; vtip.style.maxHeight = '';
+  const room = pr ? pr.left - GAP - 8 : 0;
+  if (room >= 260) {
+    vtip.style.maxWidth = Math.min(420, room) + 'px';
+    const w = vtip.offsetWidth, h = vtip.offsetHeight;
+    vtip.style.left = Math.max(8, pr.left - GAP - w) + 'px';
+    vtip.style.top = Math.min(Math.max(8, r.top - 12), Math.max(8, vh - h - 8)) + 'px';
+    return;
+  }
+  const w = vtip.offsetWidth; let h = vtip.offsetHeight;
+  const left = Math.min(Math.max(8, r.left), Math.max(8, vw - w - 8));
+  const above = r.top - 16, below = vh - r.bottom - 16;          /* espacio libre arriba y abajo de la cita */
+  const up = h <= above || (h > below && above >= below);        /* arriba si cabe; si no cabe en ningún lado, donde haya más espacio */
+  const space = up ? above : below;
+  if (h > space) { vtip.style.maxHeight = Math.max(120, space) + 'px'; h = vtip.offsetHeight; }   /* nunca tapa su propia cita: se acorta y se desplaza por dentro */
+  vtip.style.left = left + 'px'; vtip.style.top = Math.max(8, up ? r.top - 8 - h : r.bottom + 8) + 'px';
+}
+/* keep: al pasar a la cita anterior o siguiente, la ventana se queda donde está (los botones no se mueven bajo el dedo) */
+function showVtip(a, keep) {
+  clearTimeout(vTimer); clearTimeout(vShow);
+  if (!a.isConnected) return;                           /* la cita ya no existe (p. ej., la lista se volvió a dibujar) */
+  if (vFor && vFor !== a) vFor.removeAttribute('aria-describedby');
+  vFor = a; vShownAt = performance.now(); a.setAttribute('aria-describedby', 'vtip');
+  if (vstate === 'error') vprom = null;                 /* si falló la descarga, se reintenta con la siguiente interacción */
+  const p = loadVerseText();
+  const put = () => { fillVtip(a); if (keep) keepVtip(keep); else placeVtip(a); };
+  put();
+  if (vstate !== 'ready') p.then(() => { if (vFor === a && !vtip.hidden) put(); });
+}
+function keepVtip(keep) {
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  vtip.hidden = false; vtip.style.maxHeight = ''; vtip.style.left = keep.left; vtip.style.top = keep.top;
+  const w = vtip.offsetWidth, h = vtip.offsetHeight;
+  let left = parseFloat(keep.left) || 8, top = parseFloat(keep.top) || 8;
+  if (left + w > vw - 8) left = Math.max(8, vw - 8 - w);
+  if (top + h > vh - 8) {                               /* más alta que el espacio de abajo: se acorta; si quedaría muy chica, sube */
+    if (vh - 8 - top >= 220) vtip.style.maxHeight = (vh - 8 - top) + 'px';
+    else { top = Math.max(8, vh - 8 - h); vtip.style.maxHeight = (vh - 16) + 'px'; }
+  }
+  vtip.style.left = left + 'px'; vtip.style.top = top + 'px';
+}
+/* citas visibles de la misma lista, en orden; en el panel, solo las del mismo lado (capítulo o conectadas) */
+function navSeq(a) {
+  const host = a && a.closest ? a.closest('#listBody') : null;
+  if (!host) return null;
+  const mine = !!a.dataset.mine;
+  return [...host.querySelectorAll('a.cite')].filter((x) => !!x.dataset.mine === mine && !x.closest('.ls-grp.closed'));   /* sin las de versículos contraídos */
+}
+function navVtip(d) {
+  if (!vFor || vtip.hidden) return;
+  const seq = navSeq(vFor); if (!seq) return;
+  const k = seq.indexOf(vFor), n = k + d;
+  if (k < 0 || n < 0 || n >= seq.length) return;
+  const a = seq[n], kb = document.activeElement === vFor;
+  const keep = { left: vtip.style.left, top: vtip.style.top };
+  a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  showVtip(a, keep);
+  if (kb) a.focus({ preventScroll: true });            /* con teclado, el foco acompaña a la ventana */
+}
+function hideVtip() {
+  clearTimeout(vTimer);
+  if (vFor) { vFor.removeAttribute('aria-describedby'); vFor = null; }
+  vtip.hidden = true;
+}
+const scheduleHide = () => { clearTimeout(vShow); clearTimeout(vTimer); vTimer = setTimeout(hideVtip, 160); };
+/* une las dos citas de una conexión; own = la del capítulo seleccionado (el versículo que se analiza) */
+function pairCites(own, other) {
+  own.dataset.mine = '1';
+  own.dataset.pv = other.dataset.v; own.dataset.px = other.dataset.x;
+  other.dataset.pv = own.dataset.v; other.dataset.px = own.dataset.x;
+}
+function citeLink(c, v, x) {
+  const a = el('a', 'cite', refText(v, x));
+  a.href = bgUrl(c, v, x); a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.dataset.v = String(v); a.dataset.x = String(x || 0); a.dataset.t = a.textContent;
+  return a;
+}
+/* Ratón: pasar el cursor abre la ventana y el clic abre el enlace. Pantalla táctil: tocar una cita solo abre o cierra
+   la ventana, y el enlace al sitio externo va dentro de ella. Se decide en cada gesto según lo que lo produjo, no por el
+   tipo de aparato: hay celulares que dicen tener «mouse» (p. ej. los que traen lápiz) y computadoras con pantalla táctil. */
+const PE = 'PointerEvent' in window;
+let lastTouch = -1e9;                                    /* hora del último contacto con la pantalla */
+const byMouse = (e) => (e.pointerType ? e.pointerType === 'mouse' : performance.now() - lastTouch > 1000);
+const byTouch = (e) => (e.pointerType ? e.pointerType !== 'mouse' : performance.now() - lastTouch < 1000);
+const citeAt = (t) => { const a = t && t.closest ? t.closest('a.cite') : null; return a && a.closest('#listBody') ? a : null; };
+const toggleVtip = (a) => { if (vFor === a && !vtip.hidden) hideVtip(); else showVtip(a); };
+function wireCiteList(list) {
+  list.addEventListener(PE ? 'pointerover' : 'mouseover', (e) => {
+    if (!byMouse(e)) return;
+    const a = e.target.closest && e.target.closest('a.cite'); if (!a) return;
+    clearTimeout(vTimer); clearTimeout(vShow); vShow = setTimeout(() => showVtip(a), vFor ? 0 : 140);
+  });
+  list.addEventListener(PE ? 'pointerout' : 'mouseout', (e) => {
+    if (!byMouse(e)) return;
+    const a = e.target.closest && e.target.closest('a.cite'); if (!a) return;
+    if (e.relatedTarget && (vtip.contains(e.relatedTarget) || a.contains(e.relatedTarget))) return;
+    scheduleHide();
+  });
+  /* solo el foco de teclado abre la ventana: al hacer clic el navegador también da foco al enlace y duplicaría el gesto */
+  const kbFocus = (a) => { try { return a.matches(':focus-visible'); } catch (_) { return true; } };
+  list.addEventListener('focusin', (e) => { const a = e.target.closest && e.target.closest('a.cite'); if (a && kbFocus(a)) { if (vFor === a && !vtip.hidden) clearTimeout(vTimer); else showVtip(a); } });
+  list.addEventListener('focusout', (e) => { if (e.target.closest && e.target.closest('a.cite')) scheduleHide(); });
+}
+/* Toques y pulsación larga.
+   - Tocar una ficha (vista compacta) abre o cierra su ventana. Tocar una referencia con texto, o un versículo, lleva a ese
+     pasaje: son enlaces y eso lo hace el clic normal.
+   - Mantener pulsado medio segundo copia el pasaje con su texto. Se copia al soltar, porque los navegadores solo dejan
+     escribir en el portapapeles durante un gesto (soltar el dedo cuenta como gesto; el temporizador no). */
+let press = null, suppressUntil = 0, suppressEl = null;
+const pressAt = (t) => { const a = t && t.closest ? t.closest('a.lv-go, a.ls-go, .lv-vt, a.cite') : null; return a && a.closest('#listBody') ? a : null; };
+const isChip = (a) => a.classList.contains('cite');
+function pressCancel() { if (press) { clearTimeout(press.timer); press.a.classList.remove('pressed'); press = null; } }
+function pressTake() { const p = press; if (p) { clearTimeout(p.timer); p.a.classList.remove('pressed'); press = null; } return p; }
+function pressStart(a, x, y, id, touch) {
+  pressCancel();
+  const p = { a, x, y, id, touch, long: false, timer: 0 };
+  p.timer = setTimeout(() => {
+    if (press !== p) return;
+    p.long = true; a.classList.add('pressed');
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) { /* sin vibración */ }
+  }, PRESS_MS);
+  press = p;
+}
+function wireTouch() {
+  let seq = 0, doneSeq = -1;
+  const passive = { capture: true, passive: true };
+  document.addEventListener('touchstart', (e) => {
+    lastTouch = performance.now(); seq++;
+    const a = e.touches.length === 1 ? pressAt(e.target) : null;
+    if (!a) { pressCancel(); return; }
+    const p = e.touches[0]; pressStart(a, p.clientX, p.clientY, p.identifier, true);
+  }, passive);
+  document.addEventListener('touchmove', (e) => {          /* si el dedo se mueve, es desplazamiento y no un toque */
+    if (!press || !press.touch) return;
+    for (const p of e.changedTouches) if (p.identifier === press.id && Math.hypot(p.clientX - press.x, p.clientY - press.y) > 10) { pressCancel(); return; }
+  }, passive);
+  document.addEventListener('touchcancel', () => { if (press && press.touch) pressCancel(); }, passive);
+  document.addEventListener('touchend', (e) => {
+    lastTouch = performance.now();
+    if (!press || !press.touch) return;
+    if (e.touches.length) { pressCancel(); return; }
+    const t = pressTake();
+    if (t.long) {
+      if (e.cancelable) e.preventDefault();                 /* sin clic: no navega ni abre la ventana */
+      doneSeq = seq; suppressUntil = performance.now() + 800; suppressEl = t.a;
+      copyPassage(t.a);
+      return;
+    }
+    if (isChip(t.a) && e.cancelable) { e.preventDefault(); doneSeq = seq; toggleVtip(t.a); }   /* sin clic: no se abre el enlace externo */
+  }, { capture: true, passive: false });
+  /* mantener pulsado: en lugar del menú del enlace o de seleccionar texto, se copia al soltar */
+  document.addEventListener('contextmenu', (e) => {
+    const a = pressAt(e.target);
+    if (!a || !byTouch(e)) return;                        /* clic derecho con ratón: menú normal */
+    e.preventDefault();
+    if (press && press.a === a && !press.long) { press.long = true; a.classList.add('pressed'); }
+  }, true);
+  /* ratón: mantener presionado el botón sobre una referencia con texto o un versículo también copia */
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const a = pressAt(e.target);
+    if (!a || isChip(a)) return;
+    pressStart(a, e.clientX, e.clientY, e.pointerId, false);
+  }, true);
+  document.addEventListener('pointermove', (e) => { if (press && !press.touch && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) pressCancel(); }, true);
+  document.addEventListener('pointerup', (e) => {
+    if (!press || press.touch || e.pointerType !== 'mouse') return;
+    const t = pressTake();
+    if (t.long) { suppressUntil = performance.now() + 800; suppressEl = t.a; copyPassage(t.a); }
+  }, true);
+  document.addEventListener('pointercancel', () => { if (press && !press.touch) pressCancel(); }, true);
+  document.addEventListener('dragstart', () => { if (press && !press.touch) pressCancel(); }, true);
+  /* respaldo: el clic que llega después de una pulsación larga no navega; un clic producido por un toque en una ficha tampoco abre el enlace */
+  window.addEventListener('click', (e) => {
+    if (performance.now() < suppressUntil && pressAt(e.target) === suppressEl) { suppressUntil = 0; e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const a = citeAt(e.target);
+    if (!a || e.detail === 0 || !byTouch(e)) return;      /* ratón o teclado (Enter): el enlace funciona como siempre */
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (doneSeq === seq) { doneSeq = -1; return; }        /* ese toque ya se atendió al levantar el dedo */
+    toggleVtip(a);
+  }, true);
+}
+/* Palabras en común entre los dos textos de la ventana: misma normalización que el cálculo de las clases
+   (minúsculas, sin acentos, sin la «s» final en palabras de más de 4 letras y solo las primeras 5 letras); no se resaltan las 54 raíces más frecuentes. */
+const OVW = /[\p{L}\p{N}]+/gu;
+const COMMON = new Set('a al asi casa como con de del delan dijo dios el ello en enton es esta ha habia he hijo hombr israe jehov la las le lo los mano mas me mi no para por porqu puebl que rey se sera si sobre su sus te tierr toda todo tu un y yo'.split(' '));
+const NOHL = new Set([...COMMON, ...'fue tambi vosot cual pues esto aqui ni cuand entre os hasta aquel tus contr vuest ella este ti estab una les son e nuest mis ahora era eran quien fuero uno otro nosot oh despu desde o alli cada cuale aun estan tanto has algun sino ante donde han sea nos mucho tiene hay otra seran sin luego mismo segun soy cuant ningu ser tenia siemp junto hubie sido habei asimi hoy fuera senor dicie dice dicho dijer esa ese esos esas'.split(' ')]);   /* no se resaltan (solo afecta lo que se ve) */
+const normW = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const stemW = (w) => { if (w.length > 4 && w.charCodeAt(w.length - 1) === 115) w = w.slice(0, -1); return w.length > 5 ? w.slice(0, 5) : w; };
+const vsTexts = (d) => Array.from(d.querySelectorAll('p.vs'), (p) => p.lastChild).filter((t) => t && t.nodeType === 3);
+function stemsIn(d) { const out = new Set(); for (const t of vsTexts(d)) for (const m of t.nodeValue.matchAll(OVW)) { const k = stemW(normW(m[0])); if (!NOHL.has(k)) out.add(k); } return out; }
+function markIn(d, shared) {
+  let n = 0;
+  for (const t of vsTexts(d)) {
+    const s = t.nodeValue, frag = document.createDocumentFragment(); let last = 0;
+    for (const m of s.matchAll(OVW)) if (shared.has(stemW(normW(m[0])))) { frag.append(s.slice(last, m.index), el('mark', 'hl', m[0])); last = m.index + m[0].length; n++; }
+    if (last) { frag.append(s.slice(last)); t.replaceWith(frag); }
+  }
+  return n;
+}
+function markShared(d1, d2) {
+  const a = stemsIn(d1), b = stemsIn(d2), sh = new Set();
+  for (const k of a) if (b.has(k)) sh.add(k);
+  return sh.size ? markIn(d1, sh) + markIn(d2, sh) : 0;
+}
+function tagFor(k) {
+  const c = KBY[k], t = el('span', 'ls-k k' + k, c.tag);
+  t.title = c.name + ': ' + c.txt;
+  return t;
+}
+function wireCites() {
+  wireCiteList($('listBody')); wireTouch();
+  vtip.addEventListener(PE ? 'pointerenter' : 'mouseenter', (e) => { if (byMouse(e)) clearTimeout(vTimer); });
+  vtip.addEventListener(PE ? 'pointerleave' : 'mouseleave', (e) => { if (byMouse(e)) scheduleHide(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { clearTimeout(vShow); if (vFor) hideVtip(); return; }
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && vFor && !vtip.hidden && !e.defaultPrevented && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      if (e.target && e.target.closest && e.target.closest('input, select, textarea, [contenteditable]')) return;
+      e.preventDefault(); navVtip(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  /* botones de la ventana; stopPropagation: el contenido se rehace y el clic ya no estaría «dentro» */
+  vtip.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button'); if (!b) return;
+    e.stopPropagation();
+    if (b.classList.contains('vx')) hideVtip(); else if (b.classList.contains('vgo')) { const t = b.dataset.go; hideVtip(); goTo(t); } else if (b.dataset.d) navVtip(+b.dataset.d);
+  });
+  document.addEventListener('click', (e) => { if (vFor && !(e.target.closest && e.target.closest('a.cite')) && !vtip.contains(e.target)) hideVtip(); });
+  window.addEventListener('scroll', (e) => { if (vFor && performance.now() - vShownAt > 300 && !(e.target instanceof Node && vtip.contains(e.target))) hideVtip(); }, true);
+  window.addEventListener('resize', hideVtip);
+}
+
+/* ---------- lista de conexiones del capítulo, agrupada por versículo ---------- */
+const ls = { sort: 'votos', book: 'all', cur: null, open: true, view: 'auto', showAll: new Set() };
+/* open: «Expandir/Contraer todo» se conserva al reordenar o filtrar; book: 'all', 'g:<sección>' o 'b:<libro>';
+   view: 'auto', 'txt' (con textos) o 'chips' (compacta); showAll: versículos con «Ver las N» abierto */
+const nav = { stack: [] };                             /* pasajes de los que se vino con «ir», para «Volver» */
+const pas = { blocks: [], text: '' };                  /* consulta actual de «Pasajes» */
+let lsQueued = false;
+function scheduleLista() { if (lsQueued) return; lsQueued = true; requestAnimationFrame(() => { lsQueued = false; renderLista(); }); }
+const refreshView = () => scheduleLista();
+
+/* referencias de los versículos consultados. g = versículo consultado bajo el que se muestra; si el lado propio es un
+   rango (mx), va bajo el primer versículo consultado que cae dentro. Una conexión entre dos versículos consultados sale en ambos. */
+function pasItems(blocks) {
+  const minV = minVotes(), mask = new Uint8Array(TOTAL);
+  for (const b of blocks) mask.fill(1, b.v0, b.v1 + 1);
+  const pre = new Int32Array(TOTAL + 1), nxt = new Int32Array(TOTAL + 1);
+  for (let i = 0; i < TOTAL; i++) pre[i + 1] = pre[i] + mask[i];
+  nxt[TOTAL] = -1; for (let i = TOTAL - 1; i >= 0; i--) nxt[i] = mask[i] ? i : nxt[i + 1];
+  const out = [];
+  for (let i = 0; i < nrefs; i++) {
+    if (rv[i] < minV) continue;
+    const a = rf[i], b0 = rt[i], e = Math.min(TOTAL - 1, b0 + rr[i]);
+    const fromHit = mask[a] === 1, toHit = pre[e + 1] - pre[b0] > 0;
+    if (!fromHit && !toHit) continue;
+    const ty = typeOf(cf[i], ct[i]);
+    if (fromHit) out.push({ g: a, mv: a, mx: 0, ov: b0, ox: rr[i], oc: ct[i], votes: rv[i], type: ty, k: tk[i] });
+    if (toHit) out.push({ g: nxt[b0], mv: b0, mx: rr[i], ov: a, ox: 0, oc: cf[i], votes: rv[i], type: ty, k: tk[i] });
+  }
+  for (let i = 0; i < qN; i++) {                        /* dentro de un mismo capítulo */
+    if (qv[i] < minV) continue;
+    const a = qf[i], b0 = qt[i], e = Math.min(TOTAL - 1, b0 + qr[i]);
+    const fromHit = mask[a] === 1, toHit = pre[e + 1] - pre[b0] > 0;
+    if (!fromHit && !toHit) continue;
+    const ch = verseChap[a], ty = typeOf(ch, ch);
+    if (fromHit) out.push({ g: a, mv: a, mx: 0, ov: b0, ox: qr[i], oc: ch, votes: qv[i], type: ty, same: true, k: qk[i] });
+    if (toHit) out.push({ g: nxt[b0], mv: b0, mx: qr[i], ov: a, ox: 0, oc: ch, votes: qv[i], type: ty, same: true, k: qk[i] });
+  }
+  return out;
+}
+function runPassages(text, opts) {
+  const o = opts || {}, r = parsePassages(text), msg = $('jumpMsg');
+  if (!r.blocks.length) {
+    msg.textContent = r.errors.length ? r.errors.join(' ') : 'Escribe al menos un pasaje; por ejemplo, «Juan 3» o «Juan 3:16».';
+    msg.classList.add('err');
+    return false;
+  }
+  pas.blocks = r.blocks; pas.text = pasLabel(r.blocks);
+  msg.textContent = r.errors.concat(r.notes).join(' '); msg.classList.toggle('err', r.errors.length > 0);
+  if (!r.errors.length) $('jump').value = pas.text;     /* el texto buscado, ya corregido; si hubo un error, queda el original */
+  syncClear();
+  if (ls.book.startsWith('b:')) ls.book = 'all';        /* un libro suelto se quita con cada pasaje nuevo; las secciones se conservan */
+  if (o.restore) { ls.showAll = new Set(o.restore.showAll); ls.view = o.restore.view; ls.open = o.restore.open; }
+  else { ls.showAll = new Set(); ls.open = true; if (!o.keepView) ls.view = 'auto'; }
+  if (o.clearNav) nav.stack = [];
+  state.sel = verseChap[r.blocks[0].v0];
+  renderLista();
+  if (!o.noHash) syncHash();
+  return true;
+}
+/* un capítulo completo (en libros de un solo capítulo, solo el nombre: «Judas 1» sería el versículo 1) */
+function goChapter(c) {
+  c = Math.max(0, Math.min(NCH - 1, c | 0));
+  const b = chapBook[c];
+  runPassages(BOOKS[b][4] === 1 ? BOOKS[b][0] : chapLabel(c), { keepView: true });
+}
+function goVerse(v) { runPassages(refText(Math.max(0, Math.min(TOTAL - 1, v | 0)), 0), { keepView: true }); }
+/* flechas: con un solo versículo van al anterior o al siguiente; si no, al capítulo anterior o al siguiente */
+function step(d) { const cur = ls.cur; if (cur && cur.step === 'verse') goVerse(pas.blocks[0].v0 + d); else goChapter(state.sel + d); }
+
+/* ---------- ir a un pasaje y volver ----------
+   «Ir» agrega una entrada al historial del navegador (así también funciona su botón de atrás) y guarda dónde estabas. */
+const navSnap = () => ({ text: pas.text, y: window.scrollY, showAll: [...ls.showAll], view: ls.view, open: ls.open });
+function setHash(h, push) {
+  try {
+    if (push) history.pushState({ cdb: 1 }, '', h); else history.replaceState(history.state, '', h);
+  } catch (_) {
+    try { if (push) location.hash = h; else location.replace(h); } catch (e) { /* sin enlace */ }
+  }
+}
+function scrollToResults() {
+  const r = $('resCard').getBoundingClientRect();
+  if (r.top < 0 || r.top > window.innerHeight * 0.6) window.scrollTo(0, Math.max(0, window.scrollY + r.top - 8));
+}
+function syncBack() {
+  const b = $('lsBack'), top = nav.stack[nav.stack.length - 1];
+  b.hidden = !top || !pas.blocks.length;
+  if (top) { b.textContent = '← ' + top.text; b.title = 'Volver a ' + top.text; b.setAttribute('aria-label', 'Volver a ' + top.text); }
+}
+function goTo(text) {
+  if (!ready || !text) return;
+  const r = parsePassages(text);
+  if (!r.blocks.length) return;
+  const canon = pasLabel(r.blocks);
+  if (canon === pas.text) { scrollToResults(); return; }
+  const had = !!pas.text;
+  if (had) { nav.stack.push(navSnap()); if (nav.stack.length > 60) nav.stack.shift(); }
+  if (!runPassages(canon, { noHash: true })) { if (had) nav.stack.pop(); syncBack(); return; }
+  setHash('#' + pasHash(pas.blocks), true);
+  scrollToResults();
+  syncBack();
+}
+function restoreFrom(top) {
+  runPassages(top.text, { restore: top });
+  window.scrollTo(0, top.y);
+  requestAnimationFrame(() => window.scrollTo(0, top.y));
+  syncBack();
+}
+function goBack() {
+  const top = nav.stack[nav.stack.length - 1];
+  if (!top) return;
+  let st = null; try { st = history.state; } catch (_) { /* sin historial */ }
+  if (st && st.cdb) {                                   /* la entrada actual la agregó «ir»: atrás vuelve al pasaje anterior */
+    history.back();
+    setTimeout(() => { if (nav.stack[nav.stack.length - 1] === top) { nav.stack.pop(); restoreFrom(top); } }, 700);
+  } else { nav.stack.pop(); restoreFrom(top); }
+}
+function onHashChange() {
+  if (location.hash === '#fuentes') { openSources(); return; }
+  const pt = pasHashText(); if (!pt) return;
+  const r = parsePassages(pt), canon = r.blocks.length ? pasLabel(r.blocks) : '';
+  if (!canon || canon === pas.text) return;
+  const top = nav.stack[nav.stack.length - 1];
+  if (top && top.text === canon) { nav.stack.pop(); restoreFrom(top); return; }      /* atrás */
+  if (pas.text) { nav.stack.push(navSnap()); if (nav.stack.length > 60) nav.stack.shift(); }   /* adelante o enlace cambiado a mano */
+  runPassages(canon);
+  scrollToResults();
+  syncBack();
+}
+/* fila de la RV1909 que contiene al versículo v (a veces junta varios versículos de la King James) */
+function rowAt(v) {
+  let s = v; while (s > 0 && !vtext[s] && v - s < 14) s--;
+  let j = s + 1; while (j < TOTAL && !vtext[j]) j++;
+  return { s, e: j - 1, text: vtext[s] || '' };
+}
+function ownTag(mv, mx) {
+  const e = Math.min(TOTAL - 1, mv + mx), c1 = verseChap[mv], c2 = verseChap[e];
+  return verseNo(mv) + '–' + (c2 === c1 ? '' : chapNum[c2] + ':') + verseNo(e);
+}
+function fillOwn(span) {
+  const v = +span.dataset.v, r = rowAt(v);
+  span.textContent = '';
+  if (!r.text) return;
+  if (r.s !== v || r.e !== v) span.append(el('em', null, rowLabel(r.s, r.e, verseChap[v])));
+  span.append(document.createTextNode(r.text));
+}
+const fillOwnAll = () => document.querySelectorAll('#listBody .ls-vt').forEach(fillOwn);
+function listRef(it) {
+  const li = el('li');
+  if (it.mx > 0) {
+    const tg = ownTag(it.mv, it.mx), o = el('span', 'ls-own');
+    o.title = 'Esta conexión abarca los versículos ' + tg + ' de ' + chapLabel(verseChap[it.mv]) + '.';
+    const vis = el('span', null, tg + ' ↔'); vis.setAttribute('aria-hidden', 'true');
+    o.append(vis, el('span', 'sr', 'Versículos ' + tg + ' de este capítulo, conectados con '));
+    li.append(o);
+  }
+  const a = citeLink(it.oc, it.ov, it.ox);
+  a.dataset.pv = String(it.mv); a.dataset.px = String(it.mx);       /* para comparar con el versículo del capítulo */
+  if (it.g !== undefined && it.mx > 0 && it.g !== it.mv) a.dataset.gv = String(it.g);
+  a.classList.add('ls-ref');
+  a.dataset.k = String(it.k || 0);     /* clase de la conexión (cita, paralelo, eco verbal o temática) */
+  a.append(el('small', null, fmt(it.votes)), el('span', 'sr', it.votes === 1 ? ' voto' : ' votos'));
+  if (tipState === 'ready' && it.k) a.append(tagFor(it.k));
+  li.append(a);
+  return li;
+}
+function syncFlt() {
+  const n = (state.kinds.every(Boolean) || tipState !== 'ready' ? 0 : 1) + (ls.book !== 'all' ? 1 : 0) + (state.minIdx !== DEFAULTS.minIdx ? 1 : 0);
+  $('fltBtn').textContent = n ? 'Filtros (' + n + ')' : 'Filtros';
+  $('fltBtn').title = n ? (n === 1 ? 'Hay 1 filtro activo' : 'Hay ' + n + ' filtros activos') : 'Votos mínimos, relación y libros';
+}
+/* la × del buscador solo aparece cuando hay texto */
+function syncClear() { $('jumpClear').hidden = !$('jump').value; }
+function syncCopy() {
+  const b = $('lsCopy'), ok = !!(ls.cur && ls.cur.items.length) && vstate === 'ready';
+  b.disabled = !ok;
+  b.title = ok ? 'Copiar lista: todas las referencias según los filtros, con el texto de cada pasaje'
+    : (vstate === 'error' ? 'No se pudo cargar el texto de los versículos.' : 'Se activa cuando termina de cargar el texto.');
+}
+const VIEW_ICONS = {
+  txt: '<path d="M4 6h16M4 10h16M4 14h16M4 18h10"/>',
+  chips: '<rect x="3.5" y="5" width="7" height="5" rx="1.5"/><rect x="13.5" y="5" width="7" height="5" rx="1.5"/><rect x="3.5" y="14" width="7" height="5" rx="1.5"/><rect x="13.5" y="14" width="7" height="5" rx="1.5"/>'
+};
+function syncViewItem() {
+  const b = $('lsView'), cur = ls.cur, next = cur && cur.view === 'txt' ? 'chips' : 'txt';
+  b.disabled = !cur;
+  b.querySelector('span').textContent = next === 'txt' ? 'Ver con textos' : 'Ver compacto';
+  b.querySelector('svg').innerHTML = VIEW_ICONS[next];
+}
+/* «Contraer/Expandir todo» y la flecha de cada versículo */
+function setGroup(g, open) { g.classList.toggle('closed', !open); const t = g.querySelector('.ls-tog'); if (t) t.setAttribute('aria-expanded', String(open)); }
+function setAllGroups(open) {
+  ls.open = open; hideVtip();
+  document.querySelectorAll('#listBody .ls-grp').forEach((g) => setGroup(g, open));
+  if (open) requestAnimationFrame(remeasure);
+}
+function toggleGroup(g) {
+  hideVtip();
+  const open = g.classList.contains('closed');
+  setGroup(g, open);
+  if (open) { if (g.classList.contains('lv')) requestAnimationFrame(() => measureRows(g)); }
+  else if (g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: 'start' });
+}
+
+/* ---------- vista con textos o compacta ---------- */
+function effView() {
+  if (ls.view !== 'auto') return ls.view;
+  let nv = 0; for (const b of pas.blocks) nv += b.v1 - b.v0 + 1;
+  return nv <= TXT_MAX ? 'txt' : 'chips';
+}
+function bookFilter(key) {
+  if (key.startsWith('b:')) { const b = +key.slice(2); return (k) => k === b; }
+  const g = BGROUPS.find((x) => 'g:' + x.id === key);
+  return g ? (k) => k >= g.a && k <= g.z : null;
+}
+function bookLabel(key, withArticle) {
+  if (key.startsWith('b:')) return BOOKS[+key.slice(2)][0];
+  const g = BGROUPS.find((x) => 'g:' + x.id === key);
+  return g ? (withArticle ? g.en : g.name) : '';
+}
+function fillBookSelect(sb, perBook, total) {
+  sb.textContent = '';
+  if (ls.book.startsWith('b:') && !perBook[+ls.book.slice(2)]) ls.book = 'all';
+  sb.append(new Option('Toda la Biblia (' + fmt(total) + ')', 'all'));
+  const sum = (g) => { let n = 0; for (let b = g.a; b <= g.z; b++) n += perBook[b]; return n; };
+  for (const [label, list] of [['Testamentos', BGROUPS.slice(0, 2)], ['Secciones', BGROUPS.slice(2)]]) {
+    const og = document.createElement('optgroup'); og.label = label;
+    for (const g of list) { const n = sum(g), key = 'g:' + g.id; if (n || ls.book === key) og.append(new Option(g.name + ' (' + fmt(n) + ')', key)); }
+    if (og.children.length) sb.append(og);
+  }
+  const og = document.createElement('optgroup'); og.label = 'Libros';
+  for (let b = 0; b < NB; b++) if (perBook[b]) og.append(new Option(BOOKS[b][0] + ' (' + fmt(perBook[b]) + ')', 'b:' + b));
+  if (og.children.length) sb.append(og);
+  sb.value = ls.book;
+  if (sb.value !== ls.book) { ls.book = 'all'; sb.value = 'all'; }
+}
+const byVotes = (x, y) => y.votes - x.votes || x.ov - y.ov;
+function sortCmp() {
+  return ls.sort === 'orden' ? (x, y) => x.ov - y.ov || y.votes - x.votes
+    : ls.sort === 'relacion' ? (x, y) => (y.k || 0) - (x.k || 0) || y.votes - x.votes || x.ov - y.ov
+    : byVotes;
+}
+/* las 20 primeras según el orden elegido; en «Orden bíblico», las 20 más votadas puestas en orden bíblico */
+function shownItems(arr, v) {
+  if (arr.length <= LIMIT || ls.showAll.has(v)) return arr;
+  if (ls.sort !== 'orden') return arr.slice(0, LIMIT);
+  const top = new Set(arr.slice().sort(byVotes).slice(0, LIMIT));
+  return arr.filter((it) => top.has(it));
+}
+const hashFor = (v, x) => '#' + pasHash([{ v0: v, v1: Math.min(TOTAL - 1, v + x), label: refText(v, x) }]);
+const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+function groupToggle(n, boxId) {
+  const t = el('button', 'ls-vc ls-tog'); t.type = 'button';
+  t.setAttribute('aria-expanded', String(ls.open)); t.setAttribute('aria-controls', boxId);
+  t.title = 'Mostrar u ocultar sus referencias';
+  t.append(document.createTextNode(fmt(n)), el('span', 'sr', n === 1 ? ' referencia' : ' referencias'), el('i', 'ls-chev'));
+  return t;
+}
+/* una referencia con su texto: a la izquierda la cita, los votos y la clase; a la derecha el texto (3 líneas y ⌄) */
+function rowFor(it) {
+  const li = el('li', 'lv-row'), a = el('a', 'lv-go'), full = refText(it.ov, it.ox), bk = chapBook[it.oc];
+  a.href = hashFor(it.ov, it.ox); a.dataset.go = full;
+  a.dataset.v = String(it.ov); a.dataset.x = String(it.ox); a.dataset.mv = String(it.mv); a.dataset.mx = String(it.mx);
+  const ref = el('span', 'lv-ref'), rv = el('span', 'lv-rv');
+  rv.setAttribute('aria-hidden', 'true');
+  rv.append(el('b', null, BOOKS[bk][1]), el('span', null, full.slice(BOOKS[bk][0].length + 1)));
+  rv.title = full;
+  ref.append(el('span', 'sr', full + '. '), rv);
+  const meta = el('span', 'lv-meta');
+  meta.append(el('small', null, it.votes === 1 ? '1 voto' : fmt(it.votes) + ' votos'));
+  if (tipState === 'ready' && it.k) meta.append(tagFor(it.k));
+  ref.append(meta);
+  if (it.mx > 0) {
+    const tg = ownTag(it.mv, it.mx), o = el('small', 'lv-own', '↔ ' + tg);
+    o.title = 'Esta conexión abarca los versículos ' + tg + ' de ' + chapLabel(verseChap[it.mv]) + '.';
+    ref.append(o);
+  }
+  const ok = vstate === 'ready', t = el('span', 'lv-txt' + (ok ? '' : ' wait'), ok ? '' : 'Cargando texto…');
+  a.append(ref, el('span', 'sr', ': '), t);
+  const ex = el('button', 'lv-exp'); ex.type = 'button'; ex.hidden = true;
+  ex.setAttribute('aria-expanded', 'false'); ex.setAttribute('aria-label', 'Ver todo el texto de ' + full); ex.innerHTML = CHEV;
+  li.append(a, ex);
+  return li;
+}
+function txtGroup(v, arr) {
+  const sec = el('section', 'ls-grp lv' + (ls.open ? '' : ' closed')), boxId = 'lsb' + v;
+  sec.dataset.v = String(v);
+  const head = el('div', 'lv-head'), h1 = el('div', 'lv-h1');
+  h1.append(el('span', 'lv-hr', refText(v, 0)), groupToggle(arr.length, boxId));
+  const vt = el('p', 'ls-vt lv-vt'); vt.dataset.v = String(v);
+  head.append(h1, vt);
+  const box = el('div', 'ls-box'); box.id = boxId;
+  if (!arr.length) box.append(el('p', 'ls-none', 'Sin conexiones con estos filtros.'));
+  else {
+    const all = ls.showAll.has(v), ul = el('ul', 'lv-refs');
+    for (const it of shownItems(arr, v)) ul.append(rowFor(it));
+    box.append(ul);
+    if (arr.length > LIMIT) {
+      const mb = el('button', 'btn lv-more', all ? 'Ver menos' : 'Ver las ' + fmt(arr.length)); mb.type = 'button';
+      mb.dataset.v = String(v); mb.setAttribute('aria-expanded', String(all));
+      box.append(mb);
+    }
+  }
+  sec.append(head, box);
+  return sec;
+}
+/* vista compacta: el versículo (tocarlo lo abre con textos), la flecha para contraer y las fichas */
+function chipsGroup(v, arr, vn, wide) {
+  const n = arr.length, d = el('div', 'ls-grp' + (ls.open ? '' : ' closed')), boxId = 'lsb' + v;
+  d.dataset.v = String(v);
+  const sm = el('div', 'ls-sum'), go = el('a', 'ls-go'), vt = el('span', 'ls-vt');
+  go.href = hashFor(v, 0); go.dataset.go = refText(v, 0); go.dataset.v = String(v);
+  go.title = 'Ver ' + refText(v, 0) + ' con el texto de sus referencias';
+  vt.dataset.v = String(v);
+  go.append(el('span', 'ls-vn' + (wide ? ' wide' : ''), vn), vt);
+  sm.append(go, groupToggle(n, boxId));
+  const box = el('div', 'ls-box'); box.id = boxId;
+  if (n) { const ul = el('ul', 'ls-refs'); for (const it of arr) ul.append(listRef(it)); box.append(ul); }
+  else box.append(el('p', 'ls-none', 'Sin conexiones con estos filtros.'));
+  d.append(sm, box);
+  return d;
+}
+/* texto de las filas (hasta 8 versículos o 700 caracteres, como la ventana) y palabras en común con el versículo estudiado */
+function stemsOfRange(v, x) {
+  const out = new Set(), e = Math.min(TOTAL - 1, v + Math.min(x, 30));
+  for (let i = rowAt(v).s; i <= e; i++) { const s = vtext[i]; if (s) for (const m of s.matchAll(OVW)) { const k = stemW(normW(m[0])); if (!NOHL.has(k)) out.add(k); } }
+  return out;
+}
+function markNodes(t, shared) {
+  if (!shared.size) return;
+  for (const n of [...t.childNodes]) {
+    if (n.nodeType !== 3) continue;
+    const s = n.nodeValue, frag = document.createDocumentFragment(); let last = 0;
+    for (const m of s.matchAll(OVW)) if (shared.has(stemW(normW(m[0])))) { frag.append(s.slice(last, m.index), el('mark', 'hl', m[0])); last = m.index + m[0].length; }
+    if (last) { frag.append(s.slice(last)); n.replaceWith(frag); }
+  }
+}
+function fillRows(root) {
+  const cache = new Map();
+  for (const a of root.querySelectorAll('a.lv-go')) {
+    const t = a.querySelector('.lv-txt');
+    if (t.dataset.done) continue;
+    const v = +a.dataset.v, x = +a.dataset.x, e = Math.min(TOTAL - 1, v + x);
+    t.textContent = ''; t.classList.remove('wait');
+    let i = rowAt(v).s, prevCh = verseChap[v], shown = 0, used = 0;
+    while (i <= e) {
+      let j = i + 1; while (j < TOTAL && !vtext[j]) j++;
+      const txt = vtext[i];
+      if (txt) {
+        if (shown && (shown >= 8 || used + txt.length > 700)) { t.append(document.createTextNode('[…]')); break; }
+        if (x > 0 || i !== v || j - 1 !== v) t.append(el('sup', null, rowLabel(i, j - 1, prevCh)));
+        t.append(document.createTextNode(txt + ' '));
+        prevCh = verseChap[j - 1]; used += txt.length; shown++;
+      }
+      i = j;
+    }
+    if (!shown) t.textContent = 'La RV1909 no tiene texto propio para este versículo.';
+    else {
+      const key = a.dataset.mv + ':' + a.dataset.mx;
+      let own = cache.get(key);
+      if (!own) { own = stemsOfRange(+a.dataset.mv, +a.dataset.mx); cache.set(key, own); }
+      markNodes(t, own);
+    }
+    t.dataset.done = '1';
+  }
+  requestAnimationFrame(() => { measureRows(root); checkSticky(root); });
+}
+/* ⌄ solo donde el texto no cabe en 3 líneas (se mide todo junto: un solo cálculo de diseño) */
+function measureRows(root) {
+  const rows = [...root.querySelectorAll('.lv-row')];
+  for (const li of rows) if (!li.classList.contains('open')) li.classList.remove('trunc');
+  const over = rows.map((li) => { const t = li.querySelector('.lv-txt'); return li.classList.contains('open') || t.scrollHeight > t.clientHeight + 2; });
+  rows.forEach((li, k) => { if (!li.classList.contains('open')) li.classList.toggle('trunc', over[k]); li.querySelector('.lv-exp').hidden = !over[k]; });
+}
+/* el versículo estudiado se queda arriba al bajar, salvo que sea tan largo que tape media pantalla */
+function checkSticky(root) {
+  const hs = [...root.querySelectorAll('.lv-head')];
+  hs.forEach((x) => x.classList.remove('nostick'));
+  const hh = hs.map((x) => x.offsetHeight), lim = window.innerHeight * 0.45;
+  hs.forEach((x, k) => x.classList.toggle('nostick', hh[k] > lim));
+}
+function remeasure() { if (ls.cur && ls.cur.view === 'txt') { const b = $('listBody'); measureRows(b); checkSticky(b); } }
+function toggleRow(li) {
+  const open = !li.classList.contains('open'), ex = li.querySelector('.lv-exp'), full = li.querySelector('a.lv-go').dataset.go;
+  li.classList.toggle('open', open);
+  ex.setAttribute('aria-expanded', String(open));
+  ex.setAttribute('aria-label', (open ? 'Ver menos texto de ' : 'Ver todo el texto de ') + full);
+  if (!open) {                                          /* al contraer, la fila puede quedar arriba de la pantalla: se deja a la vista */
+    const hd = li.closest('.ls-grp').querySelector('.lv-head'), off = hd && !hd.classList.contains('nostick') ? hd.offsetHeight : 0, r = li.getBoundingClientRect();
+    if (r.top < off) window.scrollBy(0, r.top - off - 6);
+  }
+}
+function toggleShowAll(v) {
+  const cur = ls.cur; if (!cur) return;
+  const on = !ls.showAll.has(v);
+  if (on) ls.showAll.add(v); else ls.showAll.delete(v);
+  const old = $('listBody').querySelector('.ls-grp.lv[data-v="' + v + '"]');
+  if (!old) return;
+  const neu = txtGroup(v, cur.groups.get(v) || []);
+  old.replaceWith(neu);
+  if (vstate === 'ready') { fillOwn(neu.querySelector('.ls-vt')); fillRows(neu); }
+  const mb = neu.querySelector('.lv-more');
+  if (mb) {
+    if (!on) { const r = mb.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) mb.scrollIntoView({ block: 'center' }); }
+    mb.focus({ preventScroll: true });
+  }
+}
+function onListClick(e) {
+  const t = e.target; if (!t || !t.closest) return;
+  const go = t.closest('a.lv-go, a.ls-go');
+  if (go) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* con Ctrl o Cmd se abre en otra pestaña */
+    e.preventDefault(); goTo(go.dataset.go); return;
+  }
+  const ex = t.closest('.lv-exp'); if (ex) { toggleRow(ex.closest('.lv-row')); return; }
+  const mb = t.closest('.lv-more'); if (mb) { toggleShowAll(+mb.dataset.v); return; }
+  const tg = t.closest('.ls-tog'); if (tg) toggleGroup(tg.closest('.ls-grp'));
+}
+
+function renderLista() {
+  if (!ready) return;
+  hideVtip(); setMenu(false); pressCancel();
+  const has = pas.blocks.length > 0;
+  $('resCard').hidden = !has; document.body.classList.toggle('has-res', has);
+  const c = state.sel, minV = minVotes(), vtxt = minV === 1 ? '1 voto' : minV + ' votos';
+  $('lsFallback').hidden = true; $('lsMsg').textContent = '';
+  const body = $('listBody'), title = $('lsTitle'), sb = $('lsBook');
+  body.textContent = '';
+  syncBack();
+  if (!has) {
+    ls.cur = null; title.textContent = 'Pasajes a estudiar'; title.classList.remove('long'); $('chNav').hidden = true;
+    $('lsSub').textContent = 'Escribe arriba uno o varios pasajes; por ejemplo, «Juan 3».';
+    sb.textContent = ''; sb.append(new Option('Toda la Biblia', 'all')); sb.value = 'all';
+    kindCounts = [0, 0, 0, 0]; updateLegendCounts();
+    syncFlt(); syncCopy(); syncViewItem(); return;
+  }
+  const raw = pasItems(pas.blocks), tipOn = tipState === 'ready';
+  kindCounts = [0, 0, 0, 0];
+  for (const it of raw) kindCounts[it.k || 0]++;
+  updateLegendCounts();
+  const all = tipOn ? raw.filter((it) => state.kinds[it.k || 0]) : raw;
+  const perBook = new Uint32Array(NB);
+  for (const it of all) perBook[chapBook[it.oc]]++;
+  fillBookSelect(sb, perBook, all.length);
+  const bf = ls.book === 'all' ? null : bookFilter(ls.book);
+  const items = bf ? all.filter((it) => bf(chapBook[it.oc])) : all;
+  const groups = new Map();
+  for (const it of items) { const g = groups.get(it.g); if (g) g.push(it); else groups.set(it.g, [it]); }
+  const cmp = sortCmp();
+  for (const g of groups.values()) g.sort(cmp);
+  const view = effView(), single = pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1;
+  const cur = { mode: 'pasajes', view, c, groups, items, blocks: pas.blocks, step: single ? 'verse' : 'chap' };
+  ls.cur = cur;
+  const inBook = ls.book !== 'all' ? ' en ' + bookLabel(ls.book, true) : '';
+  const coTxt = kindsFilterText() ? ' · ' + kindsFilterText() : '';
+  const label = pas.blocks.map((b) => b.label).join(' · ');
+  title.textContent = label; title.classList.toggle('long', label.length > 32);
+  let nv = 0; for (const b of pas.blocks) nv += b.v1 - b.v0 + 1;
+  $('lsSub').textContent = plural(items.length, 'referencia', 'referencias') + ' con ' + vtxt + ' o más' + inBook + coTxt + ' · ' + plural(nv, 'versículo', 'versículos');
+  /* flechas: solo si todo lo consultado está en un mismo capítulo; con un solo versículo, van de versículo en versículo */
+  const one = pas.blocks.every((b) => verseChap[b.v0] === c && verseChap[b.v1] === c);
+  $('chNav').hidden = !one;
+  if (single) { const v = pas.blocks[0].v0; $('prev').disabled = v <= 0; $('next').disabled = v >= TOTAL - 1; }
+  else { $('prev').disabled = c <= 0; $('next').disabled = c >= NCH - 1; }
+  for (const [id, w] of [['prev', 'anterior'], ['next', 'siguiente']]) {
+    const t = (single ? 'Versículo ' : 'Capítulo ') + w;
+    $(id).setAttribute('aria-label', t); $(id).title = t;
+  }
+  sr.textContent = label + ': ' + plural(items.length, 'referencia', 'referencias') + '.';
+  const frag = document.createDocumentFragment();
+  if (view === 'txt') {
+    for (const b of pas.blocks) for (let v = b.v0; v <= b.v1; v++) frag.append(txtGroup(v, groups.get(v) || []));
+  } else {
+    for (const b of pas.blocks) {
+      const sec = el('section', 'ps-blk'), wide = verseChap[b.v0] !== verseChap[b.v1];
+      let n = 0; for (let v = b.v0; v <= b.v1; v++) n += (groups.get(v) || []).length;
+      if (pas.blocks.length > 1) { const hd = el('h4', 'ps-h', b.label); hd.append(el('small', null, plural(n, 'referencia', 'referencias'))); sec.append(hd); }
+      for (let v = b.v0; v <= b.v1; v++) sec.append(chipsGroup(v, groups.get(v) || [], wide ? chapNum[verseChap[v]] + ':' + verseNo(v) : String(verseNo(v)), wide));
+      frag.append(sec);
+    }
+  }
+  body.append(frag);
+  syncFlt(); syncViewItem();
+  if (vstate === 'error') vprom = null;                 /* reintenta la descarga del texto al volver a dibujar */
+  const p = loadVerseText();
+  const done = () => {
+    if (ls.cur !== cur) return;
+    if (vstate === 'ready') { fillOwnAll(); if (view === 'txt') fillRows(body); }   /* sin texto (error de red) la lista funciona igual */
+    else body.querySelectorAll('.lv-txt.wait').forEach((t) => { t.textContent = 'No se pudo cargar el texto.'; });
+    syncCopy();
+    $('lsMsg').textContent = [vstate === 'error' ? 'No se pudo cargar el texto de los versículos; los enlaces siguen funcionando.' : '',
+      capState === 'error' ? 'No se pudieron cargar las conexiones dentro de un mismo capítulo; se muestran las demás.' : '',
+      tipState === 'error' ? 'No se pudieron cargar las etiquetas de cita, paralelo y eco; la lista funciona sin ellas.' : ''].filter(Boolean).join(' ');
+  };
+  if (vstate === 'ready') done(); else p.then(done);
+  syncCopy();
+}
+
+/* texto plano de un pasaje para copiar (hasta 8 filas o 700 caracteres, como en la ventana) */
+function passageText(v, x) {
+  const e = Math.min(TOTAL - 1, v + x);
+  const parts = []; let used = 0, i = rowAt(v).s;
+  while (i <= e) {
+    let j = i + 1; while (j < TOTAL && !vtext[j]) j++;
+    const t = vtext[i];
+    if (t) {
+      if (parts.length && (parts.length >= 8 || used + t.length > 700)) { parts.push('[…]'); break; }
+      parts.push((x > 0 || i !== v || j - 1 !== v ? '[' + rowLabel(i, j - 1, verseChap[v]) + '] ' : '') + t);
+      used += t.length;
+    }
+    i = j;
+  }
+  return parts.join(' ');
+}
+function listAsText() {
+  const cur = ls.cur, minV = minVotes();
+  const out = [(cur.mode === 'pasajes' ? pasLabel(cur.blocks) : chapLabel(cur.c)) + ' · referencias cruzadas con ' + (minV === 1 ? '1 voto' : minV + ' votos') + ' o más'
+    + (ls.book !== 'all' ? ' · solo ' + bookLabel(ls.book) : '') + (kindsFilterText() ? ' · ' + kindsFilterText() : ''), ''];
+  const verse = (v, arr) => {
+    const r = rowAt(v);
+    out.push(refText(v, 0) + (r.text ? ' — ' + r.text : ''));
+    if (!arr || !arr.length) out.push('  (sin conexiones con estos filtros)');
+    else for (const it of arr) {
+      const c = tipState === 'ready' ? KBY[it.k || 0].name.toLowerCase() : '';
+      out.push('  • ' + refText(it.ov, it.ox) + ' (' + it.votes + (it.votes === 1 ? ' voto' : ' votos') + (it.mx > 0 ? '; abarca ' + refText(it.mv, it.mx) : '')
+        + (c ? '; ' + c : '') + '): ' + passageText(it.ov, it.ox));
+    }
+    out.push('');
+  };
+  if (cur.mode === 'pasajes') { for (const b of cur.blocks) for (let v = b.v0; v <= b.v1; v++) verse(v, cur.groups.get(v)); }
+  else for (const mv of cur.keys) verse(mv, cur.groups.get(mv));
+  out.push('Texto: Reina-Valera 1909 (dominio público). Conexiones: OpenBible.info (CC BY). Clasificación (cita, paralelo, eco verbal o temática): cálculo automático sobre la RV1909; ver «Fuentes y método».');
+  return out.join('\n');
+}
+async function copyText(t) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(t); return true; } } catch (_) { /* se prueba el otro método */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (_) { return false; }
+}
+let copyTimer = 0;
+async function onCopy() {
+  if (!ls.cur || !ls.cur.items.length || vstate !== 'ready') return;
+  const t = listAsText(), fb = $('lsFallback');
+  fb.hidden = true;
+  if (await copyText(t)) {
+    const m = $('lsMsg'); m.textContent = 'Lista copiada ✓'; sr.textContent = 'Lista copiada.';
+    clearTimeout(copyTimer); copyTimer = setTimeout(() => { if (m.textContent === 'Lista copiada ✓') m.textContent = ''; }, 2500);
+  } else {
+    fb.value = t; fb.hidden = false; fb.focus(); fb.select(); fb.scrollTop = 0;
+    $('lsMsg').textContent = 'No se pudo copiar automáticamente: el texto quedó seleccionado aquí abajo; cópialo con Ctrl+C (o Cmd+C).';
+  }
+}
+let toastTimer = 0;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2000);
+}
+function copyPassage(a) {
+  const v = +a.dataset.v, x = a.classList.contains('lv-go') || a.classList.contains('cite') ? (+a.dataset.x || 0) : 0, ref = refText(v, x);
+  if (vstate !== 'ready') { toast('Espera: el texto aún se está cargando.'); return; }
+  copyText(ref + ' — ' + passageText(v, x) + ' (RV1909)').then((ok) => {
+    toast(ok ? 'Copiado: ' + ref : 'No se pudo copiar ' + ref + '.');
+    if (ok) sr.textContent = 'Copiado: ' + ref + '.';
+  });
+}
+/* menú ⋮ del título */
+function setMenu(open, focusFirst) {
+  const m = $('lsMenu'), b = $('lsMenuBtn');
+  m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  if (open) { hideVtip(); if (focusFirst) { const f = m.querySelector('button:not(:disabled)'); if (f) f.focus(); } }
+}
+function wireMenu() {
+  const m = $('lsMenu'), b = $('lsMenuBtn');
+  b.addEventListener('click', (e) => setMenu(m.hidden, e.detail === 0));          /* con teclado (detail 0) entra a la primera opción */
+  m.addEventListener('click', (e) => { const it = e.target.closest('button'); if (it && !it.disabled) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!m.hidden && !(e.target.closest && e.target.closest('.menu'))) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) setMenu(false); });
+  b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !m.hidden) { e.preventDefault(); const f = m.querySelector('button:not(:disabled)'); if (f) f.focus(); } });
+  m.addEventListener('keydown', (e) => {
+    const items = [...m.querySelectorAll('button:not(:disabled)')], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); const n = items.length; if (!n) return;
+      const d = e.key === 'ArrowDown' ? 1 : -1; items[i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n].focus();
+    }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setMenu(false); b.focus(); }
+    else if (e.key === 'Tab') setMenu(false);
+  });
+}
+function wireLista() {
+  $('lsort').addEventListener('change', () => { ls.sort = $('lsort').value; renderLista(); });
+  $('lsBook').addEventListener('change', () => { ls.book = $('lsBook').value; renderLista(); });
+  $('fltBtn').addEventListener('click', () => {
+    const box = $('fltBox'), open = box.hidden;
+    box.hidden = !open; $('fltBtn').setAttribute('aria-expanded', String(open));
+  });
+  $('lsOpen').addEventListener('click', () => setAllGroups(true));
+  $('lsClose').addEventListener('click', () => setAllGroups(false));
+  $('lsCopy').addEventListener('click', onCopy);
+  $('lsView').addEventListener('click', () => {
+    if (!ls.cur) return;
+    ls.view = ls.cur.view === 'txt' ? 'chips' : 'txt';
+    renderLista(); scrollToResults();
+  });
+  $('lsBack').addEventListener('click', goBack);
+  wireMenu();
+  $('listBody').addEventListener('click', onListClick);
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(remeasure, 150); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => requestAnimationFrame(remeasure));
+}
+
+/* ---------- selección ---------- */
+const sr = $('sr');
+/* ---------- controles ---------- */
+function buildStaticUi() {
+  wireLista(); wireSources();
+  $('toolbar').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!ready) { pending = $('jump').value; $('jumpMsg').classList.remove('err'); $('jumpMsg').textContent = 'Cargando las referencias…'; return; }
+    if (runPassages($('jump').value, { clearNav: true })) $('jump').blur();
+  });
+  $('jump').addEventListener('input', () => { $('jumpMsg').textContent = ''; $('jumpMsg').classList.remove('err'); syncClear(); });
+  $('jumpClear').addEventListener('click', () => {
+    $('jump').value = ''; syncClear(); $('jumpMsg').textContent = ''; $('jumpMsg').classList.remove('err'); $('jump').focus();
+  });
+  $('votes').addEventListener('input', () => { state.minIdx = +$('votes').value; renderPlotHead(); refreshView(); });
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
+}
+function syncHash() {
+  const h = pas.blocks.length ? '#' + pasHash(pas.blocks) : '';
+  if (h && location.hash !== h) setHash(h, false);      /* sin agregar entradas al historial; conserva la marca de «ir» */
+}
+const defaultChapter = () => bookFirst[BOOKS.findIndex((b) => b[0] === 'Isaías')] + 52;
+
+/* ---------- fuentes y método ---------- */
+function openSources() {
+  const dlg = $('fuentes');
+  hideVtip();
+  const hoy = new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('srcCite').textContent = 'Pérez Valdez, I. Conexiones de la Biblia [herramienta web]. Conexiones: OpenBible.info, Cross References (CC BY), versión de febrero de 2016, basadas en el Treasury of Scripture Knowledge. Texto y clasificación automática: Reina-Valera 1909. Consultado el ' + hoy + '.';
+  if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+}
+function closeSources() { const dlg = $('fuentes'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+function wireSources() {
+  const dlg = $('fuentes');
+  document.querySelectorAll('[data-src]').forEach((b) => b.addEventListener('click', openSources));
+  $('srcX').addEventListener('click', closeSources);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeSources(); });     /* clic en el fondo */
+  dlg.addEventListener('close', () => { if (location.hash === '#fuentes') syncHash(); });
+  $('srcCopy').addEventListener('click', async () => {
+    const b = $('srcCopy'), t = $('srcCite').textContent;
+    if (await copyText(t)) { b.textContent = 'Copiada ✓'; setTimeout(() => { b.textContent = 'Copiar cita'; }, 2200); }
+    else { const r = document.createRange(); r.selectNodeContents($('srcCite')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selecciona y copia'; }
+  });
+}
+
+/* ---------- arranque ---------- */
+let pending = null;                                     /* búsqueda hecha mientras cargaban los datos */
+async function init() {
+  buildStaticUi();
+  const capText = fetch('data/refs-cap.b64.txt').then((r) => (r.ok ? r.text() : null)).catch(() => null);     /* en paralelo */
+  const tipText = fetch('data/refs-clase.b64.txt').then((r) => (r.ok ? r.text() : null)).catch(() => null);
+  try { await loadData(); } catch (err) {
+    $('jumpMsg').classList.add('err');
+    $('jumpMsg').textContent = 'No se pudieron cargar los datos. Recarga la página (' + err.message + ').';
+    return;
+  }
+  parseSameChapter(await capText);
+  parseClase(await tipText);
+  readTokens();
+  wireCites();
+  try { history.scrollRestoration = 'manual'; } catch (_) { /* el navegador decide */ }   /* al ir y volver, el lugar en la lista lo pone la página */
+  /* con un enlace a un pasaje (#juan-3, #juan-1:1-5,hechos-5:14 o los de antes) se muestra; sin enlace, solo la búsqueda */
+  const wantSrc = location.hash === '#fuentes';
+  const fromHash = pasHashText();
+  const pr = fromHash ? parsePassages(fromHash) : { blocks: [], errors: [] };
+  if (fromHash && pr.errors.length) { $('jumpMsg').textContent = pr.errors.join(' '); $('jumpMsg').classList.add('err'); }
+  pas.blocks = pr.blocks; pas.text = pasLabel(pr.blocks);
+  if (pas.blocks.length) state.sel = verseChap[pas.blocks[0].v0];
+  ready = true;
+  renderPlotHead(); renderLegend(); renderLista();
+  if (pending !== null) { const t = pending; pending = null; if (runPassages(t, { clearNav: true })) $('jump').blur(); }
+  if (location.hash && !wantSrc) syncHash();          /* deja el enlace en su forma corta */
+  if (wantSrc) openSources();
+  const retheme = () => { readTokens(); renderLegend(); renderLista(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.addEventListener('hashchange', onHashChange);
+  prefetchVerseText();
+}
+/* El texto (unos 4 MB) se baja en segundo plano al abrir la página, porque la lista lo muestra; no en ahorro de datos ni en
+   redes 2G (ahí se baja con la primera búsqueda). */
+function prefetchVerseText() {
+  const nc = navigator.connection;
+  if (nc && (nc.saveData || /(^|-)2g$/.test(nc.effectiveType || ''))) return;
+  setTimeout(loadVerseText, 700);
+}
+init();
+})();
+</script>
+</body>
+</html>

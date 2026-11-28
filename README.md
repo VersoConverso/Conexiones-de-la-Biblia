@@ -1,0 +1,45 @@
+# Conexiones de la Biblia
+
+Escudriñando la Biblia: referencias cruzadas de toda la Biblia, con el texto de la Reina-Valera 1909.
+
+**Página:** https://xtremgod.github.io/Conexiones-de-la-Biblia/
+
+## Cómo se usa
+
+Escribe uno o varios pasajes en «Pasajes a estudiar» y toca **Ver**. Por ejemplo:
+
+- `Juan 3:16` o `Juan 3 16`
+- `Juan 3` (capítulo completo)
+- `Is 53:4-6; Hch 5:14` (varios pasajes)
+
+Con un versículo o un pasaje corto, cada referencia aparece con su texto. El versículo que estudias se queda arriba mientras bajas. Con un capítulo completo, las referencias se muestran en fichas, y al tocar un versículo se abre con los textos.
+
+- **Tocar** una referencia la abre como nuevo pasaje de estudio; «←» regresa al anterior.
+- **Mantener pulsada** una referencia copia la cita con su texto.
+- **Ordenar:** más votados primero, orden bíblico o por tipo de relación.
+- **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro).
+- **Menú ⋮:** contraer o expandir todo, copiar la lista y cambiar entre la vista con textos y la compacta.
+
+Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verbal** o **temática**. Se asignan con un cálculo automático que compara las palabras de los dos textos en la RV1909. El método completo está en «Fuentes y método», al pie de la página.
+
+## Archivos
+
+| Archivo | Contenido |
+|---|---|
+| `index.html` | La página completa |
+| `data/refs.b64.txt` | Conexiones entre capítulos distintos |
+| `data/refs-cap.b64.txt` | Conexiones dentro de un mismo capítulo |
+| `data/refs-clase.b64.txt` | Tipo de cada conexión |
+| `data/rv1909.txt` | Texto de la Reina-Valera 1909, una línea por versículo |
+
+## Fuentes y licencias
+
+- **Referencias cruzadas:** [OpenBible.info, «Cross References»](https://www.openbible.info/labs/cross-references/), licencia Creative Commons Attribution (CC BY), versión de febrero de 2016. Se basan en el *Treasury of Scripture Knowledge*.
+- **Texto bíblico:** Reina-Valera 1909, dominio público, tomado de [open-bibles](https://github.com/seven1m/open-bibles).
+- **Tipografía:** EB Garamond, de Google Fonts (SIL Open Font License).
+
+## Autor
+
+Ismael Pérez Valdez
+
+© 2026 Ismael Pérez Valdez. Todos los derechos reservados. Los datos de OpenBible.info y el texto de la Reina-Valera 1909 conservan sus propias licencias, indicadas arriba.
