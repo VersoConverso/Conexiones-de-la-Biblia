@@ -589,7 +589,7 @@ const BIN_LABELS = ['1–2', '3–4', '5–7', '8–12', '13–20', '21–34', '
 const binOf = (v) => { let k = 7; while (k > 0 && v < BIN_LO[k]) k--; return k; };
 const RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0f4a96', '#0e3d7e']; /* azul, pasos 100-700 */
 const DEFAULTS = { minIdx: 2, mode: 'tipo', view: 'pasajes' };
-const LIMIT = 20, TXT_MAX = 6, PRESS_MS = 500;   /* 20 referencias por versículo antes de «Ver las N»; textos si se consultan hasta 6 versículos; medio segundo = mantener pulsado */
+const LIMIT = 20, PRESS_MS = 500;   /* 20 referencias por versículo antes de «Ver las N»; medio segundo = mantener pulsado */
 /* Filtro «Libros»: el libro del otro extremo de la conexión, por testamento, sección o libro */
 const BGROUPS = [
   { id: 'at', name: 'Antiguo Testamento', en: 'el Antiguo Testamento', a: 0, z: 38 },
@@ -1205,9 +1205,9 @@ function wireCites() {
 }
 
 /* ---------- lista de conexiones del capítulo, agrupada por versículo ---------- */
-const ls = { sort: 'votos', book: 'all', cur: null, open: true, view: 'auto', showAll: new Set(), full: false };
+const ls = { sort: 'votos', book: 'all', cur: null, open: true, view: 'txt', showAll: new Set(), full: false };
 /* open: «Expandir/Contraer todo» se conserva al reordenar o filtrar; book: 'all', 'g:<sección>' o 'b:<libro>';
-   view: 'auto', 'txt' (con textos) o 'chips' (compacta); showAll: versículos con «Ver las N» abierto */
+   view: 'txt' (con textos, la predeterminada) o 'chips' (compacta); showAll: versículos con «Ver las N» abierto */
 const nav = { stack: [] };                             /* pasajes de los que se vino con «ir», para «Volver» */
 const pas = { blocks: [], text: '' };                  /* consulta actual de «Pasajes» */
 let lsQueued = false;
@@ -1256,7 +1256,7 @@ function runPassages(text, opts) {
   syncClear();
   if (ls.book.startsWith('b:')) ls.book = 'all';        /* un libro suelto se quita con cada pasaje nuevo; las secciones se conservan */
   if (o.restore) { ls.showAll = new Set(o.restore.showAll); ls.view = o.restore.view; ls.open = o.restore.open; }
-  else { ls.showAll = new Set(); ls.open = true; if (!o.keepView) ls.view = 'auto'; }
+  else { ls.showAll = new Set(); ls.open = true; if (!o.keepView) ls.view = 'txt'; }   /* cada búsqueda nueva empieza con textos */
   if (o.clearNav) nav.stack = [];
   state.sel = verseChap[r.blocks[0].v0];
   renderLista();
@@ -1409,11 +1409,7 @@ function toggleGroup(g) {
 }
 
 /* ---------- vista con textos o compacta ---------- */
-function effView() {
-  if (ls.view !== 'auto') return ls.view;
-  let nv = 0; for (const b of pas.blocks) nv += b.v1 - b.v0 + 1;
-  return nv <= TXT_MAX ? 'txt' : 'chips';
-}
+function effView() { return ls.view === 'chips' ? 'chips' : 'txt'; }
 function bookFilter(key) {
   if (key.startsWith('b:')) { const b = +key.slice(2); return (k) => k === b; }
   const g = BGROUPS.find((x) => 'g:' + x.id === key);

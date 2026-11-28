@@ -12,7 +12,7 @@ Escribe uno o varios pasajes en «Pasajes a estudiar» y toca **Ver**. Por ejemp
 - `Juan 3` (capítulo completo)
 - `Is 53:4-6; Hch 5:14` (varios pasajes)
 
-Con un versículo o un pasaje corto, cada referencia aparece con su texto. El versículo que estudias se queda arriba mientras bajas. Con un capítulo completo, las referencias se muestran en fichas, y al tocar un versículo se abre con los textos.
+Cada referencia aparece con su texto, también al buscar un capítulo completo. El versículo que estudias se queda arriba mientras bajas. En el menú ⋮, «Ver compacto» muestra las referencias en fichas; al tocar un versículo, se abre con los textos.
 
 - **Tocar** una referencia la abre como nuevo pasaje de estudio; «←» regresa al anterior.
 - **Mantener pulsada** una referencia copia la cita con su texto.
