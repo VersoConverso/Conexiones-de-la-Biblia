@@ -29,8 +29,8 @@ Al abrir la página, cada referencia aparece con su texto, también al buscar un
 
 - **Tocar** una referencia la abre como nuevo pasaje de estudio; «←» regresa al anterior.
 - **Mantener pulsada** una referencia copia la cita con su texto.
-- **Ordenar:** más votados primero, orden bíblico o por tipo de relación.
-- **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro).
+- **Ordenar:** más votados, orden bíblico o por relación.
+- **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro). El número junto a «Filtros» indica cuántos hay activos.
 - **Aa:** tamaño de letra; cada dispositivo recuerda el suyo.
 - **Menú ⋮:** contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas.
 

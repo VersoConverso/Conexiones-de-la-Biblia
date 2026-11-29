@@ -99,7 +99,11 @@ select { padding-right: 6px; }
 .jclear:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .jclear[hidden] { display: none; }
 .ord-row { display: flex; align-items: flex-end; gap: 8px; }
-.ord-row #fltBtn { height: 34px; }
+.ord-row #fltBtn { height: 34px; flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ord-row .field, .ord-row select { min-width: 0; }
+.ord-row select { text-overflow: ellipsis; }   /* con letra grande, el orden se recorta antes que los botones */
+/* número de filtros activos: burbuja junto a «Filtros» (crece con la letra del teléfono) */
+.flt-n { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .45em; border-radius: .85em; background: var(--ink); color: var(--surface); font-size: 11px; font-weight: 700; line-height: 1; }
 #resCard[hidden] { display: none; }
 .toolbar .flt { flex: 1 1 100%; margin: 0; padding: 4px 0 0; border-bottom: 0; }
 .flt .slider { padding: 10px 0 2px; }
@@ -449,7 +453,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
       <label for="jump">Pasajes a estudiar</label>
       <div class="jumprow">
         <div class="jumpbox">
-          <input id="jump" type="text" placeholder="Ej.: Juan 3 · Is 53:4 · o palabras" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="jumpMsg">
+          <input id="jump" type="text" placeholder="Ej.: Juan 3 · o palabras" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="jumpMsg">
           <button class="jclear" type="button" id="jumpClear" aria-label="Borrar el texto del buscador" title="Borrar" hidden>×</button>
         </div>
         <button class="btn" type="submit" id="jumpGo">Ver</button>
@@ -459,9 +463,9 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <div class="ord-row">
       <div class="field"><label for="lsort">Ordenar</label>
         <select id="lsort">
-          <option value="votos" selected>Más votados primero</option>
+          <option value="votos" selected>Más votados</option>
           <option value="orden">Orden bíblico</option>
-          <option value="relacion">Por tipo de relación</option>
+          <option value="relacion">Por relación</option>
         </select>
       </div>
       <button class="btn" type="button" id="fltBtn" aria-expanded="false" aria-controls="fltBox">Filtros</button>
@@ -1397,7 +1401,9 @@ function listRef(it) {
 }
 function syncFlt() {
   const n = (state.kinds.every(Boolean) || tipState !== 'ready' ? 0 : 1) + (ls.book !== 'all' ? 1 : 0) + (state.minIdx !== DEFAULTS.minIdx ? 1 : 0);
-  $('fltBtn').textContent = n ? 'Filtros (' + n + ')' : 'Filtros';
+  const fb = $('fltBtn');
+  fb.textContent = 'Filtros';
+  if (n) { const c = el('span', 'flt-n', String(n)); c.setAttribute('aria-hidden', 'true'); fb.append(c, el('span', 'sr', n === 1 ? ' (1 activo)' : ' (' + n + ' activos)')); }
   $('fltBtn').title = n ? (n === 1 ? 'Hay 1 filtro activo' : 'Hay ' + n + ' filtros activos') : 'Votos mínimos, relación y libros';
 }
 /* la × del buscador solo aparece cuando hay texto */
@@ -1716,7 +1722,7 @@ function renderLista() {
   syncBack();
   if (!has) {
     ls.cur = null; title.textContent = 'Pasajes a estudiar'; title.classList.remove('long'); $('chNav').hidden = true;
-    $('lsSub').textContent = 'Escribe arriba uno o varios pasajes; por ejemplo, «Juan 3».';
+    $('lsSub').textContent = 'Escribe arriba uno o varios pasajes, por ejemplo «Juan 3», o palabras que recuerdes de un versículo.';
     sb.textContent = ''; sb.append(new Option('Toda la Biblia', 'all')); sb.value = 'all';
     kindCounts = [0, 0, 0, 0]; updateLegendCounts();
     syncFlt(); syncCopy(); syncViewItem(); return;
