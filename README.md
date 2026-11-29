@@ -25,6 +25,18 @@ Si no recuerdas la cita, escribe en el mismo cuadro las palabras que recuerdes d
 - Si escribes solo el nombre de un libro (`Romanos`), se toma como cita. Para buscarlo como palabra, ponlo entre comillas: `"Romanos"`.
 - Al tocar un resultado, se estudia ese versículo con sus referencias, y «←» regresa a la búsqueda.
 
+### Hebreo, arameo y griego
+
+Junto a cada versículo (en la vista con textos), el botón **Hebreo**, **Arameo** o **Griego** muestra sus palabras en el idioma original, cada una con su pronunciación y su significado:
+
+- En el Antiguo Testamento, debajo de cada palabra va su significado básico, armado con el de sus partes (prefijos, palabra y sufijos: `y-a-su-hijo`); los prefijos y sufijos se ven en gris.
+- En el Nuevo Testamento va una traducción literal palabra por palabra.
+- **Tocar** una palabra abre su ficha: cómo está escrita en ese versículo (sus partes y su gramática: «verbo Qal · imperfecto consecutivo · 3.ª persona masculino singular») y la palabra de diccionario con su significado, su número Strong y cuántas veces aparece.
+- **Ver dónde aparece** lista los pasajes donde el texto original usa esa palabra, con el texto de la RV1909 (de 50 en 50). Toca uno para estudiarlo; «←» regresa.
+- También puedes escribir un número Strong en el cuadro de búsqueda: `G26` (ἀγάπη, amor) o `H2617` (חֶסֶד, misericordia). El enlace queda como `#palabra=G26`.
+
+Los datos se bajan solo al abrirlos (el libro que consultas) y, con la app instalada, quedan guardados para usarlos sin conexión.
+
 ### Ver las referencias
 
 Al abrir la página, cada referencia aparece con su texto, también al buscar un capítulo completo. El versículo que estudias se queda arriba mientras bajas, y sus referencias van un poco a la derecha. En el menú ⋮, «Ver compacto» muestra las referencias en fichas y se mantiene en las búsquedas siguientes (un versículo suelto se sigue viendo con textos); al tocar un versículo, se abre con los textos.
@@ -57,6 +69,9 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 | `data/refs-cap.b64.txt` | Conexiones dentro de un mismo capítulo |
 | `data/refs-clase.b64.txt` | Tipo de cada conexión |
 | `data/rv1909.txt` | Texto de la Reina-Valera 1909, una línea por versículo |
+| `data/orig/b01.txt` … `b66.txt` | Palabras en hebreo, arameo o griego de cada libro: una línea por versículo y, por palabra, `original\|transliteración\|significado\|gramática\|ids` |
+| `data/orig/lexH.json`, `lexG.json` | Léxico de cada testamento: palabra de diccionario, transliteración, significado, clase de palabra, etiquetas de gramática y números Strong |
+| `data/orig/concH.txt`, `concG.txt` | Versículos donde aparece cada número Strong |
 | `manifest.webmanifest` | Nombre, colores e íconos para instalarla como app |
 | `sw.js` | Guarda la página y los datos para usarla sin conexión |
 | `icons/` | Ícono de la app en varios tamaños |
@@ -65,10 +80,12 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 
 - **Referencias cruzadas:** [OpenBible.info, «Cross References»](https://www.openbible.info/labs/cross-references/), licencia Creative Commons Attribution (CC BY), versión de febrero de 2016. Se basan en el *Treasury of Scripture Knowledge*.
 - **Texto bíblico:** Reina-Valera 1909, dominio público, tomado de [open-bibles](https://github.com/seven1m/open-bibles).
-- **Tipografía:** Literata, de Google Fonts (SIL Open Font License).
+- **Hebreo, arameo y griego:** [STEPBible-Data](https://STEPBible.github.io/STEPBible-Data/) (Tyndale House, Cambridge, y STEPBible.org), licencia Creative Commons Attribution 4.0: TAHOT (texto masorético de Leningrado), TAGNT (solo las palabras del Texto Recibido) y los léxicos breves TBESH y TBESG. Cambios: se quitaron los acentos de cantilación, se usa la numeración de la King James (los títulos de los salmos van en el versículo 1), los códigos de gramática se expresan en español y las glosas inglesas de los léxicos se tradujeron al español para esta página.
+- **Traducción literal del Nuevo Testamento:** columna española de TAGNT, del Proyecto GALEED (E. Barrientos) según el [Open Greek New Testament](https://github.com/eliranwong/OpenGNT) (Eliran Wong), licencia Creative Commons Attribution-ShareAlike 4.0.
+- **Tipografía:** Literata y Noto Serif Hebrew, de Google Fonts (SIL Open Font License).
 
 ## Autor
 
 Ismael Pérez Valdez
 
-© 2026 Ismael Pérez Valdez. Todos los derechos reservados. Los datos de OpenBible.info y el texto de la Reina-Valera 1909 conservan sus propias licencias, indicadas arriba.
+© 2026 Ismael Pérez Valdez. Todos los derechos reservados. Los datos de OpenBible.info, de STEPBible y del Open Greek New Testament, y el texto de la Reina-Valera 1909, conservan sus propias licencias, indicadas arriba; los archivos de `data/orig` se ofrecen con esas mismas licencias.
