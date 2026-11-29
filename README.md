@@ -12,6 +12,8 @@ Escribe uno o varios pasajes en «Pasajes a estudiar» y toca **Ver**. Por ejemp
 - `Juan 3` (capítulo completo)
 - `Is 53:4-6; Hch 5:14` (varios pasajes)
 
+Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, guardadas en el teléfono): tócalas para repetirlas o quítalas con ×.
+
 ### Buscar por palabras
 
 Si no recuerdas la cita, escribe en el mismo cuadro las palabras que recuerdes del versículo, por ejemplo `no os congojéis` o `Jehová es mi pastor`, y toca **Ver**.
@@ -27,12 +29,14 @@ Si no recuerdas la cita, escribe en el mismo cuadro las palabras que recuerdes d
 
 Al abrir la página, cada referencia aparece con su texto, también al buscar un capítulo completo. El versículo que estudias se queda arriba mientras bajas, y sus referencias van un poco a la derecha. En el menú ⋮, «Ver compacto» muestra las referencias en fichas y se mantiene en las búsquedas siguientes (un versículo suelto se sigue viendo con textos); al tocar un versículo, se abre con los textos.
 
-- **Tocar** una referencia la abre como nuevo pasaje de estudio; «←» regresa al anterior.
+- **Tocar** una referencia la abre como nuevo pasaje de estudio; «← …» regresa al anterior y, después de volver, «… →» avanza otra vez.
 - **Mantener pulsada** una referencia copia la cita con su texto.
 - **Ordenar por:** más votados, orden bíblico o relación.
-- **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro). El número junto a «Filtros» indica cuántos hay activos.
+- **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro). El número junto a «Filtros» indica cuántos hay activos, y los números de cada relación cuentan solo los libros elegidos. **Quitar filtros** (en el panel y junto a la descripción de la lista) los deja como al abrir la página.
 - **Aa:** tamaño de letra; cada dispositivo recuerda el suyo.
-- **Menú ⋮:** contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas.
+- **Menú ⋮:** ver el capítulo completo desde un versículo, compartir por WhatsApp (el pasaje, su texto, las conexiones más votadas y el enlace), contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas. En la búsqueda por palabras solo trae «Compartir por WhatsApp».
+
+La primera vez que se abre una versión nueva, la página lo avisa con tres consejos. Al publicar una versión con novedades, cambia `NOVEDADES` en `index.html` (fecha y consejos).
 
 Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verbal** o **temática**. Se asignan con un cálculo automático que compara las palabras de los dos textos en la RV1909. El método completo está en «Fuentes y método», al pie de la página.
 
