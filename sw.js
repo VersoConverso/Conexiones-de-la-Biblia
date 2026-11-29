@@ -2,7 +2,7 @@
    La página se pide primero a la red (así siempre llega la versión más nueva) y, si no hay conexión
    o tarda más de 4 segundos, se usa la guardada. Los datos y los íconos se sirven de lo guardado
    y se actualizan en segundo plano. Si cambian los archivos de datos, sube VERSION. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'conexiones-' + VERSION;
 const SHELL = ['index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
