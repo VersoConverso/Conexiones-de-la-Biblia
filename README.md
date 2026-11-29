@@ -34,7 +34,7 @@ Al abrir la página, cada referencia aparece con su texto, también al buscar un
 - **Ordenar por:** más votados, orden bíblico o relación.
 - **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro). El número junto a «Filtros» indica cuántos hay activos, y los números de cada relación cuentan solo los libros elegidos. **Quitar filtros** (en el panel y junto a la descripción de la lista) los deja como al abrir la página.
 - **Aa:** tamaño de letra; cada dispositivo recuerda el suyo.
-- **Menú ⋮:** ver el capítulo completo desde un versículo, compartir por WhatsApp (el pasaje, su texto, las conexiones más votadas y el enlace), contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas. En la búsqueda por palabras solo trae «Compartir por WhatsApp».
+- **Menú ⋮:** ver el capítulo completo desde un versículo, compartir con cualquier app del teléfono, como WhatsApp, Mensajes o correo (el pasaje, su texto, las conexiones más votadas y el enlace; donde no hay menú de compartir, el mensaje se copia), contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas. En la búsqueda por palabras solo trae «Compartir».
 
 La primera vez que se abre una versión nueva, la página lo avisa con tres consejos. Al publicar una versión con novedades, cambia `NOVEDADES` en `index.html` (fecha y consejos).
 
