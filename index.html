@@ -99,11 +99,11 @@ select { padding-right: 6px; }
 .jclear:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .jclear[hidden] { display: none; }
 .ord-row { display: flex; align-items: flex-end; gap: 8px; }
-.ord-row #fltBtn { height: 34px; flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ord-row #fltBtn { height: 34px; flex: none; display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; }
 .ord-row .field, .ord-row select { min-width: 0; }
 .ord-row select { text-overflow: ellipsis; }   /* con letra grande, el orden se recorta antes que los botones */
-/* número de filtros activos: burbuja junto a «Filtros» (crece con la letra del teléfono) */
-.flt-n { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .45em; border-radius: .85em; background: var(--ink); color: var(--surface); font-size: 11px; font-weight: 700; line-height: 1; }
+/* número de filtros activos, en gris junto a «Filtros» */
+.flt-n { color: var(--ink-2); }
 #resCard[hidden] { display: none; }
 .toolbar .flt { flex: 1 1 100%; margin: 0; padding: 4px 0 0; border-bottom: 0; }
 .flt .slider { padding: 10px 0 2px; }
@@ -461,11 +461,11 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
       <div class="hint" id="jumpMsg" role="status"></div>
     </div>
     <div class="ord-row">
-      <div class="field"><label for="lsort">Ordenar</label>
+      <div class="field"><label for="lsort">Ordenar por</label>
         <select id="lsort">
           <option value="votos" selected>Más votados</option>
           <option value="orden">Orden bíblico</option>
-          <option value="relacion">Por relación</option>
+          <option value="relacion">Relación</option>
         </select>
       </div>
       <button class="btn" type="button" id="fltBtn" aria-expanded="false" aria-controls="fltBox">Filtros</button>
@@ -1403,7 +1403,7 @@ function syncFlt() {
   const n = (state.kinds.every(Boolean) || tipState !== 'ready' ? 0 : 1) + (ls.book !== 'all' ? 1 : 0) + (state.minIdx !== DEFAULTS.minIdx ? 1 : 0);
   const fb = $('fltBtn');
   fb.textContent = 'Filtros';
-  if (n) { const c = el('span', 'flt-n', String(n)); c.setAttribute('aria-hidden', 'true'); fb.append(c, el('span', 'sr', n === 1 ? ' (1 activo)' : ' (' + n + ' activos)')); }
+  if (n) { const c = el('span', 'flt-n', '(' + n + ')'); c.setAttribute('aria-hidden', 'true'); fb.append(c, el('span', 'sr', n === 1 ? ' (1 activo)' : ' (' + n + ' activos)')); }
   $('fltBtn').title = n ? (n === 1 ? 'Hay 1 filtro activo' : 'Hay ' + n + ' filtros activos') : 'Votos mínimos, relación y libros';
 }
 /* la × del buscador solo aparece cuando hay texto */
