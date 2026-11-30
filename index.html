@@ -536,6 +536,13 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .ls-grp.lv + .ls-grp.lv { margin-top: 14px; }
 .lv-head { position: sticky; top: 50px; z-index: 4; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--grid); }
 .lv-head.nostick { position: static; }
+/* un versículo muy largo: arriba se queda en corto, con su cita y sus primeros renglones; al tocarlo, se ve completo.
+   Su alto se descuenta con un margen negativo: no mueve nada de la lista */
+.lv-pin { position: sticky; top: 50px; z-index: 4; margin: 0 -16px; visibility: hidden; pointer-events: none; }
+.lv-pin.on { visibility: visible; pointer-events: auto; cursor: pointer; }
+.lv-mini { padding: 8px 16px 10px; background: var(--surface); border-bottom: 1px solid var(--grid); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06); }
+.lv-mr { display: block; font: 600 calc(13px * var(--fsr)) / 1.3 var(--font-body); color: var(--ink-2); }
+.lv-mt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; font: 400 calc(17px * var(--fs)) / 1.45 var(--font-display); color: var(--ink); }
 .lv-h1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; }
 .lv-hr { font: 600 calc(13px * var(--fsr)) /1.3 var(--font-body); color: var(--ink-2); }
 .vt-lb { display: inline-block; margin-right: 7px; padding: 2px 5px; border: 1px solid var(--axis); border-radius: 4px; font: 600 10.5px/1.2 var(--font-body); letter-spacing: 0.02em; color: var(--ink-2); vertical-align: 3px; }
@@ -2088,8 +2095,35 @@ function checkSticky(root) {
   const hs = [...root.querySelectorAll('.lv-head')];
   hs.forEach((x) => x.classList.remove('nostick'));
   const hh = hs.map((x) => x.offsetHeight), lim = (window.innerHeight - RUNH) * 0.45;
-  hs.forEach((x, k) => x.classList.toggle('nostick', hh[k] > lim));
+  hs.forEach((x, k) => {                                /* el encabezado que no cabe fijo: en su lugar, uno corto */
+    const tall = hh[k] > lim, g = x.parentElement;
+    x.classList.toggle('nostick', tall);
+    let pin = g.querySelector(':scope > .lv-pin');
+    if (!tall) { if (pin) pin.remove(); return; }
+    if (!pin) {
+      pin = el('div', 'lv-pin'); pin.setAttribute('aria-hidden', 'true'); pin.title = 'Toca para ver el versículo completo';
+      pin.append(el('div', 'lv-mini')); x.after(pin);
+    }
+    const mini = pin.firstChild, hr = x.querySelector('.lv-hr'), vt = x.querySelector('.ls-vt'), rt = hr ? hr.textContent : '', tt = vt ? vt.textContent : '';
+    if (mini.dataset.k !== rt + '|' + tt) { mini.dataset.k = rt + '|' + tt; mini.textContent = ''; mini.append(el('span', 'lv-mr', rt), el('span', 'lv-mt', tt)); }
+    pin.style.height = ''; pin.style.marginBottom = '';
+    const h = mini.offsetHeight; pin.style.height = h + 'px'; pin.style.marginBottom = -h + 'px';
+  });
+  pinSync();
 }
+/* el corto se ve solo cuando el encabezado completo ya quedó debajo de la barra */
+function pinSync() {
+  if (rd.on) return;
+  const bar = !$('rdRun').hidden;
+  for (const p of $('listBody').querySelectorAll('.lv-pin')) {
+    const hd = p.previousElementSibling, hb = hd ? hd.getBoundingClientRect().bottom : 1e9;
+    p.classList.toggle('on', bar && hb <= RUNH + 1 && p.getBoundingClientRect().bottom > RUNH + 1);
+  }
+}
+const lvCover = (g) => {                                /* lo que tapa arriba dentro de un versículo: su encabezado fijo o el corto */
+  const hd = g.querySelector(':scope > .lv-head'), pin = g.querySelector(':scope > .lv-pin');
+  return hd && !hd.classList.contains('nostick') ? hd.offsetHeight : pin ? pin.offsetHeight : 0;
+};
 function remeasure() { if (ls.cur && ls.cur.view === 'txt') { const b = $('listBody'); measureRows(b); checkSticky(b); } }
 function toggleRow(li) {
   const open = !li.classList.contains('open');
@@ -2097,7 +2131,7 @@ function toggleRow(li) {
   li.classList.toggle('open', open);
   setExp(li, open);
   if (!open) {                                          /* al contraer, la fila puede quedar arriba de la pantalla: se deja a la vista */
-    const hd = li.closest('.ls-grp').querySelector('.lv-head'), off = RUNH + (hd && !hd.classList.contains('nostick') ? hd.offsetHeight : 0), r = li.getBoundingClientRect();
+    const off = RUNH + lvCover(li.closest('.ls-grp')), r = li.getBoundingClientRect();
     if (r.top < off) window.scrollBy(0, r.top - off - 6);
   }
 }
@@ -2626,6 +2660,10 @@ function wireMode() {
     e.preventDefault();
     rdSheetOpen(+b.dataset.v, +b.dataset.e, b.closest('.rd-v'));
   });
+  $('listBody').addEventListener('click', (e) => {
+    const p = e.target.closest && e.target.closest('.lv-pin.on'); if (!p) return;
+    window.scrollTo({ top: Math.max(0, grpTop(p.parentElement) - RUNH), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   $('listBody').addEventListener('keydown', (e) => {   /* como botón: también con la barra espaciadora */
     if (e.key !== ' ' || !e.target.matches || !e.target.matches('.rd-n, .rd-cn')) return;
     e.preventDefault(); e.target.click();
@@ -2644,7 +2682,7 @@ function wireMode() {
   window.addEventListener('scroll', () => {              /* la barra aparece cuando el título ya quedó debajo de ella */
     if (rd.runQ) return;
     rd.runQ = true;
-    requestAnimationFrame(() => { rd.runQ = false; const was = rd.headSeen; rdHeadSeen(); if (was !== rd.headSeen) rdRunSync(); else if (!$('rdRun').hidden) rdRunLabel(); });
+    requestAnimationFrame(() => { rd.runQ = false; const was = rd.headSeen; rdHeadSeen(); if (was !== rd.headSeen) rdRunSync(); else if (!$('rdRun').hidden) rdRunLabel(); pinSync(); });
   }, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(rdLayoutQ).observe(document.querySelector('.wrap'), { box: 'border-box' });   /* también su relleno de abajo */
   window.addEventListener('resize', () => { rd.runKey = ''; rdLayoutQ(); });
@@ -2727,7 +2765,7 @@ function ttsTarget(hl, tail) {
   if (hd && (hl === hd || hd.contains(hl))) return gt - RUNH;          /* el versículo que se estudia: su encabezado, debajo de la barra */
   const top = hl.getBoundingClientRect().top + window.scrollY, bottom = top + hl.offsetHeight;
   if (!tail && gt < top - 2 && bottom - gt <= room) return gt - RUNH;   /* cabe desde el versículo que se estudia */
-  return top - RUNH - (hd && !hd.classList.contains('nostick') ? hd.offsetHeight : 0) - 4;
+  return top - RUNH - lvCover(g) - 4;
 }
 /* el espacio del final: lo justo para que lo último pueda quedar arriba */
 function tailSync() {
@@ -2744,7 +2782,11 @@ function tailSync() {
 function rdLayoutQ() {                                   /* tras cualquier cambio de tamaño, una vez por cuadro */
   if (rd.layQ) return;
   rd.layQ = true;
-  requestAnimationFrame(() => { rd.layQ = false; tailSync(); rdHeadSeen(); rdRunSync(); rdFitNav(); });
+  requestAnimationFrame(() => {
+    rd.layQ = false;
+    if (!rd.on && ls.cur && ls.cur.view === 'txt') checkSticky($('listBody'));   /* cambió el alto: otra versión, otro tamaño, girar el teléfono */
+    tailSync(); rdHeadSeen(); rdRunSync(); rdFitNav(); pinSync();
+  });
 }
 /* la bocina de la barra: lee desde lo que dice la barra; si ya está leyendo algo que se ve, lo detiene */
 function rdRunListen() {
