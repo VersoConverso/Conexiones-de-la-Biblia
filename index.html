@@ -130,23 +130,25 @@ a.lv-go.tts-cur, a.ls-go.tts-cur { background: var(--grid); border-radius: 8px; 
 .tts-st { font-size: 11.5px; line-height: 1.25; color: var(--ink-2); }
 .tts-ref { max-width: 100%; font: 600 14px/1.25 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tts-ctl { display: flex; gap: 4px; flex: none; }
-.tts-ctl button { width: 42px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); }
-.tts-ctl button:hover { background: var(--grid); }
+.tts-ctl > button, .tts-vbox > button, .tts-rbox > button { width: 42px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); }
+.tts-ctl > button:hover, .tts-vbox > button:hover, .tts-rbox > button:hover { background: var(--grid); }
 #ttsPlay { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 #ttsPlay:hover { background: var(--ink); opacity: 0.88; }
-#ttsRate { font: 600 13px/1 var(--font-body); font-variant-numeric: tabular-nums; }
-.tts-vbox { position: relative; }
+#ttsRate { font: 600 12.5px/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.tts-vbox, .tts-rbox { position: relative; }
 .tts-vbox[hidden] { display: none; }
-#ttsVoices { top: auto; bottom: calc(100% + 8px); min-width: 250px; max-height: min(60vh, 420px); overflow-y: auto; }
-#ttsVoice[aria-expanded="true"] { background: var(--grid); }
-#ttsVoices .sz-chk { flex: none; width: 18px; text-align: center; visibility: hidden; }
-#ttsVoices [aria-checked="true"] .sz-chk { visibility: visible; }
-#ttsVoices .sz-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-#ttsVoices .sz-name small { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-2); }
-#ttsVoices button { height: auto; min-height: 44px; padding-top: 6px; padding-bottom: 6px; }
+.tts .menu-pop { top: auto; bottom: calc(100% + 8px); max-height: min(60vh, 420px); overflow-y: auto; }
+#ttsVoices { min-width: 250px; }
+#ttsRates { min-width: 170px; }
+#ttsVoice[aria-expanded="true"], #ttsRate[aria-expanded="true"] { background: var(--grid); }
+.tts .menu-pop .sz-chk { flex: none; width: 18px; text-align: center; visibility: hidden; }
+.tts .menu-pop [aria-checked="true"] .sz-chk { visibility: visible; }
+.tts .menu-pop .sz-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tts .menu-pop .sz-name small { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-2); }
+.tts .menu-pop button { height: auto; min-height: 44px; padding-top: 6px; padding-bottom: 6px; }
 body.tts-on .wrap { padding-bottom: 110px; }
 body.tts-on .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
-@media (max-width: 400px) { .tts { padding-left: 6px; padding-right: 6px; } .tts-in { gap: 4px; } .tts-ctl { gap: 3px; } .tts-ctl button { width: 40px; } }
+@media (max-width: 400px) { .tts { padding-left: 6px; padding-right: 6px; } .tts-in { gap: 4px; } .tts-ctl { gap: 3px; } .tts-ctl > button, .tts-vbox > button, .tts-rbox > button { width: 40px; } }
 #lsMenuBtn svg { width: 18px; height: 18px; fill: currentColor; }
 #lsMenuBtn[aria-expanded="true"] { background: var(--grid); }
 .menu-pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: flex; flex-direction: column; min-width: 200px; padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
@@ -694,7 +696,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <h3>Texto de las citas</h3>
     <p>En «Aa» se elige la versión del texto: la Reina-Valera 1909, la Biblia en Español Sencillo o las dos. Con «Las dos», el versículo que estudias se ve en ambas versiones y lo demás en la RV1909. La búsqueda por palabras, el resaltado de las palabras en común, copiar y compartir usan la versión que se ve; la clasificación de las conexiones se calculó siempre con la RV1909.</p>
     <p>La Reina-Valera 1909, de dominio público, tomada del repositorio <a href="https://github.com/seven1m/open-bibles" target="_blank" rel="noopener noreferrer">open-bibles</a>, que la lista como dominio público, y cotejada con la edición de <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener noreferrer">scrollmapper</a>. Conserva la ortografía de 1909 y se quitaron las notas finales de las epístolas. La RV1909 numera distinto de la King James en unos pocos pasajes (Números 13 y 30, 1 Samuel 24, 1 Reyes 22, 1 Crónicas 21, 2 Crónicas 33, Job 38–40, Oseas 12, Jonás 2 y 2 Corintios 13): el texto se realineó con la numeración de la página, y si la RV1909 junta varios versículos en uno, se muestra el rango que abarca. En algunos finales de capítulo (ciertos salmos y epístolas) el corte entre dos versículos podría no coincidir del todo. Los enlaces abren la RVR1960 en BibleGateway; esa versión tiene derechos de autor, por eso solo se enlaza.</p>
-    <p><b>Escuchar.</b> La lectura en voz alta usa las voces que ya trae tu teléfono o computadora (la síntesis de voz del navegador); por eso la voz y el acento dependen del dispositivo, y en algunas apps que muestran páginas por dentro no está disponible (ahí no aparece el botón). Antes de cada pasaje se dice su cita, y se lee el mismo texto que se ve: con «Las dos», el versículo que estudias en ambas versiones. Algunas voces de computadora funcionan por internet; las del teléfono suelen funcionar sin conexión.</p>
+    <p><b>Escuchar.</b> La lectura en voz alta usa las voces que ya trae tu teléfono o computadora (la síntesis de voz del navegador); por eso la voz y el acento dependen del dispositivo, y en algunas apps que muestran páginas por dentro no está disponible (ahí no aparece el botón). Antes de cada pasaje se dice su cita, y se lee el mismo texto que se ve: con «Las dos», el versículo que estudias en ambas versiones. La velocidad normal (1×) es un poco más pausada que la de la voz sin ajustar (0.8 de la del navegador), y se puede elegir de 0.5× a 1.5×. Algunas voces de computadora funcionan por internet; las del teléfono suelen funcionar sin conexión.</p>
     <p>La <b>Biblia en Español Sencillo</b> 2026, traducida y editada por Irma Flores para <a href="https://audiobiblia.org" target="_blank" rel="noopener noreferrer">AudioBiblia.org</a>, es de dominio público; se tomó de los archivos de <a href="https://ebible.org" target="_blank" rel="noopener noreferrer">eBible.org</a> del 30 de octubre de 2026. Se quitaron las marcas de palabra (también las que venían dentro de «Selah») y los nombres de quien habla en el Cantar de los Cantares, y se conserva «Selah». Como en la RV1909, los títulos de los salmos van al principio del versículo 1. Usa la misma numeración de la King James que la página, así que no hubo que realinearla.</p>
 
     <h3>Palabras en hebreo, arameo y griego</h3>
@@ -737,7 +739,8 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
       <button type="button" id="ttsPrev" aria-label="Anterior" title="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6v12"/><path class="f" d="M18 6l-9 6 9 6z"/></svg></button>
       <button type="button" id="ttsPlay" aria-label="Pausa" title="Pausa"></button>
       <button type="button" id="ttsNext" aria-label="Siguiente" title="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 6v12"/><path class="f" d="M6 6l9 6-9 6z"/></svg></button>
-      <button type="button" id="ttsRate" aria-label="Velocidad: normal" title="Velocidad">1×</button>
+      <div class="tts-rbox"><button type="button" id="ttsRate" aria-haspopup="menu" aria-expanded="false" aria-controls="ttsRates" aria-label="Velocidad: 1×, normal" title="Velocidad">1×</button>
+        <div class="menu-pop" id="ttsRates" role="menu" aria-label="Velocidad" hidden></div></div>
       <div class="tts-vbox" id="ttsVbox" hidden><button type="button" id="ttsVoice" aria-haspopup="menu" aria-expanded="false" aria-controls="ttsVoices" aria-label="Voz" title="Voz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16.5 6.2a4 4 0 0 1 0 5.6"/><path d="M19 4a7.2 7.2 0 0 1 0 10"/></svg></button>
         <div class="menu-pop" id="ttsVoices" role="menu" aria-label="Voz" hidden></div></div>
       <button type="button" id="ttsStop" aria-label="Detener" title="Detener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
@@ -2784,7 +2787,10 @@ function showNews() {
    Cada pasaje se dice en frases de hasta 160 letras: así la pausa funciona igual en todos los navegadores
    (se corta la frase y al seguir se repite) y Chrome no corta las voces por internet, que paran a los 15 segundos. */
 const TTS_OK = (() => { try { return !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'; } catch (_) { return false; } })();
-const TTS_RATES = [0.8, 1, 1.2, 1.5], TTS_RATE_KEY = 'conexiones-biblia-velocidad', TTS_VOICE_KEY = 'conexiones-biblia-voz';
+/* velocidades: «1×» es 0.8 de la velocidad del navegador, que para leer la Biblia se oye apresurada (0.5× es 0.4) */
+const TTS_SPEEDS = [[0.5, 'muy lenta'], [0.75, 'lenta'], [1, 'normal'], [1.25, 'rápida'], [1.5, 'muy rápida']], TTS_BASE = 0.8;
+const TTS_RATE_KEY = 'conexiones-biblia-velocidad', TTS_VOICE_KEY = 'conexiones-biblia-voz';
+const ttsSpeedName = (r) => (TTS_SPEEDS.find(([x]) => x === r) || [0, ''])[1];
 const TTS = { state: 'off', cur: null, k: 0, gen: 0, page: '', rate: 1, voice: null, ok: false, dog: 0, wake: null };
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M8 5.5v13l10.5-6.5z"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg>';
@@ -2891,7 +2897,7 @@ function ttsUi() {
   const pb = $('ttsPlay'), pt = play ? 'Pausa' : 'Seguir';
   pb.innerHTML = play ? ICON_PAUSE : ICON_PLAY; pb.setAttribute('aria-label', pt); pb.title = pt;
   const rb = $('ttsRate');
-  rb.textContent = TTS.rate + '×'; rb.setAttribute('aria-label', 'Velocidad: ' + (TTS.rate === 1 ? 'normal' : TTS.rate + ' veces'));
+  rb.textContent = TTS.rate + '×'; rb.setAttribute('aria-label', 'Velocidad: ' + TTS.rate + '×, ' + ttsSpeedName(TTS.rate));
 }
 /* que se vea el pasaje que se lee (debajo del versículo fijo de arriba y arriba de la barra) */
 function ttsReveal(hl) {
@@ -2929,7 +2935,7 @@ function ttsSay() {
   const c = TTS.cur; if (!c || TTS.state !== 'play') return;
   const g = ++TTS.gen, u = new SpeechSynthesisUtterance(c.parts[TTS.k]);
   if (TTS.voice) { u.voice = TTS.voice; u.lang = TTS.voice.lang; } else u.lang = 'es-MX';
-  u.rate = TTS.rate;
+  u.rate = Math.round(TTS.rate * TTS_BASE * 100) / 100;
   u.onstart = () => { if (g === TTS.gen) { TTS.ok = true; clearTimeout(TTS.dog); } };
   u.onend = () => {
     if (g !== TTS.gen || TTS.state !== 'play') return;
@@ -3009,7 +3015,7 @@ function ttsStop() {
   TTS.state = 'off'; TTS.gen++; clearTimeout(TTS.dog);
   try { speechSynthesis.cancel(); } catch (_) { /* nada */ }
   if (TTS.cur) TTS.cur.hl.classList.remove('tts-cur');
-  TTS.cur = null; setVoiceMenu(false); ttsUi(); ttsWake(false);
+  TTS.cur = null; setVoiceMenu(false); setRateMenu(false); ttsUi(); ttsWake(false);
 }
 /* después de dibujar la lista: el botón, y si se estaba leyendo, sigue con la misma fila (o se detiene si es otra página) */
 function ttsKick() { if (TTS_OK) Promise.resolve().then(ttsAfter); }
@@ -3027,6 +3033,7 @@ function setVoiceMenu(open) {
   if (m.hidden === !open) return;
   m.hidden = !open; b.setAttribute('aria-expanded', String(open));
   if (!open) return;
+  setRateMenu(false);
   m.textContent = '';
   for (const v of ttsVoices()) {
     const it = el('button'); it.type = 'button'; it.dataset.uri = v.voiceURI;
@@ -3038,9 +3045,40 @@ function setVoiceMenu(open) {
   }
   const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button'); if (f) f.focus();
 }
+function setRateMenu(open) {
+  const m = $('ttsRates'), b = $('ttsRate');
+  if (m.hidden === !open) return;
+  m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  if (!open) return;
+  setVoiceMenu(false);
+  m.textContent = '';
+  for (const [r, name] of TTS_SPEEDS) {
+    const it = el('button'); it.type = 'button'; it.dataset.rate = String(r);
+    it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(r === TTS.rate));
+    const chk = el('span', 'sz-chk', '✓'), nm = el('span', 'sz-name', r + '×');
+    chk.setAttribute('aria-hidden', 'true');
+    nm.append(el('small', null, name));
+    it.append(chk, nm); m.append(it);
+  }
+  const f = m.querySelector('[aria-checked="true"]'); if (f) f.focus();
+}
+/* flechas, Escape y Tab dentro de una lista de la barra */
+function ttsMenuKeys(m, close, btn) {
+  m.addEventListener('keydown', (e) => {
+    const items = [...m.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); const n = items.length, d = e.key === 'ArrowDown' ? 1 : -1;
+      if (n) items[i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n].focus();
+    } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); btn.focus(); }
+    else if (e.key === 'Tab') close();
+  });
+}
 function wireTts() {
   if (!TTS_OK) return;
-  try { const r = parseFloat(localStorage.getItem(TTS_RATE_KEY)); if (TTS_RATES.includes(r)) TTS.rate = r; } catch (_) { /* sin memoria */ }
+  try {                                                 /* la versión anterior guardaba la velocidad del navegador (0.8, 1, 1.2 o 1.5) */
+    const r = parseFloat(localStorage.getItem(TTS_RATE_KEY)), k = TTS_SPEEDS.some(([x]) => x === r) ? r : { 0.8: 1, 1.2: 1.5 }[r];
+    if (k) TTS.rate = k;
+  } catch (_) { /* sin memoria */ }
   ttsPickVoice();
   const vc = () => { ttsPickVoice(); };
   if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', vc); else speechSynthesis.onvoiceschanged = vc;
@@ -3050,12 +3088,17 @@ function wireTts() {
   $('ttsNext').addEventListener('click', () => ttsGo(1, false));
   $('ttsStop').addEventListener('click', () => { ttsStop(); $('lsListen').focus({ preventScroll: true }); });
   $('ttsWhere').addEventListener('click', () => { if (TTS.cur) { const hl = TTS.cur.hl; hl.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
-  $('ttsRate').addEventListener('click', () => {
-    TTS.rate = TTS_RATES[(TTS_RATES.indexOf(TTS.rate) + 1) % TTS_RATES.length];
+  const rm = $('ttsRates'), rb = $('ttsRate');
+  rb.addEventListener('click', () => setRateMenu(rm.hidden));
+  rm.addEventListener('click', (e) => {
+    const it = e.target.closest && e.target.closest('[role="menuitemradio"]'); if (!it) return;
+    TTS.rate = +it.dataset.rate;
     try { localStorage.setItem(TTS_RATE_KEY, String(TTS.rate)); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ }
-    ttsUi();
+    setRateMenu(false); rb.focus({ preventScroll: true }); ttsUi();
     if (TTS.state === 'play') ttsSay();                 /* la frase actual, ya con la nueva velocidad */
   });
+  ttsMenuKeys(rm, () => setRateMenu(false), rb);
+  document.addEventListener('click', (e) => { if (!rm.hidden && !(e.target.closest && e.target.closest('.tts-rbox'))) setRateMenu(false); });
   const m = $('ttsVoices'), vb = $('ttsVoice');
   vb.addEventListener('click', () => setVoiceMenu(m.hidden));
   m.addEventListener('click', (e) => {
@@ -3065,14 +3108,7 @@ function wireTts() {
     setVoiceMenu(false); vb.focus({ preventScroll: true });
     if (TTS.state === 'play') ttsSay();
   });
-  m.addEventListener('keydown', (e) => {
-    const items = [...m.querySelectorAll('button')], i = items.indexOf(document.activeElement);
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault(); const n = items.length, d = e.key === 'ArrowDown' ? 1 : -1;
-      if (n) items[i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n].focus();
-    } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setVoiceMenu(false); vb.focus(); }
-    else if (e.key === 'Tab') setVoiceMenu(false);
-  });
+  ttsMenuKeys(m, () => setVoiceMenu(false), vb);
   document.addEventListener('click', (e) => { if (!m.hidden && !(e.target.closest && e.target.closest('.tts-vbox'))) setVoiceMenu(false); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && TTS.state === 'play') ttsWake(true); });
   window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch (_) { /* nada */ } });   /* que no siga hablando al salir */
