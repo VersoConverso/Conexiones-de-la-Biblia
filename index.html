@@ -101,7 +101,7 @@ select { padding-right: 6px; }
 .jclear:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .jclear[hidden] { display: none; }
 .ord-row { display: flex; align-items: flex-end; gap: 8px; }
-/* Estudio o Lectura, junto a «Aa». En Lectura no hacen falta «Ordenar por» ni «Filtros» (son para las conexiones) */
+/* Estudio o Lectura, junto a la versión y a «Aa». En Lectura no hacen falta «Ordenar por» ni «Filtros» (son para las conexiones) */
 .mode-row { display: flex; align-items: center; gap: 8px; flex: 1 1 250px; max-width: 420px; }
 .seg { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 10px; background: var(--grid); }
 .seg button { height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); font-weight: 600; }
@@ -653,7 +653,19 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 :root[data-tam="l"] { --fs: 1.15; --fsr: 1.08; }
 :root[data-tam="xl"] { --fs: 1.32; --fsr: 1.16; }
 .sizebox #sizeBtn { width: 42px; padding: 0; font: 600 16px/1 var(--font-display); }
-#sizeBtn[aria-expanded="true"] { background: var(--grid); }
+#sizeBtn[aria-expanded="true"], #verBtn[aria-expanded="true"] { background: var(--grid); }
+/* la versión, a la vista: «RV1909 ▾»; en pantallas muy angostas, «RV ▾» */
+.verbox #verBtn { display: inline-flex; align-items: center; gap: 3px; padding: 0 8px 0 11px; font-weight: 600; white-space: nowrap; }
+#verBtn svg { flex: none; width: 15px; height: 15px; fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vb-s { display: none; }
+@media (max-width: 350px) { .vb-l { display: none; } .vb-s { display: inline; } .verbox #verBtn { padding: 0 6px 0 9px; } }
+#verMenu { min-width: 236px; }
+@media (max-width: 360px) { .mode-row { position: relative; } .mode-row .verbox, .mode-row .sizebox { position: static; } }   /* el menú de la versión, dentro de la pantalla: alineado con la fila */
+#verMenu button { height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+#verMenu .sz-chk { flex: none; width: 18px; text-align: center; visibility: hidden; }
+#verMenu [aria-checked="true"] .sz-chk { visibility: visible; }
+#verMenu .sz-name { flex: 1 1 auto; }
+#verMenu .sz-name small { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-2); }
 #sizeMenu { min-width: 210px; }
 #sizeMenu button { height: 44px; }
 #sizeMenu .sz-chk { flex: none; width: 18px; text-align: center; visibility: hidden; }
@@ -693,9 +705,13 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
         <button type="button" data-mode="estudio" aria-pressed="true">Estudio</button>
         <button type="button" data-mode="lectura" aria-pressed="false">Lectura</button>
       </div>
+      <div class="menu verbox">
+        <button class="btn" type="button" id="verBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="verMenu" aria-label="Versión: Reina-Valera 1909" title="Versión de la Biblia: Reina-Valera 1909"><span class="vb-l">RV1909</span><span class="vb-s">RV</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="menu-pop" id="verMenu" role="menu" aria-label="Versión de la Biblia" hidden></div>
+      </div>
       <div class="menu sizebox">
-        <button class="btn" type="button" id="sizeBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sizeMenu" aria-label="Tamaño de letra y versión" title="Tamaño de letra y versión">Aa</button>
-        <div class="menu-pop" id="sizeMenu" role="menu" aria-label="Tamaño de letra y versión" hidden></div>
+        <button class="btn" type="button" id="sizeBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sizeMenu" aria-label="Tamaño de letra" title="Tamaño de letra">Aa</button>
+        <div class="menu-pop" id="sizeMenu" role="menu" aria-label="Tamaño de letra" hidden></div>
       </div>
     </div>
     <div class="ord-row">
@@ -809,7 +825,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <p><b>Lo que la clasificación no dice.</b> No mide la importancia teológica de una conexión ni la intención del autor. Una cita real puede quedar como «Eco verbal» o «Temática» cuando la RV1909 tradujo con palabras distintas el pasaje del AT y su cita en el NT (el NT suele citar la Septuaginta); por ejemplo, Mateo 4:7 y Deuteronomio 6:16. Para que puedas juzgar por ti mismo, la lista con textos y la ventana de cada cita resaltan las palabras poco comunes que comparten los dos textos.</p>
 
     <h3>Texto de las citas</h3>
-    <p>En «Aa» se elige la versión del texto: la Reina-Valera 1909, la Biblia en Español Sencillo o las dos. Con «Las dos», el versículo que estudias se ve en ambas versiones y lo demás en la RV1909. La búsqueda por palabras, el resaltado de las palabras en común, copiar y compartir usan la versión que se ve; la clasificación de las conexiones se calculó siempre con la RV1909.</p>
+    <p>En el botón de la versión, junto a «Aa», se elige la versión del texto: la Reina-Valera 1909, la Biblia en Español Sencillo o las dos. Con «Las dos», el versículo que estudias se ve en ambas versiones y lo demás en la RV1909. La búsqueda por palabras, el resaltado de las palabras en común, copiar y compartir usan la versión que se ve; la clasificación de las conexiones se calculó siempre con la RV1909.</p>
     <p>La Reina-Valera 1909, de dominio público, tomada del repositorio <a href="https://github.com/seven1m/open-bibles" target="_blank" rel="noopener noreferrer">open-bibles</a>, que la lista como dominio público, y cotejada con la edición de <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener noreferrer">scrollmapper</a>. Conserva la ortografía de 1909 y se quitaron las notas finales de las epístolas. La RV1909 numera distinto de la King James en unos pocos pasajes (Números 13 y 30, 1 Samuel 24, 1 Reyes 22, 1 Crónicas 21, 2 Crónicas 33, Job 38–40, Oseas 12, Jonás 2 y 2 Corintios 13): el texto se realineó con la numeración de la página, y si la RV1909 junta varios versículos en uno, se muestra el rango que abarca. En algunos finales de capítulo (ciertos salmos y epístolas) el corte entre dos versículos podría no coincidir del todo. Los enlaces abren la RVR1960 en BibleGateway; esa versión tiene derechos de autor, por eso solo se enlaza.</p>
     <p><b>Lectura de corrido.</b> En el modo Lectura, los versículos seguidos forman párrafos y la poesía (Salmos, Job, Proverbios, Cantares y Eclesiastés 3) va en renglones, como la marca la Biblia en Español Sencillo; la misma forma se usa para la RV1909. El título de cada salmo va aparte: en la BES viene marcado y en la RV1909 llega hasta el final de su primera oración. En las búsquedas, los versículos se ven en el orden de la Biblia, y los que van seguidos, juntos.</p>
     <p><b>Escuchar.</b> La lectura en voz alta usa las voces que ya trae tu teléfono o computadora (la síntesis de voz del navegador); por eso la voz y el acento dependen del dispositivo, y en algunas apps que muestran páginas por dentro no está disponible (ahí no aparece el botón). Antes de cada pasaje se dice su cita, y se lee el mismo texto que se ve: con «Las dos», el versículo que estudias en ambas versiones. La velocidad normal (1×) es un poco más pausada que la de la voz sin ajustar (0.8 de la del navegador), y se puede elegir de 0.5× a 1.5×. Algunas voces de computadora funcionan por internet; las del teléfono suelen funcionar sin conexión.</p>
@@ -1201,7 +1217,7 @@ function renderLegend() { renderKinds(); }   /* «Testamentos» se cambió por e
 
 /* ---------- texto de las citas: Reina-Valera 1909 o Biblia en Español Sencillo (las dos de dominio público) ----------
    Las dos tienen una línea por versículo con la numeración de la King James. vtext es el texto que se ve: el de la versión
-   elegida en «Aa»; con «Las dos», la RV1909, y bajo el versículo que se estudia también la BES. Cada versión se baja una vez. */
+   elegida en el botón de la versión; con «Las dos», la RV1909, y bajo el versículo que se estudia también la BES. Cada versión se baja una vez. */
 const VERS = { rv: { file: 'data/rv1909.txt', name: 'Reina-Valera 1909', short: 'RV1909' }, bes: { file: 'data/bes.txt', name: 'Biblia en Español Sencillo', short: 'BES' } };
 const VER_KEY = 'conexiones-biblia-traduccion';
 function savedVer() {
@@ -1232,9 +1248,10 @@ function loadVerseText() {
 /* cambiar de versión: se baja si hace falta y se redibuja la lista en el mismo lugar */
 function applyVer(k, save) {
   if (save) { try { localStorage.setItem(VER_KEY, k); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ } }
-  document.querySelectorAll('#sizeMenu [data-ver], #lsMenu [data-ver]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ver === k)));
+  document.querySelectorAll('#verMenu [data-ver], #lsMenu [data-ver]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ver === k)));
   if (k === verPref) return;
   verPref = k;
+  syncVerBtn();
   const m = mainVer();
   hideVtip();
   const done = () => {
@@ -3223,8 +3240,8 @@ function renderSearch() {
       if (n) body.append(el('p', 'sr-tier', 'Otros con algunas de las palabras'));
       const ul = el('ul', 'sr-list'); for (const it of r.part.slice(0, n ? SR_MORE : SR_MAX)) ul.append(searchRow(it.i, r.words, true)); body.append(ul);
     }
-    const note = !n ? 'Se busca en la ' + verName() + (mainVer() === 'rv' ? ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes elegir la Biblia en Español Sencillo en «Aa».'
-      : ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes buscar en la Reina-Valera 1909 (en «Aa»).')
+    const note = !n ? 'Se busca en la ' + verName() + (mainVer() === 'rv' ? ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes elegir la Biblia en Español Sencillo con el botón de la versión, arriba.'
+      : ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes buscar en la Reina-Valera 1909 (con el botón de la versión, arriba).')
       : !m && n > SR_MAX ? 'Hay ' + fmt(n - SR_MAX) + ' más; agrega otra palabra para precisar.' : '';
     if (note) body.append(el('p', 'sr-note', note));
     sr.textContent = '«' + q + '»: ' + (n ? plural(n, 'versículo', 'versículos') + ' con esas palabras' : m ? plural(m, 'versículo', 'versículos') + ' con algunas' : 'ningún versículo') + '.';
@@ -3479,7 +3496,7 @@ function wireRecent() {
 const NOVEDADES = {
   id: '2026-11-30.3', fecha: '30 de noviembre de 2026',
   consejos: [
-    ['Nuevo: modo Lectura.', ' Junto a «Aa», elige «Lectura» y el pasaje se ve de corrido, como en una Biblia impresa. Toca el número de un versículo para ver sus conexiones y sus palabras originales.'],
+    ['Nuevo: modo Lectura.', ' Arriba, elige «Lectura» y el pasaje se ve de corrido, como en una Biblia impresa. Toca el número de un versículo para ver sus conexiones y sus palabras originales.'],
     ['Al bajar, la barra de arriba', ' dice el versículo donde vas, también en Estudio. Su ⋮ trae el tamaño de letra y la versión.'],
     ['Su bocina lee desde ahí,', ' de corrido, y lo que va leyendo queda arriba, marcado.',
       ' en Chrome o Safari; lo que va leyendo queda arriba, marcado.']
@@ -3870,7 +3887,7 @@ function setMenu(open, focusFirst, src) {
   }
   m.hidden = !open;
   b.setAttribute('aria-expanded', String(open && menuSrc === 'head')); rb.setAttribute('aria-expanded', String(open && menuSrc === 'bar'));
-  if (open) { hideVtip(); setSizeMenu(false); if (focusFirst) { const f = m.querySelector('button:not(:disabled):not([hidden])'); if (f) f.focus(); } }
+  if (open) { hideVtip(); setSizeMenu(false); setVerMenu(false); if (focusFirst) { const f = m.querySelector('button:not(:disabled):not([hidden])'); if (f) f.focus(); } }
 }
 function wireMenu() {
   const m = $('lsMenu'), b = $('lsMenuBtn'), rb = $('rdMenuBtn');
@@ -3932,12 +3949,27 @@ function applySize(v, save) {
   document.querySelectorAll('#sizeMenu [data-tam], #lsMenu [data-tam]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tam === v)));
   requestAnimationFrame(remeasure);                     /* cambian las filas que no caben en 3 líneas */
 }
+function setVerMenu(open, focusSel) {
+  const m = $('verMenu'), b = $('verBtn');
+  if (!m || m.hidden === !open) return;
+  m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  if (open) {
+    setMenu(false); setSizeMenu(false); hideVtip();
+    if (focusSel) { const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button'); if (f) f.focus(); }
+  }
+}
+const VER_BTN = { rv: ['RV1909', 'RV'], bes: ['BES', 'BES'], ambas: ['Las dos', 'Ambas'] };
+function syncVerBtn() {                                 /* el botón dice la versión que se está usando */
+  const b = $('verBtn'), [l, sh] = VER_BTN[verPref] || VER_BTN.rv, o = VER_OPTS.find((x) => x[0] === verPref) || VER_OPTS[0];
+  b.querySelector('.vb-l').textContent = l; b.querySelector('.vb-s').textContent = sh;
+  b.setAttribute('aria-label', 'Versión: ' + o[1]); b.title = 'Versión de la Biblia: ' + o[1];
+}
 function setSizeMenu(open, focusSel) {
   const m = $('sizeMenu'), b = $('sizeBtn');
   if (!m || m.hidden === !open) return;
   m.hidden = !open; b.setAttribute('aria-expanded', String(open));
   if (open) {
-    setMenu(false); hideVtip();
+    setMenu(false); setVerMenu(false); hideVtip();
     if (focusSel) { const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button'); if (f) f.focus(); }
   }
 }
@@ -3954,8 +3986,7 @@ function wireSize() {
     it.append(chk, el('span', 'sz-name', name), demo);
     m.append(it);
   }
-  const sep = el('div', 'sz-sep'); sep.setAttribute('role', 'separator');
-  m.append(sep, lab('Versión del texto'));
+  const vm = $('verMenu'), vb = $('verBtn');            /* la versión: su propio botón, junto a «Aa» */
   for (const [k, name, hint] of VER_OPTS) {
     const it = el('button'); it.type = 'button'; it.dataset.ver = k;
     it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(k === verPref));
@@ -3963,8 +3994,25 @@ function wireSize() {
     chk.setAttribute('aria-hidden', 'true');
     if (hint) nm.append(el('small', null, hint));
     it.append(chk, nm);
-    m.append(it);
+    vm.append(it);
   }
+  syncVerBtn();
+  vb.addEventListener('click', (e) => setVerMenu(vm.hidden, e.detail === 0));   /* con teclado (detail 0) entra a la versión actual */
+  vm.addEventListener('click', (e) => {
+    const it = e.target.closest && e.target.closest('[role="menuitemradio"]'); if (!it) return;
+    applyVer(it.dataset.ver, true);
+    setVerMenu(false);
+    if (e.detail === 0) vb.focus();
+  });
+  document.addEventListener('click', (e) => { if (!vm.hidden && !(e.target.closest && e.target.closest('.verbox'))) setVerMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !vm.hidden) { setVerMenu(false); vb.focus(); } });
+  vm.addEventListener('keydown', (e) => {
+    const items = [...vm.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); const n = items.length, d = e.key === 'ArrowDown' ? 1 : -1;
+      items[i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n].focus();
+    } else if (e.key === 'Tab') setVerMenu(false);
+  });
   /* lo mismo en el menú ⋮ (el del título y el de la barra de arriba) */
   const lm = $('lsMenu'), lab2 = (t) => { const d = el('div', 'mn-lab', t); d.setAttribute('role', 'presentation'); return d; };
   const sp2 = el('div', 'mn-sep'), row = el('div', 'mn-sizes');
@@ -3990,7 +4038,7 @@ function wireSize() {
   b.addEventListener('click', (e) => setSizeMenu(m.hidden, e.detail === 0));   /* con teclado (detail 0) entra al tamaño actual */
   m.addEventListener('click', (e) => {
     const it = e.target.closest && e.target.closest('[role="menuitemradio"]'); if (!it) return;
-    if (it.dataset.ver) applyVer(it.dataset.ver, true); else applySize(it.dataset.tam, true);
+    applySize(it.dataset.tam, true);
     setSizeMenu(false);
     if (e.detail === 0) b.focus();
   });

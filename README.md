@@ -16,7 +16,7 @@ Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, gua
 
 ### Estudio y Lectura
 
-Junto a «Aa» se elige cómo se ven los pasajes, y cada dispositivo recuerda la elección:
+Arriba, junto al botón de la versión y a «Aa», se elige cómo se ven los pasajes, y cada dispositivo recuerda la elección:
 
 - **Estudio:** cada versículo con sus conexiones, para escudriñar (como se describe abajo).
 - **Lectura:** el texto de corrido, como en una Biblia impresa. Los versículos seguidos forman párrafos con su número pequeño; al empezar un capítulo va su número grande; la poesía (Salmos, Job, Proverbios, Cantares y Eclesiastés 3) va en renglones, y el título de cada salmo, aparte. Con varios pasajes, cada uno lleva su título; con «Las dos» versiones, se ven lado a lado en la computadora y una debajo de otra en el teléfono. Al final de un capítulo están el anterior y el siguiente, siempre en un renglón y con el nombre del libro lo más completo que quepa (si no cabe, abreviado: «1 Tes 1»).
@@ -35,7 +35,7 @@ Si no recuerdas la cita, escribe en el mismo cuadro las palabras que recuerdes d
 - No importan los acentos ni las mayúsculas.
 - Las palabras de 4 letras o más también hallan las que empiezan igual (`congoj` halla «congojéis»); las de 1 a 3 letras cuentan solo completas.
 - Primero salen los versículos con la frase tal cual, luego los que tienen todas las palabras. Si son pocos o ninguno, siguen los que tienen varias de ellas, por si la recuerdas de otra versión.
-- Se busca en la versión elegida en «Aa» (con «Las dos», en la Reina-Valera 1909). Si una palabra no aparece en ella, la página lo indica.
+- Se busca en la versión elegida en su botón (con «Las dos», en la Reina-Valera 1909). Si una palabra no aparece en ella, la página lo indica.
 - Si escribes solo el nombre de un libro (`Romanos`), se toma como cita. Para buscarlo como palabra, ponlo entre comillas: `"Romanos"`.
 - Al tocar un resultado, se estudia ese versículo con sus referencias, y «←» regresa a la búsqueda.
 
@@ -59,9 +59,10 @@ Al abrir la página, cada referencia aparece con su texto, también al buscar un
 - **Mantener pulsada** una referencia copia la cita con su texto.
 - **Ordenar por:** más votados, orden bíblico o relación.
 - **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro). El número junto a «Filtros» indica cuántos hay activos, y los números de cada relación cuentan solo los libros elegidos. **Quitar filtros** (en el panel y junto a la descripción de la lista) los deja como al abrir la página.
-- **Aa:** tamaño de letra y versión de la Biblia: la Reina-Valera 1909, la Biblia en Español Sencillo (BES) o las dos (el versículo que estudias se ve en ambas y lo demás en la RV1909). Con la BES, también la búsqueda, el resaltado de palabras en común, lo que se copia y lo que se comparte van en esa versión; con «Las dos», compartir incluye el pasaje en ambas. Cada dispositivo recuerda su elección.
+- **Versión (el botón que dice «RV1909», «BES» o «Las dos», junto a «Aa»):** la Reina-Valera 1909, la Biblia en Español Sencillo (BES) o las dos (el versículo que estudias se ve en ambas y lo demás en la RV1909). El botón siempre muestra la versión que se está usando. Con la BES, también la búsqueda, el resaltado de palabras en común, lo que se copia y lo que se comparte van en esa versión; con «Las dos», compartir incluye el pasaje en ambas. Cada dispositivo recuerda su elección.
+- **Aa:** el tamaño de letra (pequeña, normal, grande o muy grande); cada dispositivo lo recuerda.
 - **Escuchar (la bocina, junto a ⋮):** la voz del teléfono o de la computadora lee en voz alta lo que se ve en la lista: el versículo que estudias y sus conexiones, o los resultados de una búsqueda o de un número Strong, cada uno con su cita completa («Mateo 24, versículo 12»). Lo que está leyendo se marca en la lista y la pantalla lo sigue. Abajo aparecen los controles: anterior, pausa, siguiente, velocidad (de 0.5× a 1.5×; la normal, 1×, es un poco más pausada que la voz sin ajustar) y, si hay varias, la voz; cada dispositivo recuerda la velocidad y la voz elegidas. Con «Contraer todo» se escuchan solo los versículos estudiados (por ejemplo, un capítulo completo). Usa la síntesis de voz del navegador: funciona en Chrome, Safari y Edge, y donde no está disponible el botón no aparece.
-- **Menú ⋮:** ver el capítulo completo desde un versículo, compartir con cualquier app del teléfono, como WhatsApp, Mensajes o correo (el pasaje, su texto, las conexiones más votadas y el enlace; donde no hay menú de compartir, el mensaje se copia), contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas. En la búsqueda por palabras solo trae «Compartir»; en Lectura, «Leer … completo», «Compartir» y «Copiar el texto». Al final, siempre, el tamaño de letra y la versión (lo mismo que «Aa»). El mismo menú se abre desde la barra de arriba.
+- **Menú ⋮:** ver el capítulo completo desde un versículo, compartir con cualquier app del teléfono, como WhatsApp, Mensajes o correo (el pasaje, su texto, las conexiones más votadas y el enlace; donde no hay menú de compartir, el mensaje se copia), contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas. En la búsqueda por palabras solo trae «Compartir»; en Lectura, «Leer … completo», «Compartir» y «Copiar el texto». Al final, siempre, el tamaño de letra y la versión (lo mismo que «Aa» y el botón de la versión). El mismo menú se abre desde la barra de arriba.
 
 La primera vez que se abre una versión nueva, la página lo avisa con tres consejos. Al publicar una versión con novedades, cambia `NOVEDADES` en `index.html` (fecha y consejos).
 
