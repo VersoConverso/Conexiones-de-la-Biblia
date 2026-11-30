@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Ismael Pérez Valdez">
-<meta name="description" content="Referencias cruzadas de toda la Biblia con el texto de la Reina-Valera 1909.">
+<meta name="description" content="Referencias cruzadas de toda la Biblia con el texto de la Reina-Valera 1909 y de la Biblia en Español Sencillo.">
 <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -408,6 +408,9 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .lv-head.nostick { position: static; }
 .lv-h1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; }
 .lv-hr { font: 600 calc(13px * var(--fsr)) /1.3 var(--font-body); color: var(--ink-2); }
+.vt-lb { display: inline-block; margin-right: 7px; padding: 2px 5px; border: 1px solid var(--axis); border-radius: 4px; font: 600 10.5px/1.2 var(--font-body); letter-spacing: 0.02em; color: var(--ink-2); vertical-align: 3px; }
+.lv-vt2 { max-width: 860px; margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--axis); font: 400 calc(16px * var(--fs)) /1.45 var(--font-display); color: var(--ink); }
+.lv-vt2 sup { margin-right: 3px; font: 600 11px/1 var(--font-body); color: var(--ink-2); }
 .lv-vt { display: block; max-width: 860px; margin: 2px 0 0; font: 400 calc(17px * var(--fs)) /1.45 var(--font-display); color: var(--ink); border-radius: 6px; -webkit-touch-callout: none; }
 .lv-refs { max-width: 920px; margin: 0; padding: 0; list-style: none; }
 .ls-grp.lv > .ls-box { padding-left: 20px; }   /* las referencias, un poco a la derecha del versículo estudiado */
@@ -518,6 +521,10 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 #sizeMenu .sz-chk { flex: none; width: 18px; text-align: center; visibility: hidden; }
 #sizeMenu [aria-checked="true"] .sz-chk { visibility: visible; }
 #sizeMenu .sz-name { flex: 1 1 auto; }
+#sizeMenu .sz-lab { padding: 8px 10px 4px; font: 600 11px/1.2 var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+#sizeMenu .sz-sep { height: 1px; margin: 6px 4px 2px; background: var(--grid); }
+#sizeMenu button[data-ver] { height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+#sizeMenu .sz-name small { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-2); }
 #sizeMenu .sz-demo { flex: none; font-family: var(--font-display); font-weight: 600; line-height: 1; color: var(--ink-2); }
 @media (max-width: 400px) { .ord-row #fltBtn { padding: 0 10px; } .sizebox #sizeBtn { width: 38px; } .ord-row select { padding-left: 8px; } }
 @media (max-width: 340px) { .ord-row { position: relative; flex-wrap: wrap; } .ord-row .field { flex: 1 1 100%; } .ord-row .sizebox { position: static; } }   /* en pantallas muy angostas los botones bajan a otra línea */   /* que «Más votados primero» quepa junto a los dos botones */
@@ -553,8 +560,8 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
       </div>
       <button class="btn" type="button" id="fltBtn" aria-expanded="false" aria-controls="fltBox">Filtros</button>
       <div class="menu sizebox">
-        <button class="btn" type="button" id="sizeBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sizeMenu" aria-label="Tamaño de letra" title="Tamaño de letra">Aa</button>
-        <div class="menu-pop" id="sizeMenu" role="menu" aria-label="Tamaño de letra" hidden></div>
+        <button class="btn" type="button" id="sizeBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sizeMenu" aria-label="Tamaño de letra y versión" title="Tamaño de letra y versión">Aa</button>
+        <div class="menu-pop" id="sizeMenu" role="menu" aria-label="Tamaño de letra y versión" hidden></div>
       </div>
     </div>
     <div class="flt" id="fltBox" hidden>
@@ -612,7 +619,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     </section>
   </div>
 
-  <p class="srcnote">Conexiones: OpenBible.info (CC BY) · Texto: Reina-Valera 1909 (dominio público) · <button type="button" class="linkbtn" data-src>Fuentes y método</button></p>
+  <p class="srcnote">Conexiones: OpenBible.info (CC BY) · Texto: Reina-Valera 1909 y Biblia en Español Sencillo (dominio público) · <button type="button" class="linkbtn" data-src>Fuentes y método</button></p>
 
   <footer class="credit">Hecho por Ismael Pérez Valdez</footer>
 </div>
@@ -648,7 +655,9 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <p><b>Lo que la clasificación no dice.</b> No mide la importancia teológica de una conexión ni la intención del autor. Una cita real puede quedar como «Eco verbal» o «Temática» cuando la RV1909 tradujo con palabras distintas el pasaje del AT y su cita en el NT (el NT suele citar la Septuaginta); por ejemplo, Mateo 4:7 y Deuteronomio 6:16. Para que puedas juzgar por ti mismo, la lista con textos y la ventana de cada cita resaltan las palabras poco comunes que comparten los dos textos.</p>
 
     <h3>Texto de las citas</h3>
+    <p>En «Aa» se elige la versión del texto: la Reina-Valera 1909, la Biblia en Español Sencillo o las dos. Con «Las dos», el versículo que estudias se ve en ambas versiones y lo demás en la RV1909. La búsqueda por palabras, el resaltado de las palabras en común, copiar y compartir usan la versión que se ve; la clasificación de las conexiones se calculó siempre con la RV1909.</p>
     <p>La Reina-Valera 1909, de dominio público, tomada del repositorio <a href="https://github.com/seven1m/open-bibles" target="_blank" rel="noopener noreferrer">open-bibles</a>, que la lista como dominio público, y cotejada con la edición de <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener noreferrer">scrollmapper</a>. Conserva la ortografía de 1909 y se quitaron las notas finales de las epístolas. La RV1909 numera distinto de la King James en unos pocos pasajes (Números 13 y 30, 1 Samuel 24, 1 Reyes 22, 1 Crónicas 21, 2 Crónicas 33, Job 38–40, Oseas 12, Jonás 2 y 2 Corintios 13): el texto se realineó con la numeración de la página, y si la RV1909 junta varios versículos en uno, se muestra el rango que abarca. En algunos finales de capítulo (ciertos salmos y epístolas) el corte entre dos versículos podría no coincidir del todo. Los enlaces abren la RVR1960 en BibleGateway; esa versión tiene derechos de autor, por eso solo se enlaza.</p>
+    <p>La <b>Biblia en Español Sencillo</b> 2026, traducida y editada por Irma Flores para <a href="https://audiobiblia.org" target="_blank" rel="noopener noreferrer">AudioBiblia.org</a>, es de dominio público; se tomó de los archivos de <a href="https://ebible.org" target="_blank" rel="noopener noreferrer">eBible.org</a> del 30 de octubre de 2026. Se quitaron las marcas de palabra y los nombres de quien habla en el Cantar de los Cantares, y se conserva «Selah». Como en la RV1909, los títulos de los salmos van al principio del versículo 1. Usa la misma numeración de la King James que la página, así que no hubo que realinearla.</p>
 
     <h3>Palabras en hebreo, arameo y griego</h3>
     <p>Junto a cada versículo, el botón «Hebreo», «Arameo» o «Griego» muestra sus palabras en el idioma original. Los datos son de <a href="https://STEPBible.github.io/STEPBible-Data/" target="_blank" rel="noopener noreferrer">STEPBible-Data</a> (Tyndale House, Cambridge, y STEPBible.org; licencia Creative Commons Attribution 4.0):</p>
@@ -1002,17 +1011,74 @@ function renderKinds() {
 }
 function renderLegend() { renderKinds(); }   /* «Testamentos» se cambió por el filtro «Libros» */
 
-/* ---------- texto de las citas (Reina-Valera 1909, dominio público) ---------- */
+/* ---------- texto de las citas: Reina-Valera 1909 o Biblia en Español Sencillo (las dos de dominio público) ----------
+   Las dos tienen una línea por versículo con la numeración de la King James. vtext es el texto que se ve: el de la versión
+   elegida en «Aa»; con «Las dos», la RV1909, y bajo el versículo que se estudia también la BES. Cada versión se baja una vez. */
+const VERS = { rv: { file: 'data/rv1909.txt', name: 'Reina-Valera 1909', short: 'RV1909' }, bes: { file: 'data/bes.txt', name: 'Biblia en Español Sencillo', short: 'BES' } };
+const VER_KEY = 'conexiones-biblia-traduccion';
+function savedVer() {
+  try { const v = localStorage.getItem(VER_KEY); return v === 'bes' || v === 'ambas' ? v : 'rv'; } catch (_) { return 'rv'; }
+}
+let verPref = savedVer();
+const mainVer = () => (verPref === 'bes' ? 'bes' : 'rv');
+const verShort = () => VERS[mainVer()].short, verName = () => VERS[mainVer()].name;
+const VT = { rv: null, bes: null }, VP = { rv: null, bes: null };
+function loadText(k) {
+  if (!VP[k]) {
+    VP[k] = fetch(VERS[k].file)
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then((t) => { const a = t.split('\n'); if (a.length !== TOTAL) throw new Error('texto incompleto'); VT[k] = a; return a; }, (e) => { VP[k] = null; throw e; });
+  }
+  return VP[k];
+}
 let vtext = null, vstate = 'idle', vprom = null;
 function loadVerseText() {
   if (!vprom) {
     vstate = 'loading';
-    vprom = fetch('data/rv1909.txt')
-      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .then((t) => { const a = t.split('\n'); if (a.length !== TOTAL) throw new Error('texto incompleto'); vtext = a; vstate = 'ready'; })
-      .catch(() => { vstate = 'error'; });
+    const k = mainVer();
+    if (verPref === 'ambas') loadText('bes').then(() => { if (vstate === 'ready') fillOwnAll(); }, () => {});   /* la segunda versión no detiene a la primera */
+    vprom = loadText(k).then((a) => { vtext = a; vstate = 'ready'; }).catch(() => { vstate = 'error'; });
   }
   return vprom;
+}
+/* cambiar de versión: se baja si hace falta y se redibuja la lista en el mismo lugar */
+function applyVer(k, save) {
+  if (save) { try { localStorage.setItem(VER_KEY, k); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ } }
+  document.querySelectorAll('#sizeMenu [data-ver]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ver === k)));
+  if (k === verPref) return;
+  verPref = k;
+  const m = mainVer();
+  hideVtip();
+  const done = () => {
+    if (verPref !== k || mainVer() !== m) return;
+    const same = vtext === VT[m];
+    vtext = VT[m]; vstate = 'ready'; vprom = Promise.resolve();
+    if (!same) { vnorm = null; vflat = null; }          /* la búsqueda se hace en la versión que se ve */
+    if (!ready || !(pas.text || ls.cur)) return;
+    const y = window.scrollY;
+    renderLista();
+    window.scrollTo(0, y);
+    sr.textContent = 'Texto: ' + (k === 'ambas' ? 'Reina-Valera 1909 y Biblia en Español Sencillo' : verName()) + '.';
+  };
+  if (k === 'ambas') loadText('bes').then(() => { if (verPref === 'ambas' && vstate === 'ready') fillOwnAll(); }, () => toast('No se pudo cargar la Biblia en Español Sencillo. Revisa la conexión.'));
+  if (VT[m]) done();
+  else {
+    toast('Cargando la ' + VERS[m].name + '…');
+    loadText(m).then(done, () => toast('No se pudo cargar la ' + VERS[m].name + '. Revisa la conexión.'));
+  }
+}
+/* texto de la BES de un pasaje (para «Las dos» al compartir) */
+function besText(v, x) {
+  const e = Math.min(TOTAL - 1, v + x), parts = [];
+  let used = 0;
+  for (let i = v; i <= e; i++) {
+    const t = VT.bes && VT.bes[i];
+    if (!t) continue;
+    if (parts.length && (parts.length >= 8 || used + t.length > 700)) { parts.push('[…]'); break; }
+    parts.push((e > v ? '[' + rowLabel(i, i, verseChap[v]) + '] ' : '') + t);
+    used += t.length;
+  }
+  return parts.join(' ');
 }
 /* etiqueta de un grupo de versículos KJV que la RV1909 trae en una sola fila (a..b, índices globales) */
 function rowLabel(a, b, prevCh) {
@@ -1038,7 +1104,7 @@ function buildVerses(v, x, maxRows = 8, maxChars = 700) {
     frag.append(p);
     prevCh = verseChap[j - 1]; used += txt.length; shown++; i = j;
   }
-  if (!shown) frag.append(el('p', 'vmsg', 'La RV1909 no tiene texto propio para este versículo.'));
+  if (!shown) frag.append(el('p', 'vmsg', 'La ' + verShort() + ' no tiene texto propio para este versículo.'));
   if (cut >= 0) frag.append(el('p', 'vmsg', '… y ' + plural(e - cut + 1, 'versículo más', 'versículos más') + '.'));
   return frag;
 }
@@ -1091,7 +1157,7 @@ function fillVtip(a) {
   vtip.append(go);
   const src = el('div', 'vsrc');
   const link = el('a', null, 'Leer en la RVR1960 ↗'); link.href = a.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
-  src.append(el('span', null, 'Reina-Valera 1909 · dominio público'), link);
+  src.append(el('span', null, verName() + ' · dominio público'), link);
   vtip.append(src);
 }
 /* Con el panel a la derecha, la ventana va a su izquierda (sobre la lista) para no tapar las demás citas.
@@ -1286,7 +1352,7 @@ function wireTouch() {
    (minúsculas, sin acentos, sin la «s» final en palabras de más de 4 letras y solo las primeras 5 letras); no se resaltan las 54 raíces más frecuentes. */
 const OVW = /[\p{L}\p{N}]+/gu;
 const COMMON = new Set('a al asi casa como con de del delan dijo dios el ello en enton es esta ha habia he hijo hombr israe jehov la las le lo los mano mas me mi no para por porqu puebl que rey se sera si sobre su sus te tierr toda todo tu un y yo'.split(' '));
-const NOHL = new Set([...COMMON, ...'fue tambi vosot cual pues esto aqui ni cuand entre os hasta aquel tus contr vuest ella este ti estab una les son e nuest mis ahora era eran quien fuero uno otro nosot oh despu desde o alli cada cuale aun estan tanto has algun sino ante donde han sea nos mucho tiene hay otra seran sin luego mismo segun soy cuant ningu ser tenia siemp junto hubie sido habei asimi hoy fuera senor dicie dice dicho dijer esa ese esos esas'.split(' ')]);   /* no se resaltan (solo afecta lo que se ve) */
+const NOHL = new Set([...COMMON, ...'fue tambi vosot cual pues esto aqui ni cuand entre os hasta aquel tus contr vuest ella este ti estab una les son e nuest mis ahora era eran quien fuero uno otro nosot oh despu desde o alli cada cuale aun estan tanto has algun sino ante donde han sea nos mucho tiene hay otra seran sin luego mismo segun soy cuant ningu ser tenia siemp junto hubie sido habei asimi hoy fuera senor dicie dice dicho dijer esa ese esos esas pero usted eso'.split(' ')]);   /* no se resaltan (solo afecta lo que se ve) */
 const normW = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const stemW = (w) => { if (w.length > 4 && w.charCodeAt(w.length - 1) === 115) w = w.slice(0, -1); return w.length > 5 ? w.slice(0, 5) : w; };
 const vsTexts = (d) => Array.from(d.querySelectorAll('p.vs'), (p) => p.lastChild).filter((t) => t && t.nodeType === 3);
@@ -1528,11 +1594,23 @@ function ownTag(mv, mx) {
   return verseNo(mv) + '–' + (c2 === c1 ? '' : chapNum[c2] + ':') + verseNo(e);
 }
 function fillOwn(span) {
-  const v = +span.dataset.v, r = rowAt(v);
+  const v = +span.dataset.v, r = rowAt(v), two = verPref === 'ambas' && span.classList.contains('lv-vt');
   span.textContent = '';
+  const nx = span.nextElementSibling;
+  if (nx && nx.classList.contains('lv-vt2')) nx.remove();
   if (!r.text) return;
+  if (two) span.append(el('span', 'vt-lb', 'RV1909'));
   if (r.s !== v || r.e !== v) span.append(el('em', null, rowLabel(r.s, r.e, verseChap[v])));
   span.append(document.createTextNode(r.text));
+  if (two && VT.bes) {                                  /* «Las dos»: la BES debajo, con los mismos versículos */
+    const p = el('p', 'lv-vt2');
+    p.append(el('span', 'vt-lb', 'BES'));
+    for (let i = r.s; i <= r.e; i++) {
+      if (r.e > r.s) p.append(el('sup', null, rowLabel(i, i, verseChap[v])));
+      p.append(document.createTextNode(VT.bes[i] + (i < r.e ? ' ' : '')));
+    }
+    span.after(p);
+  }
 }
 const fillOwnAll = () => document.querySelectorAll('#listBody .ls-vt').forEach(fillOwn);
 function listRef(it) {
@@ -1766,7 +1844,7 @@ function fillRows(root) {
       }
       i = j;
     }
-    if (!shown) t.textContent = 'La RV1909 no tiene texto propio para este versículo.';
+    if (!shown) t.textContent = 'La ' + verShort() + ' no tiene texto propio para este versículo.';
     else {
       const key = a.dataset.mv + ':' + a.dataset.mx;
       let own = cache.get(key);
@@ -2133,7 +2211,7 @@ function concRow(i) {
   rv.setAttribute('aria-hidden', 'true');
   rv.append(el('b', null, BOOKS[bk][1]), el('span', null, full.slice(BOOKS[bk][0].length + 1)));
   ref.append(el('span', 'sr', full + '. '), rv);
-  const tx = el('span', 'lv-txt', r.text || 'La RV1909 no tiene texto propio para este versículo.'); tx.dataset.done = '1';
+  const tx = el('span', 'lv-txt', r.text || 'La ' + verShort() + ' no tiene texto propio para este versículo.'); tx.dataset.done = '1';
   a.append(ref, tx); li.append(a);
   return li;
 }
@@ -2169,7 +2247,7 @@ function renderWord() {
     }
     wdLast = { s, meaning: en[2].split(':')[0], n: base[1], nv: base[2], nr: vs.length, lang: t === 'H' ? 'hebreo o arameo' : 'griego',
       refs: vs.slice(0, 10).map((i) => { const r = rowAt(i); return r.text ? refText(r.s, r.e - r.s) : refText(i, 0); }) };
-    body.append(el('p', 'sr-note', 'Pasajes de la Reina-Valera 1909 donde el texto ' + (t === 'H' ? 'hebreo (o arameo)' : 'griego') + ' usa esta palabra, en cualquiera de sus formas'
+    body.append(el('p', 'sr-note', 'Pasajes de la ' + verName() + ' donde el texto ' + (t === 'H' ? 'hebreo (o arameo)' : 'griego') + ' usa esta palabra, en cualquiera de sus formas'
       + (t === 'H' ? ' y con prefijos o sufijos' : '') + '. La traducción española puede decirlo con otras palabras.'));
     const ul = el('ul', 'sr-list'); body.append(ul);
     let shown = 0;
@@ -2188,7 +2266,7 @@ function renderWord() {
   }).catch(() => { if (gen === wdGen) sub.textContent = 'No se pudo cargar la concordancia. Revisa la conexión y vuelve a intentarlo.'; });
 }
 
-/* ---------- búsqueda de palabras en la RV1909 ----------
+/* ---------- búsqueda de palabras en la versión que se ve (RV1909 o BES) ----------
    Sin importar acentos ni mayúsculas. Las palabras de 4 letras o más valen también como principio de otra
    («congoj» halla «congojéis»); las de 1 a 3 letras («no», «mi», «luz») solo completas.
    Primero, los versículos que tienen todas las palabras: con la frase tal cual, luego en el mismo orden y luego en
@@ -2336,13 +2414,14 @@ function renderSearch() {
     else if (m) sub.textContent = (many ? 'Ninguno las tiene todas · ' + plural(m, 'versículo tiene', 'versículos tienen') + ' algunas'
       : plural(m, 'versículo', 'versículos') + ' con palabras parecidas') + (m > SR_MAX ? top : '');
     else sub.textContent = 'Ningún versículo tiene esas palabras.';
-    if (r.missing.length && (n || m)) body.append(el('p', 'sr-note', (r.missing.length > 1 ? 'No aparecen' : 'No aparece') + ' en la Reina-Valera 1909: ' + r.missing.map((w) => '«' + w + '»').join(', ') + '.'));
+    if (r.missing.length && (n || m)) body.append(el('p', 'sr-note', (r.missing.length > 1 ? 'No aparecen' : 'No aparece') + ' en la ' + verName() + ': ' + r.missing.map((w) => '«' + w + '»').join(', ') + '.'));
     if (n) { const ul = el('ul', 'sr-list'); for (const it of r.full.slice(0, SR_MAX)) ul.append(searchRow(it.i, r.words, false)); body.append(ul); }
     if (m) {
       if (n) body.append(el('p', 'sr-tier', 'Otros con algunas de las palabras'));
       const ul = el('ul', 'sr-list'); for (const it of r.part.slice(0, n ? SR_MORE : SR_MAX)) ul.append(searchRow(it.i, r.words, true)); body.append(ul);
     }
-    const note = !n ? 'Se busca en la Reina-Valera 1909, que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras.'
+    const note = !n ? 'Se busca en la ' + verName() + (mainVer() === 'rv' ? ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes elegir la Biblia en Español Sencillo en «Aa».'
+      : ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes buscar en la Reina-Valera 1909 (en «Aa»).')
       : !m && n > SR_MAX ? 'Hay ' + fmt(n - SR_MAX) + ' más; agrega otra palabra para precisar.' : '';
     if (note) body.append(el('p', 'sr-note', note));
     sr.textContent = '«' + q + '»: ' + (n ? plural(n, 'versículo', 'versículos') + ' con esas palabras' : m ? plural(m, 'versículo', 'versículos') + ' con algunas' : 'ningún versículo') + '.';
@@ -2385,7 +2464,7 @@ function listAsText() {
   };
   if (cur.mode === 'pasajes') { for (const b of cur.blocks) for (let v = b.v0; v <= b.v1; v++) verse(v, cur.groups.get(v)); }
   else for (const mv of cur.keys) verse(mv, cur.groups.get(mv));
-  out.push('Texto: Reina-Valera 1909 (dominio público). Conexiones: OpenBible.info (CC BY). Clasificación (cita, paralelo, eco verbal o temática): cálculo automático sobre la RV1909; ver «Fuentes y método».');
+  out.push('Texto: ' + verName() + ' (dominio público). Conexiones: OpenBible.info (CC BY). Clasificación (cita, paralelo, eco verbal o temática): cálculo automático sobre la RV1909; ver «Fuentes y método».');
   return out.join('\n');
 }
 async function copyText(t) {
@@ -2418,7 +2497,7 @@ function toast(msg) {
 function copyPassage(a) {
   const v = +a.dataset.v, x = a.classList.contains('lv-go') || a.classList.contains('cite') ? (+a.dataset.x || 0) : 0, ref = refText(v, x);
   if (vstate !== 'ready') { toast('Espera: el texto aún se está cargando.'); return; }
-  copyText(ref + ' — ' + passageText(v, x) + ' (RV1909)').then((ok) => {
+  copyText(ref + ' — ' + passageText(v, x) + ' (' + verShort() + ')').then((ok) => {
     toast(ok ? 'Copiado: ' + ref : 'No se pudo copiar ' + ref + '.');
     if (ok) sr.textContent = 'Copiado: ' + ref + '.';
   });
@@ -2473,7 +2552,7 @@ function shareMessage() {
   if (pas.search != null) {
     const s = srLast && srLast.q === pas.search ? srLast : null, out = ['«' + pas.search + '»'];
     if (s && s.total) {
-      out[0] += ' — ' + plural(s.total, 'versículo', 'versículos') + (s.some ? ' con algunas de esas palabras' : '') + ' en la Reina-Valera 1909:';
+      out[0] += ' — ' + plural(s.total, 'versículo', 'versículos') + (s.some ? ' con algunas de esas palabras' : '') + ' en la ' + verName() + ':';
       out.push(s.refs.join(' · ') + (s.total > s.refs.length ? ' y ' + fmt(s.total - s.refs.length) + ' más' : ''));
     }
     out.push('', SITE + curHash());
@@ -2481,9 +2560,12 @@ function shareMessage() {
   }
   const cur = ls.cur;
   if (!cur) return '';
-  const out = [pasLabel(pas.blocks) + ' (RV1909)'];
+  const out = [pasLabel(pas.blocks) + ' (' + verShort() + ')'];
   let nv = 0; for (const b of pas.blocks) nv += b.v1 - b.v0 + 1;
-  if (nv <= 3 && vstate === 'ready') for (const b of pas.blocks) out.push(passageText(b.v0, b.v1 - b.v0));
+  if (nv <= 3 && vstate === 'ready') {
+    for (const b of pas.blocks) out.push(passageText(b.v0, b.v1 - b.v0));
+    if (verPref === 'ambas' && VT.bes) { out.push('', pasLabel(pas.blocks) + ' (BES)'); for (const b of pas.blocks) out.push(besText(b.v0, b.v1 - b.v0)); }
+  }
   const seen = new Set(), refs = [];
   for (const it of cur.items.slice().sort(byVotes)) { const t = refText(it.ov, it.ox); if (!seen.has(t)) { seen.add(t); refs.push(t); } }
   if (refs.length) out.push('', 'Conexiones: ' + refs.slice(0, 10).join(' · ') + (refs.length > 10 ? ' y ' + fmt(refs.length - 10) + ' más' : ''));
@@ -2575,10 +2657,10 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  id: '2026-11-29.3', fecha: '29 de noviembre de 2026',
+  id: '2026-11-29.4', fecha: '29 de noviembre de 2026',
   consejos: [
-    ['Nuevo: hebreo y griego.', ' Junto a cada versículo, toca «Hebreo» o «Griego» para ver sus palabras originales, con su pronunciación y su significado.'],
-    ['Toca una palabra original', ' para ver su forma gramatical, su significado y en qué otros versículos aparece.'],
+    ['Nuevo: Biblia en Español Sencillo.', ' En «Aa» elige «Español Sencillo» para leer en español actual, o «Las dos» para compararla con la Reina-Valera 1909.'],
+    ['Nuevo: hebreo y griego.', ' Junto a cada versículo, toca «Hebreo» o «Griego» para ver sus palabras originales; toca una para ver su significado y dónde más aparece.'],
     ['¿Conoces el número Strong?', ' Escríbelo en el cuadro de búsqueda; por ejemplo, G26 (ἀγάπη, amor) o H2617 (חֶסֶד, misericordia).']
   ]
 };
@@ -2658,7 +2740,7 @@ function savedSize() {
 function applySize(v, save) {
   if (v === 'm') delete document.documentElement.dataset.tam; else document.documentElement.dataset.tam = v;
   if (save) { try { localStorage.setItem(SIZE_KEY, v); } catch (_) { /* sin memoria: vale solo mientras la página esté abierta */ } }
-  document.querySelectorAll('#sizeMenu [role="menuitemradio"]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tam === v)));
+  document.querySelectorAll('#sizeMenu [data-tam]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tam === v)));
   requestAnimationFrame(remeasure);                     /* cambian las filas que no caben en 3 líneas */
 }
 function setSizeMenu(open, focusSel) {
@@ -2670,8 +2752,10 @@ function setSizeMenu(open, focusSel) {
     if (focusSel) { const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button'); if (f) f.focus(); }
   }
 }
+const VER_OPTS = [['rv', 'Reina-Valera 1909', ''], ['bes', 'Español Sencillo', 'BES, en español actual'], ['ambas', 'Las dos', 'el versículo que estudias, en ambas']];
 function wireSize() {
-  const m = $('sizeMenu'), b = $('sizeBtn');
+  const m = $('sizeMenu'), b = $('sizeBtn'), lab = (t) => { const d = el('div', 'sz-lab', t); d.setAttribute('role', 'presentation'); return d; };
+  m.append(lab('Tamaño de letra'));
   for (const [k, name, f] of SIZES) {
     const it = el('button'); it.type = 'button'; it.dataset.tam = k;
     it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', 'false');
@@ -2681,11 +2765,23 @@ function wireSize() {
     it.append(chk, el('span', 'sz-name', name), demo);
     m.append(it);
   }
+  const sep = el('div', 'sz-sep'); sep.setAttribute('role', 'separator');
+  m.append(sep, lab('Versión del texto'));
+  for (const [k, name, hint] of VER_OPTS) {
+    const it = el('button'); it.type = 'button'; it.dataset.ver = k;
+    it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(k === verPref));
+    const chk = el('span', 'sz-chk', '✓'), nm = el('span', 'sz-name', name);
+    chk.setAttribute('aria-hidden', 'true');
+    if (hint) nm.append(el('small', null, hint));
+    it.append(chk, nm);
+    m.append(it);
+  }
   applySize(savedSize(), false);
   b.addEventListener('click', (e) => setSizeMenu(m.hidden, e.detail === 0));   /* con teclado (detail 0) entra al tamaño actual */
   m.addEventListener('click', (e) => {
     const it = e.target.closest && e.target.closest('[role="menuitemradio"]'); if (!it) return;
-    applySize(it.dataset.tam, true); setSizeMenu(false);
+    if (it.dataset.ver) applyVer(it.dataset.ver, true); else applySize(it.dataset.tam, true);
+    setSizeMenu(false);
     if (e.detail === 0) b.focus();
   });
   document.addEventListener('click', (e) => { if (!m.hidden && !(e.target.closest && e.target.closest('.sizebox'))) setSizeMenu(false); });
@@ -2729,7 +2825,7 @@ function openSources() {
   const dlg = $('fuentes');
   hideVtip();
   const hoy = new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
-  $('srcCite').textContent = 'Pérez Valdez, I. Conexiones de la Biblia [herramienta web]. Conexiones: OpenBible.info, Cross References (CC BY), versión de febrero de 2016, basadas en el Treasury of Scripture Knowledge. Texto y clasificación automática: Reina-Valera 1909. Palabras originales: STEPBible-Data (Tyndale House, CC BY 4.0). Consultado el ' + hoy + '.';
+  $('srcCite').textContent = 'Pérez Valdez, I. Conexiones de la Biblia [herramienta web]. Conexiones: OpenBible.info, Cross References (CC BY), versión de febrero de 2016, basadas en el Treasury of Scripture Knowledge. Texto: Reina-Valera 1909 y Biblia en Español Sencillo 2026 (AudioBiblia.org). Clasificación automática: Reina-Valera 1909. Palabras originales: STEPBible-Data (Tyndale House, CC BY 4.0). Consultado el ' + hoy + '.';
   if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
 }
 function closeSources() { const dlg = $('fuentes'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }

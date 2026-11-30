@@ -1,6 +1,6 @@
 # Conexiones de la Biblia
 
-Escudriñando la Biblia: referencias cruzadas de toda la Biblia, con el texto de la Reina-Valera 1909.
+Escudriñando la Biblia: referencias cruzadas de toda la Biblia, con el texto de la Reina-Valera 1909 y de la Biblia en Español Sencillo para comparar.
 
 **Página:** https://versoconverso.github.io/Conexiones-de-la-Biblia/
 
@@ -21,7 +21,7 @@ Si no recuerdas la cita, escribe en el mismo cuadro las palabras que recuerdes d
 - No importan los acentos ni las mayúsculas.
 - Las palabras de 4 letras o más también hallan las que empiezan igual (`congoj` halla «congojéis»); las de 1 a 3 letras cuentan solo completas.
 - Primero salen los versículos con la frase tal cual, luego los que tienen todas las palabras. Si son pocos o ninguno, siguen los que tienen varias de ellas, por si la recuerdas de otra versión.
-- Se busca en la Reina-Valera 1909. Si una palabra no aparece en ella, la página lo indica.
+- Se busca en la versión elegida en «Aa» (con «Las dos», en la Reina-Valera 1909). Si una palabra no aparece en ella, la página lo indica.
 - Si escribes solo el nombre de un libro (`Romanos`), se toma como cita. Para buscarlo como palabra, ponlo entre comillas: `"Romanos"`.
 - Al tocar un resultado, se estudia ese versículo con sus referencias, y «←» regresa a la búsqueda.
 
@@ -45,7 +45,7 @@ Al abrir la página, cada referencia aparece con su texto, también al buscar un
 - **Mantener pulsada** una referencia copia la cita con su texto.
 - **Ordenar por:** más votados, orden bíblico o relación.
 - **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro). El número junto a «Filtros» indica cuántos hay activos, y los números de cada relación cuentan solo los libros elegidos. **Quitar filtros** (en el panel y junto a la descripción de la lista) los deja como al abrir la página.
-- **Aa:** tamaño de letra; cada dispositivo recuerda el suyo.
+- **Aa:** tamaño de letra y versión de la Biblia: la Reina-Valera 1909, la Biblia en Español Sencillo (BES) o las dos (el versículo que estudias se ve en ambas y lo demás en la RV1909). Con la BES, también la búsqueda, el resaltado de palabras en común, lo que se copia y lo que se comparte van en esa versión; con «Las dos», compartir incluye el pasaje en ambas. Cada dispositivo recuerda su elección.
 - **Menú ⋮:** ver el capítulo completo desde un versículo, compartir con cualquier app del teléfono, como WhatsApp, Mensajes o correo (el pasaje, su texto, las conexiones más votadas y el enlace; donde no hay menú de compartir, el mensaje se copia), contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas. En la búsqueda por palabras solo trae «Compartir».
 
 La primera vez que se abre una versión nueva, la página lo avisa con tres consejos. Al publicar una versión con novedades, cambia `NOVEDADES` en `index.html` (fecha y consejos).
@@ -69,6 +69,7 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 | `data/refs-cap.b64.txt` | Conexiones dentro de un mismo capítulo |
 | `data/refs-clase.b64.txt` | Tipo de cada conexión |
 | `data/rv1909.txt` | Texto de la Reina-Valera 1909, una línea por versículo |
+| `data/bes.txt` | Texto de la Biblia en Español Sencillo, una línea por versículo (se baja solo si se elige) |
 | `data/orig/b01.txt` … `b66.txt` | Palabras en hebreo, arameo o griego de cada libro: una línea por versículo y, por palabra, `original\|transliteración\|significado\|gramática\|ids` |
 | `data/orig/lexH.json`, `lexG.json` | Léxico de cada testamento: palabra de diccionario, transliteración, significado, clase de palabra, etiquetas de gramática y números Strong |
 | `data/orig/concH.txt`, `concG.txt` | Versículos donde aparece cada número Strong |
@@ -80,6 +81,7 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 
 - **Referencias cruzadas:** [OpenBible.info, «Cross References»](https://www.openbible.info/labs/cross-references/), licencia Creative Commons Attribution (CC BY), versión de febrero de 2016. Se basan en el *Treasury of Scripture Knowledge*.
 - **Texto bíblico:** Reina-Valera 1909, dominio público, tomado de [open-bibles](https://github.com/seven1m/open-bibles).
+- **Biblia en Español Sencillo 2026:** traducida y editada por Irma Flores ([AudioBiblia.org](https://audiobiblia.org)), dominio público, tomada de [eBible.org](https://ebible.org) (edición del 30 de octubre de 2026). Ya sigue la numeración de la King James; se quitaron los números Strong que trae el archivo y los nombres de quien habla en el Cantar de los Cantares, y los títulos de los salmos van al principio del versículo 1.
 - **Hebreo, arameo y griego:** [STEPBible-Data](https://STEPBible.github.io/STEPBible-Data/) (Tyndale House, Cambridge, y STEPBible.org), licencia Creative Commons Attribution 4.0: TAHOT (texto masorético de Leningrado), TAGNT (solo las palabras del Texto Recibido) y los léxicos breves TBESH y TBESG. Cambios: se quitaron los acentos de cantilación, se usa la numeración de la King James (los títulos de los salmos van en el versículo 1), los códigos de gramática se expresan en español y las glosas inglesas de los léxicos se tradujeron al español para esta página.
 - **Traducción literal del Nuevo Testamento:** columna española de TAGNT, del Proyecto GALEED (E. Barrientos) según el [Open Greek New Testament](https://github.com/eliranwong/OpenGNT) (Eliran Wong), licencia Creative Commons Attribution-ShareAlike 4.0.
 - **Tipografía:** Literata y Noto Serif Hebrew, de Google Fonts (SIL Open Font License).
@@ -88,4 +90,4 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 
 Ismael Pérez Valdez
 
-© 2026 Ismael Pérez Valdez. Todos los derechos reservados. Los datos de OpenBible.info, de STEPBible y del Open Greek New Testament, y el texto de la Reina-Valera 1909, conservan sus propias licencias, indicadas arriba; los archivos de `data/orig` se ofrecen con esas mismas licencias.
+© 2026 Ismael Pérez Valdez. Todos los derechos reservados. Los datos de OpenBible.info, de STEPBible y del Open Greek New Testament, y los textos de la Reina-Valera 1909 y de la Biblia en Español Sencillo, conservan sus propias licencias, indicadas arriba; los archivos de `data/orig` se ofrecen con esas mismas licencias.
