@@ -131,10 +131,13 @@ body.rd-on .ord-row, body.rd-on #fltBox { display: none !important; }
 .rd-n:hover, .rd-cn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .rd-cn { float: left; display: block; margin: 0.1em 0.14em 0 0; color: var(--ink); font: 600 2.9em/0.8 var(--font-display); text-decoration: none; cursor: pointer; }
 .rd-v.tts-cur, .rd-v.flash { background: var(--grid); border-radius: 4px; box-shadow: 0 0 0 3px var(--grid); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.rd-nav { margin: 1.6em 0 0.4em; padding-top: 1em; border-top: 1px solid var(--grid); font-family: var(--font-body); }
-.rd-end { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); text-align: center; }
-.rd-nav-b { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin: 0 auto; }
-.rd-nav-b .btn { height: 44px; padding: 0 10px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* letra de botón, no la del texto (con «Muy grande» llegaba a 24 px y se recortaba): crece poco con «Aa» (--fsr).
+   Lado a lado si caben; si no, uno debajo del otro. Nunca «…»: un nombre largo pasa a otro renglón dentro del botón */
+.rd-nav { margin: 24px 0 6px; padding-top: 16px; border-top: 1px solid var(--grid); font: 600 calc(15px * var(--fsr)) / 1.25 var(--font-body); }
+.rd-end { margin: 0 0 10px; font-size: 13px; font-weight: 400; color: var(--ink-2); text-align: center; }
+.rd-nav-b { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr)); gap: 8px; max-width: 520px; margin: 0 auto; }
+.rd-nav-b.long { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5em), 1fr)); }   /* «1 Tesalonicenses 1 →»: en el teléfono, uno debajo del otro */
+.rd-nav-b .btn { height: auto; min-height: 46px; padding: 8px 12px; font: inherit; white-space: normal; text-wrap: balance; overflow-wrap: break-word; }
 .rd-nav-b .rd-next { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .rd-nav-b .rd-next:hover { background: var(--ink); opacity: 0.88; }
 /* encima del texto (el margen negativo evita que el texto salte al aparecer) */
@@ -2312,15 +2315,30 @@ function rdSegs(list) {
   }
   return out;
 }
+/* «Fin de Eclesiastés 12» y abajo «← Capítulo 11» y «Cantares 1 →»: en el mismo libro basta el número;
+   al cambiar de libro va su nombre */
 function rdChapNav(c) {
   const nav = el('nav', 'rd-nav'), row = el('div', 'rd-nav-b');
   nav.setAttribute('aria-label', 'Capítulos');
   nav.append(el('p', 'rd-end', 'Fin de ' + chapterName(c)));
-  if (c > 0) { const b = el('button', 'btn', '← ' + chapterName(c - 1)); b.type = 'button'; b.addEventListener('click', () => { goChapter(c - 1); scrollToResults(); }); row.append(b); }
-  if (c < NCH - 1) { const b = el('button', 'btn rd-next', chapterName(c + 1) + ' →'); b.type = 'button'; b.addEventListener('click', () => { goChapter(c + 1); scrollToResults(); }); row.append(b); }
+  const go = (n, prev) => {
+    const bk = BOOKS[chapBook[n]][0], same = chapBook[n] === chapBook[c];
+    const name = !same ? chapterName(n) : (bk === 'Salmos' ? 'Salmo ' : 'Capítulo ') + chapNum[n];
+    const b = el('button', prev ? 'btn' : 'btn rd-next'), ar = el('span', null, prev ? '←' : '→');
+    b.type = 'button'; ar.setAttribute('aria-hidden', 'true');
+    if (prev) b.append(ar, '\u00a0' + name); else b.append(name + '\u00a0', ar);
+    if (same && bk !== 'Salmos') b.setAttribute('aria-label', name + ' de ' + bk);
+    b.title = chapterName(n);
+    b.addEventListener('click', () => { goChapter(n); scrollToResults(); });
+    if (name.length > 12) row.classList.add('long');
+    row.append(b);
+  };
+  if (c > 0) go(c - 1, true);
+  if (c < NCH - 1) go(c + 1, false);
   nav.append(row);
   return nav;
 }
+const rdWholeWord = (c) => (BOOKS[chapBook[c]][0] === 'Salmos' ? 'el salmo' : BOOKS[chapBook[c]][4] === 1 ? 'el libro' : 'el capítulo');
 function rdHead() {
   const title = $('lsTitle'), bl = pas.blocks, c = state.sel, label = bl.map((b) => b.label).join(' · ');
   title.textContent = label; title.classList.toggle('long', label.length > 32);
@@ -2346,7 +2364,8 @@ function rdPassages() {
   else {
     const wc = wholeChapterOf();
     if (wc >= 0) {
-      const nav = el('div', 'rd-nav'), row = el('div', 'rd-nav-b'), b = el('button', 'btn', 'Leer ' + chapterName(wc) + ' completo');
+      const nav = el('div', 'rd-nav'), row = el('div', 'rd-nav-b'), b = el('button', 'btn', 'Leer todo ' + rdWholeWord(wc));
+      b.setAttribute('aria-label', 'Leer todo ' + rdWholeWord(wc) + ': ' + chapterName(wc)); b.title = chapterName(wc) + ' completo';
       b.type = 'button'; b.addEventListener('click', openWholeChapter); row.append(b); nav.append(row); box.append(nav);
     }
   }
