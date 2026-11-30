@@ -32,7 +32,7 @@ Junto a cada versículo (en la vista con textos), el botón **Hebreo**, **Arameo
 - En el Antiguo Testamento, debajo de cada palabra va su significado básico, armado con el de sus partes (prefijos, palabra y sufijos: `y-a-su-hijo`); los prefijos y sufijos se ven en gris.
 - En el Nuevo Testamento va una traducción literal palabra por palabra.
 - **Tocar** una palabra abre su ficha: cómo está escrita en ese versículo (sus partes y su gramática: «verbo Qal · imperfecto consecutivo · 3.ª persona masculino singular») y la palabra de diccionario con su significado, su número Strong y cuántas veces aparece.
-- **Ver dónde aparece** lista los pasajes donde el texto original usa esa palabra, con el texto de la RV1909 (de 50 en 50). Toca uno para estudiarlo; «←» regresa.
+- **Ver dónde aparece** lista los pasajes donde el texto original usa esa palabra, con el texto de la versión que se ve (de 50 en 50), y en cada uno va resaltada la palabra española que la traduce. Toca uno para estudiarlo; «←» regresa.
 - También puedes escribir un número Strong en el cuadro de búsqueda: `G26` (ἀγάπη, amor) o `H2617` (חֶסֶד, misericordia). El enlace queda como `#palabra=G26`.
 
 Los datos se bajan solo al abrirlos (el libro que consultas) y, con la app instalada, quedan guardados para usarlos sin conexión.
@@ -73,6 +73,7 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 | `data/orig/b01.txt` … `b66.txt` | Palabras en hebreo, arameo o griego de cada libro: una línea por versículo y, por palabra, `original\|transliteración\|significado\|gramática\|ids` |
 | `data/orig/lexH.json`, `lexG.json` | Léxico de cada testamento: palabra de diccionario, transliteración, significado, clase de palabra, etiquetas de gramática y números Strong |
 | `data/orig/concH.txt`, `concG.txt` | Versículos donde aparece cada número Strong |
+| `data/orig/alH-rv.txt`, `alG-rv.txt`, `alH-bes.txt`, `alG-bes.txt` | Palabra resaltada en esos versículos: en el mismo orden que `concH`/`concG`, qué palabras de la RV1909 o de la BES traducen la original (índices de palabra en base 36) |
 | `manifest.webmanifest` | Nombre, colores e íconos para instalarla como app |
 | `sw.js` | Guarda la página y los datos para usarla sin conexión |
 | `icons/` | Ícono de la app en varios tamaños |
@@ -83,6 +84,7 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 - **Texto bíblico:** Reina-Valera 1909, dominio público, tomado de [open-bibles](https://github.com/seven1m/open-bibles).
 - **Biblia en Español Sencillo 2026:** traducida y editada por Irma Flores ([AudioBiblia.org](https://audiobiblia.org)), dominio público, tomada de [eBible.org](https://ebible.org) (edición del 30 de octubre de 2026). Ya sigue la numeración de la King James; se quitaron los números Strong que trae el archivo y los nombres de quien habla en el Cantar de los Cantares, y los títulos de los salmos van al principio del versículo 1.
 - **Hebreo, arameo y griego:** [STEPBible-Data](https://STEPBible.github.io/STEPBible-Data/) (Tyndale House, Cambridge, y STEPBible.org), licencia Creative Commons Attribution 4.0: TAHOT (texto masorético de Leningrado), TAGNT (solo las palabras del Texto Recibido) y los léxicos breves TBESH y TBESG. Cambios: se quitaron los acentos de cantilación, se usa la numeración de la King James (los títulos de los salmos van en el versículo 1), los códigos de gramática se expresan en español y las glosas inglesas de los léxicos se tradujeron al español para esta página.
+- **Palabra resaltada en la concordancia:** no hay una correspondencia hecha a mano entre el original y la RV1909 o la BES, así que se calculó con un modelo estadístico de traducción entrenado con toda la Biblia: el modelo 1 de IBM con preferencia por el orden de las palabras y suavizado bayesiano (como fast_align), en las dos direcciones; se conservan los enlaces en que coinciden y algunos vecinos bien asociados. Los artículos, las preposiciones y otras palabras pequeñas solo se resaltan cuando son la traducción habitual («y» para καί, «en» para ἐν). Es aproximada: a veces falta o marca una palabra vecina.
 - **Traducción literal del Nuevo Testamento:** columna española de TAGNT, del Proyecto GALEED (E. Barrientos) según el [Open Greek New Testament](https://github.com/eliranwong/OpenGNT) (Eliran Wong), licencia Creative Commons Attribution-ShareAlike 4.0.
 - **Tipografía:** Literata y Noto Serif Hebrew, de Google Fonts (SIL Open Font License).
 
