@@ -106,7 +106,7 @@ Con el teclado abierto (en Android), la hoja del versículo y las ventanas como 
 
 ### Reportar un error
 
-Abajo de la página (junto a «Fuentes y método») y en el menú ⋮, **Reportar un error** abre un mensaje para el autor, por correo o por WhatsApp, con la página, el pasaje o la búsqueda, el modo, la versión, el tamaño de letra, la versión de la página y el dispositivo ya escritos; solo falta contar qué pasó.
+Abajo de la página (junto a «Fuentes y método») y en el menú ⋮, **Reportar un error** abre un mensaje para el autor, por WhatsApp o por correo. Trae dos preguntas (qué problema encontraste y, opcional, qué esperabas que sucediera), la sugerencia de adjuntar una captura de pantalla y, ya escritos, los datos del reporte: el pasaje o la búsqueda, el modo, la versión bíblica, el tamaño de letra, la versión de la aplicación (el `id` de `NOVEDADES`), el dispositivo, el navegador (y si es la app instalada, si está dentro de otra app o dentro de otra página) y el enlace al pasaje en la página pública. Por WhatsApp va con su formato (negritas y cursivas); por correo, el mismo mensaje en texto simple, con el asunto «Reporte de error · Conexiones de la Biblia».
 
 ## Instalar como app
 
