@@ -706,7 +706,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
         <button type="button" data-mode="lectura" aria-pressed="false">Lectura</button>
       </div>
       <div class="menu verbox">
-        <button class="btn" type="button" id="verBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="verMenu" aria-label="Versión: Reina-Valera 1909" title="Versión de la Biblia: Reina-Valera 1909"><span class="vb-l">RV1909</span><span class="vb-s">RV</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="btn" type="button" id="verBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="verMenu" aria-label="Versión: Español Sencillo" title="Versión de la Biblia: Español Sencillo"><span class="vb-l">BES</span><span class="vb-s">BES</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="menu-pop" id="verMenu" role="menu" aria-label="Versión de la Biblia" hidden></div>
       </div>
       <div class="menu sizebox">
@@ -747,6 +747,16 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     </section>
     <section class="card" id="resCard" aria-labelledby="lsTitle" hidden>
       <div id="listArea">
+        <!-- la barra va antes del título: así, cuando aparece, ya está arriba -->
+        <div class="rd-run" id="rdRun" hidden>
+          <span class="rd-run-t" id="rdRunT"></span>
+          <span class="rd-run-b">
+            <button class="btn" type="button" id="rdPrev" aria-label="Capítulo anterior">←</button>
+            <button class="btn" type="button" id="rdNext" aria-label="Capítulo siguiente">→</button>
+            <button class="btn" type="button" id="rdListen" aria-pressed="false" aria-label="Escuchar en voz alta" title="Escuchar en voz alta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button>
+            <span class="menu" id="rdMenuBox"><button class="btn" type="button" id="rdMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="lsMenu" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></span>
+          </span>
+        </div>
         <div class="ls-head">
           <div class="ls-hist"><button class="ls-back" type="button" id="lsBack" hidden></button><button class="ls-back ls-fwd" type="button" id="lsFwd" hidden></button></div>
           <div class="ls-top">
@@ -775,15 +785,6 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
         </div>
         <p class="ls-msg" id="lsMsg" role="status"></p>
         <textarea class="ls-fb" id="lsFallback" readonly hidden aria-label="Texto de la lista, para copiar"></textarea>
-        <div class="rd-run" id="rdRun" hidden>
-          <span class="rd-run-t" id="rdRunT"></span>
-          <span class="rd-run-b">
-            <button class="btn" type="button" id="rdPrev" aria-label="Capítulo anterior">←</button>
-            <button class="btn" type="button" id="rdNext" aria-label="Capítulo siguiente">→</button>
-            <button class="btn" type="button" id="rdListen" aria-pressed="false" aria-label="Escuchar en voz alta" title="Escuchar en voz alta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button>
-            <span class="menu" id="rdMenuBox"><button class="btn" type="button" id="rdMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="lsMenu" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></span>
-          </span>
-        </div>
         <div class="ls-body" id="listBody"></div>
       </div>
     </section>
@@ -1217,11 +1218,11 @@ function renderLegend() { renderKinds(); }   /* «Testamentos» se cambió por e
 
 /* ---------- texto de las citas: Reina-Valera 1909 o Biblia en Español Sencillo (las dos de dominio público) ----------
    Las dos tienen una línea por versículo con la numeración de la King James. vtext es el texto que se ve: el de la versión
-   elegida en el botón de la versión; con «Las dos», la RV1909, y bajo el versículo que se estudia también la BES. Cada versión se baja una vez. */
+   elegida en el botón de la versión (la BES, si no se ha elegido); con «Las dos», la RV1909, y bajo el versículo que se estudia también la BES. Cada versión se baja una vez. */
 const VERS = { rv: { file: 'data/rv1909.txt', name: 'Reina-Valera 1909', short: 'RV1909' }, bes: { file: 'data/bes.txt', name: 'Biblia en Español Sencillo', short: 'BES' } };
 const VER_KEY = 'conexiones-biblia-traduccion';
-function savedVer() {
-  try { const v = localStorage.getItem(VER_KEY); return v === 'bes' || v === 'ambas' ? v : 'rv'; } catch (_) { return 'rv'; }
+function savedVer() {                                 /* si todavía no se ha elegido una versión, la BES */
+  try { const v = localStorage.getItem(VER_KEY); return v === 'rv' || v === 'ambas' ? v : 'bes'; } catch (_) { return 'bes'; }
 }
 let verPref = savedVer();
 const mainVer = () => (verPref === 'bes' ? 'bes' : 'rv');
