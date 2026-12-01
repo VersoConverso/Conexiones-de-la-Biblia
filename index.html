@@ -163,7 +163,9 @@ body.rd-on .ord-row, body.rd-on #fltBox { display: none !important; }
 .rds-top { position: sticky; top: -6px; z-index: 2; margin: -6px -16px 0; padding: 6px 16px 6px; background: var(--surface); touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab; }
 .rds-top:active { cursor: grabbing; }
 .rds.scrolled .rds-top { box-shadow: 0 1px 0 var(--grid); }
-.rds.mk-only :is(#rdsMeta, #rdsTxt, #rdsStudy, .rds-acts, .rds-sec) { display: none; }   /* el «+»: solo colores, nota y estudio */
+.rds.mk-only :is(#rdsMeta, #rdsStudy, .rds-acts, .rds-sec) { display: none; }   /* el «+»: el texto, los colores, la nota y el estudio */
+.rds-txt .rds-tx { transition: background-color 0.15s, box-shadow 0.15s; }
+.rds-txt[data-mk] .rds-tx { background: var(--mkt); box-shadow: 0 0 0 4px var(--mkt); border-radius: 6px; }   /* el color elegido, como se verá en la página */
 @media (min-width: 700px) { .rds { margin: auto; border-radius: 14px; padding-top: 14px; } .rds-grab { display: none; } }
 .rds-grab { width: 38px; height: 4px; margin: 4px auto 8px; border-radius: 2px; background: var(--axis); }
 .rds-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1186,7 +1188,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <div class="rds-lab"><h3 id="rdsRefsH">Conexiones más votadas</h3><button class="linkbtn" type="button" id="rdsAll" hidden></button></div>
     <ul class="rds-refs" id="rdsRefs"></ul>
   </section>
-  <section class="rds-sec" aria-labelledby="rdsWordsH">
+  <section class="rds-sec" id="rdsWordsSec" aria-labelledby="rdsWordsH">
     <div class="rds-lab"><h3 id="rdsWordsH">Griego</h3><button class="linkbtn" type="button" id="rdsWordsAll" hidden></button></div>
     <div class="rds-ws" id="rdsWords"></div>
   </section>
@@ -2682,6 +2684,7 @@ function mkSwatchSync(v) {
   const x = mkGet(v), c = x ? x.c || '' : '';
   for (const b of $('rdsMk').querySelectorAll('[data-mk]:not([data-mk=""])')) b.setAttribute('aria-pressed', String(b.dataset.mk === c));
   $('rdsMkNone').disabled = !c;
+  const tx = $('rdsTxt'); if (c) tx.dataset.mk = c; else delete tx.dataset.mk;   /* el texto de la hoja, teñido de ese color */
 }
 function mkSheetSync(v) {
   mkNoteFlush();
@@ -3792,7 +3795,9 @@ function rdSheetOpen(v, e, span, note, o) {
   $('rdsSt').textContent = '';
   rdsFillText(v, x, true);                              /* siempre: en el teléfono, la hoja tapa el versículo de la página */
   const bl = pas.blocks, plain = pas.search == null && !pas.word && bl.length === 1, c = verseChap[v];
-  $('rdsStudy').hidden = ctx === 'head' && !rd.on && plain && bl[0].v0 === v && bl[0].v1 === e;   /* sus conexiones ya están abajo */
+  const hg = ctx === 'head' && !rd.on ? $('listBody').querySelector('.ls-grp[data-v="' + v + '"]') : null;   /* el versículo que se estudia, en la página */
+  $('rdsStudy').hidden = ctx === 'head' && !rd.on && ((plain && bl[0].v0 === v && bl[0].v1 === e) || (!!hg && !hg.classList.contains('closed')));   /* sus conexiones ya están a la vista */
+  $('rdsWordsSec').hidden = !!hg && !!hg.querySelector(':scope > .og');   /* sus palabras originales ya están abiertas en la página */
   $('rdsChap').hidden = rd.on && plain && bl[0].v0 === chapStart[c] && bl[0].v1 === chapStart[c] + chapVerses[c] - 1;   /* ya se lee el capítulo */
   const tt = rdsCur.tts;
   $('rdsListen').hidden = !TTS_OK || !tt || !tt.isConnected || !ttsItems().some((it) => it.e === tt);
