@@ -76,7 +76,7 @@ Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verb
 
 Cada versículo puede llevar un color (amarillo, verde, azul, rosa o morado) y una nota.
 
-- **En Lectura**, toca el número del versículo; **en Estudio**, el marcador junto a su cita. Elige un color (para quitarlo, tócalo otra vez o toca ⊘) o toca **Escribir una nota**, que se guarda sola mientras escribes.
+- **En Lectura**, toca el número del versículo; **en Estudio**, el **+** junto a su cita. Elige un color (para quitarlo, tócalo otra vez o toca ⊘) o toca **Escribir una nota**, que se guarda sola mientras escribes. En Estudio, si el versículo tiene color o nota, o está en un estudio, junto al + aparece un listón (del color del versículo, si tiene).
 - El color tiñe el texto del versículo en los dos modos y, en las referencias, se ve como un punto junto a la cita. La nota aparece debajo del versículo en Estudio y como ✎ en Lectura (tócala para cambiarla).
 - **Mis notas y marcadores** (en el menú ⋮ y al abrir la página) los reúne todos: busca en tus notas y en el texto, filtra por color o «Con nota», ordénalos en orden bíblico o del más reciente al más antiguo, y toca uno para ir a él.
 - Se guardan solo en el dispositivo. **Guardar copia** crea un archivo (`conexiones-copia-AAAA-MM-DD.json`, que lleva también los estudios) para pasarlos a otro teléfono o por si se borran los datos del navegador; **Recuperar copia** lo lee y lo junta con lo que ya hay (si un versículo está en los dos, queda lo más reciente).
@@ -90,6 +90,8 @@ Un estudio reúne pasajes en orden, con un título, una descripción y una nota 
 - **Ver un estudio:** cada pasaje con su texto, en la versión elegida, y su nota. Al tocar un pasaje se abre, y arriba de la lista queda una barra con el estudio («Pasaje 2 de 3»): ‹ y › pasan al anterior o al siguiente, el nombre regresa al estudio y × lo deja. **Ver los pasajes** los abre todos juntos (en Lectura, de corrido).
 - **Compartir** manda un mensaje con los pasajes, las notas y un enlace que lleva todo el estudio (`#estudio=…`). Quien abre el enlace ve el estudio y queda guardado en sus estudios; con «atrás» del navegador regresa a él después de abrir un pasaje. Si lo cambia, el estudio pasa a ser suyo. **Copiar el texto** copia el estudio con el texto de cada pasaje y sus notas.
 - Se guardan en el dispositivo, y la copia de seguridad («Guardar copia» y «Recuperar copia», en «Mis estudios» o en «Mis notas y marcadores») los guarda junto con las notas.
+
+Con el teclado abierto (en Android), la hoja del versículo y las ventanas como la de un estudio quedan arriba del teclado y se pueden desplazar completas; el cuadro donde escribes queda a la vista.
 
 ### Reportar un error
 

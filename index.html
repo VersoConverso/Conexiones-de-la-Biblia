@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="author" content="Ismael Pérez Valdez">
 <meta name="description" content="Referencias cruzadas de toda la Biblia con el texto de la Reina-Valera 1909 y de la Biblia en Español Sencillo.">
 <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
@@ -157,13 +157,15 @@ body.rd-on .ord-row, body.rd-on #fltBox { display: none !important; }
 #rdListen svg .f, .rds svg .f { fill: currentColor; }
 #rdListen[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 /* hoja de un versículo: abajo en el teléfono, al centro en la computadora */
-.rds { width: min(560px, 100vw); max-width: 100vw; max-height: 88vh; margin: auto auto 0; padding: 6px 16px 18px; border: 0; border-radius: 16px 16px 0 0; background: var(--surface); color: var(--ink); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25); overscroll-behavior: contain; box-sizing: border-box; }
+.rds { width: min(560px, 100vw); max-width: 100vw; max-height: 88vh; max-height: 88%; margin: auto auto 0; padding: 6px 16px 18px; border: 0; border-radius: 16px 16px 0 0; background: var(--surface); color: var(--ink); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25); overscroll-behavior: contain; box-sizing: border-box; }
 .rds::backdrop { background: rgba(0, 0, 0, 0.4); }
 @media (min-width: 700px) { .rds { margin: auto; border-radius: 14px; padding-top: 14px; } .rds-grab { display: none; } }
 .rds-grab { width: 38px; height: 4px; margin: 4px auto 8px; border-radius: 2px; background: var(--axis); }
 .rds-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .rds-head h2 { margin: 0; font: 600 23px/1.15 var(--font-display); }
-.rds-x { width: 36px; padding: 0; font-size: 22px; line-height: 1; }
+.btn.rds-x { display: grid; place-items: center; width: 36px; padding: 0; font-size: 22px; line-height: 1; }   /* .btn (más abajo) le ponía 14 px a los lados: la × quedaba corrida */
+.xi { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.news-x .xi, .vtip .vx .xi { width: 16px; height: 16px; }
 .rds-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; }
 .rds-acts .btn { height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 8px; border-radius: 10px; font-weight: 600; }
 .rds-acts .btn[hidden] { display: none; }
@@ -198,10 +200,13 @@ body.rd-on .ord-row, body.rd-on #fltBox { display: none !important; }
 .rd-v[data-mk] { background: var(--mkt); border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lv-head[data-mk] .lv-vt, .lv-head[data-mk] .lv-vt2, .lv-pin[data-mk] .lv-pt { background: var(--mkt); box-shadow: 0 0 0 4px var(--mkt); }
 a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; background: var(--mkc); vertical-align: 0.08em; }
-.lv-mk { flex: none; display: grid; place-items: center; width: 30px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.lv-mk { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 1px; min-width: 30px; height: 26px; padding: 0 5px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
 .lv-mk:hover { background: var(--grid); color: var(--ink); }
-.lv-mk svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.lv-head[data-mk] .lv-mk svg, .lv-pin[data-mk] .lv-mk svg { fill: var(--mkc); stroke: var(--mkc); }
+.lv-mk svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lv-mk .mk-pl { stroke-width: 2; }
+.lv-mk .mk-rb { display: none; width: 16px; height: 16px; fill: var(--ink-2); stroke: var(--ink-2); }
+.lv-head.mk-has .lv-mk .mk-rb, .lv-pin.mk-has .lv-mk .mk-rb { display: block; }
+.lv-head[data-mk] .lv-mk .mk-rb, .lv-pin[data-mk] .lv-mk .mk-rb { fill: var(--mkc); stroke: var(--mkc); }
 .lv-note { display: flex; gap: 6px; width: 100%; max-width: 860px; margin: 10px 0 0; padding: 6px 10px; border: 0; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); color: var(--ink); font: 400 calc(14px * var(--fsr)) / 1.45 var(--font-body); text-align: left; cursor: pointer; }
 .lv-ni { flex: none; color: var(--ink-2); }
 .lv-nt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -602,7 +607,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .vtip .vcoin { margin: -2px 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--grid); font-size: 12.5px; line-height: 1.45; }
 .vtip .vcoin b { font-weight: 600; }
 .srcnote { margin: 0; color: var(--ink-2); font-size: 12.5px; }
-.src { width: min(760px, calc(100vw - 20px)); max-height: calc(100vh - 20px); padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); overscroll-behavior: contain; }
+.src { width: min(760px, calc(100vw - 20px)); max-height: calc(100vh - 20px); max-height: calc(100% - 20px); padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); overscroll-behavior: contain; }
 .src::backdrop { background: rgba(0, 0, 0, 0.45); }
 .src-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
 .src-head h2 { margin: 0; font: 600 28px/1.1 var(--font-display); letter-spacing: -0.01em; }
@@ -618,7 +623,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .src-cite { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--grid); border-radius: 8px; background: var(--page); font-size: 13px; user-select: all; }
 .src-ver { color: var(--ink-2); font-size: 12.5px; }
 @media (max-width: 640px) {
-  .src { width: calc(100vw - 12px); max-height: calc(100vh - 12px); }
+  .src { width: calc(100vw - 12px); max-height: calc(100vh - 12px); max-height: calc(100% - 12px); }
   .src-head h2 { font-size: 24px; }
   .src-body { padding: 2px 14px 18px; }
 }
@@ -721,7 +726,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .ls-lemma:lang(grc) { font-family: var(--font-grc); }
 .ls-ltr { font: italic 400 0.55em/1 var(--font-body); color: var(--ink-2); }
 .wd-more { margin: 12px 0 4px; }
-.wd { width: min(460px, calc(100vw - 20px)); max-height: calc(100vh - 20px); padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); overscroll-behavior: contain; }
+.wd { width: min(460px, calc(100vw - 20px)); max-height: calc(100vh - 20px); max-height: calc(100% - 20px); padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); overscroll-behavior: contain; }
 .wd::backdrop { background: rgba(0, 0, 0, 0.45); }
 .wd-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
 .wd-word { display: block; font: 400 34px/1.35 var(--font-heb); text-align: left; }
@@ -744,7 +749,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .wd-note { color: var(--ink-2); font-size: 12.5px; }
 .wd-go { margin-top: 10px; }
 @media (max-width: 640px) {
-  .wd { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 14px 14px 0 0; border-bottom: 0; max-height: 86vh; }
+  .wd { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 14px 14px 0 0; border-bottom: 0; max-height: 86vh; max-height: 86%; }
   .og-w { padding: 4px 7px 6px; }
 }
 .sr-row { border-top: 1px solid var(--grid); }
@@ -889,7 +894,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <section class="card news" id="news" aria-labelledby="newsTitle" hidden>
       <div class="news-head">
         <h2 id="newsTitle">Versión nueva</h2>
-        <button class="news-x" type="button" id="newsX" aria-label="Cerrar">×</button>
+        <button class="news-x" type="button" id="newsX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <p class="news-date" id="newsDate"></p>
       <ol class="news-tips" id="newsTips"></ol>
@@ -910,9 +915,9 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
         <div class="ls-head">
           <div class="st-bar" id="stBar" hidden>
             <button class="st-bt" type="button" id="stBarT"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span class="st-bn" id="stBarName"></span><span class="st-bc" id="stBarPos"></span></button>
-            <button class="btn" type="button" id="stBarPrev" aria-label="Pasaje anterior del estudio" title="Pasaje anterior del estudio">‹</button>
-            <button class="btn" type="button" id="stBarNext" aria-label="Pasaje siguiente del estudio" title="Pasaje siguiente del estudio">›</button>
-            <button class="btn" type="button" id="stBarX" aria-label="Dejar el estudio" title="Dejar el estudio">×</button>
+            <button class="btn" type="button" id="stBarPrev" aria-label="Pasaje anterior del estudio" title="Pasaje anterior del estudio"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+            <button class="btn" type="button" id="stBarNext" aria-label="Pasaje siguiente del estudio" title="Pasaje siguiente del estudio"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button>
+            <button class="btn" type="button" id="stBarX" aria-label="Dejar el estudio" title="Dejar el estudio"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
           </div>
           <div class="ls-hist"><button class="ls-back" type="button" id="lsBack" hidden></button><button class="ls-back ls-fwd" type="button" id="lsFwd" hidden></button></div>
           <div class="ls-top">
@@ -957,7 +962,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src stl" id="stList" aria-labelledby="stLTitle">
   <div class="src-head">
     <h2 id="stLTitle">Mis estudios</h2>
-    <button class="src-x" type="button" id="stLX" aria-label="Cerrar">×</button>
+    <button class="src-x" type="button" id="stLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
     <p>Un estudio reúne pasajes en orden, con un título y tus notas, para una clase, un sermón o un estudio bíblico. Se comparte con un enlace.</p>
@@ -974,7 +979,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src std" id="stDlg" aria-labelledby="stTitle">
   <div class="src-head">
     <h2 id="stTitle">Estudio</h2>
-    <button class="src-x" type="button" id="stX" aria-label="Cerrar">×</button>
+    <button class="src-x" type="button" id="stX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
     <div id="stView">
@@ -1011,7 +1016,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src stp" id="stPick" aria-labelledby="stPTitle">
   <div class="src-head">
     <h2 id="stPTitle">Agregar a un estudio</h2>
-    <button class="src-x" type="button" id="stPX" aria-label="Cerrar">×</button>
+    <button class="src-x" type="button" id="stPX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
     <p id="stPWhat"></p>
@@ -1022,7 +1027,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src mkl" id="mkList" aria-labelledby="mkTitle">
   <div class="src-head">
     <h2 id="mkTitle">Mis notas y marcadores</h2>
-    <button class="src-x" type="button" id="mkX" aria-label="Cerrar">×</button>
+    <button class="src-x" type="button" id="mkX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
     <div class="mkl-tools">
@@ -1043,7 +1048,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src rep" id="repDlg" aria-labelledby="repTitle">
   <div class="src-head">
     <h2 id="repTitle">Reportar un error</h2>
-    <button class="src-x" type="button" id="repX" aria-label="Cerrar">×</button>
+    <button class="src-x" type="button" id="repX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
     <p>Se abrirá un mensaje para el autor con la página, el pasaje y tu dispositivo ya escritos. Solo agrega qué pasó y, si puedes, una captura de pantalla.</p>
@@ -1056,7 +1061,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src" id="fuentes" aria-labelledby="srcTitle">
   <div class="src-head">
     <h2 id="srcTitle">Fuentes y método</h2>
-    <button class="src-x" type="button" id="srcX" aria-label="Cerrar">×</button>
+    <button class="src-x" type="button" id="srcX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
     <p class="src-lead">Esta página ayuda a encontrar pasajes relacionados; no es una edición crítica ni un comentario. Para un trabajo formal, úsala como punto de partida y comprueba cada conexión en las fuentes que se indican abajo.</p>
@@ -1118,7 +1123,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 </dialog>
 <dialog class="rds" id="rdSheet" aria-labelledby="rdsTitle">
   <div class="rds-grab" aria-hidden="true"></div>
-  <div class="rds-head"><h2 id="rdsTitle"></h2><button class="btn rds-x" type="button" id="rdsClose" aria-label="Cerrar">×</button></div>
+  <div class="rds-head"><h2 id="rdsTitle"></h2><button class="btn rds-x" type="button" id="rdsClose" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
   <section class="rds-mk" aria-label="Marcador, nota y estudio">
     <div class="mk-row" id="rdsMk" role="group" aria-label="Color del marcador"><button type="button" class="mk-b" data-mk="" id="rdsMkNone" aria-label="Quitar el color" title="Quitar el color"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2l10.4-10.4"/></svg></button><button type="button" class="mk-b" data-mk="amarillo" aria-pressed="false" aria-label="Amarillo" title="Amarillo"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="verde" aria-pressed="false" aria-label="Verde" title="Verde"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="azul" aria-pressed="false" aria-label="Azul" title="Azul"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="rosa" aria-pressed="false" aria-label="Rosa" title="Rosa"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="morado" aria-pressed="false" aria-label="Morado" title="Morado"><span class="mk-dot"></span></button></div>
     <div class="mk-acts"><button class="btn mk-nb" type="button" id="rdsNoteBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Escribir una nota</span></button><button class="btn mk-nb" type="button" id="rdsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h11M4 11.5h11M4 16.5h6.5"/><path d="M17.5 13.5v7M14 17h7"/></svg><span>Agregar a un estudio</span></button></div>
@@ -1141,7 +1146,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="wd" id="wd" aria-labelledby="wdWord">
   <div class="wd-head">
     <div><span class="wd-word" id="wdWord"></span><span class="wd-tr" id="wdTr"></span></div>
-    <button class="src-x" type="button" id="wdX" aria-label="Cerrar">×</button>
+    <button class="src-x" type="button" id="wdX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="wd-body" id="wdBody"></div>
 </dialog>
@@ -1596,7 +1601,7 @@ function fillVtip(a) {
     pb.disabled = k === 0; nb.disabled = k === seq.length - 1;
     bar.append(pb, el('span', 'vpos', fmt(k + 1) + ' de ' + fmt(seq.length)), nb);
   }
-  const xb = el('button', 'vx', '×'); xb.type = 'button'; xb.setAttribute('aria-label', 'Cerrar');
+  const xb = el('button', 'vx'); xb.innerHTML = XI_SVG; xb.type = 'button'; xb.setAttribute('aria-label', 'Cerrar');
   bar.append(xb); vtip.append(bar);
   const coin = vstate === 'ready' && tipState === 'ready' && a.dataset.k !== undefined ? el('p', 'vcoin') : null;   /* clase de la conexión, siempre a la vista */
   if (coin) vtip.append(coin);
@@ -2252,7 +2257,7 @@ function txtGroup(v, arr) {
   const ob = el('button', 'og-btn', ogLang(v)); ob.type = 'button'; ob.dataset.v = String(v);
   ob.setAttribute('aria-expanded', String(ogOpen.has(v))); ob.title = 'Ver las palabras de ' + refText(v, 0) + ' en ' + ogLang(v).toLowerCase();
   const mk = el('button', 'lv-mk'); mk.type = 'button'; mk.dataset.v = String(v); mk.innerHTML = MK_ICON;
-  mk.setAttribute('aria-label', 'Marcar o escribir una nota en ' + refText(v, 0)); mk.title = 'Marcador y nota';
+  mk.setAttribute('aria-label', 'Color, nota o estudio para ' + refText(v, 0)); mk.title = 'Color, nota o estudio';
   hl.append(el('span', 'lv-hr', refText(v, 0)), ob, mk);
   h1.append(hl, groupToggle(arr.length, boxId));
   const vt = el('p', 'ls-vt lv-vt'); vt.dataset.v = String(v);
@@ -2390,6 +2395,7 @@ function checkSticky(root) {
     if (!pin) { pin = el('div', 'lv-pin'); pin.setAttribute('aria-hidden', 'true'); pin.title = 'Toca el texto para ver el versículo completo'; }
     if (pin.nextElementSibling !== x) g.insertBefore(pin, x);   /* antes del encabezado: se fija justo cuando él llega a la barra */
     if (x.dataset.mk) pin.dataset.mk = x.dataset.mk; else delete pin.dataset.mk;   /* con el color del marcador */
+    pin.classList.toggle('mk-has', x.classList.contains('mk-has'));
     const h1 = x.querySelector('.lv-h1'), vt = x.querySelector('.lv-vt'), v2 = x.querySelector('.lv-vt2');
     const key = [Math.round(lim), hh[k], h1 ? h1.innerHTML : '', vt ? vt.innerHTML : '', v2 ? v2.innerHTML : ''].join('|');
     if (pin.dataset.k === key) return;
@@ -2490,7 +2496,10 @@ function onListClick(e) {
    del versículo y en Lectura con ✎. «Mis notas y marcadores» los reúne, con copia de seguridad en un archivo. */
 const MK_KEY = 'conexiones-biblia-notas';
 const MK_COLORS = [['amarillo', 'Amarillo'], ['verde', 'Verde'], ['azul', 'Azul'], ['rosa', 'Rosa'], ['morado', 'Morado']];
-const MK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>';
+const MK_ICON = '<svg class="mk-pl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13"/></svg><svg class="mk-rb" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>';
+const XI_SVG = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+const ST_UP = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5.5M6.5 11L12 5.5l5.5 5.5"/></svg>';
+const ST_DN = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v13.5M6.5 13l5.5 5.5 5.5-5.5"/></svg>';
 let MK = null, mkCur = -1, mkNoteT = 0;
 const mkUI = { f: 'todos', q: '', sort: 'biblia' };
 function mkLoad() {
@@ -2519,10 +2528,18 @@ function mkPaintEl(e, x, v) {
   if ((e.dataset.mk || '') !== tag) { if (tag) e.dataset.mk = tag; else delete e.dataset.mk; }
   e.classList.toggle('mk-on', !!tag);
   if (e.classList.contains('lv-head')) {
+    const inSt = stCovers(v), has = !!tag || inSt;     /* el listón: con color, con nota o en un estudio */
+    e.classList.toggle('mk-has', has);
     const p = e.previousElementSibling;
-    if (p && p.classList.contains('lv-pin')) { if (tag) p.dataset.mk = tag; else delete p.dataset.mk; }
+    if (p && p.classList.contains('lv-pin')) { if (tag) p.dataset.mk = tag; else delete p.dataset.mk; p.classList.toggle('mk-has', has); }
     const mb = e.querySelector('.lv-mk');
-    if (mb) mb.setAttribute('aria-label', (tag ? 'Cambiar el marcador o la nota de ' : 'Marcar o escribir una nota en ') + refText(v, 0) + (x && x.c ? ' (marcado en ' + mkName(x.c).toLowerCase() + ')' : ''));
+    if (mb) {
+      const what = [];
+      if (x && x.c) what.push('marcado en ' + mkName(x.c).toLowerCase());
+      if (n) what.push('con nota');
+      if (inSt) what.push('en un estudio');
+      mb.setAttribute('aria-label', 'Color, nota o estudio para ' + refText(v, 0) + (what.length ? ' (' + what.join(', ') + ')' : ''));
+    }
     let ne = e.querySelector(':scope > .lv-note');
     if (n) {
       if (!ne) { ne = el('button', 'lv-note'); ne.type = 'button'; ne.dataset.v = String(v); ne.append(el('span', 'lv-ni', '✎'), el('span', 'lv-nt')); e.append(ne); }
@@ -2551,9 +2568,12 @@ function mkPaintV(v) {
 /* todo lo que se ve: después de dibujar la lista y cuando cambia su tamaño (cuando llega el texto, por ejemplo) */
 function mkPaintAll() {
   const b = $('listBody'); if (!b || !ready) return;
-  const m = mkLoad();
-  if (!Object.keys(m).length && !b.querySelector('.mk-on')) return;
-  for (const h of b.querySelectorAll('.ls-grp[data-v] > .lv-head')) { const v = +h.parentElement.dataset.v; if (m[v] || h.classList.contains('mk-on')) mkPaintEl(h, m[v] || null, v); }
+  const m = mkLoad(), anySt = stLoad().length > 0;
+  if (!Object.keys(m).length && !anySt && !b.querySelector('.mk-on, .mk-has')) return;
+  for (const h of b.querySelectorAll('.ls-grp[data-v] > .lv-head')) {
+    const v = +h.parentElement.dataset.v;
+    if (m[v] || h.classList.contains('mk-on') || h.classList.contains('mk-has') || (anySt && stCovers(v))) mkPaintEl(h, m[v] || null, v);
+  }
   for (const e of b.querySelectorAll('.rd-v[data-v], a.lv-go[data-v]')) { const v = +e.dataset.v; if (m[v] || e.classList.contains('mk-on')) mkPaintEl(e, m[v] || null, v); }
 }
 /* la hoja: en Lectura es la del versículo; en Estudio, solo el marcador y la nota */
@@ -2722,7 +2742,11 @@ function wireMk() {
    quien lo compartió llega como otro estudio. Al recorrer sus pasajes, una barra arriba de la lista dice cuál es
    («2 de 5») y pasa al anterior o al siguiente. */
 const ST_KEY = 'conexiones-biblia-estudios', ST_MAXP = 60, ST_MAXN = 2000;
-let ST = null, stCur = null, stCtx = '', stEditing = false, stSaveT = 0, stDelT = 0, stPickItems = null, stUndo = null;
+let ST = null, stCur = null, stCtx = '', stEditing = false, stSaveT = 0, stDelT = 0, stPickItems = null, stUndo = null, stCover = null;
+function stCovers(v) {                                  /* ¿el versículo está en algún estudio? */
+  if (!stCover) { stCover = new Set(); for (const x of stLoad()) for (const p of x.it) for (let i = p.v; i <= p.v + p.x; i++) stCover.add(i); }
+  return stCover.has(v);
+}
 function stClean(x) {                                   /* un estudio bien formado, o null */
   if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !/^[a-z0-9]{4,16}$/.test(x.id)) return null;
   const it = [];
@@ -2746,6 +2770,7 @@ function stLoad() {
   return ST;
 }
 function stStore() {
+  stCover = null; Promise.resolve().then(mkPaintAll);   /* el listón de los versículos que entran o salen */
   try { localStorage.setItem(ST_KEY, JSON.stringify(stLoad())); return true; } catch (_) { toast('No se pudo guardar en este dispositivo.'); return false; }
 }
 const stGet = (id) => stLoad().find((x) => x.id === id) || null;
@@ -2906,8 +2931,8 @@ function stRenderEdit() {
   x.it.forEach((p, k) => {
     const li = el('li', 'std-ei'), h = el('div', 'std-eh'), lab = stLabel(p.v, p.x);
     h.append(el('span', 'std-n', String(k + 1)), stLabEl(lab));
-    for (const [a, sym, name, off] of [['up', '↑', 'Subir', k === 0], ['dn', '↓', 'Bajar', k === x.it.length - 1], ['rm', '×', 'Quitar', false]]) {
-      const b = el('button', 'std-ib', sym); b.type = 'button'; b.dataset.a = a; b.dataset.k = String(k); b.disabled = off;
+    for (const [a, sym, name, off] of [['up', ST_UP, 'Subir', k === 0], ['dn', ST_DN, 'Bajar', k === x.it.length - 1], ['rm', XI_SVG, 'Quitar', false]]) {
+      const b = el('button', 'std-ib'); b.innerHTML = sym; b.type = 'button'; b.dataset.a = a; b.dataset.k = String(k); b.disabled = off;
       b.title = name; b.setAttribute('aria-label', name + ' ' + lab); h.append(b);
     }
     const ta = el('textarea', 'std-nin'); ta.rows = 2; ta.dataset.k = String(k); ta.maxLength = ST_MAXN; ta.value = p.n;
@@ -2961,7 +2986,7 @@ function stBarSync() {
   $('stBarName').textContent = stTitle(x);
   $('stBarPos').textContent = k >= 0 ? 'Pasaje ' + (k + 1) + ' de ' + n : 'Todos: ' + plural(n, 'pasaje', 'pasajes');
   $('stBarT').setAttribute('aria-label', 'Ver el estudio «' + stTitle(x) + '»' + (k >= 0 ? ': pasaje ' + (k + 1) + ' de ' + n : ''));
-  $('stBarPrev').hidden = $('stBarNext').hidden = k < 0;
+  $('stBarPrev').hidden = $('stBarNext').hidden = k < 0 || n < 2;
   $('stBarPrev').disabled = k <= 0; $('stBarNext').disabled = k < 0 || k >= n - 1;
   bar.dataset.k = String(k); bar.hidden = false;
 }
@@ -3132,7 +3157,22 @@ function wireSt() {
   $('stBarNext').addEventListener('click', () => { const x = stGet(stCtx); if (x) stGo(x, +$('stBar').dataset.k + 1); });
   $('stBarX').addEventListener('click', () => { stCtx = ''; stBarSync(); });
   window.addEventListener('pagehide', stFlush);
-  window.addEventListener('storage', (e) => { if (e.key === ST_KEY) { ST = null; stHomeSync(); if (li.open) stListRender(); stBarSync(); } });   /* otra pestaña */
+  window.addEventListener('storage', (e) => { if (e.key === ST_KEY) { ST = null; stCover = null; mkPaintAll(); stHomeSync(); if (li.open) stListRender(); stBarSync(); } });   /* otra pestaña */
+}
+
+/* ---------- el teclado ----------
+   Al abrirse, el cuadro donde se escribe (en la hoja de un versículo o en un diálogo) se lleva a la vista dentro de
+   su ventana, que ya cabe arriba del teclado. */
+function wireKeyboard() {
+  const vv = window.visualViewport; if (!vv) return;
+  let t = 0;
+  vv.addEventListener('resize', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const a = document.activeElement;
+      if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && a.closest('dialog[open]')) { try { a.scrollIntoView({ block: 'nearest' }); } catch (_) { /* sin desplazar */ } }
+    }, 90);
+  });
 }
 
 /* ---------- la flecha para ir arriba ----------
@@ -5134,7 +5174,7 @@ function wireSize() {
 const sr = $('sr');
 /* ---------- controles ---------- */
 function buildStaticUi() {
-  wireMode(); wireLista(); wireSources(); wireReport(); wireMk(); wireSt(); wireToTop(); wireSize(); wireRecent(); wireTts(); showNews();
+  wireMode(); wireLista(); wireSources(); wireReport(); wireMk(); wireSt(); wireToTop(); wireKeyboard(); wireSize(); wireRecent(); wireTts(); showNews();
   $('toolbar').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!ready) { pending = $('jump').value; $('jumpMsg').classList.remove('err'); $('jumpMsg').textContent = 'Cargando las referencias…'; return; }
