@@ -28,6 +28,8 @@ Arriba, junto al botón de la versión y a «Aa», se elige cómo se ven los pas
 
 **La barra de arriba (en los dos modos).** Al bajar, en cuanto los botones del título empiezan a salir de la pantalla, queda arriba una barra con el versículo donde vas («Ester 9:2»; en Estudio, el versículo que estudias), que cambia al seguir bajando. Trae las flechas del capítulo, la bocina, que **lee desde ese versículo** (si ya está leyendo algo que se ve, lo detiene), y el menú ⋮, que también incluye el **tamaño de letra y la versión**. En Estudio, el encabezado del versículo que se estudia se queda fijo justo debajo de la barra desde que llega a ella hasta que llega el siguiente. Si es tan largo que ocuparía más de la mitad de la pantalla, se queda fijo recortado: su renglón de arriba y los renglones del texto que caben, terminados en «…» (con «Las dos», las dos versiones); sus botones funcionan igual y al tocar el texto sube a verlo completo.
 
+**La flecha para ir arriba.** En textos largos (más de tres pantallas), al subir con el dedo, la rueda del ratón o el teclado aparece por unos segundos una flecha abajo a la derecha que lleva hasta arriba de la página. No aparece cuando la página se mueve sola (la voz, «Continuar donde te quedaste» o un enlace) ni en la primera pantalla, y se va al bajar o a los 3 segundos.
+
 **La voz deja arriba lo que lee:** cada versículo (o cada conexión, en Estudio) sube hasta quedar justo debajo de la barra, marcado. Si no es el primer versículo de su pasaje y el pasaje cabe completo en la pantalla, queda arriba el principio del pasaje. Al final de cualquier resultado hay espacio para que el último versículo también pueda subir hasta arriba.
 
 ### Buscar por palabras
