@@ -76,7 +76,7 @@ Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verb
 
 Cada versículo puede llevar un color (amarillo, verde, azul, rosa o morado) y una nota.
 
-- **En Lectura**, toca el número del versículo; **en Estudio**, el **+** junto a su cita. Elige un color (para quitarlo, tócalo otra vez o toca ⊘) o toca **Escribir una nota**, que se guarda sola mientras escribes. En Estudio, si el versículo tiene color o nota, o está en un estudio, junto al + aparece un listón (del color del versículo, si tiene).
+- **En Lectura**, toca el número del versículo; **en Estudio**, el **+** junto a su cita. Elige un color (para quitarlo, tócalo otra vez o toca ⊘) o toca **Escribir una nota**, que se guarda sola mientras escribes. En Estudio, si el versículo tiene una nota o está en un estudio, junto al + aparece un listón (con solo un color no, porque el versículo ya se ve de ese color). La hoja del versículo dice en qué estudios está; tocar el nombre abre el estudio.
 - El color tiñe el texto del versículo en los dos modos y, en las referencias, se ve como un punto junto a la cita. La nota aparece debajo del versículo en Estudio y como ✎ en Lectura (tócala para cambiarla).
 - **Mis notas y marcadores** (en el menú ⋮ y al abrir la página) los reúne todos: busca en tus notas y en el texto, filtra por color o «Con nota», ordénalos en orden bíblico o del más reciente al más antiguo, y toca uno para ir a él.
 - Se guardan solo en el dispositivo. **Guardar copia** crea un archivo (`conexiones-copia-AAAA-MM-DD.json`, que lleva también los estudios) para pasarlos a otro teléfono o por si se borran los datos del navegador; **Recuperar copia** lo lee y lo junta con lo que ya hay (si un versículo está en los dos, queda lo más reciente).

@@ -206,7 +206,6 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-mk .mk-pl { stroke-width: 2; }
 .lv-mk .mk-rb { display: none; width: 16px; height: 16px; fill: var(--ink-2); stroke: var(--ink-2); }
 .lv-head.mk-has .lv-mk .mk-rb, .lv-pin.mk-has .lv-mk .mk-rb { display: block; }
-.lv-head[data-mk] .lv-mk .mk-rb, .lv-pin[data-mk] .lv-mk .mk-rb { fill: var(--mkc); stroke: var(--mkc); }
 .lv-note { display: flex; gap: 6px; width: 100%; max-width: 860px; margin: 10px 0 0; padding: 6px 10px; border: 0; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); color: var(--ink); font: 400 calc(14px * var(--fsr)) / 1.45 var(--font-body); text-align: left; cursor: pointer; }
 .lv-ni { flex: none; color: var(--ink-2); }
 .lv-nt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -252,6 +251,8 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mkl-bk .btn { display: inline-flex; align-items: center; gap: 7px; height: 40px; margin: 6px 8px 0 0; font-weight: 600; }
 .mk-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .mk-acts .mk-nb { margin-top: 0; }
+.mk-in { margin: 10px 2px 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.mk-in button { padding: 0; border: 0; background: none; color: var(--ink); font: 600 14px/1.45 var(--font-body); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 /* ---------- estudios ---------- */
 .btn.pri { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .btn.pri:hover { background: var(--ink); opacity: 0.88; }
@@ -1127,6 +1128,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
   <section class="rds-mk" aria-label="Marcador, nota y estudio">
     <div class="mk-row" id="rdsMk" role="group" aria-label="Color del marcador"><button type="button" class="mk-b" data-mk="" id="rdsMkNone" aria-label="Quitar el color" title="Quitar el color"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2l10.4-10.4"/></svg></button><button type="button" class="mk-b" data-mk="amarillo" aria-pressed="false" aria-label="Amarillo" title="Amarillo"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="verde" aria-pressed="false" aria-label="Verde" title="Verde"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="azul" aria-pressed="false" aria-label="Azul" title="Azul"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="rosa" aria-pressed="false" aria-label="Rosa" title="Rosa"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="morado" aria-pressed="false" aria-label="Morado" title="Morado"><span class="mk-dot"></span></button></div>
     <div class="mk-acts"><button class="btn mk-nb" type="button" id="rdsNoteBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Escribir una nota</span></button><button class="btn mk-nb" type="button" id="rdsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h11M4 11.5h11M4 16.5h6.5"/><path d="M17.5 13.5v7M14 17h7"/></svg><span>Agregar a un estudio</span></button></div>
+    <p class="mk-in" id="rdsIn" hidden></p>
     <textarea class="mk-note" id="rdsNote" rows="3" placeholder="Tu nota sobre este versículo" aria-label="Tu nota" hidden></textarea>
     <p class="mk-st" id="rdsNoteSt" role="status"></p>
   </section>
@@ -2528,7 +2530,7 @@ function mkPaintEl(e, x, v) {
   if ((e.dataset.mk || '') !== tag) { if (tag) e.dataset.mk = tag; else delete e.dataset.mk; }
   e.classList.toggle('mk-on', !!tag);
   if (e.classList.contains('lv-head')) {
-    const inSt = stCovers(v), has = !!tag || inSt;     /* el listón: con color, con nota o en un estudio */
+    const inSt = stCovers(v), has = !!n || inSt;       /* el listón: con nota o en un estudio (con solo color, no) */
     e.classList.toggle('mk-has', has);
     const p = e.previousElementSibling;
     if (p && p.classList.contains('lv-pin')) { if (tag) p.dataset.mk = tag; else delete p.dataset.mk; p.classList.toggle('mk-has', has); }
@@ -2587,6 +2589,19 @@ function mkSheetSync(v) {
   mkCur = v; mkSwatchSync(v);
   const x = mkGet(v), n = x ? x.n || '' : '', ta = $('rdsNote');
   ta.value = n; ta.hidden = !n.trim(); $('rdsNoteBtn').hidden = !!n.trim(); $('rdsNoteSt').textContent = '';
+  mkInSync(v);
+}
+function mkInSync(v) {                                  /* en qué estudios está el versículo: tocar uno lo abre */
+  const p = $('rdsIn'), sts = v >= 0 ? stLoad().filter((x) => x.it.some((q) => v >= q.v && v <= q.v + q.x)) : [];
+  p.textContent = '';
+  if (!sts.length) { p.hidden = true; return; }
+  p.append(sts.length === 1 ? 'Está en tu estudio ' : 'Está en tus estudios ');
+  sts.forEach((x, i) => {
+    if (i) p.append(i === sts.length - 1 ? ' y ' : ', ');
+    const b = el('button', null, '«' + stTitle(x) + '»'); b.type = 'button'; b.dataset.id = x.id; p.append(b);
+  });
+  p.append('.');
+  p.hidden = false;
 }
 function mkSheetOpen(v, note) {
   const d = $('rdSheet'); rdsCur = { v, e: v, span: null };
@@ -2729,6 +2744,11 @@ function wireMk() {
     mkSwatchSync(mkCur);
   });
   $('rdsNoteBtn').addEventListener('click', mkNoteEdit);
+  $('rdsIn').addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button[data-id]'); if (!b) return;
+    const x = stGet(b.dataset.id); if (!x) return;
+    rdSheetClose(); stOpen(x, false);
+  });
   $('rdsNote').addEventListener('input', () => { clearTimeout(mkNoteT); mkNoteT = setTimeout(mkNoteFlush, 500); $('rdsNoteSt').textContent = ''; });
   $('rdSheet').addEventListener('close', () => { mkNoteFlush(); mkCur = -1; });
   window.addEventListener('pagehide', mkNoteFlush);
@@ -3011,7 +3031,7 @@ function stPickDone(id) {
   stFlush();
   stDlgHide($('stPick'));
   const msg = n ? 'Se agregó a «' + stTitle(x) + '».' : 'Ya estaba en «' + stTitle(x) + '».';
-  if ($('rdSheet').open) $('rdsNoteSt').textContent = msg; else toast(msg);   /* en la hoja, el aviso va en ella */
+  if ($('rdSheet').open) { $('rdsNoteSt').textContent = msg; mkInSync(mkCur); } else toast(msg);   /* en la hoja, el aviso va en ella */
 }
 /* ---- compartir y copiar ---- */
 function stShareText(x) {
