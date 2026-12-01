@@ -162,11 +162,30 @@ body.rd-on .ord-row, body.rd-on #fltBox { display: none !important; }
 @media (min-width: 700px) { .rds { margin: auto; border-radius: 14px; padding-top: 14px; } .rds-grab { display: none; } }
 .rds-grab { width: 38px; height: 4px; margin: 4px auto 8px; border-radius: 2px; background: var(--axis); }
 .rds-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rds-head h2 { flex: 1 1 auto; min-width: 0; }
+.btn.rds-back { flex: none; display: grid; place-items: center; width: 36px; padding: 0; }
+.btn.rds-back[hidden] { display: none; }
+.rds-meta { margin: 3px 0 0; color: var(--ink-2); font-size: 13px; }
+.rds-txt { margin-top: 8px; }
+.rds-tx { margin: 0; font: 400 calc(16.5px * var(--fsr)) / 1.5 var(--font-display); overflow-wrap: anywhere; }
+.rds-tx + .rds-tx { margin-top: 8px; }
+.rds-tl { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid var(--axis); border-radius: 4px; color: var(--ink-2); font: 600 11px/1.5 var(--font-body); vertical-align: 0.15em; }
+.btn.rds-main { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 46px; margin-top: 12px; border-color: var(--ink); border-radius: 10px; background: var(--ink); color: var(--surface); font-weight: 600; }
+.btn.rds-main:hover { background: var(--ink); opacity: 0.88; }
+.btn.rds-main[hidden] { display: none; }
+.rds-i { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 60px; padding: 6px 2px; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 12.5px/1.2 var(--font-body); cursor: pointer; }
+.rds-i:hover { background: var(--grid); }
+.rds-i[hidden] { display: none; }
+.rds-i svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.rds-i svg .f { fill: currentColor; stroke: none; }
+.rds-i span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rds-st { margin: 6px 2px 0; color: var(--ink-2); font-size: 13px; }
+.rds-st:empty { display: none; }
 .rds-head h2 { margin: 0; font: 600 23px/1.15 var(--font-display); }
 .btn.rds-x { display: grid; place-items: center; width: 36px; padding: 0; font-size: 22px; line-height: 1; }   /* .btn (más abajo) le ponía 14 px a los lados: la × quedaba corrida */
 .xi { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .news-x .xi, .vtip .vx .xi { width: 16px; height: 16px; }
-.rds-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.rds-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 10px 0 0; }
 .rds-acts .btn { height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 8px; border-radius: 10px; font-weight: 600; }
 .rds-acts .btn[hidden] { display: none; }
 .rds-acts .rds-go { background: var(--ink); border-color: var(--ink); color: var(--surface); }
@@ -229,7 +248,6 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mk-note:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 .mk-st { min-height: 1.3em; margin: 4px 2px 0; color: var(--ink-2); font-size: 12.5px; }
 .mk-note[hidden] + .mk-st { min-height: 0; margin: 0; }   /* sin el cuadro de la nota, no ocupa lugar */
-.rds.mk-only .rds-acts, .rds.mk-only .rds-sec { display: none; }
 .mkl .src-body { padding-top: 12px; }
 .mkl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .mkl-tools input { flex: 1 1 180px; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
@@ -245,6 +263,7 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mkl-h { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
 .mkl-c { color: var(--ink-2); font-size: 12.5px; }
 .mkl-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font: 400 15px/1.42 var(--font-display); }
+.mkl-nt, .std .std-nt, .std #stDe { cursor: pointer; }
 .mkl-nt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; padding-left: 8px; border-left: 3px solid var(--mkc, var(--axis)); font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .src-body .mkl-list > .mkl-empty { margin: 14px 0; color: var(--ink-2); font-size: 14px; list-style: none; border: 0 !important; }
 .mkl-bk { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--grid); }
@@ -932,14 +951,17 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
               <div class="menu">
                 <button class="btn" type="button" id="lsMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="lsMenu" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
                 <div class="menu-pop" id="lsMenu" role="menu" aria-label="Opciones de la lista" hidden>
+                  <div class="mn-lab" id="mnPas" role="presentation">Este pasaje</div>
                   <button type="button" role="menuitem" id="lsChap" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Ver el capítulo completo</span></button>
                   <button type="button" role="menuitem" id="lsShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button>
+                  <button type="button" role="menuitem" id="lsCopy" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar lista</span></button>
                   <button type="button" role="menuitem" id="lsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h11M4 11.5h11M4 16.5h6.5"/><path d="M17.5 13.5v7M14 17h7"/></svg><span>Agregar a un estudio</span></button>
+                  <div class="mn-lab" id="mnView" role="presentation">Vista</div>
                   <button type="button" role="menuitem" id="lsClose"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg><span>Contraer todo</span></button>
                   <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Expandir todo</span></button>
-                  <button type="button" role="menuitem" id="lsCopy" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar lista</span></button>
                   <button type="button" role="menuitem" id="lsView" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver compacto</span></button>
                   <button type="button" role="menuitem" id="lsFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver textos completos</span></button>
+                  <div class="mn-lab" id="mnMine" role="presentation">Lo tuyo</div>
                   <button type="button" role="menuitem" id="lsMkList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Mis notas y marcadores</span></button>
                   <button type="button" role="menuitem" id="lsStList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Mis estudios</span></button>
                   <button type="button" role="menuitem" id="lsRep" data-rep><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8l9.2 16H2.8z"/><path d="M12 10v4.6"/><path d="M12 17.4v.2"/></svg><span>Reportar un error</span></button>
@@ -1124,7 +1146,17 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 </dialog>
 <dialog class="rds" id="rdSheet" aria-labelledby="rdsTitle">
   <div class="rds-grab" aria-hidden="true"></div>
-  <div class="rds-head"><h2 id="rdsTitle"></h2><button class="btn rds-x" type="button" id="rdsClose" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+  <div class="rds-head"><button class="btn rds-back" type="button" id="rdsBack" aria-label="Volver al versículo anterior" title="Volver" hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button><h2 id="rdsTitle"></h2><button class="btn rds-x" type="button" id="rdsClose" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+  <p class="rds-meta" id="rdsMeta" hidden></p>
+  <div class="rds-txt" id="rdsTxt" hidden></div>
+  <button class="btn rds-main" type="button" id="rdsStudy"><span>Ver sus conexiones</span><span aria-hidden="true">→</span></button>
+  <div class="rds-acts" role="group" aria-label="Acciones con el versículo">
+    <button class="rds-i" type="button" id="rdsChap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Leer capítulo</span></button>
+    <button class="rds-i" type="button" id="rdsListen" aria-label="Escuchar desde aquí"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg><span>Escuchar</span></button>
+    <button class="rds-i" type="button" id="rdsCopy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar</span></button>
+    <button class="rds-i" type="button" id="rdsShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button>
+  </div>
+  <p class="rds-st" id="rdsSt" role="status"></p>
   <section class="rds-mk" aria-label="Marcador, nota y estudio">
     <div class="mk-row" id="rdsMk" role="group" aria-label="Color del marcador"><button type="button" class="mk-b" data-mk="" id="rdsMkNone" aria-label="Quitar el color" title="Quitar el color"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2l10.4-10.4"/></svg></button><button type="button" class="mk-b" data-mk="amarillo" aria-pressed="false" aria-label="Amarillo" title="Amarillo"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="verde" aria-pressed="false" aria-label="Verde" title="Verde"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="azul" aria-pressed="false" aria-label="Azul" title="Azul"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="rosa" aria-pressed="false" aria-label="Rosa" title="Rosa"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="morado" aria-pressed="false" aria-label="Morado" title="Morado"><span class="mk-dot"></span></button></div>
     <div class="mk-acts"><button class="btn mk-nb" type="button" id="rdsNoteBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Escribir una nota</span></button><button class="btn mk-nb" type="button" id="rdsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h11M4 11.5h11M4 16.5h6.5"/><path d="M17.5 13.5v7M14 17h7"/></svg><span>Agregar a un estudio</span></button></div>
@@ -1132,11 +1164,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <textarea class="mk-note" id="rdsNote" rows="3" placeholder="Tu nota sobre este versículo" aria-label="Tu nota" hidden></textarea>
     <p class="mk-st" id="rdsNoteSt" role="status"></p>
   </section>
-  <div class="rds-acts">
-    <button class="btn" type="button" id="rdsListen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg><span>Escuchar desde aquí</span></button>
-    <button class="btn rds-go" type="button" id="rdsStudy"><span>Ver en Estudio</span><span aria-hidden="true">→</span></button>
-  </div>
-  <section class="rds-sec" aria-labelledby="rdsRefsH">
+  <section class="rds-sec" id="rdsRefsSec" aria-labelledby="rdsRefsH">
     <div class="rds-lab"><h3 id="rdsRefsH">Conexiones más votadas</h3><button class="linkbtn" type="button" id="rdsAll" hidden></button></div>
     <ul class="rds-refs" id="rdsRefs"></ul>
   </section>
@@ -1793,7 +1821,7 @@ function wireTouch() {
       copyPassage(t.a);
       return;
     }
-    if (isChip(t.a) && e.cancelable) { e.preventDefault(); doneSeq = seq; toggleVtip(t.a); }   /* sin clic: no se abre el enlace externo */
+    if (isChip(t.a) && e.cancelable) { e.preventDefault(); doneSeq = seq; citeSheet(t.a); }   /* sin clic: no se abre el enlace externo */
   }, { capture: true, passive: false });
   /* mantener pulsado: en lugar del menú del enlace o de seleccionar texto, se copia al soltar */
   document.addEventListener('contextmenu', (e) => {
@@ -1821,10 +1849,10 @@ function wireTouch() {
   window.addEventListener('click', (e) => {
     if (performance.now() < suppressUntil && pressAt(e.target) === suppressEl) { suppressUntil = 0; e.preventDefault(); e.stopImmediatePropagation(); return; }
     const a = citeAt(e.target);
-    if (!a || e.detail === 0 || !byTouch(e)) return;      /* ratón o teclado (Enter): el enlace funciona como siempre */
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* con Ctrl o Cmd: el sitio externo, en otra pestaña */
     e.preventDefault(); e.stopImmediatePropagation();
-    if (doneSeq === seq) { doneSeq = -1; return; }        /* ese toque ya se atendió al levantar el dedo */
-    toggleVtip(a);
+    if (doneSeq === seq) { doneSeq = -1; if (performance.now() - lastTouch < 1000) return; }   /* ese toque ya se atendió al levantar el dedo */
+    citeSheet(a);
   }, true);
 }
 /* Palabras en común entre los dos textos de la ventana: misma normalización que el cálculo de las clases
@@ -2482,10 +2510,17 @@ function onListClick(e) {
   const mk = t.closest('.lv-mk, .lv-note'); if (mk) { mkSheetOpen(+mk.dataset.v, mk.classList.contains('lv-note')); return; }
   const ob = t.closest('.og-btn'); if (ob) { ogToggle(ob); return; }
   const ow = t.closest('.og-w'); if (ow) { ogShow(+ow.dataset.v, +ow.dataset.i); return; }
+  const hv = t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-head .lv-hr');   /* el versículo que se estudia: su texto o su cita */
+  if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { mkSheetOpen(+g.dataset.v, false); return; } }
   const go = t.closest('a.lv-go, a.ls-go');
-  if (go) {
+  if (go) {                                             /* una cita: su hoja («Ver sus conexiones» lleva a ella) */
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* con Ctrl o Cmd se abre en otra pestaña */
-    e.preventDefault(); goTo(go.dataset.go); return;
+    e.preventDefault();
+    const v = +go.dataset.v, x = +go.dataset.x || 0, g = go.closest('.ls-grp[data-v]'), vt = go.querySelector('.lv-meta small');
+    const conn = go.classList.contains('lv-go') && g && !go.closest('.sr-row');
+    rdSheetOpen(v, v + x, null, false, { ctx: 'row', tts: go.classList.contains('ls-go') ? go.querySelector('.ls-vt[data-v]') : go,
+      meta: conn ? 'Conexión de ' + refText(+g.dataset.v, 0) + (vt ? ' · ' + vt.textContent : '') : '' });
+    return;
   }
   const ex = t.closest('.lv-exp'); if (ex) { toggleRow(ex.closest('.lv-row')); return; }
   const mb = t.closest('.lv-more'); if (mb) { toggleShowAll(+mb.dataset.v); return; }
@@ -2603,14 +2638,9 @@ function mkInSync(v) {                                  /* en qué estudios est�
   p.append('.');
   p.hidden = false;
 }
-function mkSheetOpen(v, note) {
-  const d = $('rdSheet'); rdsCur = { v, e: v, span: null };
-  d.classList.add('mk-only');
-  $('rdsTitle').textContent = refText(v, 0);
-  mkSheetSync(v);
-  if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
-  d.scrollTop = 0;
-  if (note) mkNoteEdit();
+function mkSheetOpen(v, note) {                        /* el versículo que se estudia (su «+», su nota, su texto o su cita) */
+  const g = $('listBody').querySelector('.ls-grp[data-v="' + v + '"]');
+  rdSheetOpen(v, v, null, note, { ctx: 'head', tts: g ? g.querySelector('.ls-vt[data-v]') : null });
 }
 function mkNoteEdit() {
   const ta = $('rdsNote'); $('rdsNoteBtn').hidden = true; ta.hidden = false;
@@ -2666,7 +2696,9 @@ function mkListRender() {
     if (x.n && x.n.trim()) a.append(el('span', 'mkl-nt', x.n));
     a.addEventListener('click', (ev) => {
       if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      ev.preventDefault(); mkListClose(); goTo(full);
+      ev.preventDefault();
+      if (ev.target.closest && ev.target.closest('.mkl-nt')) { rdSheetOpen(v, v, null, true, { ctx: 'in' }); return; }   /* tocar la nota la edita */
+      mkListClose(); goTo(full);
     });
     li.append(a); ul.append(li);
   }
@@ -2740,7 +2772,8 @@ function wireMk() {
   $('rdsMk').addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-mk]'); if (!b || b.disabled || mkCur < 0) return;
     const x = mkGet(mkCur), c = x ? x.c || '' : '', k = b.dataset.mk;
-    mkSet(mkCur, { c: k === c ? '' : k });               /* tocar el color que ya tiene lo quita */
+    const nc = k === c ? '' : k, last = rdsCur && rdsCur.v === mkCur ? rdsCur.e : mkCur;   /* tocar el color que ya tiene lo quita */
+    for (let i = mkCur; i <= last; i++) mkSet(i, { c: nc });
     mkSwatchSync(mkCur);
   });
   $('rdsNoteBtn').addEventListener('click', mkNoteEdit);
@@ -2936,7 +2969,7 @@ function stRenderView() {
     a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>');
     li.append(a);
     if (vstate === 'ready') { const t = el('p', 'std-tx'); t.append(stTextNodes(p.v, p.x, 12)); if (t.textContent) li.append(t); }
-    if (p.n.trim()) li.append(el('p', 'std-nt', p.n.trim()));
+    if (p.n.trim()) { const nt = el('p', 'std-nt', p.n.trim()); nt.dataset.k = String(k); nt.title = 'Toca para editarla'; li.append(nt); }
     ol.append(li);
   });
 }
@@ -2976,6 +3009,15 @@ function stNew(items) {
   for (const q of items || []) if (!x.it.some((p) => p.v === q.v && p.x === q.x)) x.it.push({ v: q.v, x: q.x, n: '' });
   stLoad().unshift(x); stStore(); stHomeSync();
   stOpen(x, true);
+}
+function stEditFocus(k) {                               /* editar, con el cursor en esa nota (o en la descripción, k < 0) */
+  stEditing = true; stUndo = null; $('stAddMsg').textContent = ''; stRender();
+  requestAnimationFrame(() => {
+    const f = k < 0 ? $('stDeIn') : $('stEdOl').querySelectorAll('.std-nin')[k];
+    if (!f) return;
+    try { f.focus({ preventScroll: true }); } catch (_) { f.focus(); }
+    try { f.scrollIntoView({ block: 'center' }); f.setSelectionRange(f.value.length, f.value.length); } catch (_) { /* sin desplazar */ }
+  });
 }
 function stDelReset() { clearTimeout(stDelT); const b = $('stDel'); b.classList.remove('sure'); b.textContent = 'Eliminar estudio'; }
 /* ---- recorrer el estudio ---- */
@@ -3101,11 +3143,14 @@ function wireSt() {
   $('stPNew').addEventListener('click', () => { const it = stPickItems; stDlgHide(pk); if ($('rdSheet').open) rdSheetClose(); stNew(it); });
   /* ver */
   $('stOl').addEventListener('click', (e) => {
+    const nt = e.target.closest && e.target.closest('.std-nt');
+    if (nt && stCur) { stEditFocus(+nt.dataset.k); return; }   /* tocar una nota la edita */
     const a = e.target.closest && e.target.closest('.std-ref'); if (!a || !stCur) return;
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* con Ctrl o Cmd, en otra pestaña */
     e.preventDefault(); stGo(stCur, +a.dataset.k);
   });
   $('stShare').addEventListener('click', stShare);
+  $('stDe').addEventListener('click', () => { if (stCur) stEditFocus(-1); });   /* la descripción, también */
   $('stCopy').addEventListener('click', stCopy);
   $('stRead').addEventListener('click', () => stReadAll(stCur));
   $('stEdit').addEventListener('click', () => { stEditing = true; stUndo = null; $('stAddMsg').textContent = ''; stRender(); dl.scrollTop = 0; });
@@ -3663,14 +3708,30 @@ function rdRunLabel() {                                 /* «Ester 9:2»; si no 
   const t = $('rdRunT'); fitLabel(t, t, vs); t.title = vs[0];
 }
 /* ---------- la hoja de un versículo ---------- */
-let rdsCur = null;
+let rdsCur = null, rdsStack = [];
 const RDS_POS = /^(sustantivo|verbo|adjetivo|nombre|título|gentilicio)/;
-function rdSheetClose() { mkNoteFlush(); const d = $('rdSheet'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } rdsCur = null; }
-function rdSheetOpen(v, e, span, note) {
-  const d = $('rdSheet'); rdsCur = { v, e, span };
-  d.classList.remove('mk-only'); mkSheetSync(v);
-  $('rdsTitle').textContent = refText(v, e - v);
-  $('rdsListen').hidden = !TTS_OK;
+function rdSheetClose() { mkNoteFlush(); const d = $('rdSheet'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } rdsCur = null; rdsStack = []; }
+/* La hoja de un versículo: la misma en Estudio y en Lectura. o.ctx dice de dónde se abrió: 'rd' (un versículo de la
+   Lectura), 'head' (el versículo que se estudia), 'row' (una cita de la lista: conexión, resultado de búsqueda o ficha)
+   o 'in' (una conexión tocada en la misma hoja, o una nota de «Mis notas y marcadores»). o.tts: desde dónde leería la
+   voz; o.meta: una línea bajo la cita; o.keep: no olvidar las hojas anteriores (para «‹»). */
+function rdSheetOpen(v, e, span, note, o) {
+  o = o || {};
+  const d = $('rdSheet'), ctx = o.ctx || 'rd', x = e - v;
+  if (!o.keep) rdsStack = [];
+  rdsCur = { v, e, span, ctx, tts: o.tts || span || null, meta: o.meta || '' };
+  mkSheetSync(v);
+  $('rdsTitle').textContent = refText(v, x);
+  $('rdsBack').hidden = !rdsStack.length;
+  const mt = $('rdsMeta'); mt.textContent = rdsCur.meta; mt.hidden = !rdsCur.meta;
+  $('rdsSt').textContent = '';
+  rdsFillText(v, x, ctx === 'row' || ctx === 'in');      /* en Lectura y en el versículo que se estudia, ya está a la vista */
+  const bl = pas.blocks, plain = pas.search == null && !pas.word && bl.length === 1, c = verseChap[v];
+  $('rdsStudy').hidden = ctx === 'head' && !rd.on && plain && bl[0].v0 === v && bl[0].v1 === e;   /* sus conexiones ya están abajo */
+  $('rdsChap').hidden = rd.on && plain && bl[0].v0 === chapStart[c] && bl[0].v1 === chapStart[c] + chapVerses[c] - 1;   /* ya se lee el capítulo */
+  const tt = rdsCur.tts;
+  $('rdsListen').hidden = !TTS_OK || !tt || !tt.isConnected || !ttsItems().some((it) => it.e === tt);
+  $('rdsRefsSec').hidden = ctx === 'head' && !rd.on;    /* en Estudio, sus conexiones ya están abajo */
   const raw = pasItems([{ v0: v, v1: e }]), tipOn = tipState === 'ready';
   const items = (tipOn ? raw.filter((it) => state.kinds[it.k || 0]) : raw).sort((a, b) => b.votes - a.votes);
   const seen = new Set(), top = [];
@@ -3681,9 +3742,11 @@ function rdSheetOpen(v, e, span, note) {
     a.href = hashFor(it.ov, it.ox);
     h.append(el('b', null, full), el('span', null, plural(it.votes, 'voto', 'votos') + (kt ? ' · ' + kt : '')));
     a.append(h, el('span', 'rds-rt', vstate === 'ready' ? passageText(it.ov, it.ox) : ''));
-    a.addEventListener('click', (ev) => {
+    a.addEventListener('click', (ev) => {                 /* tocar una conexión abre la suya en la misma hoja; «‹» regresa */
       if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      ev.preventDefault(); rdSheetClose(); goTo(full);
+      ev.preventDefault(); mkNoteFlush();
+      rdsStack.push(rdsCur);
+      rdSheetOpen(it.ov, it.ov + it.ox, null, false, { ctx: 'in', keep: true, meta: 'Conexión de ' + refText(v, e - v) + ' · ' + plural(it.votes, 'voto', 'votos') });
     });
     li.append(a); ul.append(li);
   }
@@ -3719,10 +3782,88 @@ function rdSheetOpen(v, e, span, note) {
   d.scrollTop = 0;
   if (note) mkNoteEdit();
 }
+/* el texto del versículo o del pasaje (con «Las dos», también el de la BES) */
+function rdsFillText(v, x, show) {
+  const box = $('rdsTxt'); box.textContent = ''; box.hidden = !show;
+  if (!show) return;
+  if (vstate !== 'ready') {
+    box.append(el('p', 'rds-wait', 'Cargando el texto…'));
+    loadVerseText().then(() => { if (rdsCur && rdsCur.v === v && rdsCur.e === v + x) rdsFillText(v, x, true); });
+    return;
+  }
+  const p = el('p', 'rds-tx'); p.append(stTextNodes(v, x, 14));
+  if (rdTwo()) p.prepend(el('span', 'rds-tl', 'RV1909'));
+  box.append(p);
+  if (rdTwo()) {
+    const q = el('p', 'rds-tx'), end = Math.min(TOTAL - 1, v + x);
+    q.append(el('span', 'rds-tl', 'BES'));
+    let n = 0;
+    for (let i = v; i <= end; i++) {
+      const t = VT.bes[i]; if (!t) continue;
+      if (n >= 14) { q.append(' […]'); break; }
+      if (n++) q.append(' ');
+      if (x > 0) q.append(el('span', 'std-vn', rowLabel(i, i, verseChap[v])));
+      q.append(t);
+    }
+    box.append(q);
+  }
+}
+function rdsCloseAll() { rdSheetClose(); for (const id of ['mkList', 'stList', 'stDlg', 'stPick']) stDlgHide($(id)); }
+/* leer el capítulo del versículo: Lectura, con el versículo a la vista y marcado un momento */
+function rdsReadChapter() {
+  const c = rdsCur; if (!c) return;
+  const v = c.v, was = rd.on;
+  rdsCloseAll();
+  setMode(true, true);
+  const before = pas.text;
+  goTo(chapterName(verseChap[v]));
+  if (pas.text === before && !was) { renderLista(); scrollToResults(); }
+  let n = 0;
+  const seek = () => {
+    const sp = [...$('listBody').querySelectorAll('.rd-v[data-v]')].find((t) => +t.dataset.v <= v && v <= +t.dataset.e);
+    if (!sp) { if (++n < 90) requestAnimationFrame(seek); return; }
+    window.scrollTo(0, Math.max(0, sp.getBoundingClientRect().top + window.scrollY - 72));
+    sp.classList.add('flash'); setTimeout(() => sp.classList.remove('flash'), 1900);
+  };
+  requestAnimationFrame(seek);
+}
+function rdsVerseText(c) {                              /* «Juan 3:16 — Porque de tal manera… (RV1909)» (y la BES, con «Las dos») */
+  const x = c.e - c.v, ref = refText(c.v, x);
+  let t = ref + ' — ' + passageText(c.v, x) + ' (' + verShort() + ')';
+  if (rdTwo()) t += '\n' + ref + ' — ' + besText(c.v, x) + ' (BES)';
+  return t;
+}
+function rdsCopy() {
+  const c = rdsCur; if (!c) return;
+  if (vstate !== 'ready') { $('rdsSt').textContent = 'Espera: el texto aún se está cargando.'; return; }
+  const ref = refText(c.v, c.e - c.v);
+  copyText(rdsVerseText(c)).then((ok) => { if (rdsCur === c) $('rdsSt').textContent = ok ? 'Se copió ' + ref + ' con su texto.' : 'No se pudo copiar.'; });
+}
+async function rdsShare() {
+  const c = rdsCur; if (!c) return;
+  const x = c.e - c.v, ref = refText(c.v, x), out = [ref + ' (' + verShort() + ')'];
+  if (vstate === 'ready') { out.push(passageText(c.v, x)); if (rdTwo()) out.push('', ref + ' (BES)', besText(c.v, x)); }
+  out.push('', SITE + hashFor(c.v, x));
+  const text = out.join('\n'), data = { title: ref + ' · Conexiones de la Biblia', text };
+  let can = false;
+  try { can = !!navigator.share && (!navigator.canShare || navigator.canShare(data)); } catch (_) { can = false; }
+  if (can) {
+    try { await navigator.share(data); return; }        /* en el mismo toque, sin esperar antes */
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  const ok = await copyText(text);
+  if (rdsCur === c) $('rdsSt').textContent = ok ? 'Se copió el mensaje con el enlace: pégalo donde quieras compartirlo.' : 'No se pudo compartir.';
+}
+/* una ficha (vista compacta): su hoja */
+function citeSheet(a) {
+  hideVtip();
+  const v = +a.dataset.v, x = +a.dataset.x || 0, g = a.closest('.ls-grp[data-v]');
+  rdSheetOpen(v, v + x, null, false, { ctx: 'row', meta: g ? 'Conexión de ' + refText(+g.dataset.v, 0) : '' });
+}
 /* pasar a estudiar el versículo (con sus palabras originales abiertas, si se pidió) */
 function rdStudy(withOg) {
   const c = rdsCur; if (!c) return;
-  rdSheetClose();
+  rdsCloseAll();
   if (withOg) ogOpen.add(c.v);
   setMode(false, true);
   const before = pas.text;
@@ -3731,8 +3872,9 @@ function rdStudy(withOg) {
 }
 function rdListenHere() {
   const c = rdsCur; if (!c) return;
+  const t = c.tts && c.tts.isConnected ? c.tts : c.span && c.span.isConnected ? c.span : $('listBody').querySelector('.rd-v[data-v="' + c.v + '"]');
   rdSheetClose();
-  ttsStartAt(c.span && c.span.isConnected ? c.span : $('listBody').querySelector('.rd-v[data-v="' + c.v + '"]'));
+  ttsStartAt(t);
 }
 /* el texto de la lectura, para copiar: la cita arriba y cada versículo con su número */
 function rdAsText() {
@@ -3763,12 +3905,15 @@ function wireMode() {
     setMode(on, true); renderLista();
     sr.textContent = on ? 'Modo Lectura: el texto de corrido.' : 'Modo Estudio: cada versículo con sus conexiones.';
   });
-  $('listBody').addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('.rd-n, .rd-cn, .rd-nt'); if (!b) return;
-    const nt = b.classList.contains('rd-nt');
-    if (!nt && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;   /* con Ctrl o Cmd, el versículo en otra pestaña */
+  $('listBody').addEventListener('click', (e) => {     /* Lectura: tocar un versículo (su número, su texto o su ✎) abre su hoja */
+    const t = e.target; if (!t || !t.closest) return;
+    const b = t.closest('.rd-n, .rd-cn, .rd-nt'), sp = b ? b.closest('.rd-v[data-v]') : t.closest('.rd-v[data-v]');
+    if (!sp || e.defaultPrevented) return;
+    const nt = !!b && b.classList.contains('rd-nt');
+    if (b && !nt && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;   /* con Ctrl o Cmd, el versículo en otra pestaña */
+    if (!b) { let sel = ''; try { sel = String(window.getSelection() || ''); } catch (_) { sel = ''; } if (sel.trim()) return; }   /* si se está seleccionando texto, no */
     e.preventDefault();
-    rdSheetOpen(+b.dataset.v, +b.dataset.e, b.closest('.rd-v'), nt);
+    rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, nt, { ctx: 'rd' });
   });
   $('listBody').addEventListener('click', (e) => {
     const p = e.target.closest && e.target.closest('.lv-pin.on'); if (!p) return;
@@ -3786,6 +3931,14 @@ function wireMode() {
   $('rdsAll').addEventListener('click', () => rdStudy(false));
   $('rdsWordsAll').addEventListener('click', () => rdStudy(true));
   $('rdsListen').addEventListener('click', rdListenHere);
+  $('rdsChap').addEventListener('click', rdsReadChapter);
+  $('rdsCopy').addEventListener('click', rdsCopy);
+  $('rdsShare').addEventListener('click', rdsShare);
+  $('rdsBack').addEventListener('click', () => {
+    const p = rdsStack.pop(); if (!p) return;
+    mkNoteFlush();
+    rdSheetOpen(p.v, p.e, p.span, false, { ctx: p.ctx, tts: p.tts, meta: p.meta, keep: true });
+  });
   const d = $('rdSheet');
   d.addEventListener('click', (e) => { if (e.target === d) rdSheetClose(); });   /* toque afuera de la hoja */
   d.addEventListener('close', () => { rdsCur = null; });
@@ -4472,6 +4625,13 @@ function syncMenuItems() {
   $('lsCopy').querySelector('span').textContent = rd.on ? 'Copiar el texto' : 'Copiar lista';
   if (rd.on) { for (const id of ['lsClose', 'lsOpen', 'lsView', 'lsFull']) $(id).hidden = true; $('lsCopy').hidden = false; }
   $('lsStAdd').hidden = words || !pas.blocks.length;
+  $('mnPas').textContent = words ? 'Esta búsqueda' : 'Este pasaje';
+  if (!words && !rd.on) {                                /* contraer o expandir: solo lo que cambia algo */
+    const gs = [...$('listBody').querySelectorAll('.ls-grp')], closed = gs.filter((g) => g.classList.contains('closed')).length;
+    $('lsClose').hidden = gs.length < 2 || closed === gs.length;
+    $('lsOpen').hidden = gs.length < 2 || closed === 0;
+  }
+  $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull'].every((id) => $(id).hidden);
 }
 
 /* ---------- compartir: el pasaje, su texto, las conexiones más votadas y el enlace ----------
@@ -4596,11 +4756,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  id: '2026-11-30.7', fecha: '30 de noviembre de 2026',
+  id: '2026-12-01.1', fecha: '1 de diciembre de 2026',
   consejos: [
-    ['Nuevo: estudios.', ' Reúne pasajes en orden, con un título y tus notas, para una clase, un sermón o un estudio bíblico: menú ⋮ → «Mis estudios».'],
-    ['Agrega pasajes mientras estudias:', ' «Agregar a un estudio» está en el menú ⋮ (el pasaje que ves) y en la hoja de cada versículo.'],
-    ['Compártelo con un enlace:', ' quien lo abre ve los pasajes con tus notas. Al recorrerlos, la barra de arriba de la lista pasa al anterior o al siguiente.']
+    ['Nuevo: toca un versículo o una cita.', ' Se abre su hoja: «Ver sus conexiones», leer su capítulo, escuchar, copiar, compartir, color, nota y estudio.'],
+    ['¿Quieres solo copiar?', ' En Estudio, mantén presionado un versículo o una cita y se copia con su texto, como antes.'],
+    ['El menú ⋮, por secciones:', ' este pasaje, la vista y lo tuyo (notas, marcadores y estudios). «Reportar un error» quedó al final.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -5022,6 +5182,7 @@ function setMenu(open, focusFirst, src) {
     const box = menuSrc === 'bar' ? $('rdMenuBox') : b.parentElement;
     if (m.parentElement !== box) box.append(m);
   }
+  if (open) syncMenuItems();                            /* lo que aplica ahora (p. ej., si ya todo está contraído) */
   m.hidden = !open;
   b.setAttribute('aria-expanded', String(open && menuSrc === 'head')); rb.setAttribute('aria-expanded', String(open && menuSrc === 'bar'));
   if (open) { hideVtip(); setSizeMenu(false); setVerMenu(false); if (focusFirst) { const f = m.querySelector('button:not(:disabled):not([hidden])'); if (f) f.focus(); } }
@@ -5167,6 +5328,8 @@ function wireSize() {
     it.type = 'button'; it.dataset.ver = k; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(k === verPref));
     chk.setAttribute('aria-hidden', 'true'); it.append(chk, el('span', null, name)); lm.append(it);
   }
+  const sp3 = el('div', 'mn-sep'); sp3.setAttribute('role', 'separator');
+  lm.append(sp3, $('lsRep'));                           /* «Reportar un error», al final */
   lm.addEventListener('click', (e) => {
     const it = e.target.closest && e.target.closest('[data-tam], [data-ver]'); if (!it) return;
     if (it.dataset.ver) applyVer(it.dataset.ver, true); else applySize(it.dataset.tam, true);

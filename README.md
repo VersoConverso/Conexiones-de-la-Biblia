@@ -23,7 +23,7 @@ Arriba, junto al botón de la versión y a «Aa», se elige cómo se ven los pas
 - **Estudio:** cada versículo con sus conexiones, para escudriñar (como se describe abajo).
 - **Lectura:** el texto de corrido, como en una Biblia impresa. Los versículos seguidos forman párrafos con su número pequeño; al empezar un capítulo va su número grande; la poesía (Salmos, Job, Proverbios, Cantares y Eclesiastés 3) va en renglones, y el título de cada salmo, aparte. Con varios pasajes, cada uno lleva su título; con «Las dos» versiones, se ven lado a lado en la computadora y una debajo de otra en el teléfono. Al final de un capítulo están el anterior y el siguiente, siempre en un renglón y con el nombre del libro lo más completo que quepa (si no cabe, abreviado: «1 Tes 1»).
 - En Lectura, las búsquedas por palabras y los números Strong se ven en el orden de la Biblia, y los versículos que van seguidos, juntos.
-- **Tocar el número de un versículo** abre su hoja: los colores para marcarlo, **Escribir una nota** (ver «Notas y marcadores») y **Agregar a un estudio** (ver «Estudios»), sus tres conexiones más votadas (tócalas para leerlas), sus palabras en hebreo, arameo o griego (tócalas para ver su ficha), **Escuchar desde aquí** y **Ver en Estudio**.
+- **Tocar un versículo** (su número o su texto) abre su hoja (ver «La hoja de un versículo»).
 - La bocina lee de corrido: dice la cita al empezar y después solo avisa cuando cambia de capítulo («Capítulo 4», «Salmo 24»). En el menú ⋮, **Copiar el texto** copia el pasaje con la cita y los números de versículo.
 
 **La barra de arriba (en los dos modos).** Al bajar, en cuanto los botones del título empiezan a salir de la pantalla, queda arriba una barra con el versículo donde vas («Ester 9:2»; en Estudio, el versículo que estudias), que cambia al seguir bajando. Trae las flechas del capítulo, la bocina, que **lee desde ese versículo** (si ya está leyendo algo que se ve, lo detiene), y el menú ⋮, que también incluye el **tamaño de letra y la versión**. En Estudio, el encabezado del versículo que se estudia se queda fijo justo debajo de la barra desde que llega a ella hasta que llega el siguiente. Si es tan largo que ocuparía más de la mitad de la pantalla, se queda fijo recortado: su renglón de arriba y los renglones del texto que caben, terminados en «…» (con «Las dos», las dos versiones); sus botones funcionan igual y al tocar el texto sube a verlo completo.
@@ -41,7 +41,7 @@ Si no recuerdas la cita, escribe en el mismo cuadro las palabras que recuerdes d
 - Primero salen los versículos con la frase tal cual, luego los que tienen todas las palabras. Si son pocos o ninguno, siguen los que tienen varias de ellas, por si la recuerdas de otra versión.
 - Se busca en la versión elegida en su botón (con «Las dos», en la Reina-Valera 1909). Si una palabra no aparece en ella, la página lo indica.
 - Si escribes solo el nombre de un libro (`Romanos`), se toma como cita. Para buscarlo como palabra, ponlo entre comillas: `"Romanos"`.
-- Al tocar un resultado, se estudia ese versículo con sus referencias, y «←» regresa a la búsqueda.
+- Al tocar un resultado se abre su hoja: **Ver sus conexiones** estudia ese versículo con sus referencias, y «←» regresa a la búsqueda.
 
 ### Hebreo, arameo y griego
 
@@ -57,28 +57,39 @@ Los datos se bajan solo al abrirlos (el libro que consultas) y, con la app insta
 
 ### Ver las referencias
 
-Al abrir la página, cada referencia aparece con su texto, también al buscar un capítulo completo. El versículo que estudias se queda arriba mientras bajas, y sus referencias van un poco a la derecha. En el menú ⋮, «Ver compacto» muestra las referencias en fichas y se mantiene en las búsquedas siguientes (un versículo suelto se sigue viendo con textos); al tocar un versículo, se abre con los textos.
+Al abrir la página, cada referencia aparece con su texto, también al buscar un capítulo completo. El versículo que estudias se queda arriba mientras bajas, y sus referencias van un poco a la derecha. En el menú ⋮, «Ver compacto» muestra las referencias en fichas y se mantiene en las búsquedas siguientes (un versículo suelto se sigue viendo con textos); al tocar un versículo o una ficha, se abre su hoja.
 
-- **Tocar** una referencia la abre como nuevo pasaje de estudio; «← …» regresa al anterior y, después de volver, «… →» avanza otra vez.
+- **Tocar** una referencia abre su hoja, con su texto; **Ver sus conexiones** la abre como nuevo pasaje de estudio, «← …» regresa al anterior y, después de volver, «… →» avanza otra vez.
 - **Mantener pulsada** una referencia copia la cita con su texto.
 - **Ordenar por:** más votados, orden bíblico o relación.
 - **Filtros:** votos mínimos, tipo de relación y libros (testamento, sección o libro). El número junto a «Filtros» indica cuántos hay activos, y los números de cada relación cuentan solo los libros elegidos. **Quitar filtros** (en el panel y junto a la descripción de la lista) los deja como al abrir la página.
 - **Versión (el botón que dice «RV1909», «BES» o «Las dos», junto a «Aa»):** la Reina-Valera 1909, la Biblia en Español Sencillo (BES) o las dos (el versículo que estudias se ve en ambas y lo demás en la RV1909). El botón siempre muestra la versión que se está usando. Con la BES, también la búsqueda, el resaltado de palabras en común, lo que se copia y lo que se comparte van en esa versión; con «Las dos», compartir incluye el pasaje en ambas. La primera vez, la página se abre en la BES; después, cada dispositivo recuerda su elección.
 - **Aa:** el tamaño de letra (pequeña, normal, grande o muy grande); cada dispositivo lo recuerda.
 - **Escuchar (la bocina, junto a ⋮):** la voz del teléfono o de la computadora lee en voz alta lo que se ve en la lista: el versículo que estudias y sus conexiones, o los resultados de una búsqueda o de un número Strong, cada uno con su cita completa («Mateo 24, versículo 12»). Lo que está leyendo se marca en la lista y la pantalla lo sigue. Abajo aparecen los controles: anterior, pausa, siguiente, velocidad (de 0.5× a 1.5×; la normal, 1×, es un poco más pausada que la voz sin ajustar) y, si hay varias, la voz; cada dispositivo recuerda la velocidad y la voz elegidas. En el mismo botón de la velocidad está el **temporizador** («Detener en»: 15, 30, 45 o 60 minutos): al cumplirse, la voz termina el versículo que lee y se detiene (si está en pausa, se detiene ahí mismo); mientras corre, junto a «Leyendo» se ven los minutos que faltan y el botón lleva una marca. Con «Contraer todo» se escuchan solo los versículos estudiados (por ejemplo, un capítulo completo). Usa la síntesis de voz del navegador: funciona en Chrome, Safari y Edge, y donde no está disponible el botón no aparece.
-- **Menú ⋮:** ver el capítulo completo desde un versículo, compartir con cualquier app del teléfono, como WhatsApp, Mensajes o correo (el pasaje, su texto, las conexiones más votadas y el enlace; donde no hay menú de compartir, el mensaje se copia), agregar el pasaje a un estudio, contraer o expandir todo, copiar la lista, cambiar entre la vista con textos y la compacta, y ver los textos completos o en 3 líneas. En la búsqueda por palabras trae solo «Compartir» y, en Lectura, «Leer … completo», «Compartir», «Agregar a un estudio» y «Copiar el texto»; en todos están también «Mis notas y marcadores», «Mis estudios» y «Reportar un error». Al final, siempre, el tamaño de letra y la versión (lo mismo que «Aa» y el botón de la versión). El mismo menú se abre desde la barra de arriba.
+- **Menú ⋮**, por secciones. **Este pasaje:** ver el capítulo completo desde un versículo, compartir con cualquier app del teléfono, como WhatsApp, Mensajes o correo (el pasaje, su texto, las conexiones más votadas y el enlace; donde no hay menú de compartir, el mensaje se copia), copiar la lista y agregarlo a un estudio. **Vista:** contraer o expandir todo (solo aparece lo que cambia algo), la vista con textos o la compacta, y los textos completos o en 3 líneas. **Lo tuyo:** «Mis notas y marcadores» y «Mis estudios». Después, el tamaño de letra y la versión (lo mismo que «Aa» y el botón de la versión) y, al final, «Reportar un error». En la búsqueda por palabras, «Esta búsqueda» trae solo «Compartir»; en Lectura, «Este pasaje» trae «Leer … completo», «Compartir», «Copiar el texto» y «Agregar a un estudio», y no hay «Vista». El mismo menú se abre desde la barra de arriba.
 
 La primera vez que se abre una versión nueva, la página lo avisa con tres consejos. Al publicar una versión con novedades, cambia `NOVEDADES` en `index.html` (fecha y consejos).
 
 Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verbal** o **temática**. Se asignan con un cálculo automático que compara las palabras de los dos textos en la RV1909. El método completo está en «Fuentes y método», al pie de la página.
 
+### La hoja de un versículo
+
+Al tocar un versículo o una cita se abre su hoja, en los dos modos: en Lectura, cualquier versículo (su número o su texto); en Estudio, el versículo que estudias (su texto, su cita o el **+**), una referencia, un resultado de búsqueda o una ficha de la vista compacta.
+
+- Arriba, la cita y, si no está ya a la vista, su texto; en una referencia, también de qué versículo es conexión y sus votos.
+- **Ver sus conexiones** estudia ese versículo con sus referencias (en el versículo que estudias no aparece, porque ya están abajo).
+- **Leer capítulo** lo abre en Lectura, dentro de su capítulo y marcado; **Escuchar** lee desde ahí; **Copiar** copia la cita con su texto, y **Compartir** manda la cita, el texto y el enlace (donde no hay menú de compartir, se copia).
+- Los colores, **Escribir una nota** y **Agregar a un estudio** (ver «Notas y marcadores» y «Estudios»). En una cita de varios versículos, el color se pone en todos.
+- Sus tres conexiones más votadas: al tocar una, se abre la suya en la misma hoja, y ‹ regresa a la anterior. Abajo, sus palabras en hebreo, arameo o griego (tócalas para ver su ficha).
+- **Mantener presionado** un versículo o una cita, en Estudio, sigue copiándolo con su texto, sin abrir la hoja.
+
 ### Notas y marcadores
 
 Cada versículo puede llevar un color (amarillo, verde, azul, rosa o morado) y una nota.
 
-- **En Lectura**, toca el número del versículo; **en Estudio**, el **+** junto a su cita. Elige un color (para quitarlo, tócalo otra vez o toca ⊘) o toca **Escribir una nota**, que se guarda sola mientras escribes. En Estudio, si el versículo tiene una nota o está en un estudio, junto al + aparece un listón (con solo un color no, porque el versículo ya se ve de ese color). La hoja del versículo dice en qué estudios está; tocar el nombre abre el estudio.
+- Toca el versículo (en Estudio, también el **+** junto a su cita) y, en su hoja, elige un color (para quitarlo, tócalo otra vez o toca ⊘) o toca **Escribir una nota**, que se guarda sola mientras escribes. En Estudio, si el versículo tiene una nota o está en un estudio, junto al + aparece un listón (con solo un color no, porque el versículo ya se ve de ese color). La hoja del versículo dice en qué estudios está; tocar el nombre abre el estudio.
 - El color tiñe el texto del versículo en los dos modos y, en las referencias, se ve como un punto junto a la cita. La nota aparece debajo del versículo en Estudio y como ✎ en Lectura (tócala para cambiarla).
-- **Mis notas y marcadores** (en el menú ⋮ y al abrir la página) los reúne todos: busca en tus notas y en el texto, filtra por color o «Con nota», ordénalos en orden bíblico o del más reciente al más antiguo, y toca uno para ir a él.
+- **Mis notas y marcadores** (en el menú ⋮ y al abrir la página) los reúne todos: busca en tus notas y en el texto, filtra por color o «Con nota», ordénalos en orden bíblico o del más reciente al más antiguo; toca uno para ir a él, o su nota para cambiarla.
 - Se guardan solo en el dispositivo. **Guardar copia** crea un archivo (`conexiones-copia-AAAA-MM-DD.json`, que lleva también los estudios) para pasarlos a otro teléfono o por si se borran los datos del navegador; **Recuperar copia** lo lee y lo junta con lo que ya hay (si un versículo está en los dos, queda lo más reciente).
 
 ### Estudios
@@ -87,7 +98,7 @@ Un estudio reúne pasajes en orden, con un título, una descripción y una nota 
 
 - **Mis estudios** (en el menú ⋮ y al abrir la página): toca **Nuevo estudio**, ponle un título y escribe los pasajes, uno o varios a la vez (`Juan 14:1-3; Hechos 1:9-11`). En **Editar** se cambian el título, la descripción y las notas, los pasajes se suben o se bajan con ↑ ↓ y se quitan con × («Deshacer» los vuelve a poner), y se puede eliminar el estudio (pide tocar dos veces). Todo se guarda solo; un estudio nuevo que se deja vacío no se guarda.
 - **Agregar a un estudio:** en el menú ⋮ agrega el pasaje que se ve; en la hoja de un versículo, ese versículo. Se elige a qué estudio (o uno nuevo), y un pasaje no se repite.
-- **Ver un estudio:** cada pasaje con su texto, en la versión elegida, y su nota. Al tocar un pasaje se abre, y arriba de la lista queda una barra con el estudio («Pasaje 2 de 3»): ‹ y › pasan al anterior o al siguiente, el nombre regresa al estudio y × lo deja. **Ver los pasajes** los abre todos juntos (en Lectura, de corrido).
+- **Ver un estudio:** cada pasaje con su texto, en la versión elegida, y su nota (toca la nota o la descripción para cambiarla). Al tocar un pasaje se abre, y arriba de la lista queda una barra con el estudio («Pasaje 2 de 3»): ‹ y › pasan al anterior o al siguiente, el nombre regresa al estudio y × lo deja. **Ver los pasajes** los abre todos juntos (en Lectura, de corrido).
 - **Compartir** manda un mensaje con los pasajes, las notas y un enlace que lleva todo el estudio (`#estudio=…`). Quien abre el enlace ve el estudio y queda guardado en sus estudios; con «atrás» del navegador regresa a él después de abrir un pasaje. Si lo cambia, el estudio pasa a ser suyo. **Copiar el texto** copia el estudio con el texto de cada pasaje y sus notas.
 - Se guardan en el dispositivo, y la copia de seguridad («Guardar copia» y «Recuperar copia», en «Mis estudios» o en «Mis notas y marcadores») los guarda junto con las notas.
 
