@@ -158,7 +158,12 @@ body.rd-on .ord-row, body.rd-on #fltBox { display: none !important; }
 #rdListen[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 /* hoja de un versículo: abajo en el teléfono, al centro en la computadora */
 .rds { width: min(560px, 100vw); max-width: 100vw; max-height: 88vh; max-height: 88%; margin: auto auto 0; padding: 6px 16px 18px; border: 0; border-radius: 16px 16px 0 0; background: var(--surface); color: var(--ink); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25); overscroll-behavior: contain; box-sizing: border-box; }
-.rds::backdrop { background: rgba(0, 0, 0, 0.4); }
+.rds::backdrop { background: rgba(0, 0, 0, 0.4); opacity: calc(1 - var(--rds-drag, 0)); }   /* se aclara al deslizar la hoja hacia abajo */
+.rds { scroll-padding-top: 66px; }                     /* lo que se enfoca no queda debajo del encabezado fijo */
+.rds-top { position: sticky; top: -6px; z-index: 2; margin: -6px -16px 0; padding: 6px 16px 6px; background: var(--surface); touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab; }
+.rds-top:active { cursor: grabbing; }
+.rds.scrolled .rds-top { box-shadow: 0 1px 0 var(--grid); }
+.rds.mk-only :is(#rdsMeta, #rdsTxt, #rdsStudy, .rds-acts, .rds-sec) { display: none; }   /* el «+»: solo colores, nota y estudio */
 @media (min-width: 700px) { .rds { margin: auto; border-radius: 14px; padding-top: 14px; } .rds-grab { display: none; } }
 .rds-grab { width: 38px; height: 4px; margin: 4px auto 8px; border-radius: 2px; background: var(--axis); }
 .rds-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1156,8 +1161,10 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
   </div>
 </dialog>
 <dialog class="rds" id="rdSheet" aria-labelledby="rdsTitle">
+  <div class="rds-top" title="Desliza hacia abajo para cerrar">
   <div class="rds-grab" aria-hidden="true"></div>
   <div class="rds-head"><button class="btn rds-back" type="button" id="rdsBack" aria-label="Volver al versículo anterior" title="Volver" hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button><h2 id="rdsTitle"></h2><button class="btn rds-x" type="button" id="rdsClose" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+  </div>
   <p class="rds-meta" id="rdsMeta" hidden></p>
   <div class="rds-txt" id="rdsTxt" hidden></div>
   <button class="btn rds-main" type="button" id="rdsStudy"><span>Ver sus conexiones</span><span aria-hidden="true">→</span></button>
@@ -2523,7 +2530,7 @@ function toggleShowAll(v) {
 }
 function onListClick(e) {
   const t = e.target; if (!t || !t.closest || t.closest('.lv-pin')) return;   /* la copia fija del encabezado tiene su propio manejo */
-  const mk = t.closest('.lv-mk, .lv-note'); if (mk) { mkSheetOpen(+mk.dataset.v, mk.classList.contains('lv-note')); return; }
+  const mk = t.closest('.lv-mk, .lv-note'); if (mk) { mkSheetOpen(+mk.dataset.v, mk.classList.contains('lv-note'), true); return; }   /* el «+» y la nota: solo lo tuyo */
   const lt = t.closest('.lv-sb, .lv-nb'); if (lt) { lvToggle(lt); return; }
   const si = t.closest('.lv-sti, .lv-stn');
   if (si) { const x = stGet(si.dataset.id); if (x) { stOpen(x, false); if (si.classList.contains('lv-stn')) stEditFocus(+si.dataset.k); } return; }
@@ -2695,9 +2702,9 @@ function mkInSync(v) {                                  /* en qué estudios est�
   p.append('.');
   p.hidden = false;
 }
-function mkSheetOpen(v, note) {                        /* el versículo que se estudia (su «+», su nota, su texto o su cita) */
+function mkSheetOpen(v, note, mk) {                    /* el versículo que se estudia (su «+», su nota, su texto o su cita); mk: solo colores, nota y estudio */
   const g = $('listBody').querySelector('.ls-grp[data-v="' + v + '"]');
-  rdSheetOpen(v, v, null, note, { ctx: 'head', tts: g ? g.querySelector('.ls-vt[data-v]') : null });
+  rdSheetOpen(v, v, null, note, { ctx: 'head', tts: g ? g.querySelector('.ls-vt[data-v]') : null, mk: !!mk });
 }
 function mkNoteEdit() {
   const ta = $('rdsNote'); $('rdsNoteBtn').hidden = true; ta.hidden = false;
@@ -2754,7 +2761,7 @@ function mkListRender() {
     a.addEventListener('click', (ev) => {
       if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       ev.preventDefault();
-      if (ev.target.closest && ev.target.closest('.mkl-nt')) { rdSheetOpen(v, v, null, true, { ctx: 'in' }); return; }   /* tocar la nota la edita */
+      if (ev.target.closest && ev.target.closest('.mkl-nt')) { rdSheetOpen(v, v, null, true, { ctx: 'in', mk: true }); return; }   /* tocar la nota la edita */
       mkListClose(); goTo(full);
     });
     li.append(a); ul.append(li);
@@ -3777,6 +3784,7 @@ function rdSheetOpen(v, e, span, note, o) {
   const d = $('rdSheet'), ctx = o.ctx || 'rd', x = e - v;
   if (!o.keep) rdsStack = [];
   rdsCur = { v, e, span, ctx, tts: o.tts || span || null, meta: o.meta || '' };
+  d.classList.toggle('mk-only', !!o.mk);
   mkSheetSync(v);
   $('rdsTitle').textContent = refText(v, x);
   $('rdsBack').hidden = !rdsStack.length;
@@ -3836,7 +3844,7 @@ function rdSheetOpen(v, e, span, note, o) {
     wa.hidden = total <= picks.length; wa.textContent = 'Las ' + total + ' palabras';
   }, () => { if (rdsCur && rdsCur.v === v) { wb.textContent = ''; wb.append(el('p', 'rds-wait', 'No se pudieron cargar las palabras originales. Revisa la conexión.')); } });
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
-  d.scrollTop = 0;
+  d.scrollTop = 0; d.classList.remove('scrolled');
   if (note) mkNoteEdit();
 }
 /* el texto del versículo o del pasaje (con «Las dos», también el de la BES) */
@@ -3864,6 +3872,40 @@ function rdsFillText(v, x, show) {
     }
     box.append(q);
   }
+}
+/* la barrita (o el encabezado) de la hoja: deslizarla hacia abajo la cierra; si no se baja lo suficiente, regresa */
+function wireSheetDrag() {
+  const d = $('rdSheet'), top = d.querySelector('.rds-top');
+  let id = null, y0 = 0, dy = 0, pts = [];
+  const reset = () => { d.style.transition = ''; d.style.transform = ''; d.style.removeProperty('--rds-drag'); };
+  top.addEventListener('pointerdown', (e) => {
+    if (id !== null || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button, a, input, textarea')) return;   /* «×» y «‹» siguen siendo botones */
+    id = e.pointerId; y0 = e.clientY; dy = 0; pts = [[e.timeStamp, e.clientY]];
+    try { top.setPointerCapture(id); } catch (_) { /* sin captura */ }
+    d.style.transition = 'none';
+  });
+  top.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== id) return;
+    dy = Math.max(0, e.clientY - y0);
+    d.style.transform = dy ? 'translateY(' + dy + 'px)' : '';
+    d.style.setProperty('--rds-drag', String(Math.min(1, dy / Math.max(1, d.offsetHeight))));
+    pts.push([e.timeStamp, e.clientY]); if (pts.length > 5) pts.shift();
+  });
+  const end = (e) => {
+    if (e.pointerId !== id) return;
+    id = null;
+    const a = pts[0], b = pts[pts.length - 1], vel = b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0, h = d.offsetHeight;   /* px/ms */
+    if (e.type === 'pointerup' && (dy > Math.min(140, h * 0.3) || (vel > 0.5 && dy > 24))) {   /* lo bastante abajo, o un tirón rápido: se cierra */
+      d.style.transition = 'transform .18s ease-in'; d.style.transform = 'translateY(' + (h + 24) + 'px)'; d.style.setProperty('--rds-drag', '1');
+      setTimeout(() => { rdSheetClose(); reset(); }, 180);
+    } else if (dy) {
+      d.style.transition = 'transform .2s ease-out'; d.style.transform = ''; d.style.removeProperty('--rds-drag');
+      setTimeout(reset, 220);
+    } else reset();
+  };
+  top.addEventListener('pointerup', end);
+  top.addEventListener('pointercancel', end);
+  d.addEventListener('scroll', () => d.classList.toggle('scrolled', d.scrollTop > 2), { passive: true });   /* una línea bajo el encabezado fijo */
 }
 function rdsCloseAll() { rdSheetClose(); for (const id of ['mkList', 'stList', 'stDlg', 'stPick']) stDlgHide($(id)); }
 /* leer el capítulo del versículo: Lectura, con el versículo a la vista y marcado un momento */
@@ -3970,7 +4012,7 @@ function wireMode() {
     if (b && !nt && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;   /* con Ctrl o Cmd, el versículo en otra pestaña */
     if (!b) { let sel = ''; try { sel = String(window.getSelection() || ''); } catch (_) { sel = ''; } if (sel.trim()) return; }   /* si se está seleccionando texto, no */
     e.preventDefault();
-    rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, nt, { ctx: 'rd' });
+    rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, nt, { ctx: 'rd', mk: nt });   /* su ✎: solo colores, nota y estudio */
   });
   $('listBody').addEventListener('click', (e) => {
     const p = e.target.closest && e.target.closest('.lv-pin.on'); if (!p) return;
@@ -3990,6 +4032,7 @@ function wireMode() {
     e.preventDefault(); e.target.click();
   });
   $('rdsClose').addEventListener('click', rdSheetClose);
+  wireSheetDrag();
   $('rdsStudy').addEventListener('click', () => rdStudy(false));
   $('rdsAll').addEventListener('click', () => rdStudy(false));
   $('rdsWordsAll').addEventListener('click', () => rdStudy(true));
