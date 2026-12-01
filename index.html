@@ -233,9 +233,21 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-tg svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 /* lo que muestran, debajo del versículo (como las palabras originales) */
 .lv-ntp, .lv-stp { max-width: 860px; padding: 10px 0 12px; border-bottom: 1px solid var(--grid); }
-.lv-ntp .lv-note { margin: 0; }
+.lv-nbox { display: flex; align-items: flex-start; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); }
+.lv-ntp .lv-note { flex: 1 1 auto; min-width: 0; margin: 0; border: 0; border-radius: 0; background: none; }
 .lv-ntp .lv-nt { display: block; overflow: visible; }
 .lv-plab { margin: 0 0 6px; font: 600 calc(12px * var(--fsr))/1.3 var(--font-body); color: var(--ink-2); }
+.lv-phd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.lv-phd .lv-plab { margin: 0; }
+/* la × que oculta la nota o «En tu estudio» */
+.lv-px { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.lv-px .xi { width: 16px; height: 16px; }
+@media (hover: hover) { .lv-px:hover { color: var(--ink); background: rgba(127, 127, 127, 0.14); } }
+.lv-nbox .lv-px { margin: 2px 2px 0 0; }
+.lv-phd .lv-px { margin: -6px 2px -6px 0; }   /* alineada con la × de la nota */
+/* dónde empiezan las conexiones, si arriba hay nota o estudios (solo desplegadas) */
+.lv-clab { margin: 12px 0 2px; font: 600 calc(12px * var(--fsr))/1.3 var(--font-body); color: var(--ink-2); }
+.ls-grp.closed > .lv-clab { display: none; }
 .lv-stp ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .lv-sti { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; padding: 2px 0; border: 0; background: none; color: var(--ink); font: 600 calc(14px * var(--fsr))/1.35 var(--font-body); text-align: left; cursor: pointer; }
 .lv-sti b { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -740,7 +752,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .lv-vt2 sup, .lv-pt2 sup { margin-right: 3px; font: 600 11px/1 var(--font-body); color: var(--ink-2); }
 .lv-vt { display: block; max-width: 860px; margin: 2px 0 0; font: 400 calc(17px * var(--fs)) /1.45 var(--font-display); color: var(--ink); border-radius: 6px; -webkit-touch-callout: none; }
 .lv-refs { max-width: 920px; margin: 0; padding: 0; list-style: none; }
-.ls-grp.lv > .ls-box { padding-left: 20px; }   /* las referencias, un poco a la derecha del versículo estudiado */
+.ls-grp.lv > .ls-box, .ls-grp.lv > .lv-clab { padding-left: 20px; }   /* las referencias, un poco a la derecha del versículo estudiado */
 /* búsqueda de palabras: cada versículo completo, con su cita a la izquierda */
 .sr-list { max-width: 920px; margin: 0; padding: 0; list-style: none; }
 /* ---------- hebreo, arameo y griego ---------- */
@@ -835,7 +847,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
   .lv-row.open .lv-ref { min-height: calc(43.5px * var(--fs) + 2px); margin-bottom: 4px; }   /* las 3 primeras líneas siguen junto a la cita, como al estar contraído */
   .lv-txt { font-size: calc(15px * var(--fs)); }
   .lv-more { margin-left: calc(70px * var(--fsr) + 10px); }
-  .ls-grp.lv > .ls-box { padding-left: 14px; }
+  .ls-grp.lv > .ls-box, .ls-grp.lv > .lv-clab { padding-left: 14px; }
 }
 /* ---------- tamaño de letra: --fs para los textos bíblicos, --fsr (más moderado) para las citas ---------- */
 :root { --fs: 1; --fsr: 1; }
@@ -2534,6 +2546,13 @@ function onListClick(e) {
   const t = e.target; if (!t || !t.closest || t.closest('.lv-pin')) return;   /* la copia fija del encabezado tiene su propio manejo */
   const mk = t.closest('.lv-mk, .lv-note'); if (mk) { mkSheetOpen(+mk.dataset.v, mk.classList.contains('lv-note'), true); return; }   /* el «+» y la nota: solo lo tuyo */
   const lt = t.closest('.lv-sb, .lv-nb'); if (lt) { lvToggle(lt); return; }
+  const px = t.closest('.lv-px');
+  if (px) {                                             /* la × de la nota o de «En tu estudio»: la oculta (como su botón de arriba) */
+    const v = +px.dataset.v, st = !!px.closest('.lv-stp');
+    (st ? lvStOpen : lvNtOpen).delete(v); mkPaintV(v);
+    const hb = $('listBody').querySelector('.ls-grp[data-v="' + v + '"] > .lv-head ' + (st ? '.lv-sb' : '.lv-nb')); if (hb) hb.focus({ preventScroll: true });
+    return;
+  }
   const si = t.closest('.lv-sti, .lv-stn');
   if (si) { const x = stGet(si.dataset.id); if (x) { stOpen(x, false); if (si.classList.contains('lv-stn')) stEditFocus(+si.dataset.k); } return; }
   const ob = t.closest('.og-btn'); if (ob) { ogToggle(ob); return; }
@@ -2619,6 +2638,10 @@ function mkPaintEl(e, x, v) {
       const nt = np.querySelector('.lv-nt'); if (nt.textContent !== n) nt.textContent = n;
       np.querySelector('.lv-note').setAttribute('aria-label', 'Tu nota en ' + refText(v, 0) + ': ' + n + ' (toca para cambiarla)');
     } else if (np) np.remove();
+    let cl = g ? g.querySelector(':scope > .lv-clab') : null;   /* dónde empiezan sus conexiones, si arriba se ve su nota o sus estudios */
+    if ((ntOn || stOn) && g) {
+      if (!cl) { cl = el('p', 'lv-clab', 'Conexiones de ' + refText(v, 0)); const bx = g.querySelector(':scope > .ls-box'); if (bx) bx.before(cl); else g.append(cl); }
+    } else if (cl) cl.remove();
   } else if (e.classList.contains('rd-v')) {
     let w = e.querySelector(':scope > .rd-ntw');
     if (n && e.dataset.ver === (rdTwo() ? 'rv' : mainVer())) {   /* el ✎, solo en la primera columna */
@@ -2637,15 +2660,21 @@ function lvPlace(g, p) {
   if (p.classList.contains('lv-stp')) { const q = g.querySelector(':scope > .lv-ntp'); if (q) at = q; }
   at.after(p);
 }
+function lvHideBtn(v, label) {                         /* la × que oculta la nota o «En tu estudio» */
+  const x = el('button', 'lv-px'); x.type = 'button'; x.dataset.v = String(v); x.innerHTML = XI_SVG; x.setAttribute('aria-label', label); x.title = label;
+  return x;
+}
 function lvNotePanel(v) {
-  const p = el('div', 'lv-ntp'), b = el('button', 'lv-note'); b.type = 'button'; b.dataset.v = String(v);
+  const p = el('div', 'lv-ntp'), bx = el('div', 'lv-nbox'), b = el('button', 'lv-note'); b.type = 'button'; b.dataset.v = String(v);
   b.append(el('span', 'lv-ni', '✎'), el('span', 'lv-nt'));
-  p.append(b);
+  bx.append(b, lvHideBtn(v, 'Ocultar la nota'));
+  p.append(bx);
   return p;
 }
 function lvStudyPanel(v) {                              /* cada estudio: su título (lo abre), qué pasaje es y su nota (tocarla la cambia) */
   const p = el('div', 'lv-stp'), sts = stLoad().filter((x) => x.it.some((q) => v >= q.v && v <= q.v + q.x)), ul = el('ul');
-  p.append(el('p', 'lv-plab', sts.length === 1 ? 'En tu estudio' : 'En tus estudios'));
+  const hd = el('div', 'lv-phd'); hd.append(el('p', 'lv-plab', sts.length === 1 ? 'En tu estudio' : 'En tus estudios'), lvHideBtn(v, 'Ocultar en qué estudios está'));
+  p.append(hd);
   for (const x of sts) {
     const k = x.it.findIndex((q) => v >= q.v && v <= q.v + q.x), q = x.it[k], li = el('li'), b = el('button', 'lv-sti');
     b.type = 'button'; b.dataset.id = x.id; b.title = 'Abrir el estudio';
@@ -2691,6 +2720,7 @@ function mkSheetSync(v) {
   mkCur = v; mkSwatchSync(v);
   const x = mkGet(v), n = x ? x.n || '' : '', ta = $('rdsNote');
   ta.value = n; ta.hidden = !n.trim(); $('rdsNoteBtn').hidden = !!n.trim(); $('rdsNoteSt').textContent = '';
+  $('rdsNoteBtn').querySelector('span').textContent = 'Escribir una nota';
   mkInSync(v);
 }
 function mkInSync(v) {                                  /* en qué estudios está el versículo: tocar uno lo abre */
@@ -3798,6 +3828,10 @@ function rdSheetOpen(v, e, span, note, o) {
   const hg = ctx === 'head' && !rd.on ? $('listBody').querySelector('.ls-grp[data-v="' + v + '"]') : null;   /* el versículo que se estudia, en la página */
   $('rdsStudy').hidden = ctx === 'head' && !rd.on && ((plain && bl[0].v0 === v && bl[0].v1 === e) || (!!hg && !hg.classList.contains('closed')));   /* sus conexiones ya están a la vista */
   $('rdsWordsSec').hidden = !!hg && !!hg.querySelector(':scope > .og');   /* sus palabras originales ya están abiertas en la página */
+  if (hg && !o.mk && !note) {                            /* lo que ya se ve debajo del versículo no se repite en la hoja: */
+    if (hg.querySelector(':scope > .lv-ntp')) { $('rdsNote').hidden = true; const nb = $('rdsNoteBtn'); nb.hidden = false; nb.querySelector('span').textContent = 'Editar la nota'; }   /* su nota: solo «Editar la nota» */
+    if (hg.querySelector(':scope > .lv-stp')) $('rdsIn').hidden = true;   /* ni en qué estudios está */
+  }
   $('rdsChap').hidden = rd.on && plain && bl[0].v0 === chapStart[c] && bl[0].v1 === chapStart[c] + chapVerses[c] - 1;   /* ya se lee el capítulo */
   const tt = rdsCur.tts;
   $('rdsListen').hidden = !TTS_OK || !tt || !tt.isConnected || !ttsItems().some((it) => it.e === tt);
