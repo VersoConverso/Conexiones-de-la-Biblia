@@ -2776,7 +2776,11 @@ function rdRunCur() {
 }
 function rdHeadSeen() {
   const h = document.querySelector('#resCard .ls-head');
-  rd.headSeen = !h || !h.offsetParent || h.getBoundingClientRect().bottom > RUNH;
+  if (!h || !h.offsetParent) { rd.headSeen = true; return; }
+  /* se ven el título y sus botones. La barra aparece en cuanto esos botones empiezan a salir por arriba (con un título de
+     dos renglones salen bastante antes que el título): así siempre hay controles a la vista */
+  const t = h.querySelector('.ls-tools');
+  rd.headSeen = h.getBoundingClientRect().bottom > RUNH && !(t && t.offsetParent && t.getBoundingClientRect().top < -1);
 }
 function elTop(e) {                                      /* arriba del renglón donde empieza (con su interlineado), o del número grande */
   const rs = e.getClientRects();

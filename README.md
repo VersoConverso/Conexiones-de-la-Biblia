@@ -24,7 +24,7 @@ Arriba, junto al botón de la versión y a «Aa», se elige cómo se ven los pas
 - **Tocar el número de un versículo** abre su hoja: sus tres conexiones más votadas (tócalas para leerlas), sus palabras en hebreo, arameo o griego (tócalas para ver su ficha), **Escuchar desde aquí** y **Ver en Estudio**.
 - La bocina lee de corrido: dice la cita al empezar y después solo avisa cuando cambia de capítulo («Capítulo 4», «Salmo 24»). En el menú ⋮, **Copiar el texto** copia el pasaje con la cita y los números de versículo.
 
-**La barra de arriba (en los dos modos).** Al bajar, cuando el título ya no se ve, queda arriba una barra con el versículo donde vas («Ester 9:2»; en Estudio, el versículo que estudias), que cambia al seguir bajando. Trae las flechas del capítulo, la bocina, que **lee desde ese versículo** (si ya está leyendo algo que se ve, lo detiene), y el menú ⋮, que también incluye el **tamaño de letra y la versión**. En Estudio, el encabezado del versículo que se estudia se queda fijo justo debajo de la barra desde que llega a ella hasta que llega el siguiente. Si es tan largo que ocuparía más de la mitad de la pantalla, se queda fijo recortado: su renglón de arriba y los renglones del texto que caben, terminados en «…» (con «Las dos», las dos versiones); sus botones funcionan igual y al tocar el texto sube a verlo completo.
+**La barra de arriba (en los dos modos).** Al bajar, en cuanto los botones del título empiezan a salir de la pantalla, queda arriba una barra con el versículo donde vas («Ester 9:2»; en Estudio, el versículo que estudias), que cambia al seguir bajando. Trae las flechas del capítulo, la bocina, que **lee desde ese versículo** (si ya está leyendo algo que se ve, lo detiene), y el menú ⋮, que también incluye el **tamaño de letra y la versión**. En Estudio, el encabezado del versículo que se estudia se queda fijo justo debajo de la barra desde que llega a ella hasta que llega el siguiente. Si es tan largo que ocuparía más de la mitad de la pantalla, se queda fijo recortado: su renglón de arriba y los renglones del texto que caben, terminados en «…» (con «Las dos», las dos versiones); sus botones funcionan igual y al tocar el texto sube a verlo completo.
 
 **La voz deja arriba lo que lee:** cada versículo (o cada conexión, en Estudio) sube hasta quedar justo debajo de la barra, marcado. Si no es el primer versículo de su pasaje y el pasaje cabe completo en la pantalla, queda arriba el principio del pasaje. Al final de cualquier resultado hay espacio para que el último versículo también pueda subir hasta arriba.
 
@@ -70,7 +70,7 @@ Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verb
 
 ## Instalar como app
 
-La página se puede instalar en el teléfono o en la computadora, con su propio ícono. Después de abrirla una vez con internet, funciona sin conexión.
+La página se puede instalar en el teléfono o en la computadora, con su propio ícono. Después de abrirla una vez con internet, funciona sin conexión, con las dos versiones de la Biblia.
 
 - **Android (Chrome):** menú ⋮ → instalar la app.
 - **iPhone (Safari):** Compartir → **Agregar a inicio**.

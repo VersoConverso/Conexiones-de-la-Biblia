@@ -1,12 +1,13 @@
 /* Conexiones de la Biblia: guarda la página y los datos para que abra sin conexión.
    La página se pide primero a la red (así siempre llega la versión más nueva) y, si no hay conexión
    o tarda más de 4 segundos, se usa la guardada. Los datos y los íconos se sirven de lo guardado
-   y se actualizan en segundo plano. Si cambian los archivos de datos, sube VERSION. */
+   y se actualizan en segundo plano. Se guardan las dos versiones de la Biblia (la BES es la de la primera vez).
+   Si cambian los archivos de datos, sube VERSION. */
 const VERSION = 'v2';
 const CACHE = 'conexiones-' + VERSION;
 const SHELL = ['index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
-const DATA = ['data/refs.b64.txt', 'data/refs-cap.b64.txt', 'data/refs-clase.b64.txt', 'data/rv1909.txt'];
+const DATA = ['data/refs.b64.txt', 'data/refs-cap.b64.txt', 'data/refs-clase.b64.txt', 'data/rv1909.txt', 'data/bes.txt'];
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com$/;
 
 /* con ahorro de datos o en redes 2G no se bajan los datos por adelantado (igual que la página) */
@@ -19,7 +20,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(SHELL);
-    if (!ahorro()) await Promise.allSettled(DATA.map((u) => c.add(u)));   /* si alguno falla, se guarda al usarlo */
+    if (!ahorro()) await Promise.allSettled(DATA.map(async (u) => { if (!(await c.match(u))) await c.add(u); }));   /* solo los que faltan; si alguno falla, se guarda al usarlo */
     await self.skipWaiting();
   })());
 });
