@@ -76,7 +76,7 @@ Cada conexión lleva una de cuatro etiquetas: **cita**, **paralelo**, **eco verb
 
 Al tocar un versículo o una cita se abre su hoja, en los dos modos: en Lectura, cualquier versículo (su número o su texto); en Estudio, el versículo que estudias (su texto, su cita o el **+**), una referencia, un resultado de búsqueda o una ficha de la vista compacta.
 
-- Arriba, la cita y, si no está ya a la vista, su texto; en una referencia, también de qué versículo es conexión y sus votos.
+- Arriba, la cita y su texto (siempre, porque en el teléfono la hoja tapa el versículo de la página); en una referencia, también de qué versículo es conexión y sus votos.
 - **Ver sus conexiones** estudia ese versículo con sus referencias (en el versículo que estudias no aparece, porque ya están abajo).
 - **Leer capítulo** lo abre en Lectura, dentro de su capítulo y marcado; **Escuchar** lee desde ahí; **Copiar** copia la cita con su texto, y **Compartir** manda la cita, el texto y el enlace (donde no hay menú de compartir, se copia).
 - Los colores, **Escribir una nota** y **Agregar a un estudio** (ver «Notas y marcadores» y «Estudios»). En una cita de varios versículos, el color se pone en todos.
@@ -146,6 +146,6 @@ La página se puede instalar en el teléfono o en la computadora, con su propio 
 
 ## Autor
 
-Ismael Pérez Valdez
+Ismael Pérez Valdez. Al pie de la página, su nombre abre un correo para escribirle (isperval@gmail.com), con el asunto «Comentario sobre Conexiones de la Biblia» y un saludo ya escritos.
 
 © 2026 Ismael Pérez Valdez. Todos los derechos reservados. Los datos de OpenBible.info, de STEPBible y del Open Greek New Testament, y los textos de la Reina-Valera 1909 y de la Biblia en Español Sencillo, conservan sus propias licencias, indicadas arriba; los archivos de `data/orig` se ofrecen con esas mismas licencias.

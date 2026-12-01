@@ -523,6 +523,8 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .about a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--axis); }
 
 .credit { margin: 0; padding-top: 14px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 12px; letter-spacing: 0.01em; text-align: right; }
+.credit a { display: inline-block; margin: -8px -2px; padding: 8px 2px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }   /* más fácil de tocar */
+.credit a:hover { color: var(--ink); }
 
 /* Lista de conexiones del capítulo, agrupada por versículo */
 .btn:disabled { opacity: 0.5; cursor: default; }
@@ -989,7 +991,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 
   <p class="srcnote">Conexiones: OpenBible.info (CC BY) · Texto: Reina-Valera 1909 y Biblia en Español Sencillo (dominio público) · <button type="button" class="linkbtn" data-src>Fuentes y método</button> · <button type="button" class="linkbtn" data-rep>Reportar un error</button></p>
 
-  <footer class="credit">Hecho por Ismael Pérez Valdez</footer>
+  <footer class="credit">Hecho por <a id="authorMail" href="mailto:isperval@gmail.com" title="Escribirle un correo">Ismael Pérez Valdez</a></footer>
 </div>
 <dialog class="src stl" id="stList" aria-labelledby="stLTitle">
   <div class="src-head">
@@ -3780,7 +3782,7 @@ function rdSheetOpen(v, e, span, note, o) {
   $('rdsBack').hidden = !rdsStack.length;
   const mt = $('rdsMeta'); mt.textContent = rdsCur.meta; mt.hidden = !rdsCur.meta;
   $('rdsSt').textContent = '';
-  rdsFillText(v, x, ctx === 'row' || ctx === 'in');      /* en Lectura y en el versículo que se estudia, ya está a la vista */
+  rdsFillText(v, x, true);                              /* siempre: en el teléfono, la hoja tapa el versículo de la página */
   const bl = pas.blocks, plain = pas.search == null && !pas.word && bl.length === 1, c = verseChap[v];
   $('rdsStudy').hidden = ctx === 'head' && !rd.on && plain && bl[0].v0 === v && bl[0].v1 === e;   /* sus conexiones ya están abajo */
   $('rdsChap').hidden = rd.on && plain && bl[0].v0 === chapStart[c] && bl[0].v1 === chapStart[c] + chapVerses[c] - 1;   /* ya se lee el capítulo */
@@ -5522,7 +5524,11 @@ function openReport() {
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
 }
 function closeReport() { const d = $('repDlg'); if (d.close) d.close(); else d.removeAttribute('open'); }
+/* el nombre del autor, al pie: un correo con asunto y un saludo ya escritos */
+const CONTACT_SUBJ = 'Comentario sobre Conexiones de la Biblia';
+const CONTACT_BODY = ['Hola, Ismael:', '', 'Te escribo porque uso Conexiones de la Biblia y quiero compartirte lo siguiente:', '', '', '', 'Bendiciones,', ''].join('\n');
 function wireReport() {
+  $('authorMail').href = 'mailto:' + REP_MAIL + '?subject=' + encodeURIComponent(CONTACT_SUBJ) + '&body=' + encodeURIComponent(CONTACT_BODY);
   document.querySelectorAll('[data-rep]').forEach((b) => b.addEventListener('click', openReport));
   $('repX').addEventListener('click', closeReport);
   const d = $('repDlg');
