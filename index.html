@@ -2466,7 +2466,8 @@ function mkListRender() {
   if (mkUI.f === 'nota') vs = vs.filter((v) => m[v].n && m[v].n.trim());
   else if (mkUI.f !== 'todos') vs = vs.filter((v) => m[v].c === mkUI.f);
   const q = mkFold(mkUI.q.trim());
-  if (q) vs = vs.filter((v) => mkFold(refText(v, 0) + ' ' + (m[v].n || '') + ' ' + (vtext[v] || '')).includes(q));
+  const tx = (v) => (vtext && vtext[v]) || '';        /* el texto puede no haber llegado aún (al abrir la página) */
+  if (q) vs = vs.filter((v) => mkFold(refText(v, 0) + ' ' + (m[v].n || '') + ' ' + tx(v)).includes(q));
   vs.sort(mkUI.sort === 'fecha' ? (a, b) => (m[b].t || 0) - (m[a].t || 0) || a - b : (a, b) => a - b);
   for (const b of $('mkF').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.f === mkUI.f));
   $('mkN').textContent = !all.length ? '' : vs.length === all.length ? plural(all.length, 'versículo', 'versículos') : vs.length + ' de ' + plural(all.length, 'versículo', 'versículos');
@@ -2481,7 +2482,7 @@ function mkListRender() {
     h.append(el('b', null, full));
     if (x.c) h.append(el('span', 'mkl-c', mkName(x.c)));
     a.append(h);
-    if (vtext[v]) a.append(el('span', 'mkl-t', vtext[v]));
+    if (tx(v)) a.append(el('span', 'mkl-t', tx(v)));
     if (x.n && x.n.trim()) a.append(el('span', 'mkl-nt', x.n));
     a.addEventListener('click', (ev) => {
       if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
@@ -2504,6 +2505,8 @@ async function mkExport() {
     const f = new File([blob], name, { type: 'application/json' });
     if (navigator.canShare && navigator.share && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Copia de mis notas' }); return; }
   } catch (err) { if (err && err.name === 'AbortError') return; }
+  let framed = true; try { framed = window.self !== window.top; } catch (_) { /* dentro de otra página */ }
+  if (framed) { toast('En esta vista no se pueden guardar archivos.'); return; }   /* ahí la descarga no llegaría: mejor decirlo */
   try {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
