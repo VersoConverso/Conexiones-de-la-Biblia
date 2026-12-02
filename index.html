@@ -329,6 +329,10 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .src-body .mzl-bk { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 13px; }
 .src-body .std-msg .linkbtn { font-size: 13px; }
 .mz-meta { margin: 0 0 10px; color: var(--ink-2); font-size: 13px; }
+.mz-meta .linkbtn { font-size: 13px; font-weight: 600; }
+.mzd .src-head h2 { margin-right: auto; overflow-wrap: anywhere; }
+.mz-nav { flex: none; display: flex; gap: 6px; }
+.mz-nav .src-x:disabled { opacity: 0.35; cursor: default; }
 .mz-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mz-seg button { height: 34px; padding: 0 2px; container-type: inline-size; }
 /* en un teléfono angosto, los nombres se achican un poco para que quepa «De memoria» (5.8 veces el tamaño de la letra) */
@@ -479,11 +483,10 @@ a.lv-go.tts-cur, a.ls-go.tts-cur { background: var(--grid); border-radius: 8px; 
 body.tts-on .wrap { padding-bottom: calc(110px + var(--tail, 0px)); }
 body.tts-on .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 /* ---------- la flecha para ir arriba (debajo del aviso, encima de la voz) ---------- */
-.totop { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 65; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.18s, transform 0.18s, visibility 0s linear 0.18s; }
-.totop.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.18s, transform 0.18s; }
+.totop { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); top: 50%; z-index: 65; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 10px)); transition: opacity 0.18s, transform 0.18s, visibility 0s linear 0.18s; }
+.totop.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 0.18s, transform 0.18s; }   /* a media pantalla, a la derecha */
 .totop svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .totop:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-body.tts-on .totop { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 @media print { .totop { display: none; } }
 @media (max-width: 400px) { .tts { padding-left: 6px; padding-right: 6px; } .tts-in { gap: 4px; } .tts-ctl { gap: 3px; } .tts-ctl > button, .tts-vbox > button, .tts-rbox > button { width: 40px; } }
 #lsMenuBtn svg, #rdMenuBtn svg { width: 18px; height: 18px; fill: currentColor; }
@@ -813,6 +816,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .lv-h1 { display: flex; align-items: flex-start; gap: 8px; min-height: 28px; }
 .lv-h1 > .ls-tog { margin: -2px 0 0 auto; }
 .lv-hr { display: inline-flex; align-items: center; min-height: 26px; font: 600 calc(13px * var(--fsr)) /1.3 var(--font-body); color: var(--ink-2); }
+.lv-hr.vn { min-width: 1.2em; font: 700 calc(18px * var(--fsr)) /1.2 var(--font-display); color: var(--ink); font-variant-numeric: lining-nums; }   /* el número del versículo, como en una Biblia */
 .vt-lb { display: inline-block; margin-right: 7px; padding: 2px 5px; border: 1px solid var(--axis); border-radius: 4px; font: 600 10.5px/1.2 var(--font-body); letter-spacing: 0.02em; color: var(--ink-2); vertical-align: 3px; }
 .lv-vt2 { max-width: 860px; margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--axis); font: 400 calc(16px * var(--fs)) /1.45 var(--font-display); color: var(--ink); }
 .lv-pt.lv-pt2 { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--axis); font-size: calc(16px * var(--fs)); }
@@ -1093,15 +1097,15 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
                   <button type="button" role="menuitem" id="lsProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button>
                   <button type="button" role="menuitem" id="lsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h11M4 11.5h11M4 16.5h6.5"/><path d="M17.5 13.5v7M14 17h7"/></svg><span>Agregar a un estudio</span></button>
                   <button type="button" role="menuitem" id="lsMz" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Memorizar</span></button>
-                  <div class="mn-lab" id="mnView" role="presentation">Vista</div>
-                  <button type="button" role="menuitem" id="lsClose"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg><span>Contraer todo</span></button>
-                  <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Expandir todo</span></button>
-                  <button type="button" role="menuitem" id="lsView" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver compacto</span></button>
-                  <button type="button" role="menuitem" id="lsFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver textos completos</span></button>
                   <div class="mn-lab" id="mnMine" role="presentation">Lo tuyo</div>
                   <button type="button" role="menuitem" id="lsMkList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Mis notas y marcadores</span></button>
                   <button type="button" role="menuitem" id="lsStList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Mis estudios</span></button>
                   <button type="button" role="menuitem" id="lsMzList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Mis versículos de memoria</span><b class="mn-cnt" id="lsMzN" aria-hidden="true" hidden></b></button>
+                  <div class="mn-lab" id="mnView" role="presentation">Vista</div>
+                  <button type="button" role="menuitem" id="lsClose"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg><span>Ocultar conexiones</span></button>
+                  <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Mostrar conexiones</span></button>
+                  <button type="button" role="menuitem" id="lsView" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver compacto</span></button>
+                  <button type="button" role="menuitem" id="lsFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver textos completos</span></button>
                   <button type="button" role="menuitem" id="lsRep" data-rep><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8l9.2 16H2.8z"/><path d="M12 10v4.6"/><path d="M12 17.4v.2"/></svg><span>Reportar un error</span></button>
                 </div>
               </div>
@@ -1227,6 +1231,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src mzd" id="mzDlg" aria-labelledby="mzTitle">
   <div class="src-head">
     <h2 id="mzTitle">Memorizar</h2>
+    <div class="mz-nav" role="group" aria-label="Otro versículo"><button class="src-x" type="button" id="mzPrev" aria-label="Versículo anterior" title="Versículo anterior"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="src-x" type="button" id="mzNext" aria-label="Versículo siguiente" title="Versículo siguiente"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
     <button class="src-x" type="button" id="mzX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
@@ -1262,7 +1267,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
       <div class="mz-res" id="mzRes" hidden>
         <p class="mz-rt" id="mzRt" role="status"></p>
         <p class="mz-rn" id="mzRn"></p>
-        <div class="mz-row"><button class="btn" type="button" id="mzAgain">Otra vez</button><button class="btn pri" type="button" id="mzOk">Listo</button></div>
+        <div class="mz-row"><button class="btn" type="button" id="mzAgain">Otra vez</button><button class="btn pri" type="button" id="mzAddR" hidden>Agregar a mis versículos</button><button class="btn pri" type="button" id="mzOk">Listo</button></div>
       </div>
     </div>
   </div>
@@ -2594,7 +2599,7 @@ function rowFor(it) {
   li.append(a, ex);
   return li;
 }
-function txtGroup(v, arr) {
+function txtGroup(v, arr, full = true) {           /* full: con la cita completa (si no, solo el número; la cita queda para los lectores de pantalla) */
   const sec = el('section', 'ls-grp lv' + (ls.open ? '' : ' closed')), boxId = 'lsb' + v;
   sec.dataset.v = String(v);
   const head = el('div', 'lv-head'), h1 = el('div', 'lv-h1'), hl = el('span', 'lv-hl');
@@ -2607,7 +2612,10 @@ function txtGroup(v, arr) {
   const nb = el('button', 'lv-tg lv-nb'); nb.type = 'button'; nb.dataset.v = String(v); nb.innerHTML = LV_NT_ICON; nb.hidden = true;
   nb.setAttribute('aria-expanded', 'false'); nb.setAttribute('aria-label', 'Tu nota en ' + refText(v, 0)); nb.title = 'Tu nota';
   const ic = el('span', 'lv-ic'); ic.append(mk, sb, nb);
-  hl.append(el('span', 'lv-hr', refText(v, 0)), ob);
+  const hr = el('span', 'lv-hr' + (full ? '' : ' vn'));
+  if (full) hr.textContent = refText(v, 0);
+  else { const r = refText(v, 0), n = String(verseNo(v)); hr.append(el('span', 'sr', r.slice(0, r.length - n.length)), n); hr.title = r; }
+  hl.append(hr, ob);
   h1.append(hl, ic, groupToggle(arr.length, boxId));
   const vt = el('p', 'ls-vt lv-vt'); vt.dataset.v = String(v);
   head.append(h1, vt);
@@ -3798,7 +3806,7 @@ function renderLista() {
   sr.textContent = label + ': ' + plural(items.length, 'referencia', 'referencias') + '.';
   const frag = document.createDocumentFragment();
   if (view === 'txt') {
-    for (const b of pas.blocks) for (let v = b.v0; v <= b.v1; v++) frag.append(txtGroup(v, groups.get(v) || []));
+    for (const b of pas.blocks) for (let v = b.v0; v <= b.v1; v++) frag.append(txtGroup(v, groups.get(v) || [], v === b.v0 || verseChap[v] !== verseChap[v - 1]));   /* la cita completa al empezar cada pasaje o capítulo */
   } else {
     for (const b of pas.blocks) {
       const sec = el('section', 'ps-blk'), wide = verseChap[b.v0] !== verseChap[b.v1];
@@ -4445,7 +4453,7 @@ function wireProject() {
    y De memoria (escribir la primera letra de cada palabra; con hasta 1 de cada 20 palabras mal, cuenta como bien). */
 const MZ_KEY = 'conexiones-biblia-memorizar', MZ_MAXV = 12, MZ_MAXN = 500, MZ_IV = [0, 1, 2, 4, 7, 15, 30, 60, 120], MZ_SABE = 6;
 let MZ = null;
-const mz = { it: null, queue: [], p: 'leer', ws: [], perm: [], lv: 1, pos: 0, err: 0, hint: 0, done: false, val: '', gen: 0, talk: false, plain: '', undo: null };
+const mz = { it: null, queue: [], p: 'leer', ws: [], perm: [], lv: 1, pos: 0, err: 0, hint: 0, done: false, last: null, val: '', gen: 0, talk: false, plain: '', undo: null };
 const mzToday = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
 const mzFold = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const mzId = (it) => it.v + ':' + it.x + ':' + it.k;
@@ -4482,7 +4490,7 @@ function mzAdd(v, x, k) {                               /* [el versículo, si es
   return [it, true];
 }
 /* el aviso: dentro de la ventana que está abierta (un aviso abajo quedaría detrás de ella) */
-function mzSay(msg) { if ($('mzDlg').open) $('mzMeta').textContent = msg; else if ($('mzList').open) { const m = $('mzMsg'); m.classList.add('err'); m.textContent = msg; } else toast(msg); }
+function mzSay(msg) { if ($('mzDlg').open) mzMeta(msg); else if ($('mzList').open) { const m = $('mzMsg'); m.classList.add('err'); m.textContent = msg; } else toast(msg); }
 function mzWhen(d) {                                    /* «hoy», «mañana», «en 4 días (6 de diciembre)» */
   const n = d - mzToday();
   if (n <= 0) return 'hoy';
@@ -4612,31 +4620,63 @@ function mzKey(ch) {
   if (c === w.c) mzReveal('ok'); else { mz.err++; mzReveal('mal'); }
 }
 const mzBad = () => [mz.err ? plural(mz.err, 'error', 'errores') : '', mz.hint ? plural(mz.hint, 'pista', 'pistas') : ''].filter(Boolean).join(' y ');
+/* el repaso siguiente, según cómo le fue (ok); devuelve el aviso */
+function mzApply(it, ok) {
+  const t = mzToday();
+  if (it.r === t) return 'Ya lo repasaste hoy. Próximo repaso: ' + mzWhen(it.d) + '.';
+  if (ok) {
+    it.b = Math.min(MZ_IV.length - 1, it.b + 1); it.d = t + MZ_IV[it.b]; it.r = t; it.n++; mzStore();
+    return (it.b >= MZ_SABE ? '¡Ya lo sabes de memoria! ' : '') + 'Próximo repaso: ' + mzWhen(it.d) + '.';
+  }
+  if (it.f !== t) { it.b = Math.max(0, it.b - 2); it.f = t; }
+  it.d = t; mzStore();
+  return 'Practícalo otra vez: sigue en tus repasos de hoy.';
+}
 function mzFinish() {                                   /* terminó: el resultado y el repaso siguiente */
   mz.done = true;
-  const it = mzFind(mz.it.v, mz.it.x, mz.it.k) || mz.it, n = mz.ws.length, bad = mz.err + mz.hint, ok = bad <= Math.floor(n / 20), t = mzToday();
-  mz.it = it;
-  let note;
-  if (it.r === t) note = 'Ya lo repasaste hoy. Próximo repaso: ' + mzWhen(it.d) + '.';
-  else if (ok) {
-    it.b = Math.min(MZ_IV.length - 1, it.b + 1); it.d = t + MZ_IV[it.b]; it.r = t; it.n++;
-    note = (it.b >= MZ_SABE ? '¡Ya lo sabes de memoria! ' : '') + 'Próximo repaso: ' + mzWhen(it.d) + '.';
-  } else {
-    if (it.f !== t) { it.b = Math.max(0, it.b - 2); it.f = t; }
-    it.d = t;
-    note = 'Practícalo otra vez: sigue en tus repasos de hoy.';
-  }
-  if (mzLoad().includes(it)) mzStore();
+  const it = mzFind(mz.it.v, mz.it.x, mz.it.k) || mz.it, n = mz.ws.length, bad = mz.err + mz.hint, ok = bad <= Math.floor(n / 20), mine = mzLoad().includes(it);
+  mz.it = it; mz.last = ok;
   const of = ' en ' + plural(n, 'palabra', 'palabras') + '.';
   $('mzRt').textContent = !bad ? '¡Perfecto! Lo dijiste completo.' : ok ? '¡Muy bien! ' + mzBad() + of : 'Sigue practicando: ' + mzBad() + of;
-  $('mzRn').textContent = note;
+  $('mzRn').textContent = mine ? mzApply(it, ok) : 'No está en tus versículos de memoria: agrégalo para repasarlo en los días que siguen.';
+  $('mzAddR').hidden = mine;
   const nx = mz.queue[0];
   $('mzOk').textContent = nx ? 'Siguiente: ' + mzLabel(nx) : 'Listo';
   $('mzIn').blur(); $('mzType').hidden = true; $('mzRes').hidden = false;
   mzMeta();
   requestAnimationFrame(() => { try { $('mzRes').scrollIntoView({ block: 'nearest' }); } catch (_) { /* sin desplazar */ } });
 }
-function mzMeta() { const it = mz.it; if (it) $('mzMeta').textContent = VERS[it.k].short + ' · ' + mzStatus(it); }
+/* arriba: la versión y el repaso; si no está en la lista (se llegó con ‹ ›), «Agregar» */
+function mzMeta(msg) {
+  const it = mz.it, m = $('mzMeta'); if (!it) return;
+  if (msg) { m.textContent = msg; return; }
+  if (mzLoad().includes(it)) { m.textContent = VERS[it.k].short + ' · ' + mzStatus(it); return; }
+  const b = el('button', 'linkbtn', 'Agregar'); b.type = 'button'; b.addEventListener('click', mzAddCur);
+  m.textContent = VERS[it.k].short + ' · No está en tus versículos de memoria. '; m.append(b);
+}
+function mzAddCur() {                                   /* agregar el que se está practicando (y, si ya lo dijo de memoria, contarlo) */
+  const it = mz.it; if (!it || mzLoad().includes(it)) return;
+  const [got] = mzAdd(it.v, it.x, it.k);
+  if (!got) { mzMeta('Ya tienes ' + MZ_MAXN + ' versículos de memoria; quita alguno para agregar otro.'); return; }
+  mz.it = got;
+  if (mz.done && mz.p === 'memoria' && mz.last != null) { $('mzRn').textContent = mzApply(got, mz.last); $('mzAddR').hidden = true; }
+  mzMeta('Se agregó a «Mis versículos de memoria».');
+}
+/* el versículo de al lado (d = 1, el siguiente; d = -1, el anterior), en la misma versión: su fila (la RV1909 a veces
+   junta dos versículos en una), o null si no hay */
+function mzSide(d) {
+  const it = mz.it; if (!it || !VT[it.k]) return null;
+  const rows = mzRows(it.k, it.v, it.x);
+  const v = d > 0 ? (rows.length ? rows[rows.length - 1].e : it.v + it.x) + 1 : (rows.length ? rows[0].s : it.v) - 1;
+  if (v < 0 || v >= TOTAL) return null;
+  return mzRows(it.k, v, 0)[0] || { s: v, e: v };
+}
+function mzNavSync() { $('mzPrev').disabled = !mzSide(-1); $('mzNext').disabled = !mzSide(1); }
+function mzGoSide(d) {                                  /* abre el de al lado en el mismo paso; si no está en la lista, no se agrega solo */
+  const r = mzSide(d); if (!r) return;
+  const k = mz.it.k, x = r.e - r.s, it = mzFind(r.s, x, k) || { v: r.s, x, k, t: 0, b: 0, d: mzToday(), r: -1, f: -1, n: 0 };
+  mzOpen(it, { step: mz.p });
+}
 /* escuchar el pasaje con la voz y la velocidad de «Escuchar» */
 function mzListenUi() { const b = $('mzListen'); b.setAttribute('aria-pressed', String(mz.talk)); b.querySelector('span').textContent = mz.talk ? 'Detener' : 'Escuchar'; }
 function mzHush() { mz.gen++; if (mz.talk) { mz.talk = false; try { speechSynthesis.cancel(); } catch (_) { /* nada */ } } mzListenUi(); }
@@ -4664,16 +4704,17 @@ function mzSpeak() {
 /* abrir un versículo para practicar. o.queue: los que siguen en el repaso; o.msg: un aviso arriba */
 function mzOpen(it, o = {}) {
   mzHush();
-  mz.it = it; mz.queue = o.queue || []; mz.lv = 1; mz.ws = [];
+  mz.it = it; mz.queue = o.queue || []; mz.lv = 1; mz.ws = []; mz.last = null; mz.done = false;
   const d = $('mzDlg');
   $('mzTitle').textContent = mzLabel(it);
   $('mzTx').className = 'mz-tx'; $('mzTx').textContent = 'Cargando…';
   for (const id of ['mzLeer', 'mzOcultar', 'mzLetras', 'mzMem']) $(id).hidden = true;
   $('mzTip').textContent = '';
   $('mzListen').hidden = !TTS_OK;
-  mzMeta(); if (o.msg) $('mzMeta').textContent = o.msg;
+  mzMeta(o.msg);
+  $('mzPrev').disabled = $('mzNext').disabled = true;
   stDlgShow(d); d.scrollTop = 0;
-  const go = () => { if (!d.open || mz.it !== it) return; mzBuild(); mzStep(o.step || (it.n ? 'memoria' : 'leer')); };
+  const go = () => { if (!d.open || mz.it !== it) return; mzBuild(); mzNavSync(); mzStep(o.step || (it.n ? 'memoria' : 'leer')); };
   const need = [];
   if (!VT[it.k]) need.push(loadText(it.k));
   if (!WJ[it.k]) need.push(wjLoad().catch(() => null));
@@ -4774,6 +4815,9 @@ function wireMz() {
   $('mzHint').addEventListener('mousedown', (e) => e.preventDefault());   /* el cuadro no pierde el foco (ni el teclado se cierra) */
   $('mzHint').addEventListener('click', () => { if (mz.p !== 'memoria' || mz.done) return; mz.hint++; mzReveal('pista'); if (!mz.done) inp.focus(); });
   $('mzAgain').addEventListener('click', () => { if (mz.ws.length) mzStep('memoria'); });
+  $('mzAddR').addEventListener('click', mzAddCur);
+  $('mzPrev').addEventListener('click', () => mzGoSide(-1));
+  $('mzNext').addEventListener('click', () => mzGoSide(1));
   $('mzOk').addEventListener('click', () => {
     const nx = mz.queue.shift();
     if (nx && mzLoad().includes(nx)) mzOpen(nx, { queue: mz.queue }); else stDlgHide(d);
@@ -5006,6 +5050,20 @@ function rdFitNav() {
   for (const b of $('listBody').querySelectorAll('.rd-nav-b .btn')) if (b._v) fitLabel(b, b.querySelector('.rd-nl'), b._v);
 }
 /* lo que está arriba, debajo de la barra: el versículo (Lectura), o el versículo que se estudia o la fila (Estudio) */
+/* en Estudio, dónde termina lo que se ve de un versículo: su texto (o lo que tiene abierto debajo: sus palabras originales,
+   su nota, sus estudios o sus conexiones), sin el margen de abajo. Así la barra cambia en cuanto el texto queda debajo de ella */
+function lsEnd(g) {
+  if (!g.classList.contains('ls-grp')) return g.getBoundingClientRect().bottom;
+  let end = -1e9;
+  for (const c of g.children) {
+    if (c.classList.contains('lv-pin') || !c.offsetHeight) continue;
+    let e = c;
+    if (c.classList.contains('lv-head')) e = c.querySelector(':scope > .lv-vt2') || c.querySelector(':scope > .lv-vt') || c;
+    else if (c.classList.contains('ls-box')) e = c.lastElementChild || c;
+    end = Math.max(end, e.getBoundingClientRect().bottom);
+  }
+  return end > -1e9 ? end : g.getBoundingClientRect().bottom;
+}
 function rdRunCur() {
   const body = $('listBody'), y = RUNH;
   const list = rd.on ? [...body.querySelectorAll('.rd-v[data-ver="' + (rdTwo() ? 'rv' : mainVer()) + '"]')] : [...body.querySelectorAll('.ls-grp[data-v], .sr-row')];
@@ -5013,7 +5071,7 @@ function rdRunCur() {
   let lo = 0, hi = list.length - 1, ans = list.length - 1;
   while (lo <= hi) {                                     /* el primero que todavía se ve debajo de la barra */
     const mid = (lo + hi) >> 1, e = list[mid], rs = rd.on ? e.getClientRects() : null, lr = rs && rs[rs.length - 1];
-    const bottom = rd.on ? (lr ? lr.top + lr.height / 2 : -1e9) : e.getBoundingClientRect().bottom - 2;   /* en Lectura, la mitad de su último renglón */
+    const bottom = rd.on ? (lr ? lr.top + lr.height / 2 : -1e9) : lsEnd(e) - 4;   /* en Lectura, la mitad de su último renglón; en Estudio, el final de su texto */
     if (bottom > y) { ans = mid; hi = mid - 1; } else lo = mid + 1;
   }
   let cur = list[ans];
@@ -5785,11 +5843,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 69, fecha: '2 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 70, fecha: '2 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Nuevo: memorizar.', ' Toca un versículo y elige «Memorizar»: léelo, oculta palabras, mira solo las iniciales y dilo de memoria escribiendo la primera letra de cada palabra. «Mis versículos de memoria» te dice cuáles repasar cada día.'],
-    ['Proyectar.', ' En la hoja de un versículo, en el menú ⋮ o en un estudio: un versículo a la vez, en pantalla completa y con la letra tan grande como quepa.'],
-    ['Palabras de Dios en rojo.', ' Lo que dicen Dios, el Ángel de Jehová y Jesús va en rojo, en las dos versiones. Si lo prefieres sin color, apágalo en «Aa».']
+    ['Nuevo: en Estudio, el número de cada versículo.', ' La cita completa va en la barra de arriba (que ahora cambia en cuanto el texto del versículo queda debajo de ella) y al empezar cada pasaje.'],
+    ['Memorizar:', ' toca un versículo y elige «Memorizar»; con ‹ y › pasas al anterior o al siguiente sin cerrar la ventana. «Mis versículos de memoria» te dice cuáles repasar cada día.'],
+    ['Menú ⋮ más ordenado:', ' primero lo del pasaje, luego lo tuyo, la vista y el texto. «Mostrar conexiones» y «Ocultar conexiones» reemplazan a «Expandir todo» y «Contraer todo».']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -6360,7 +6418,7 @@ function wireSize() {
     a.style.fontSize = Math.round(15 * f) + 'px'; a.setAttribute('aria-hidden', 'true');
     it.append(a); row.append(it);
   }
-  lm.append(sp2, lab2('Tamaño de letra'), row, lab2('Versión'));
+  lm.append(sp2, lab2('Tamaño de letra'), row, lab2('Versión'));   /* el texto, después de «Este pasaje», «Lo tuyo» y «Vista» */
   for (const [k, name] of VER_OPTS) {
     const it = el('button'), chk = el('span', 'mn-chk', '✓');
     it.type = 'button'; it.dataset.ver = k; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(k === verPref));
