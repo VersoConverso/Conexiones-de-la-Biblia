@@ -33,6 +33,7 @@
   --series-2: #f47230; /* dentro del AT */
   --series-3: #00b894; /* dentro del NT */
   --focus: #257de0;
+  --wj: #b3261e; /* palabras de Dios y de Jesús */
   --mk-amarillo: rgba(255, 205, 0, 0.32); --mk-verde: rgba(46, 180, 85, 0.22); --mk-azul: rgba(47, 128, 237, 0.18); --mk-rosa: rgba(230, 70, 125, 0.17); --mk-morado: rgba(142, 92, 217, 0.18);
   --mkc-amarillo: #e2b400; --mkc-verde: #2ea44f; --mkc-azul: #2f80ed; --mkc-rosa: #e0457b; --mkc-morado: #8e5cd9;
   --font-display: "Literata", "Iowan Old Style", Georgia, serif;
@@ -55,6 +56,7 @@
     --series-2: #e76624;
     --series-3: #00a888;
     --focus: #338ced;
+    --wj: #ff9a92;
   --mk-amarillo: rgba(255, 205, 0, 0.24); --mk-verde: rgba(46, 180, 85, 0.27); --mk-azul: rgba(70, 150, 255, 0.28); --mk-rosa: rgba(240, 90, 140, 0.26); --mk-morado: rgba(160, 110, 235, 0.28);
   }
 }
@@ -72,6 +74,7 @@
   --series-2: #e76624;
   --series-3: #00a888;
   --focus: #338ced;
+  --wj: #ff9a92;
   --mk-amarillo: rgba(255, 205, 0, 0.24); --mk-verde: rgba(46, 180, 85, 0.27); --mk-azul: rgba(70, 150, 255, 0.28); --mk-rosa: rgba(240, 90, 140, 0.26); --mk-morado: rgba(160, 110, 235, 0.28);
 }
 
@@ -257,7 +260,15 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-ni { flex: none; color: var(--ink-2); }
 .lv-nt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rd-nt { padding: 4px 2px; border-radius: 4px; color: var(--ink-2); font: 600 0.8em/1 var(--font-body); text-decoration: none; cursor: pointer; }
-.rd-nt:hover { color: var(--ink); background: var(--grid); }
+.rd-nt:hover, .rd-nt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
+/* Lectura: la nota, ahí mismo debajo del versículo (el ✎ la muestra u oculta; tocarla la cambia) */
+.rd-ntp { display: block; margin: 6px 0 10px; text-indent: 0; }
+.rd-nbx { display: flex; align-items: flex-start; max-width: 860px; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); }
+.rd-note { flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; margin: 0; padding: 6px 10px; border: 0; border-radius: 0; background: none; color: var(--ink); font: 400 calc(14px * var(--fsr)) / 1.45 var(--font-body); text-align: left; cursor: pointer; }
+.rd-note .lv-nt { display: block; overflow: visible; }
+.rd-npx { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 2px 2px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.rd-npx .xi { width: 16px; height: 16px; }
+@media (hover: hover) { .rd-npx:hover { color: var(--ink); background: rgba(127, 127, 127, 0.14); } }
 .rds-mk { margin: 12px 0 2px; }
 .mk-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .mk-b { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid var(--axis); border-radius: 50%; background: var(--surface); cursor: pointer; }
@@ -880,6 +891,10 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 #sizeMenu .sz-demo { flex: none; font-family: var(--font-display); font-weight: 600; line-height: 1; color: var(--ink-2); }
 @media (max-width: 400px) { .ord-row #fltBtn { padding: 0 10px; } .sizebox #sizeBtn { width: 38px; } .ord-row select { padding-left: 8px; } }
 @media (max-width: 340px) { .ord-row { position: relative; flex-wrap: wrap; } .ord-row .field { flex: 1 1 100%; } .ord-row .sizebox { position: static; } }   /* en pantallas muy angostas los botones bajan a otra línea */   /* que «Más votados primero» quepa junto a los dos botones */
+/* lo que dicen Dios, el Ángel de Jehová y Jesús: en rojo (se apaga en «Aa» y en el menú ⋮) */
+.wj { color: var(--wj); }
+:root.wj-off .wj { color: inherit; }
+#sizeMenu button[data-wj] { height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -1148,6 +1163,9 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
     <p><b>Lectura de corrido.</b> En el modo Lectura, los versículos seguidos forman párrafos y la poesía (Salmos, Job, Proverbios, Cantares y Eclesiastés 3) va en renglones, como la marca la Biblia en Español Sencillo; la misma forma se usa para la RV1909. El título de cada salmo va aparte: en la BES viene marcado y en la RV1909 llega hasta el final de su primera oración. En las búsquedas, los versículos se ven en el orden de la Biblia, y los que van seguidos, juntos.</p>
     <p><b>Escuchar.</b> La lectura en voz alta usa las voces que ya trae tu teléfono o computadora (la síntesis de voz del navegador); por eso la voz y el acento dependen del dispositivo, y en algunas apps que muestran páginas por dentro no está disponible (ahí no aparece el botón). Antes de cada pasaje se dice su cita, y se lee el mismo texto que se ve: con «Las dos», el versículo que estudias en ambas versiones. La velocidad normal (1×) es un poco más pausada que la de la voz sin ajustar (0.8 de la del navegador), y se puede elegir de 0.5× a 1.5×. Algunas voces de computadora funcionan por internet; las del teléfono suelen funcionar sin conexión.</p>
     <p>La <b>Biblia en Español Sencillo</b> 2026, traducida y editada por Irma Flores para <a href="https://audiobiblia.org" target="_blank" rel="noopener noreferrer">AudioBiblia.org</a>, es de dominio público; se tomó de los archivos de <a href="https://ebible.org" target="_blank" rel="noopener noreferrer">eBible.org</a> del 30 de octubre de 2026. Se quitaron las marcas de palabra (también las que venían dentro de «Selah») y los nombres de quien habla en el Cantar de los Cantares, y se conserva «Selah». Como en la RV1909, los títulos de los salmos van al principio del versículo 1. Usa la misma numeración de la King James que la página, así que no hubo que realinearla.</p>
+
+    <h3>Palabras de Dios en rojo</h3>
+    <p>Lo que dicen Dios, el Ángel de Jehová y Jesús va en rojo, en las dos versiones (se apaga en «Aa» o en el menú ⋮). Quién habla en cada versículo viene de <a href="https://github.com/sillsdev/Glyssen" target="_blank" rel="noopener noreferrer">Glyssen</a> (Copyright © 2014-2020 SIL LSDev y Faith Comes By Hearing, licencia MIT), y dónde empieza y termina cada cita en el texto original y a quién se atribuye, de «MACULA Quotation and Speaker Data, © 2023 by Clear Bible, Inc, available at <a href="https://github.com/Clear-Bible/speaker-quotations/" target="_blank" rel="noopener noreferrer">https://github.com/Clear-Bible/speaker-quotations/</a>» (licencia <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0</a>); para pasarlos a la numeración de la King James se usó la correspondencia de versículos del <a href="https://github.com/Copenhagen-Alliance/versification-specification" target="_blank" rel="noopener noreferrer">Copenhagen Alliance</a> (CC BY-SA 4.0). Con esos datos, un programa ubicó cada cita en el texto español por los dos puntos después de «dijo», «respondió», etc., las comillas « » y la puntuación, y en los diálogos, por el nombre en la frase que introduce cada parte («Y Jesús le dijo:», «Y ella respondió:»). Va en rojo también lo que otros citan de Dios (como los Diez Mandamientos que repite Moisés en Deuteronomio 5) y lo que dicen los profetas cuando Dios habla en primera persona; las parábolas van completas. No va en rojo lo que responden las personas. Es aproximado: en los diálogos y en los textos sin comillas a veces falta o sobra una parte, y cuando no se puede saber quién habla, se deja sin color. Juan 3:16-21, Hechos 20:35 y Lucas 9:55-56 se ajustaron a mano.</p>
 
     <h3>Palabras en hebreo, arameo y griego</h3>
     <p>Junto a cada versículo, el botón «Hebreo», «Arameo» o «Griego» muestra sus palabras en el idioma original. Los datos son de <a href="https://STEPBible.github.io/STEPBible-Data/" target="_blank" rel="noopener noreferrer">STEPBible-Data</a> (Tyndale House, Cambridge, y STEPBible.org; licencia Creative Commons Attribution 4.0):</p>
@@ -1569,13 +1587,101 @@ function loadText(k) {
   }
   return VP[k];
 }
+/* Palabras de Dios, del Ángel de Jehová y de Jesús en rojo. data/rojo.txt: un renglón por versión («rv:…», «bes:…»);
+   cada entrada, separada por «;», es el salto desde el versículo anterior (base 36) y, si no es el versículo entero,
+   «:inicio-fin,…» (posiciones de letras en base 36, fin exclusivo). Lo armó un programa con Glyssen (SIL y Faith Comes
+   By Hearing, MIT) y MACULA Quotation and Speaker Data (Clear Bible, CC BY 4.0): en los diálogos es aproximado.
+   El rojo se pinta siempre (si llegaron los datos) y se apaga con una clase en <html>: así el cambio es inmediato. */
+const WJ_KEY = 'conexiones-biblia-letra-roja';
+const WJ = { rv: null, bes: null };
+let wjP = null, wjOn = (() => { try { return localStorage.getItem(WJ_KEY) !== '0'; } catch (_) { return true; } })();
+function wjLoad() {
+  if (!wjP) {
+    wjP = fetch('data/rojo.txt')
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then((t) => {
+        for (const line of t.split('\n')) {
+          const c = line.indexOf(':'), k = line.slice(0, c);
+          if (c < 0 || !(k in WJ)) continue;
+          const m = new Map(); let v = 0;
+          for (const e of line.slice(c + 1).split(';')) {
+            if (!e) continue;
+            const j = e.indexOf(':');
+            v += parseInt(j < 0 ? e : e.slice(0, j), 36);
+            m.set(v, j < 0 ? 1 : e.slice(j + 1).split(',').map((x) => x.split('-').map((y) => parseInt(y, 36))));
+          }
+          WJ[k] = m;
+        }
+      }, (e) => { wjP = null; throw e; });
+  }
+  return wjP;
+}
+/* el texto del versículo v (versión k) en nodos, con lo que dice Dios en <span class="wj">. nodes: el texto tal cual o
+   ya con sus marcas (<mark>), desde la letra off del versículo */
+function wjNodes(k, v, nodes, off = 0) {
+  const f = document.createDocumentFragment();
+  f.append(...nodes);
+  const m = WJ[k], sp = m && m.get(v);
+  if (!sp) return f;
+  const tw = document.createTreeWalker(f, NodeFilter.SHOW_TEXT), ns = [];
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) ns.push(n);
+  let pos = off;
+  for (const n of ns) {
+    const s = n.nodeValue, a0 = pos, b0 = pos + s.length;
+    pos = b0;
+    const cuts = sp === 1 ? [[a0, b0]] : sp.map(([a, b]) => [Math.max(a, a0), Math.min(b, b0)]).filter(([a, b]) => b > a);
+    if (!cuts.length) continue;
+    const g = document.createDocumentFragment(); let last = a0;
+    for (const [a, b] of cuts) {
+      if (a > last) g.append(s.slice(last - a0, a - a0));
+      g.append(el('span', 'wj', s.slice(a - a0, b - a0)));
+      last = b;
+    }
+    if (last < b0) g.append(s.slice(last - a0));
+    n.replaceWith(g);
+  }
+  return f;
+}
+function applyWj(on, save) {
+  wjOn = on;
+  document.documentElement.classList.toggle('wj-off', !on);
+  if (save) { try { localStorage.setItem(WJ_KEY, on ? '1' : '0'); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ } }
+  document.querySelectorAll('[data-wj]').forEach((b) => b.setAttribute('aria-checked', String(on)));
+}
+applyWj(wjOn, false);
+/* Con un menú abierto (⋮, «Aa», la versión, la velocidad o la voz de la lectura en voz alta), tocar fuera de él solo
+   lo cierra: ese toque no hace nada más (no abre un versículo, no sigue un enlace, no copia ni pone el cursor).
+   Se atiende antes que todo lo demás (en la ventana, al capturar) y se ignora el resto de ese mismo toque.
+   Si el dedo se desliza, la página se desplaza como siempre. */
+const MENUS = [['lsMenu', () => setMenu(false)], ['sizeMenu', () => setSizeMenu(false)], ['verMenu', () => setVerMenu(false)],
+  ['ttsRates', () => setRateMenu(false)], ['ttsVoices', () => setVoiceMenu(false)]];
+let menuEat = 0;                                        /* desde cuándo se ignora el toque que cerró un menú */
+window.addEventListener('pointerdown', (e) => {
+  menuEat = 0;
+  const open = MENUS.filter(([id]) => { const m = document.getElementById(id); return m && !m.hidden; });
+  if (!open.length || open.some(([id]) => document.getElementById(id).contains(e.target))) return;
+  for (const [, close] of open) close();
+  menuEat = performance.now();
+  e.stopImmediatePropagation();
+  if (e.pointerType === 'mouse') e.preventDefault();     /* con ratón: tampoco mueve el foco ni empieza a seleccionar */
+}, true);
+for (const t of ['touchstart', 'touchend', 'pointerup', 'mousedown', 'mouseup', 'click', 'auxclick', 'dblclick', 'contextmenu']) {
+  window.addEventListener(t, (e) => {
+    if (!menuEat) return;
+    if (performance.now() - menuEat > 1500) { menuEat = 0; return; }
+    e.stopImmediatePropagation();
+    if (t !== 'touchstart' && t !== 'pointerup' && e.cancelable) e.preventDefault();   /* sin clic, sin enlace, sin teclado */
+    if (t === 'click' || t === 'contextmenu') menuEat = 0;
+  }, { capture: true, passive: t === 'touchstart' });
+}
+window.addEventListener('pointercancel', () => { menuEat = 0; }, true);   /* se deslizó: era desplazamiento */
 let vtext = null, vstate = 'idle', vprom = null;
 function loadVerseText() {
   if (!vprom) {
     vstate = 'loading';
     const k = mainVer();
     if (verPref === 'ambas') loadText('bes').then(() => { if (vstate === 'ready') fillOwnAll(); }, () => {});   /* la segunda versión no detiene a la primera */
-    vprom = loadText(k).then((a) => { vtext = a; vstate = 'ready'; }).catch(() => { vstate = 'error'; });
+    vprom = Promise.all([loadText(k), wjLoad().catch(() => null)]).then(([a]) => { vtext = a; vstate = 'ready'; }).catch(() => { vstate = 'error'; });   /* el rojo llega junto con el texto (si falla, el texto va sin él) */
   }
   return vprom;
 }
@@ -1639,7 +1745,7 @@ function buildVerses(v, x, maxRows = 8, maxChars = 700) {
     if (!txt) { i = j; continue; }
     if (shown > 0 && (shown >= maxRows || used + txt.length > maxChars)) { cut = i; break; }
     const p = el('p', 'vs');
-    p.append(el('sup', null, rowLabel(i, j - 1, prevCh)), document.createTextNode(txt));
+    p.append(el('sup', null, rowLabel(i, j - 1, prevCh)), wjNodes(mainVer(), i, [txt]));
     frag.append(p);
     prevCh = verseChap[j - 1]; used += txt.length; shown++; i = j;
   }
@@ -2141,13 +2247,13 @@ function fillOwn(span) {
   if (!r.text) return;
   if (two) span.append(el('span', 'vt-lb', 'RV1909'));
   if (r.s !== v || r.e !== v) span.append(el('em', null, rowLabel(r.s, r.e, verseChap[v])));
-  span.append(document.createTextNode(r.text));
+  span.append(wjNodes(mainVer(), r.s, [r.text]));
   if (two && VT.bes) {                                  /* «Las dos»: la BES debajo, con los mismos versículos */
     const p = el('p', 'lv-vt2');
     p.append(el('span', 'vt-lb', 'BES'));
     for (let i = r.s; i <= r.e; i++) {
       if (r.e > r.s) p.append(el('sup', null, rowLabel(i, i, verseChap[v])));
-      p.append(document.createTextNode(VT.bes[i] + (i < r.e ? ' ' : '')));
+      p.append(wjNodes('bes', i, [VT.bes[i]]), i < r.e ? ' ' : '');
     }
     span.after(p);
   }
@@ -2370,8 +2476,9 @@ function stemsOfRange(v, x) {
 }
 function markNodes(t, shared) {
   if (!shared.size) return;
-  for (const n of [...t.childNodes]) {
-    if (n.nodeType !== 3) continue;
+  const tw = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), ns = [];
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) if (n.parentNode.nodeName !== 'SUP') ns.push(n);
+  for (const n of ns) {
     const s = n.nodeValue, frag = document.createDocumentFragment(); let last = 0;
     for (const m of s.matchAll(OVW)) if (shared.has(stemW(normW(m[0])))) { frag.append(s.slice(last, m.index), el('mark', 'hl', m[0])); last = m.index + m[0].length; }
     if (last) { frag.append(s.slice(last)); n.replaceWith(frag); }
@@ -2391,7 +2498,7 @@ function fillRows(root) {
       if (txt) {
         if (shown && (shown >= 8 || used + txt.length > 700)) { t.append(document.createTextNode('[…]')); break; }
         if (x > 0 || i !== v || j - 1 !== v) t.append(el('sup', null, rowLabel(i, j - 1, prevCh)));
-        t.append(document.createTextNode(txt + ' '));
+        t.append(wjNodes(mainVer(), i, [txt]), ' ');
         prevCh = verseChap[j - 1]; used += txt.length; shown++;
       }
       i = j;
@@ -2583,6 +2690,7 @@ const MK_COLORS = [['amarillo', 'Amarillo'], ['verde', 'Verde'], ['azul', 'Azul'
 const MK_ICON = '<svg class="mk-pl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13"/></svg>';
 const LV_ST_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>', LV_NT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg>';
 const lvStOpen = new Set(), lvNtOpen = new Set();       /* versículos con sus estudios o su nota a la vista (se conservan al redibujar) */
+const rdNtOpen = new Set();                             /* en Lectura: versículos con su nota a la vista */
 const XI_SVG = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 const ST_UP = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5.5M6.5 11L12 5.5l5.5 5.5"/></svg>';
 const ST_DN = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v13.5M6.5 13l5.5 5.5 5.5-5.5"/></svg>';
@@ -2644,14 +2752,25 @@ function mkPaintEl(e, x, v) {
     } else if (cl) cl.remove();
   } else if (e.classList.contains('rd-v')) {
     let w = e.querySelector(':scope > .rd-ntw');
-    if (n && e.dataset.ver === (rdTwo() ? 'rv' : mainVer())) {   /* el ✎, solo en la primera columna */
+    const first = e.dataset.ver === (rdTwo() ? 'rv' : mainVer()), ref = refText(+e.dataset.v, +e.dataset.e - +e.dataset.v);
+    if (!n) rdNtOpen.delete(v);
+    if (n && first) {                                   /* el ✎, solo en la primera columna */
       if (!w) {
         w = el('span', 'rd-ntw'); const a = el('a', 'rd-nt', '✎');
         a.href = '#'; a.setAttribute('role', 'button'); a.dataset.v = e.dataset.v; a.dataset.e = e.dataset.e;
-        a.setAttribute('aria-label', 'Tu nota en ' + refText(+e.dataset.v, +e.dataset.e - +e.dataset.v));
+        a.setAttribute('aria-label', 'Tu nota en ' + ref);
         w.append('\u00a0', a); e.append(w);
       }
+      w.querySelector('.rd-nt').setAttribute('aria-expanded', String(rdNtOpen.has(v)));
     } else if (w) w.remove();
+    let np = e.nextElementSibling;                      /* su nota, debajo del versículo, si se pidió verla */
+    if (np && !np.classList.contains('rd-ntp')) np = null;
+    if (n && first && rdNtOpen.has(v)) {
+      if (!np) { np = rdNotePanel(v, +e.dataset.e); e.after(np); }
+      if (tag) np.dataset.mk = tag; else delete np.dataset.mk;
+      const nt = np.querySelector('.lv-nt'); if (nt.textContent !== n) nt.textContent = n;
+      np.querySelector('.rd-note').setAttribute('aria-label', 'Tu nota en ' + ref + ': ' + n + ' (toca para cambiarla)');
+    } else if (np) np.remove();
   }
 }
 /* debajo del versículo que se estudia: su nota, sus estudios y después las palabras originales (que son largas) */
@@ -2663,6 +2782,15 @@ function lvPlace(g, p) {
 function lvHideBtn(v, label) {                         /* la × que oculta la nota o «En tu estudio» */
   const x = el('button', 'lv-px'); x.type = 'button'; x.dataset.v = String(v); x.innerHTML = XI_SVG; x.setAttribute('aria-label', label); x.title = label;
   return x;
+}
+function rdNotePanel(v, e) {                            /* Lectura: la nota debajo del versículo, como en Estudio (tocarla la cambia; × la oculta) */
+  const p = el('span', 'rd-ntp'), bx = el('span', 'rd-nbx'), b = el('button', 'rd-note'), x = el('button', 'rd-npx');
+  p.dataset.v = String(v);
+  b.type = 'button'; b.dataset.v = String(v); b.dataset.e = String(e); b.title = 'Toca para cambiar la nota';
+  b.append(el('span', 'lv-ni', '✎'), el('span', 'lv-nt'));
+  x.type = 'button'; x.dataset.v = String(v); x.innerHTML = XI_SVG; x.setAttribute('aria-label', 'Ocultar la nota'); x.title = 'Ocultar la nota';
+  bx.append(b, x); p.append(bx);
+  return p;
 }
 function lvNotePanel(v) {
   const p = el('div', 'lv-ntp'), bx = el('div', 'lv-nbox'), b = el('button', 'lv-note'); b.type = 'button'; b.dataset.v = String(v);
@@ -2789,7 +2917,7 @@ function mkListRender() {
     h.append(el('b', null, full));
     if (x.c) h.append(el('span', 'mkl-c', mkName(x.c)));
     a.append(h);
-    if (tx(v)) a.append(el('span', 'mkl-t', tx(v)));
+    if (tx(v)) { const st = el('span', 'mkl-t'); st.append(wjNodes(mainVer(), v, [tx(v)])); a.append(st); }
     if (x.n && x.n.trim()) a.append(el('span', 'mkl-nt', x.n));
     a.addEventListener('click', (ev) => {
       if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
@@ -2950,7 +3078,7 @@ function stRows(v, x, max, each) {
     const t = vtext[i];
     if (t) {
       if (n >= max) { each(null, '[…]'); break; }
-      each(x > 0 ? rowLabel(i, j - 1, pc) : '', t); n++; pc = verseChap[j - 1];
+      each(x > 0 ? rowLabel(i, j - 1, pc) : '', t, i); n++; pc = verseChap[j - 1];
     }
     i = j;
   }
@@ -2963,7 +3091,7 @@ function stLabEl(lab) {                                 /* la cita, con capítul
 function stTextPlain(v, x, max) { const out = []; stRows(v, x, max, (num, t) => out.push((num ? num + ' ' : '') + t)); return out.join(' '); }
 function stTextNodes(v, x, max) {
   const f = document.createDocumentFragment();
-  stRows(v, x, max, (num, t) => { if (f.childNodes.length) f.append(' '); if (num) f.append(el('span', 'std-vn', num)); f.append(t); });
+  stRows(v, x, max, (num, t, i) => { if (f.childNodes.length) f.append(' '); if (num) f.append(el('span', 'std-vn', num)); f.append(i === undefined ? t : wjNodes(mainVer(), i, [t])); });
   return f;
 }
 /* el enlace lleva todo el estudio: { v: 1, id, t, ti, de, it: [[v, x, nota]] } en JSON y base64 (para URL) */
@@ -3579,7 +3707,7 @@ function rdCol(v0, v1, k, o, say) {
     span.dataset.v = String(v); span.dataset.e = String(e); span.dataset.ver = k;
     if (first) { if (say) span.dataset.say = say; } else if (start) span.dataset.say = rdChapSay(v);
     span.append(rdNum(v, e, start && !isPoem && !o.plain));
-    if (o.hl && main) span.append(...o.hl(v, e)); else span.append(text);
+    if (o.hl && main) span.append(wjNodes(k, v, o.hl(v, e))); else span.append(wjNodes(k, v, [text], t.length - text.length));
     if (isPoem) {
       if (!poem) { poem = el('div', 'rd-poem'); col.append(poem); para = null; }
       const line = el('p', 'rd-q'); line.append(span); poem.append(line);
@@ -3731,7 +3859,7 @@ function rdWord(gen) {
     for (const sp of box.querySelectorAll('.rd-v[data-ver="' + mv + '"]')) {
       const nb = sp.firstChild;
       while (sp.lastChild && sp.lastChild !== nb) sp.lastChild.remove();
-      sp.append(...mark(+sp.dataset.v));
+      sp.append(wjNodes(mv, +sp.dataset.v, mark(+sp.dataset.v)));
       if (sp.classList.contains('mk-on')) mkPaintEl(sp, mkGet(+sp.dataset.v), +sp.dataset.v);   /* vuelve el ✎ de la nota */
     }
   }).catch(() => {});
@@ -3832,6 +3960,9 @@ function rdSheetOpen(v, e, span, note, o) {
     if (hg.querySelector(':scope > .lv-ntp')) { $('rdsNote').hidden = true; const nb = $('rdsNoteBtn'); nb.hidden = false; nb.querySelector('span').textContent = 'Editar la nota'; }   /* su nota: solo «Editar la nota» */
     if (hg.querySelector(':scope > .lv-stp')) $('rdsIn').hidden = true;   /* ni en qué estudios está */
   }
+  if (ctx === 'rd' && rd.on && !o.mk && !note && $('listBody').querySelector('.rd-ntp[data-v="' + v + '"]')) {   /* en Lectura, su nota ya se ve debajo */
+    $('rdsNote').hidden = true; const nb = $('rdsNoteBtn'); nb.hidden = false; nb.querySelector('span').textContent = 'Editar la nota';
+  }
   $('rdsChap').hidden = rd.on && plain && bl[0].v0 === chapStart[c] && bl[0].v1 === chapStart[c] + chapVerses[c] - 1;   /* ya se lee el capítulo */
   const tt = rdsCur.tts;
   $('rdsListen').hidden = !TTS_OK || !tt || !tt.isConnected || !ttsItems().some((it) => it.e === tt);
@@ -3907,7 +4038,7 @@ function rdsFillText(v, x, show) {
       if (n >= 14) { q.append(' […]'); break; }
       if (n++) q.append(' ');
       if (x > 0) q.append(el('span', 'std-vn', rowLabel(i, i, verseChap[v])));
-      q.append(t);
+      q.append(wjNodes('bes', i, [t]));
     }
     box.append(q);
   }
@@ -4043,11 +4174,28 @@ function wireMode() {
     setMode(on, true); renderLista();
     sr.textContent = on ? 'Modo Lectura: el texto de corrido.' : 'Modo Estudio: cada versículo con sus conexiones.';
   });
-  $('listBody').addEventListener('click', (e) => {     /* Lectura: tocar un versículo (su número, su texto o su ✎) abre su hoja */
+  $('listBody').addEventListener('click', (e) => {     /* Lectura: tocar un versículo (su número o su texto) abre su hoja; su ✎ muestra u oculta su nota */
     const t = e.target; if (!t || !t.closest) return;
+    const q = t.closest('.rd-ntp .rd-note, .rd-ntp .rd-npx');
+    if (q) {                                            /* la nota de abajo: tocarla la cambia; su × la oculta */
+      e.preventDefault();
+      const v = +q.dataset.v;
+      if (q.classList.contains('rd-npx')) {
+        rdNtOpen.delete(v); mkPaintV(v);
+        const a = $('listBody').querySelector('.rd-v[data-v="' + v + '"] .rd-nt'); if (a) a.focus({ preventScroll: true });
+      } else rdSheetOpen(v, +q.dataset.e, $('listBody').querySelector('.rd-v[data-v="' + v + '"]'), true, { ctx: 'rd', mk: true });
+      return;
+    }
     const b = t.closest('.rd-n, .rd-cn, .rd-nt'), sp = b ? b.closest('.rd-v[data-v]') : t.closest('.rd-v[data-v]');
     if (!sp || e.defaultPrevented) return;
     const nt = !!b && b.classList.contains('rd-nt');
+    if (nt) {                                           /* el ✎: la nota, ahí mismo (para cambiarla, se toca la nota) */
+      e.preventDefault();
+      const v = +sp.dataset.v;
+      if (rdNtOpen.has(v)) rdNtOpen.delete(v); else rdNtOpen.add(v);
+      mkPaintV(v);
+      return;
+    }
     if (b && !nt && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;   /* con Ctrl o Cmd, el versículo en otra pestaña */
     if (!b) { let sel = ''; try { sel = String(window.getSelection() || ''); } catch (_) { sel = ''; } if (sel.trim()) return; }   /* si se está seleccionando texto, no */
     e.preventDefault();
@@ -4402,7 +4550,7 @@ function hlRow(tx, hl) {
   const k = +tx.dataset.k, js = hl && hl.get(k), text = vtext[k] || '';
   if (!js || !js.size || !text) return;
   tx.textContent = '';
-  tx.append(markIdx(text, js));
+  tx.append(wjNodes(mainVer(), k, [markIdx(text, js)]));
 }
 function concRow(i, hl) {
   const r = rowAt(i), x = r.text ? r.e - r.s : 0, v = r.text ? r.s : i, full = refText(v, x), bk = chapBook[verseChap[v]];
@@ -4412,7 +4560,8 @@ function concRow(i, hl) {
   rv.setAttribute('aria-hidden', 'true');
   rv.append(el('b', null, BOOKS[bk][1]), el('span', null, full.slice(BOOKS[bk][0].length + 1)));
   ref.append(el('span', 'sr', full + '. '), rv);
-  const tx = el('span', 'lv-txt', r.text || 'La ' + verShort() + ' no tiene texto propio para este versículo.'); tx.dataset.done = '1';
+  const tx = el('span', 'lv-txt', r.text ? '' : 'La ' + verShort() + ' no tiene texto propio para este versículo.'); tx.dataset.done = '1';
+  if (r.text) tx.append(wjNodes(mainVer(), v, [r.text]));
   if (r.text) { tx.dataset.k = String(v); hlRow(tx, hl); }
   a.append(ref, tx); li.append(a);
   return li;
@@ -4599,7 +4748,7 @@ function searchRow(i, words, relax) {
   rv.append(el('b', null, BOOKS[bk][1]), el('span', null, full.slice(BOOKS[bk][0].length + 1)));
   ref.append(el('span', 'sr', full + '. '), rv);
   const t = el('span', 'lv-txt');
-  t.append(...markWords(vtext[i].normalize('NFC'), vnorm[i], words, relax)); t.dataset.done = '1';
+  t.append(wjNodes(mainVer(), i, markWords(vtext[i].normalize('NFC'), vnorm[i], words, relax))); t.dataset.done = '1';
   a.append(ref, t); li.append(a);
   return li;
 }
@@ -4901,11 +5050,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  id: '2026-12-01.2', fecha: '1 de diciembre de 2026',
+  id: '2026-12-02.1', fecha: '2 de diciembre de 2026',
   consejos: [
-    ['Nuevo: toca un versículo o una cita.', ' Se abre su hoja: «Ver sus conexiones», leer su capítulo, escuchar, copiar, compartir, color, nota y estudio.'],
-    ['Tu nota y tus estudios, ahí mismo:', ' en Estudio, junto a «Griego», el lápiz muestra tu nota y el ícono de estudio, en cuáles está el versículo. El «+» agrega color, nota o estudio.'],
-    ['¿Quieres solo copiar?', ' En Estudio, mantén presionado un versículo o una cita y se copia con su texto, como antes.']
+    ['Nuevo: palabras de Dios en rojo.', ' Lo que dicen Dios, el Ángel de Jehová y Jesús va en rojo, en las dos versiones. Si lo prefieres sin color, apágalo en «Aa».'],
+    ['Toca un versículo o una cita.', ' Se abre su hoja: «Ver sus conexiones», leer su capítulo, escuchar, copiar, compartir, color, nota y estudio.'],
+    ['Tu nota y tus estudios, ahí mismo:', ' en Estudio, junto a «Griego», el lápiz muestra tu nota y el ícono de estudio, en cuáles está el versículo; en Lectura, el ✎ muestra tu nota. El «+» agrega color, nota o estudio.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -5429,6 +5578,11 @@ function wireSize() {
     it.append(chk, el('span', 'sz-name', name), demo);
     m.append(it);
   }
+  const wsp = el('div', 'sz-sep'), wjb = el('button'), wjc = el('span', 'sz-chk', '✓'), wjn = el('span', 'sz-name', 'Palabras de Dios en rojo');
+  wsp.setAttribute('role', 'separator'); wjc.setAttribute('aria-hidden', 'true');
+  wjb.type = 'button'; wjb.dataset.wj = '1'; wjb.setAttribute('role', 'menuitemcheckbox'); wjb.setAttribute('aria-checked', String(wjOn));
+  wjn.append(el('small', null, 'Dios, el Ángel de Jehová y Jesús'));
+  wjb.append(wjc, wjn); m.append(wsp, wjb);
   const vm = $('verMenu'), vb = $('verBtn');            /* la versión: su propio botón, junto a «Aa» */
   for (const [k, name, hint] of VER_OPTS) {
     const it = el('button'); it.type = 'button'; it.dataset.ver = k;
@@ -5473,17 +5627,22 @@ function wireSize() {
     it.type = 'button'; it.dataset.ver = k; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(k === verPref));
     chk.setAttribute('aria-hidden', 'true'); it.append(chk, el('span', null, name)); lm.append(it);
   }
+  const wj2 = el('button'), wj2c = el('span', 'mn-chk', '✓');
+  wj2.type = 'button'; wj2.dataset.wj = '1'; wj2.setAttribute('role', 'menuitemcheckbox'); wj2.setAttribute('aria-checked', String(wjOn));
+  wj2c.setAttribute('aria-hidden', 'true'); wj2.append(wj2c, el('span', null, 'Palabras de Dios en rojo'));
+  const sp4 = el('div', 'mn-sep'); sp4.setAttribute('role', 'separator');
+  lm.append(sp4, wj2);
   const sp3 = el('div', 'mn-sep'); sp3.setAttribute('role', 'separator');
   lm.append(sp3, $('lsRep'));                           /* «Reportar un error», al final */
   lm.addEventListener('click', (e) => {
-    const it = e.target.closest && e.target.closest('[data-tam], [data-ver]'); if (!it) return;
-    if (it.dataset.ver) applyVer(it.dataset.ver, true); else applySize(it.dataset.tam, true);
+    const it = e.target.closest && e.target.closest('[data-tam], [data-ver], [data-wj]'); if (!it) return;
+    if (it.dataset.wj) applyWj(!wjOn, true); else if (it.dataset.ver) applyVer(it.dataset.ver, true); else applySize(it.dataset.tam, true);
   });
   applySize(savedSize(), false);
   b.addEventListener('click', (e) => setSizeMenu(m.hidden, e.detail === 0));   /* con teclado (detail 0) entra al tamaño actual */
   m.addEventListener('click', (e) => {
-    const it = e.target.closest && e.target.closest('[role="menuitemradio"]'); if (!it) return;
-    applySize(it.dataset.tam, true);
+    const it = e.target.closest && e.target.closest('[role="menuitemradio"], [data-wj]'); if (!it) return;
+    if (it.dataset.wj) applyWj(!wjOn, true); else applySize(it.dataset.tam, true);
     setSizeMenu(false);
     if (e.detail === 0) b.focus();
   });
@@ -5599,9 +5758,17 @@ function repText(wa) {
     REP_LINE, '',
     i('¡Gracias por ayudarnos a mejorar Conexiones de la Biblia!')].join('\n');
 }
+/* en Android, el enlace pide el WhatsApp de siempre (com.whatsapp): si el teléfono también tiene WhatsApp Business y
+   este se queda con los enlaces de wa.me, se abriría ahí aunque no se use. Si no está WhatsApp, el navegador sigue a wa.me.
+   Dentro de otra app (vista web) o en otros sistemas, wa.me como siempre. */
+function repWaHref(text) {
+  const t = encodeURIComponent(text), web = 'https://wa.me/' + REP_WA + '?text=' + t, ua = navigator.userAgent || '';
+  if (!/Android/i.test(ua) || /; wv\)/.test(ua)) return web;
+  return 'intent://send?phone=' + REP_WA + '&text=' + t + '#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+}
 function openReport() {
   $('repMail').href = 'mailto:' + REP_MAIL + '?subject=' + encodeURIComponent('Reporte de error · Conexiones de la Biblia') + '&body=' + encodeURIComponent(repText(false));
-  $('repWa').href = 'https://wa.me/' + REP_WA + '?text=' + encodeURIComponent(repText(true));
+  $('repWa').href = repWaHref(repText(true));
   const d = $('repDlg');
   if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
 }

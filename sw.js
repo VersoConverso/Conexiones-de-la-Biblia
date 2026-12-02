@@ -3,11 +3,11 @@
    o tarda más de 4 segundos, se usa la guardada. Los datos y los íconos se sirven de lo guardado
    y se actualizan en segundo plano. Se guardan las dos versiones de la Biblia (la BES es la de la primera vez).
    Si cambian los archivos de datos, sube VERSION. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'conexiones-' + VERSION;
 const SHELL = ['index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
-const DATA = ['data/refs.b64.txt', 'data/refs-cap.b64.txt', 'data/refs-clase.b64.txt', 'data/rv1909.txt', 'data/bes.txt'];
+const DATA = ['data/refs.b64.txt', 'data/refs-cap.b64.txt', 'data/refs-clase.b64.txt', 'data/rv1909.txt', 'data/bes.txt', 'data/rojo.txt'];
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com$/;
 
 /* con ahorro de datos o en redes 2G no se bajan los datos por adelantado (igual que la página) */
