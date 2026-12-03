@@ -370,7 +370,7 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-wake:hover::before { background: var(--ink-2); }
 .mz-wake:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .mzd.mz-focus :is(#mzSeg, #mzTip, #mzFoot) { transition: none; } }
-.mz-tx { margin: 10px 0 4px; font: 400 calc(20px * var(--fs))/1.6 var(--font-display); overflow-wrap: break-word; }   /* el tamaño lo ajusta mzFit */
+.mz-tx { margin: 10px 0 4px; font: 400 calc(20px * var(--fs))/1.6 var(--font-display); overflow-wrap: break-word; font-variant-ligatures: none; }   /* el tamaño lo ajusta mzFit; sin «fi» ni «fl» juntas: en «Iniciales» se veían las dos letras */
 .mz-tx .mz-vn { margin-right: 3px; color: var(--ink-2); font: 600 0.58em/1 var(--font-body); }
 .mz-tx .mz-msg { color: var(--ink-2); font: 400 15px/1.5 var(--font-body); }
 .mz-w { border-radius: 4px; scroll-margin: 90px 0 210px; }   /* la palabra de ahora, entre el encabezado y lo de abajo */
@@ -392,12 +392,13 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-pm:disabled { opacity: 0.4; }
 .mz-lv { flex: 1 1 auto; text-align: center; color: var(--ink-2); font-size: 14px; }
 /* abajo de la ventana, fijos (con el teclado abierto, justo arriba de él): lo de «Ocultar» y de «De memoria», y los controles en
-   tres partes iguales: la bocina y su velocidad; «Iniciar» (sin distracciones) o «Regresar»; y el paso siguiente («Regresar» y
-   «Listo» en el último). Cada botón con su icono arriba y su nombre abajo; si algún nombre no cabe, solo los iconos. */
+   tres partes iguales: la bocina y su velocidad; «Iniciar» (sin distracciones) o «Salir»; y «Siguiente» (desde el segundo
+   paso, con «Regresar» al lado; en el último, «Listo»). Cada botón con su icono arriba y su nombre abajo; si algún nombre no
+   cabe, solo los iconos. */
 .mz-foot { position: sticky; bottom: 0; z-index: 2; margin: 12px -18px -20px; padding: 10px 18px 14px; background: var(--surface); border-top: 1px solid var(--grid); }
 .mz-foot > .mz-lvr, .mz-foot > .mz-mem { margin: 0 0 10px; }
 .mzd.mz-focus .mz-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-.mz-ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mz-ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .mz-c { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }   /* uno o dos, del mismo ancho */
 .mz-c > [hidden] { display: none; }
 .mz-ctl.mz-novoz .mz-aud { visibility: hidden; }   /* sin voces: el lugar queda vacío («Iniciar» sigue al centro) */
@@ -407,7 +408,7 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-t:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .mz-t svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
 .mz-t svg .f { fill: currentColor; stroke: none; }
-.mz-t > span { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(9.5px, 16cqi, 13px); letter-spacing: -0.01em; }
+.mz-t > span { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(9.5px, 16cqi, 13px); letter-spacing: -0.02em; }
 .mz-ctl.mz-ic .mz-t > span { display: none; }
 .mz-rbox { position: relative; }
 .mz-rate b { font-weight: 600; font-size: clamp(11px, 34cqi, 15px); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
@@ -1356,8 +1357,8 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
         </div>
         <div class="mz-c"><button class="mz-t pri" type="button" id="mzFull" aria-pressed="false" aria-label="Iniciar: pantalla completa, sin distracciones" title="Iniciar: pantalla completa, sin distracciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Iniciar</span></button></div>
         <div class="mz-c">
-          <button class="mz-t" type="button" id="mzOn" aria-label="Siguiente paso: Ocultar palabras" title="Siguiente paso: Ocultar palabras"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Ocultar</span></button>
-          <button class="mz-t" type="button" id="mzBack" aria-label="Regresar a «Iniciales»" title="Regresar a «Iniciales»" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Regresar</span></button>
+          <button class="mz-t" type="button" id="mzBack" aria-label="Regresar a «Leer»" title="Regresar a «Leer»" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Regresar</span></button>
+          <button class="mz-t" type="button" id="mzOn" aria-label="Siguiente paso: Ocultar palabras" title="Siguiente paso: Ocultar palabras"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Siguiente</span></button>
           <button class="mz-t" type="button" id="mzOk" aria-label="Listo" title="Listo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Listo</span></button>
         </div>
       </div>
@@ -4683,7 +4684,7 @@ const MZ_TIPS = {
   memoria: 'Escribe la primera letra de cada palabra, en orden. Si no te acuerdas, toca «Pista».'
 };
 const MZ_STEPS = ['leer', 'ocultar', 'letras', 'memoria'];
-const MZ_NEXT = { leer: ['Ocultar', 'Ocultar palabras'], ocultar: ['Iniciales', 'Solo las iniciales'], letras: ['De memoria', 'Decirlo de memoria'] };
+const MZ_NAME = { leer: ['Leer', 'Leer'], ocultar: ['Ocultar', 'Ocultar palabras'], letras: ['Iniciales', 'Solo las iniciales'], memoria: ['De memoria', 'Decirlo de memoria'] };
 function mzStep(p) {
   if (p !== mz.p) mzHush();                             /* otro paso: la voz se calla */
   mz.p = p;
@@ -4700,16 +4701,16 @@ function mzStep(p) {
   mzFwdSync();
   if (mzFocusOn()) mzWake();
 }
-/* a la derecha, el paso siguiente; en «De memoria» (el último), «Regresar» (a «Iniciales») y «Listo» */
+/* a la derecha, «Siguiente»; desde el segundo paso, con «Regresar» (al anterior) a su lado; en el último, «Regresar» y «Listo» */
 function mzFwdSync() {
-  const last = mz.p === 'memoria', on = $('mzOn'), nx = MZ_NEXT[mz.p];
-  on.hidden = last; $('mzBack').hidden = $('mzOk').hidden = !last;
-  if (nx) { on.querySelector('span').textContent = nx[0]; const t = 'Siguiente paso: ' + nx[1]; on.setAttribute('aria-label', t); on.title = t; }
+  const i = MZ_STEPS.indexOf(mz.p), last = i === MZ_STEPS.length - 1, on = $('mzOn'), bk = $('mzBack');
+  on.hidden = last; $('mzOk').hidden = !last; bk.hidden = i < 1;
+  if (!last) { const t = 'Siguiente paso: ' + MZ_NAME[MZ_STEPS[i + 1]][1]; on.setAttribute('aria-label', t); on.title = t; }
+  if (i > 0) { const t = 'Regresar a «' + MZ_NAME[MZ_STEPS[i - 1]][0] + '»'; bk.setAttribute('aria-label', t); bk.title = t; }
   mzOkSync(); mzCtlFit();
 }
-function mzOkSync() {                                   /* «Listo» cierra; en «Repasar los de hoy», «Siguiente» abre el que sigue */
-  const nx = mz.queue && mz.queue[0], b = $('mzOk'), t = nx ? 'Siguiente: ' + mzLabel(nx) : 'Listo';
-  b.querySelector('svg').innerHTML = nx ? MZ_I.next : MZ_I.ok; b.querySelector('span').textContent = nx ? 'Siguiente' : 'Listo';
+function mzOkSync() {                                   /* «Listo» cierra; en «Repasar los de hoy», abre el que sigue */
+  const nx = mz.queue && mz.queue[0], b = $('mzOk'), t = nx ? 'Listo; sigue ' + mzLabel(nx) : 'Listo';
   b.setAttribute('aria-label', t); b.title = t;
 }
 function mzCtlFit() {                                   /* si algún nombre no cabe en su botón, solo los iconos */
@@ -4945,12 +4946,25 @@ function mzFit() {
 /* ---- pantalla completa, sin distracciones ----
    «Iniciar» (al centro, abajo) deja solo los pasos, el consejo, el texto y sus botones, en toda la ventana, con la letra aún
    más grande. No usa la pantalla completa del navegador (que siempre muestra su aviso para salir). A los 3 segundos sin
-   tocarlos se desvanecen los pasos, el consejo y los botones (el texto se queda); las rayitas de arriba y de abajo (o mover
-   el ratón, o Tab) los traen otra vez. Con el resultado de «De memoria» a la vista, o el menú de la velocidad abierto, no se
-   esconden. Se sale con el mismo botón («Regresar»), con «atrás» o Esc; al cerrar la ventana, también. Al pasar al
-   siguiente de «Repasar los de hoy», sigue así. */
+   tocarlos se desvanecen los pasos, el consejo y los botones (el texto se queda); tocar cualquier parte de la pantalla (y
+   las rayitas de arriba y de abajo, o Tab) los trae otra vez, y tocarla con los controles a la vista los esconde. Menos lo
+   que se toca para responder: una palabra que se puede ver (en «Ocultar», las ocultas; en «Iniciales», todas) y, en «De
+   memoria», el texto, que trae el teclado (ya escribiendo, también muestra u oculta). A la vista, los controles hacen lo
+   suyo. Con el resultado de «De memoria» a la vista, o el menú de la velocidad abierto, no se esconden solos. Se sale con
+   el mismo botón («Salir»), con «atrás» o Esc; al cerrar la ventana, también. Al pasar al siguiente de «Repasar los de
+   hoy», sigue así. */
 const MZ_CALM_MS = 3000;
 function mzCalm(on) { $('mzDlg').classList.toggle('mz-calm', !!on); }
+function mzTapKind(t) {                                 /* un toque sin distracciones: 'ctl' (un control), 'act' (responder) o 'tog' */
+  if (!t || !t.closest) return 'ctl';
+  if (t.closest('button, input, textarea, select, label, a, .menu-pop, #mzEd, #mzSeg, #mzTip, #mzFoot')) return 'ctl';   /* (escondidos no reciben toques) */
+  if (t.closest('#mzTx')) {
+    if (mz.p === 'memoria') return !mz.done && document.activeElement !== $('mzIn') ? 'act' : 'tog';   /* el texto trae el teclado */
+    const w = t.closest('.mz-w');
+    if (w && (mz.p === 'letras' || (mz.p === 'ocultar' && w.classList.contains('h')))) return 'act';   /* ver la palabra */
+  }
+  return 'tog';
+}
 function mzWake() {                                     /* los controles a la vista, y contar otra vez */
   clearTimeout(mz.calmT); mzCalm(false);
   if (!mzFocusOn() || (mz.p === 'memoria' && !$('mzRes').hidden)) return;
@@ -4961,17 +4975,16 @@ const MZ_I = {                                          /* los iconos de los bot
   stop: '<rect class="f" x="6.5" y="6.5" width="11" height="11" rx="2"/>',
   fsIn: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   fsOut: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
-  ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  next: '<path class="f" d="M6 6.5v11l8.5-5.5z"/><path d="M17.5 6.5v11"/>'
+  ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
 };
 const mzFocusOn = () => $('mzDlg').classList.contains('mz-focus');
 function mzFocus(on) {
   const d = $('mzDlg'), b = $('mzFull');
   if (on === mzFocusOn()) return;
   d.classList.toggle('mz-focus', on);
-  const t = on ? 'Regresar: salir de la pantalla completa' : 'Iniciar: pantalla completa, sin distracciones';
+  const t = on ? 'Salir de la pantalla completa' : 'Iniciar: pantalla completa, sin distracciones';
   b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', t); b.title = t;
-  b.querySelector('svg').innerHTML = on ? MZ_I.fsOut : MZ_I.fsIn; b.querySelector('span').textContent = on ? 'Regresar' : 'Iniciar';
+  b.querySelector('svg').innerHTML = on ? MZ_I.fsOut : MZ_I.fsIn; b.querySelector('span').textContent = on ? 'Salir' : 'Iniciar';
   mzCtlFit();
   if (on) mzWake(); else { clearTimeout(mz.calmT); mzCalm(false); }
   requestAnimationFrame(() => mzFit());
@@ -5134,10 +5147,14 @@ function wireMz() {
   d.addEventListener('pointerdown', (e) => {            /* tocar un control: siguen a la vista otros 3 segundos */
     if (mzFocusOn() && !d.classList.contains('mz-calm') && e.target.closest && e.target.closest('#mzSeg, #mzTip, #mzFoot')) mzWake();
   });
-  d.addEventListener('pointermove', (e) => {            /* con ratón, moverlo los trae */
-    if (e.pointerType !== 'mouse' || !mzFocusOn()) return;
-    const t = performance.now(); if (t - (mz.wakeAt || 0) < 300) return;
-    mz.wakeAt = t; mzWake();
+  d.addEventListener('mousedown', (e) => {              /* escribiendo de memoria, tocar para mostrar u ocultar no cierra el teclado */
+    if (mzFocusOn() && document.activeElement === inp && mzTapKind(e.target) === 'tog') e.preventDefault();
+  });
+  d.addEventListener('click', (e) => { mz.tap = mzFocusOn() ? mzTapKind(e.target) : ''; }, true);   /* antes de que responda la palabra o el texto */
+  d.addEventListener('click', () => {                   /* tocar cualquier parte: muestra u oculta los controles */
+    const k = mz.tap; mz.tap = '';
+    if (k !== 'tog' || !mzFocusOn()) return;
+    if (d.classList.contains('mz-calm')) mzWake(); else { clearTimeout(mz.calmT); mzCalm(true); }
   });
   d.addEventListener('keydown', (e) => { if (e.key === 'Tab' && mzFocusOn()) mzWake(); });
   const rm = $('mzRates'), rb = $('mzRate');
@@ -5165,7 +5182,7 @@ function wireMz() {
   });
   $('mzSeg').addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button[data-p]'); if (b && mz.ws.length) mzStep(b.dataset.p); });
   $('mzOn').addEventListener('click', () => { const i = MZ_STEPS.indexOf(mz.p); if (mz.ws.length && i >= 0 && i < MZ_STEPS.length - 1) mzStep(MZ_STEPS[i + 1]); });
-  $('mzBack').addEventListener('click', () => { if (mz.ws.length) mzStep('letras'); });
+  $('mzBack').addEventListener('click', () => { const i = MZ_STEPS.indexOf(mz.p); if (mz.ws.length && i > 0) mzStep(MZ_STEPS[i - 1]); });
   $('mzListen').addEventListener('click', mzSpeak);
   $('mzLess').addEventListener('click', () => mzLevel(mz.lv - 1));
   $('mzMore').addEventListener('click', () => mzLevel(mz.lv + 1));
@@ -6393,13 +6410,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 75, fecha: '2 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 76, fecha: '2 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Memorizar:', ' los botones van abajo, en tres partes: la bocina y su velocidad (toca «1×» para cambiarla), «Iniciar» para practicar sin distracciones y el paso siguiente.',
-      ' los botones van abajo: «Iniciar», para practicar sin distracciones, y el paso siguiente.'],
-    ['Sin distracciones:', ' cuando se esconden los botones, una rayita arriba y otra abajo los traen otra vez. Al escuchar, la cita se dice solo al final.',
-      ' cuando se esconden los botones, una rayita arriba y otra abajo los traen otra vez.'],
-    ['− y +:', ' al agregar o quitar un versículo, o al marcar «Memorizar también la cita», la ventana se queda donde estaba.']
+    ['Memorizar:', ' a la derecha, «Siguiente»; desde el segundo paso, con «Regresar» a su lado (al paso anterior), y en el último, «Regresar» y «Listo».'],
+    ['Sin distracciones:', ' toca cualquier parte de la pantalla para mostrar u ocultar los botones (menos las palabras que se tocan para verlas). Para salir, «Salir».'],
+    ['Iniciales:', ' las palabras que empiezan con «fi» o «fl» (como «filos») ya no muestran dos letras.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
