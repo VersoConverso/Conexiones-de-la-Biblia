@@ -330,6 +330,8 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-stn { display: block; width: 100%; margin: 4px 0 0; padding: 5px 10px; border: 0; border-left: 3px solid var(--axis); border-radius: 0 6px 6px 0; background: var(--grid); color: var(--ink); font: 400 calc(14px * var(--fsr))/1.45 var(--font-body); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
 .lv-note { display: flex; gap: 6px; width: 100%; max-width: 860px; margin: 10px 0 0; padding: 6px 10px; border: 0; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); color: var(--ink); font: 400 calc(14px * var(--fsr)) / 1.45 var(--font-body); text-align: left; cursor: pointer; }
 .lv-ni { flex: none; color: var(--ink-2); }
+.lv-ni svg { display: block; width: 1.05em; height: 1.05em; margin-top: 0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-nt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lv-nt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rd-nt { padding: 4px 2px; border-radius: 4px; color: var(--ink-2); font: 600 0.8em/1 var(--font-body); text-decoration: none; cursor: pointer; }
 .rd-nt:hover, .rd-nt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
@@ -532,6 +534,12 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .std-meta { margin: 0 0 4px; color: var(--ink-2); font-size: 13px; }
 .src-body .std-de { margin: 6px 0 10px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .std-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+.std .src-head h2 { flex: 1 1 auto; min-width: 0; }
+.std .src-head { gap: 8px; }
+.std-mbox { flex: none; }
+.std-mb svg { width: 20px; height: 20px; }
+.std-mb[hidden] { display: none; }
+#stMenu { min-width: 220px; }
 .src-body .std-st { min-height: 1.3em; margin: 6px 2px 0; color: var(--ink-2); font-size: 13px; }
 .src-body .std-list { margin: 6px 0 0; padding: 0; list-style: none; }
 .src-body .std-list > li { margin: 0; padding: 12px 0; border-top: 1px solid var(--grid); }
@@ -1246,7 +1254,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
         </div>
         <div class="ls-head">
           <div class="st-bar" id="stBar" hidden>
-            <button class="st-bt" type="button" id="stBarT"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span class="st-bn" id="stBarName"></span><span class="st-bc" id="stBarPos"></span></button>
+            <button class="st-bt" type="button" id="stBarT"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span class="st-bn" id="stBarName"></span><span class="st-bc" id="stBarPos"></span></button>
             <button class="btn" type="button" id="stBarPrev" aria-label="Pasaje anterior del estudio" title="Pasaje anterior del estudio"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button>
             <button class="btn" type="button" id="stBarNext" aria-label="Pasaje siguiente del estudio" title="Pasaje siguiente del estudio"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button>
             <button class="btn" type="button" id="stBarX" aria-label="Dejar el estudio" title="Dejar el estudio"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
@@ -1268,12 +1276,12 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
                   <button type="button" role="menuitem" id="lsShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button>
                   <button type="button" role="menuitem" id="lsCopy" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar lista</span></button>
                   <button type="button" role="menuitem" id="lsProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button>
-                  <button type="button" role="menuitem" id="lsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h11M4 11.5h11M4 16.5h6.5"/><path d="M17.5 13.5v7M14 17h7"/></svg><span>Agregar a un estudio</span></button>
-                  <button type="button" role="menuitem" id="lsMz" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Memorizar</span></button>
+                  <button type="button" role="menuitem" id="lsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 19.5h-8A1.5 1.5 0 0 1 3 18V7.5A1.5 1.5 0 0 1 4.5 6h5.9l1.9 2.5h7.2A1.5 1.5 0 0 1 21 10v2.5"/><path d="M18 14.5v6M15 17.5h6"/></svg><span>Agregar a un estudio</span></button>
+                  <button type="button" role="menuitem" id="lsMz" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span></button>
                   <div class="mn-lab" id="mnMine" role="presentation">Lo tuyo</div>
                   <button type="button" role="menuitem" id="lsMkList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Mis notas y marcadores</span></button>
-                  <button type="button" role="menuitem" id="lsStList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Mis estudios</span></button>
-                  <button type="button" role="menuitem" id="lsMzList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Mis versículos de memoria</span><b class="mn-cnt" id="lsMzN" aria-hidden="true" hidden></b></button>
+                  <button type="button" role="menuitem" id="lsStList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button>
+                  <button type="button" role="menuitem" id="lsMzList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Mis versículos de memoria</span><b class="mn-cnt" id="lsMzN" aria-hidden="true" hidden></b></button>
                   <div class="mn-lab" id="mnView" role="presentation">Vista</div>
                   <button type="button" role="menuitem" id="lsClose"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg><span>Ver solo los versículos</span></button>
                   <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Ver todas las conexiones</span></button>
@@ -1297,7 +1305,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 
   <footer class="credit">Hecho por <a id="authorMail" href="mailto:isperval@gmail.com" title="Escribirle un correo">Ismael Pérez Valdez</a></footer>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5c2.8-1.2 5.8-1.1 8.5.7 2.7-1.8 5.7-1.9 8.5-.7v13c-2.8-1.2-5.8-1.1-8.5.7-2.7-1.8-5.7-1.9-8.5-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Notas y marcadores</span></button><button type="button" class="tab" data-tab="st"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle cx="11.6" cy="11.4" r="1.9"/><path d="M11.6 7.9v1.6M11.6 13.3v1.6M8.1 11.4h1.6M13.5 11.4h1.6"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Notas y marcadores</span></button><button type="button" class="tab" data-tab="st"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button></nav>
 <dialog class="src pkd" id="pkDlg" aria-labelledby="pkTitle">
   <div class="pk-head">
     <button class="pk-ic" type="button" id="pkBack" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -1329,6 +1337,15 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 <dialog class="src std" id="stDlg" aria-labelledby="stTitle">
   <div class="src-head">
     <h2 id="stTitle">Estudio</h2>
+    <div class="menu std-mbox">
+      <button class="src-x std-mb" type="button" id="stMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="stMenu" aria-label="Más opciones del estudio" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="f" fill="currentColor" stroke="none" cx="12" cy="5.5" r="1.8"/><circle class="f" fill="currentColor" stroke="none" cx="12" cy="12" r="1.8"/><circle class="f" fill="currentColor" stroke="none" cx="12" cy="18.5" r="1.8"/></svg></button>
+      <div class="menu-pop" id="stMenu" role="menu" aria-label="Opciones del estudio" hidden>
+        <button type="button" role="menuitem" id="stShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button>
+        <button type="button" role="menuitem" id="stProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button>
+        <button type="button" role="menuitem" id="stCopy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar el texto</span></button>
+        <button type="button" role="menuitem" id="stEdit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Editar</span></button>
+      </div>
+    </div>
     <button class="src-x" type="button" id="stX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
@@ -1336,11 +1353,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
       <p class="std-meta" id="stMeta"></p>
       <p class="std-de" id="stDe" hidden></p>
       <div class="std-acts">
-        <button class="btn pri" type="button" id="stShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button>
-        <button class="btn" type="button" id="stRead"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Ver los pasajes</span></button>
-        <button class="btn" type="button" id="stProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button>
-        <button class="btn" type="button" id="stCopy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar el texto</span></button>
-        <button class="btn" type="button" id="stEdit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Editar</span></button>
+        <button class="btn pri" type="button" id="stRead"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Ver los pasajes</span></button>
       </div>
       <p class="std-st" id="stSt" role="status"></p>
       <ol class="std-list" id="stOl"></ol>
@@ -1580,7 +1593,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
   <p class="rds-st" id="rdsSt" role="status"></p>
   <section class="rds-mk" aria-label="Marcador, nota y estudio">
     <div class="mk-row" id="rdsMk" role="group" aria-label="Color del marcador"><button type="button" class="mk-b" data-mk="" id="rdsMkNone" aria-label="Quitar el color" title="Quitar el color"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2l10.4-10.4"/></svg></button><button type="button" class="mk-b" data-mk="amarillo" aria-pressed="false" aria-label="Amarillo" title="Amarillo"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="verde" aria-pressed="false" aria-label="Verde" title="Verde"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="azul" aria-pressed="false" aria-label="Azul" title="Azul"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="rosa" aria-pressed="false" aria-label="Rosa" title="Rosa"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="morado" aria-pressed="false" aria-label="Morado" title="Morado"><span class="mk-dot"></span></button></div>
-    <div class="mk-acts" role="group" aria-label="Nota, estudio y memorizar"><button class="rds-i" type="button" id="rdsNoteBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Escribir una nota</span></button><button class="rds-i" type="button" id="rdsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h11M4 11.5h11M4 16.5h6.5"/><path d="M17.5 13.5v7M14 17h7"/></svg><span>Agregar a un estudio</span></button><button class="rds-i" type="button" id="rdsMz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Memorizar</span></button></div>
+    <div class="mk-acts" role="group" aria-label="Nota, estudio y memorizar"><button class="rds-i" type="button" id="rdsNoteBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h14v9.5l-5.5 5.5H5z"/><path d="M13.5 19.5V14H19"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg><span>Escribir una nota</span></button><button class="rds-i" type="button" id="rdsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 19.5h-8A1.5 1.5 0 0 1 3 18V7.5A1.5 1.5 0 0 1 4.5 6h5.9l1.9 2.5h7.2A1.5 1.5 0 0 1 21 10v2.5"/><path d="M18 14.5v6M15 17.5h6"/></svg><span>Agregar a un estudio</span></button><button class="rds-i" type="button" id="rdsMz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span></button></div>
     <p class="mk-in" id="rdsIn" hidden></p>
     <textarea class="mk-note" id="rdsNote" rows="3" placeholder="Tu nota sobre este versículo" aria-label="Tu nota" hidden></textarea>
     <p class="mk-st" id="rdsNoteSt" role="status"></p>
@@ -3048,7 +3061,8 @@ function toggleShowAll(v) {
 function onListClick(e) {
   const t = e.target; if (!t || !t.closest || t.closest('.lv-pin')) return;   /* la copia fija del encabezado tiene su propio manejo */
   const mk = t.closest('.lv-mk, .lv-note'); if (mk) { mkSheetOpen(+mk.dataset.v, mk.classList.contains('lv-note'), true); return; }   /* el «+» y la nota: solo lo tuyo */
-  const lt = t.closest('.lv-sb, .lv-nb'); if (lt) { lvToggle(lt); return; }
+  const lt = t.closest('.lv-sb, .lv-nb');
+  if (lt) { lvToggle(lt); const g = lt.closest('.ls-grp'); if (g && lt.getAttribute('aria-expanded') === 'true') lvSee(g, g.querySelector(':scope > ' + (lt.classList.contains('lv-sb') ? '.lv-stp' : '.lv-ntp'))); return; }
   const px = t.closest('.lv-px');
   if (px) {                                             /* la × de la nota o de «En tu estudio»: la oculta (como su botón de arriba) */
     const v = +px.dataset.v, st = !!px.closest('.lv-stp');
@@ -3058,7 +3072,8 @@ function onListClick(e) {
   }
   const si = t.closest('.lv-sti, .lv-stn');
   if (si) { const x = stGet(si.dataset.id); if (x) { stOpen(x, false); if (si.classList.contains('lv-stn')) stEditFocus(+si.dataset.k); } return; }
-  const ob = t.closest('.og-btn'); if (ob) { ogToggle(ob); return; }
+  const ob = t.closest('.og-btn');
+  if (ob) { ogToggle(ob); const g = ob.closest('.ls-grp'); if (g && ob.getAttribute('aria-expanded') === 'true') lvSee(g, g.querySelector(':scope > .og')); return; }
   const ow = t.closest('.og-w'); if (ow) { ogShow(+ow.dataset.v, +ow.dataset.i); return; }
   const hv = t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-head .lv-hr');   /* el versículo que se estudia: su texto o su cita */
   if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { mkSheetOpen(+g.dataset.v, false); return; } }
@@ -3084,7 +3099,9 @@ function onListClick(e) {
 const MK_KEY = 'conexiones-biblia-notas';
 const MK_COLORS = [['amarillo', 'Amarillo'], ['verde', 'Verde'], ['azul', 'Azul'], ['rosa', 'Rosa'], ['morado', 'Morado']];
 const MK_ICON = '<svg class="mk-pl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5.5v13M5.5 12h13"/></svg>';
-const LV_ST_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>', LV_NT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg>';
+const LV_ST_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg>', LV_NT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h14v9.5l-5.5 5.5H5z"/><path d="M13.5 19.5V14H19"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg>';
+const NOTE_SVG = LV_NT_ICON;                             /* la nota: el mismo ícono en Lectura y en Estudio (antes, «✎») */
+const lvNi = () => { const s = el('span', 'lv-ni'); s.innerHTML = NOTE_SVG; return s; };
 const lvStOpen = new Set(), lvNtOpen = new Set();       /* versículos con sus estudios o su nota a la vista (se conservan al redibujar) */
 const rdNtOpen = new Set();                             /* en Lectura: versículos con su nota a la vista */
 const XI_SVG = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
@@ -3152,7 +3169,7 @@ function mkPaintEl(e, x, v) {
     if (!n) rdNtOpen.delete(v);
     if (n && first) {                                   /* el ✎, solo en la primera columna */
       if (!w) {
-        w = el('span', 'rd-ntw'); const a = el('a', 'rd-nt', '✎');
+        w = el('span', 'rd-ntw'); const a = el('a', 'rd-nt'); a.innerHTML = NOTE_SVG;
         a.href = '#'; a.setAttribute('role', 'button'); a.dataset.v = e.dataset.v; a.dataset.e = e.dataset.e;
         a.setAttribute('aria-label', 'Tu nota en ' + ref);
         w.append('\u00a0', a); e.append(w);
@@ -3183,14 +3200,14 @@ function rdNotePanel(v, e) {                            /* Lectura: la nota deba
   const p = el('span', 'rd-ntp'), bx = el('span', 'rd-nbx'), b = el('button', 'rd-note'), x = el('button', 'rd-npx');
   p.dataset.v = String(v);
   b.type = 'button'; b.dataset.v = String(v); b.dataset.e = String(e); b.title = 'Toca para cambiar la nota';
-  b.append(el('span', 'lv-ni', '✎'), el('span', 'lv-nt'));
+  b.append(lvNi(), el('span', 'lv-nt'));
   x.type = 'button'; x.dataset.v = String(v); x.innerHTML = XI_SVG; x.setAttribute('aria-label', 'Ocultar la nota'); x.title = 'Ocultar la nota';
   bx.append(b, x); p.append(bx);
   return p;
 }
 function lvNotePanel(v) {
   const p = el('div', 'lv-ntp'), bx = el('div', 'lv-nbox'), b = el('button', 'lv-note'); b.type = 'button'; b.dataset.v = String(v);
-  b.append(el('span', 'lv-ni', '✎'), el('span', 'lv-nt'));
+  b.append(lvNi(), el('span', 'lv-nt'));
   bx.append(b, lvHideBtn(v, 'Ocultar la nota'));
   p.append(bx);
   return p;
@@ -3209,6 +3226,14 @@ function lvStudyPanel(v) {                              /* cada estudio: su tít
   }
   p.append(ul);
   return p;
+}
+/* lo que se acaba de abrir de un versículo (sus palabras en el original, sus estudios o su nota) va justo debajo de su encabezado;
+   si se leía más abajo, el encabezado está fijo arriba y eso queda oculto: la página va a verlo */
+function lvSee(g, q) {
+  if (!g || !q) return;
+  const lim = RUNH + lvCover(g), top = q.getBoundingClientRect().top;
+  if (top >= lim - 1 && top < innerHeight - 120) return;
+  window.scrollTo({ top: Math.max(0, top + window.scrollY - lim), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function lvToggle(b) {                                  /* estudios o nota: mostrar u ocultar ahí mismo */
   const v = +b.dataset.v, set = b.classList.contains('lv-sb') ? lvStOpen : lvNtOpen;
@@ -3578,6 +3603,7 @@ function stOpen(x, edit, msg) {
 }
 function stRender() {
   $('stView').hidden = stEditing; $('stEditBox').hidden = !stEditing;
+  $('stMenuBtn').hidden = stEditing; if (stEditing) stMenu(false);   /* editando: «Eliminar» y «Listo», abajo */
   if (stEditing) stRenderEdit(); else stRenderView();
 }
 function stRenderView() {
@@ -3711,6 +3737,11 @@ function stShareText(x) {
   out.push('', 'Ábrelo en Conexiones de la Biblia:', stLink(x));
   return out.join('\n');
 }
+function stMenu(open, first) {
+  const m = $('stMenu'), b = $('stMenuBtn');
+  m.hidden = !open; b.setAttribute('aria-expanded', String(!!open));
+  if (open && first) { const f = m.querySelector('button:not(:disabled):not([hidden])'); if (f) f.focus(); }
+}
 async function stShare(x0, msg) {                     /* el que se ve; o, desde la lista, ese (y el aviso, en la lista) */
   const x = x0 && x0.it ? x0 : stCur; if (!x || !x.it.length) return;
   if (x === stCur && $('stDlg').open) stFlush();
@@ -3776,6 +3807,13 @@ function wireSt() {
     e.preventDefault(); stGo(stCur, +a.dataset.k);
   });
   $('stShare').addEventListener('click', stShare);
+  const smb = $('stMenuBtn'), sm = $('stMenu');          /* ⋮: Compartir, Proyectar, Copiar el texto y Editar */
+  smb.addEventListener('click', (e) => stMenu(sm.hidden, e.detail === 0));   /* con el teclado entra a la primera opción */
+  sm.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && !b.disabled) stMenu(false); });
+  ttsMenuKeys(sm, () => stMenu(false), smb);
+  MENUS.push(['stMenu', () => stMenu(false)]);
+  dl.addEventListener('cancel', (e) => { if (!sm.hidden) { e.preventDefault(); stMenu(false); smb.focus({ preventScroll: true }); } });
+  dl.addEventListener('close', () => stMenu(false));
   $('stDe').addEventListener('click', () => { if (stCur) stEditFocus(-1); });   /* la descripción, también */
   $('stCopy').addEventListener('click', stCopy);
   $('stRead').addEventListener('click', () => stReadAll(stCur));
@@ -4731,7 +4769,7 @@ async function pjWake(on) {                             /* que la pantalla no se
     else if (pj.lock) { const l = pj.lock; pj.lock = null; await l.release(); }
   } catch (_) { pj.lock = null; }                       /* sin permiso: se apaga como siempre */
 }
-function pjFs(on) {                                     /* en pantalla completa va el contenido de la proyección (si fuera la página, quedaría encima) */
+function pjFs(on) {                                     /* la del navegador, solo si se pide (botón o F, en la computadora); va el contenido de la proyección */
   const w = $('pjIn');
   if (!document.fullscreenEnabled || !w.requestFullscreen) return;
   if (on && document.fullscreenElement !== w) w.requestFullscreen({ navigationUI: 'hide' }).then(() => { pj.fs = true; }, () => { /* no se pudo: ocupa la ventana */ });
@@ -4746,8 +4784,8 @@ function pjOpen(make, start) {
   $('pjTx').className = 'pj-tx'; $('pjTx').textContent = ''; $('pjN').textContent = '';
   if (!d.open) d.showModal();
   $('pjStage').focus({ preventScroll: true });
-  $('pjFs').hidden = !document.fullscreenEnabled;
-  pjThSync(); pjFs(true); pjWake(true); pjCtl(true);
+  $('pjFs').hidden = !document.fullscreenEnabled || !matchMedia('(hover: hover) and (pointer: fine)').matches;   /* solo en la computadora, si se pide */
+  pjThSync(); pjWake(true); pjCtl(true);                /* ocupa la ventana: la del navegador siempre muestra un aviso para salir */
   const go = () => {
     if (!d.open) return;
     if (!rd.poem) rdInit();
@@ -5251,8 +5289,8 @@ function mzTapKind(t) {                                 /* un toque sin distracc
 }
 function mzWake() {                                     /* los controles a la vista, y contar otra vez */
   clearTimeout(mz.calmT); mzCalm(false);
-  if (!mzFocusOn() || (mz.p === 'memoria' && !$('mzRes').hidden)) return;
-  mz.calmT = setTimeout(() => { if (mzFocusOn() && !(mz.p === 'memoria' && !$('mzRes').hidden) && $('mzRates').hidden) mzCalm(true); }, MZ_CALM_MS);
+  if (!mzFocusOn() || mz.p === 'memoria') return;       /* en «De memoria» no se esconden solos: ahí se escribe (con el teclado abierto) */
+  mz.calmT = setTimeout(() => { if (mzFocusOn() && mz.p !== 'memoria' && $('mzRates').hidden) mzCalm(true); }, MZ_CALM_MS);
 }
 const MZ_I = {                                          /* los iconos de los botones de abajo */
   spk: '<path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/>',
@@ -5346,7 +5384,7 @@ function mzOpen(it, o = {}) {                            /* o.keep: lo tocado (�
   if (fresh) { mzFocus(true); if (o.msg) mzToast(o.msg); }   /* al empezar a memorizar: sin distracciones (el aviso, arriba) */
   const go = () => {
     if (!d.open || mz.it !== it) return;
-    mzBuild(); mzNavSync(); mzOptsSync(); mzStep(o.step || (it.n ? 'memoria' : 'leer')); mzFit(); mzKeepTo(kp);
+    mzBuild(); mzNavSync(); mzOptsSync(); mzStep(o.step || 'leer'); mzFit(); mzKeepTo(kp);   /* al abrir un pasaje, siempre el primer paso */
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (mz.it === it) { mzFit(); mzCtlFit(); } });
   };
   const need = [];
@@ -5752,15 +5790,15 @@ const QM_IC = {
   leer: '<path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/>',
   estudio: '<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="9" r="2.2"/><circle cx="8" cy="18" r="2.2"/><path d="M8 7l8 1.6M7.4 8.1l.4 7.7M16.3 10.6l-6.6 6"/>',
   bocina: '<path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/>',
-  memorizar: '<path d="M9.5 19.5v-2.6c-2.4-.6-4.2-2.8-4.2-5.4 0-3.3 2.7-6 6.1-6 3.2 0 5.8 2.4 6 5.5l1.4 2.4h-1.4v2.2c0 1.1-.9 1.9-1.9 1.9h-1.3v2"/><path d="M10 10.2c.4-1.1 2.3-1.4 3 .1.6 1.3-1.4 1.8-1.4 3"/>',
+  memorizar: '<path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/>',
   proyectar: '<path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/>',
-  estudios: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>',
+  estudios: '<path d="M12.5 19.5h-8A1.5 1.5 0 0 1 3 18V7.5A1.5 1.5 0 0 1 4.5 6h5.9l1.9 2.5h7.2A1.5 1.5 0 0 1 21 10v2.5"/><path d="M18 14.5v6M15 17.5h6"/>',
   copiar: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
   compartir: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
   lupa: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
   version: '<path d="M4 6h10M4 10h7M4 14h10M4 18h7"/><path d="M17 8l3 3-3 3"/>',
   libros: '<path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5z"/><path d="M15.8 5.4l3.2-.9 3 14.4-3.2.9z"/>',
-  reloj: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'
+  reloj: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.2h3.2"/><path d="M12 8v4.2l2.8 1.8"/>'
 };
 const qmIc = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + QM_IC[k] + '</svg>';
 function qmItems() {
@@ -5866,7 +5904,7 @@ function wireQm() {                                     /* la lupa: un toque bus
     if (lpOpen(g)) lp = { b: g, done: true, until: performance.now() + 700 }; else lp = null;
   });
   g.addEventListener('click', (e) => {                    /* el toque que abrió el menú no busca */
-    if (lp && lp.done && lp.b === g && performance.now() < lp.until) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (e.detail !== 0 && lp && lp.done && lp.b === g && performance.now() < lp.until) { e.preventDefault(); e.stopImmediatePropagation(); }   /* (Intro: detail 0) */
     if (lp && lp.b === g) lp = null;
   }, true);
 }
@@ -6915,12 +6953,12 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 77, fecha: '4 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 78, fecha: '4 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Todo a la mano:', ' arriba, toca el libro o el capítulo para cambiarlos (en ⋮, también por versículo); abajo, Biblia, Notas y marcadores, Mis estudios y Memorizar.'],
-    ['Al abrir,', ' la app vuelve en Lectura al último pasaje que leíste, donde ibas.'],
-    ['Mantén presionada la lupa', ' para ver lo que puedes hacer con lo que escribiste: leerlo, escucharlo, memorizarlo, proyectarlo, compartirlo…'],
-    ['Memorizar', ' empieza sin distracciones y con la cita. Tus versículos de memoria y tus estudios se comparten con un enlace desde su lista (también con el texto de otra versión).']
+    ['Proyectar', ' ocupa toda la ventana, sin el aviso del navegador para salir de la pantalla completa.'],
+    ['Memorizar', ' siempre empieza en «Leer», y en «De memoria» los botones no se esconden mientras escribes.'],
+    ['Griego y Hebreo:', ' al tocarlos, la página va a las palabras (también con los estudios y la nota del versículo).'],
+    ['Íconos:', ' el mismo para lo mismo en toda la app; y en un estudio, Compartir, Proyectar, Copiar y Editar están en ⋮.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
