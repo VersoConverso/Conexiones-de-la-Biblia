@@ -12,9 +12,9 @@ Escribe uno o varios pasajes en el cuadro de arriba y toca la lupa (o Enter). Po
 - `Juan 3` (capítulo completo)
 - `Is 53:4-6; Hch 5:14` (varios pasajes)
 
-Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, guardadas en el teléfono): tócalas para repetirlas o quítalas con ×.
+Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, guardadas en el teléfono y, con la sesión iniciada, en tu cuenta): tócalas para repetirlas o quítalas con ×.
 
-**Arriba**, el ícono y el nombre, con la versión y «Aa» a la derecha; luego el buscador, y debajo, el libro y el capítulo que se ven (`Juan ▾` `Cap. 3 ▾`) y **Lectura | Estudio**. En pantallas angostas, si el nombre del libro no cabe, dice `Juan ▾` `3 ▾`, y si aún no cabe, la abreviatura (`Dt ▾`).
+**Arriba**, el ícono y el nombre, con la versión, «Aa» y el botón de **Tu cuenta** a la derecha; luego el buscador, y debajo, el libro y el capítulo que se ven (`Juan ▾` `Cap. 3 ▾`) y **Lectura | Estudio**. En pantallas angostas, si el nombre del libro no cabe, dice `Juan ▾` `3 ▾`, y si aún no cabe, la abreviatura (`Dt ▾`).
 
 **Abajo**, siempre a la mano: **Biblia** (si ya estás en ella, sube al principio), **Notas y marcadores**, **Mis estudios** y **Memorizar** (con cuántos versículos hay para repasar hoy). En el teléfono, cada sección ocupa toda la pantalla, con la misma barra abajo para pasar a otra; en la computadora, se abre como ventana.
 
@@ -113,7 +113,7 @@ Cada versículo puede llevar un color (amarillo, verde, azul, rosa o morado) y u
 - Toca el versículo y, en su hoja, elige un color (para quitarlo, tócalo otra vez o toca ⊘) o toca **Escribir una nota**, que se guarda sola mientras escribes. En Estudio, en el renglón del versículo (su número o su cita), justo después de «Griego» (o «Hebreo»), están el **+**, que abre una hoja corta solo con el texto del versículo, los colores, «Escribir una nota», «Agregar a un estudio» y «Memorizar», y, si los hay, el ícono de estudio (una carpeta) y el de la nota (con solo un color no aparecen, porque el versículo ya se ve de ese color). Si el renglón no cabe (con letra grande o una cita larga), «Griego» baja al renglón siguiente y los íconos se quedan junto al número o la cita. Cada uno muestra u oculta ahí mismo, debajo del versículo y como las palabras originales, en qué estudios está (con qué pasaje y la nota que tiene en cada uno: tocar el título abre el estudio y tocar la nota la cambia) o tu nota (tócala para cambiarla). Debajo del versículo va primero la nota, luego los estudios y al final las palabras originales; una nota nueva se muestra sola. La nota y «En tu estudio» tienen una × a la derecha para ocultarlos, y mientras se ve alguno de los dos, un título («Conexiones de …») marca dónde empiezan las conexiones del versículo (si están desplegadas). La hoja del versículo dice en qué estudios está; tocar el nombre abre el estudio.
 - El color tiñe el texto del versículo en los dos modos y, en las referencias, se ve como un punto junto a la cita. La nota se ve con su ícono (una hoja con renglones) en Estudio y en Lectura. En Lectura, ese ícono muestra u oculta la nota ahí mismo, debajo del versículo, completa y con su × para ocultarla (se queda a la vista al redibujar, por ejemplo al cambiar el tamaño de letra); mientras se ve, la hoja del versículo no la repite: solo trae «Editar la nota». Al tocar la nota (en Lectura, en Estudio o en «Mis notas y marcadores») se abre la hoja corta, lista para cambiarla.
 - **Mis notas y marcadores** (abajo, en «Notas y marcadores», y en el menú ⋮) los reúne todos: busca en tus notas y en el texto, filtra por color o «Con nota», ordénalos en orden bíblico o del más reciente al más antiguo; toca uno para ir a él, o su nota para cambiarla.
-- Se guardan solo en el dispositivo. **Guardar copia** crea un archivo (`conexiones-copia-AAAA-MM-DD.json`, que lleva también los estudios y los versículos de memoria) para pasarlos a otro teléfono o por si se borran los datos del navegador; **Recuperar copia** lo lee y lo junta con lo que ya hay (si un versículo está en los dos, queda lo más reciente).
+- Se guardan en el dispositivo y, con la sesión iniciada, también en tu cuenta, para tenerlos en todos tus dispositivos (ver «Tu cuenta»). **Guardar copia** crea un archivo (`conexiones-copia-AAAA-MM-DD.json`, que lleva también los estudios y los versículos de memoria) para pasarlos a otro teléfono sin iniciar sesión o por si se borran los datos del navegador; **Recuperar copia** lo lee y lo junta con lo que ya hay (si un versículo está en los dos, queda lo más reciente).
 
 ### Estudios
 
@@ -122,8 +122,8 @@ Un estudio reúne pasajes en orden, con un título, una descripción y una nota 
 - **Mis estudios** (abajo y en el menú ⋮): toca **Nuevo estudio**, ponle un título y escribe los pasajes, uno o varios a la vez (`Juan 14:1-3; Hechos 1:9-11`). En **Editar** (en el ⋮ del estudio) se cambian el título, la descripción y las notas, los pasajes se suben o se bajan con ↑ ↓ y se quitan con × («Deshacer» los vuelve a poner), y abajo están «Eliminar estudio» (a la izquierda; pide tocar dos veces) y «Listo» (a la derecha). Todo se guarda solo; un estudio nuevo que se deja vacío no se guarda.
 - **Agregar a un estudio:** en el menú ⋮ agrega el pasaje que se ve; en la hoja de un versículo, ese versículo. Se elige a qué estudio (o uno nuevo), y un pasaje no se repite.
 - **Ver un estudio:** cada pasaje con su texto, en la versión elegida, y su nota (toca la nota o la descripción para cambiarla). Al tocar un pasaje se abre, y arriba de la lista queda una barra con el estudio («Pasaje 2 de 3»): ‹ y › pasan al anterior o al siguiente, el nombre regresa al estudio y × lo deja. **Ver los pasajes** los abre todos juntos (en Lectura, de corrido). Arriba, junto a ×, el menú **⋮** tiene **Compartir**, **Proyectar** (el título del estudio y luego sus pasajes, un versículo a la vez; ver «Proyectar»), **Copiar el texto** y **Editar**.
-- **Compartir** (en el ⋮ del estudio, y junto a cada uno en «Mis estudios») manda un mensaje con los pasajes, las notas y un enlace que lleva todo el estudio (`#estudio=…`). Quien abre el enlace ve el estudio y queda guardado en sus estudios; con «atrás» del navegador regresa a él después de abrir un pasaje. Si lo cambia, el estudio pasa a ser suyo. **Copiar el texto** copia el estudio con el texto de cada pasaje y sus notas.
-- Se guardan en el dispositivo, y la copia de seguridad («Guardar copia» y «Recuperar copia», en «Mis estudios» o en «Mis notas y marcadores») los guarda junto con las notas.
+- **Compartir** (en el ⋮ del estudio, y junto a cada uno en «Mis estudios») manda un mensaje con los pasajes, las notas y un enlace que lleva todo el estudio (`#estudio=…`; con la sesión iniciada, uno corto: `#e=…`). Quien abre el enlace ve el estudio y queda guardado en sus estudios; con «atrás» del navegador regresa a él después de abrir un pasaje. Si lo cambia, el estudio pasa a ser suyo. **Copiar el texto** copia el estudio con el texto de cada pasaje y sus notas.
+- Se guardan en el dispositivo (y en tu cuenta, con la sesión iniciada), y la copia de seguridad («Guardar copia» y «Recuperar copia», en «Mis estudios» o en «Mis notas y marcadores») los guarda junto con las notas.
 
 Con el teclado abierto (en Android), la hoja del versículo y las ventanas como la de un estudio quedan arriba del teclado y se pueden desplazar completas; el cuadro donde escribes queda a la vista.
 
@@ -157,8 +157,19 @@ Para aprender versículos de memoria (los de la Escuela Sabática, los del club 
   - **De memoria:** todo oculto. Se escribe la primera letra de cada palabra, en orden, y cada una muestra su palabra (en rosa si no era esa letra); **Pista** muestra la que sigue (en amarillo). Al final dice cómo te fue y cuándo es el repaso siguiente; **Otra vez** empieza de nuevo.
 - **Los repasos:** cada vez que lo dices bien de memoria (con hasta 1 error o pista por cada 20 palabras), el repaso siguiente se aleja: al día siguiente, a los 2 días, a los 4, a la semana, a los 15 días, al mes, a los 2 meses y a los 4 meses. Desde el mes lleva «De memoria ✓». Si te sale mal, baja dos pasos y queda para hoy, para practicarlo otra vez. Solo cuenta el primer acierto de cada día.
 - **Mis versículos de memoria** (abajo, en «Memorizar», con cuántos hay para hoy, y en el menú ⋮): primero los que tocan hoy y luego los demás, cada uno con el principio de su texto, su versión y su repaso siguiente. **Repasar los de hoy** los abre uno tras otro (cada uno empieza en «Leer»). Ahí mismo se agregan escribiendo la cita, también de varios versículos seguidos (`Salmos 23:1-3; Juan 14:1-3`) y se quitan con × (primero pregunta «¿Quitar … de tu lista?», y «Deshacer» los vuelve a poner).
-- **Compartir** (en la ventana, y junto a cada uno en la lista): manda la cita, el texto (el tuyo, si lo editaste con el de otra versión) y un enlace. Quien lo abre lo recibe en sus versículos de memoria, con ese texto, y lo empieza a practicar.
-- Se guardan en el dispositivo, y la copia de seguridad («Guardar copia» y «Recuperar copia») los guarda junto con las notas y los estudios (también el texto propio de cada uno).
+- **Compartir** (en la ventana, y junto a cada uno en la lista): manda la cita, el texto (el tuyo, si lo editaste con el de otra versión) y un enlace (con la sesión iniciada, uno corto: `#m=…`). Quien lo abre lo recibe en sus versículos de memoria, con ese texto, y lo empieza a practicar.
+- Se guardan en el dispositivo (y en tu cuenta, con la sesión iniciada, con sus repasos), y la copia de seguridad («Guardar copia» y «Recuperar copia») los guarda junto con las notas y los estudios (también el texto propio de cada uno).
+
+### Tu cuenta
+
+Arriba, junto a «Aa», el botón de la cuenta (una persona; con la sesión iniciada, tu foto o tu inicial) abre **Tu cuenta**. Iniciar sesión es opcional: sin ella, todo se guarda solo en el dispositivo, como siempre.
+
+- **Continuar con Google** inicia la sesión. Desde entonces, lo tuyo se guarda también en tu cuenta y llega a todos los dispositivos donde la inicies: tus notas y marcadores, tus estudios, tus versículos de memoria (con sus repasos), tus búsquedas recientes y los ajustes (la versión, las palabras de Dios en rojo, Lectura o Estudio, la velocidad de la voz, el orden de los libros y la selección de versículo, si Memorizar lleva la cita, y la letra y el fondo de Proyectar). El tamaño de letra y la voz son de cada dispositivo.
+- Se sincroniza solo: al abrir la app, unos segundos después de guardar algo, al volver a ella y al salir; también con **Sincronizar ahora**. Si cambias lo mismo en dos dispositivos, queda lo más reciente (también al borrar). La primera vez, lo que ya tenías en el dispositivo se junta con lo de tu cuenta.
+- Sin conexión todo sigue igual; lo pendiente se sube cuando vuelve. Mientras sincroniza, el botón lleva un punto; si algo falla, el punto cambia de color y «Tu cuenta» dice por qué.
+- **Cerrar sesión** deja lo guardado en el dispositivo. Lo que se guarda en tu cuenta solo lo puedes ver tú.
+- **Enlaces cortos:** con la sesión iniciada, al compartir un versículo de memoria o un estudio, el enlace es corto (`…/#m=AbC12xy`, `…/#e=…`) en lugar del largo que lleva todo su contenido. Lo abre cualquiera, sin cuenta (con conexión).
+- La sesión se inicia en la dirección de la página (versoconverso.github.io); en otra copia de la página, «Tu cuenta» lleva a ella.
 
 ### Reportar un error
 
@@ -193,6 +204,34 @@ Abre rápido aunque haya poca señal: al abrir baja solo el libro que se va a le
 | `manifest.webmanifest` | Nombre, colores e íconos para instalarla como app |
 | `sw.js` | Guarda la página y los datos para usarla sin conexión |
 | `icons/` | Ícono de la app en varios tamaños |
+
+## Tu cuenta: cómo funciona
+
+Sin servidor propio ni las bibliotecas de Firebase: el botón es de Google Identity Services (con FedCM donde el navegador lo tiene), la sesión es de Firebase Authentication y los datos se guardan en Cloud Firestore, las dos por su API REST. Los valores de `FB` en `index.html` (la clave de la API, el proyecto y el ID de cliente web de Google) identifican el proyecto; no son secretos.
+
+- `usuarios/{uid}/datos/{parte}`: lo de cada quien, en cinco partes (`notas`, `estudios`, `memorizar`, `recientes` y `ajustes`). Cada una guarda, por entrada, cuándo cambió y su contenido, o que se borró (lo borrado se recuerda medio año, para borrarlo también en los demás dispositivos). Al sincronizar se junta entrada por entrada y gana lo más reciente. Cada escritura va con la fecha del documento que se leyó: si otro dispositivo escribió antes, se vuelve a leer y a juntar.
+- `enlaces/{id}`: los enlaces cortos (`#m=` o `#e=` y siete letras), con quién lo creó (`u`), su tipo (`t`: `m` o `e`) y lo mismo que va en el enlace largo después de `#memorizar=` o `#estudio=` (`d`).
+- En Firebase: Authentication con Google activado y `versoconverso.github.io` en los dominios autorizados, y Firestore (ubicación `northamerica-south1`, México) con estas reglas; en Google Cloud, `https://versoconverso.github.io` en los orígenes autorizados de JavaScript del cliente web.
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid}/{doc=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /enlaces/{id} {
+      allow get: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['u', 't', 'd'])
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.t in ['m', 'e']
+        && request.resource.data.d is string
+        && request.resource.data.d.size() < 100000;
+    }
+  }
+}
+```
 
 ## Fuentes y licencias
 
