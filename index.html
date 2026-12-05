@@ -423,10 +423,10 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-top { display: flex; align-items: center; gap: 8px; }
 .mzd.mz-focus .mz-top { float: right; margin: 2px 0 6px 14px; }
 .mzd .mz-seg { display: none; }
-.mz-xb { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--danger); border-radius: 10px; background: var(--danger-bg); color: var(--danger); cursor: pointer; }   /* salir: rojo, con una x */
+.mz-xb { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }   /* salir: una x, como los demás botones */
 .mz-xb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .mz-xb:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-@media (hover: hover) { .mz-xb:hover { background: var(--danger); color: var(--surface); } }
+@media (hover: hover) { .mz-xb:hover { background: var(--grid); } }
 .mz-seg .mz-s { display: none; }                         /* en un teléfono angosto, junto a ⋮: «Memoria» */
 @container (max-width: 61px) { .mz-seg .mz-l { display: none; } .mz-seg .mz-s { display: block; } }
 .mz-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -474,17 +474,21 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-row .mz-pm { flex: none; width: 46px; padding: 0; font: 600 21px/1 var(--font-body); }
 .mz-pm:disabled { opacity: 0.4; }
 .mz-lv { flex: 1 1 auto; text-align: center; color: var(--ink-2); font-size: 14px; }
-/* abajo de la ventana, fijos (con el teclado abierto, justo arriba de él): lo de «Ocultar» y de «De memoria»; «Siguiente nivel», a
-   lo ancho (desde el segundo nivel, con «Regresar» a su izquierda; en el último, «Listo»); y los controles en tres partes
-   iguales: la bocina y su velocidad; al centro, nada («Iniciar», en la configuración); y compartir y la configuración. */
+/* abajo de la ventana, fijos (con el teclado abierto, justo arriba de él): lo de «Ocultar» y de «De memoria», y los controles en
+   tres partes: la bocina y su velocidad; al centro (un poco más ancho), «Siguiente nivel», en verde (desde el segundo nivel,
+   con «Regresar» a su izquierda; en el último, «Listo»; en la configuración, «Iniciar»); y compartir y la configuración. */
 .mz-foot { position: sticky; bottom: 0; z-index: 2; margin: 12px -18px -20px; padding: 10px 18px 14px; background: var(--surface); border-top: 1px solid var(--grid); }
 .mz-foot > .mz-lvr, .mz-foot > .mz-mem { margin: 0 0 10px; }
-.mz-next { display: flex; gap: 6px; margin: 0 0 8px; }
-.mz-next > [hidden] { display: none; }
-.mz-next .mz-t { flex: 1 1 auto; flex-direction: row; gap: 8px; height: 50px; }
-.mz-next .mz-t > span { font-size: 16px; letter-spacing: 0; }
-.mz-next #mzBack { flex: 0 0 58px; }
 .mzd.mz-focus .mz-ctl .mz-t { height: 48px; }
+.mzd.mz-focus .mz-ctl { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+.mzd.mz-focus .mz-mid { display: flex; }
+.mzd.mz-focus .mz-mid > .mz-t { flex: 1 1 auto; min-width: 0; }
+.mzd.mz-focus .mz-mid > #mzBack { flex: 0 0 40px; }
+.mzd.mz-focus .mz-mid > :is(#mzOn, #mzOk) { flex-direction: row; gap: 6px; padding: 0 4px; }
+.mzd.mz-focus .mz-mid > :is(#mzOn, #mzOk) > span { overflow: visible; white-space: normal; text-align: center; font-size: 14px; line-height: 1.1; letter-spacing: 0; }
+@container (max-width: 128px) { .mz-mid #mzOn > svg { display: none; } }   /* angosto: solo el nombre (en dos renglones, si hace falta) */
+@container (max-width: 70px) { .mz-mid :is(#mzOn, #mzOk) > span { font-size: 12px; } .mz-mid #mzOk > svg { display: none; } }
+@media (max-width: 340px) { .mzd.mz-focus .mz-mid > #mzBack { flex-basis: 34px; } }
 .mzd.mz-focus .mz-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 .mz-ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .mz-c { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }   /* uno o dos, del mismo ancho */
@@ -492,11 +496,11 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-ctl.mz-novoz .mz-aud { visibility: hidden; }   /* sin voces: el lugar queda vacío («Iniciar» sigue al centro) */
 .mz-t { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; height: 56px; padding: 0 1px; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 13px/1.15 var(--font-body); cursor: pointer; container-type: inline-size; }
 .mz-t.pri { background: var(--ink); border-color: var(--ink); color: var(--surface); }
-.mz-t.go { background: var(--go); border-color: var(--go); color: var(--go-ink); }      /* «Iniciar»: verde, con ▶ */
+.mz-t.go { background: var(--go); border-color: var(--go); color: var(--go-ink); }      /* «Iniciar» (con ▶), «Siguiente nivel» y «Listo»: verdes */
 .src-body .mz-foot .mz-tip { margin: 0 2px 10px; text-align: center; }   /* el consejo, arriba de los controles */
 /* la configuración (sin pantalla completa): el versículo (su título), el texto, cuántos versículos, la cita y el texto
    propio; abajo, solo «Iniciar» */
-.mzd:not(.mz-focus) :is(#mzTop, #mzTip, #mzNext, .mz-aud, .mz-fwd) { display: none; }
+.mzd:not(.mz-focus) :is(#mzTop, #mzTip, .mz-aud, .mz-fwd, #mzBack, #mzOn, #mzOk) { display: none; }
 .mzd:not(.mz-focus) { height: calc(100% - 20px); }       /* toda la pantalla (menos 20 px): el texto arriba y sus opciones abajo, junto a «Iniciar» */
 .mzd:not(.mz-focus) .mz-box { display: flex; flex-direction: column; min-height: 100%; }
 .mzd:not(.mz-focus) .src-body { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; }
@@ -511,7 +515,7 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-t svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
 .mz-t svg .f { fill: currentColor; stroke: none; }
 .mz-t > span { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(9.5px, 16cqi, 13px); letter-spacing: -0.02em; }
-.mz-ctl.mz-ic .mz-t > span { display: none; }
+.mz-ctl.mz-ic .mz-t:not(#mzOn):not(#mzOk) > span { display: none; }   /* («Siguiente nivel» y «Listo» siempre con su nombre) */
 .mz-rbox { position: relative; }
 .mz-rate b { font-weight: 600; font-size: clamp(11px, 34cqi, 15px); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
 .mz-rate[aria-expanded="true"] { background: var(--grid); }
@@ -1534,18 +1538,17 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
           <div class="mz-row"><button class="btn" type="button" id="mzAgain">Otra vez</button><button class="btn pri" type="button" id="mzAddR" hidden>Agregar a mis versículos</button></div>
         </div>
       </div>
-      <div class="mz-next" id="mzNext">
-        <button class="mz-t" type="button" id="mzBack" aria-label="Regresar a «Leer»" title="Regresar a «Leer»" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="mz-t" type="button" id="mzOn" aria-label="Siguiente nivel: Ocultar palabras" title="Siguiente nivel: Ocultar palabras"><span>Siguiente nivel</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button class="mz-t" type="button" id="mzOk" aria-label="Listo" title="Listo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Listo</span></button>
-      </div>
       <div class="mz-ctl" id="mzCtl">
         <div class="mz-c mz-aud">
           <button class="mz-t" type="button" id="mzListen" aria-pressed="false" aria-label="Escuchar" title="Escuchar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button>
           <div class="mz-rbox"><button class="mz-t mz-rate" type="button" id="mzRate" aria-haspopup="menu" aria-expanded="false" aria-controls="mzRates" aria-label="Velocidad de la voz: 1×, normal" title="Velocidad de la voz: 1×"><b>1×</b></button>
             <div class="menu-pop" id="mzRates" role="menu" aria-label="Velocidad de la voz" hidden></div></div>
         </div>
-        <div class="mz-c mz-mid"><button class="mz-t go" type="button" id="mzFull" aria-label="Iniciar: practicar a pantalla completa" title="Iniciar: practicar a pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M8.5 5.7c0-.8.9-1.3 1.6-.9l9.1 5.8c.6.4.6 1.4 0 1.8l-9.1 5.8c-.7.4-1.6-.1-1.6-.9z"/></svg><span>Iniciar</span></button></div>
+        <div class="mz-c mz-mid"><button class="mz-t go" type="button" id="mzFull" aria-label="Iniciar: practicar a pantalla completa" title="Iniciar: practicar a pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M8.5 5.7c0-.8.9-1.3 1.6-.9l9.1 5.8c.6.4.6 1.4 0 1.8l-9.1 5.8c-.7.4-1.6-.1-1.6-.9z"/></svg><span>Iniciar</span></button>
+          <button class="mz-t" type="button" id="mzBack" aria-label="Regresar a «Leer»" title="Regresar a «Leer»" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="mz-t go" type="button" id="mzOn" aria-label="Siguiente nivel: Ocultar palabras" title="Siguiente nivel: Ocultar palabras"><span>Siguiente nivel</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="mz-t go" type="button" id="mzOk" aria-label="Listo" title="Listo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Listo</span></button>
+        </div>
         <div class="mz-c mz-fwd">
           <button class="mz-t" type="button" id="mzShare" aria-label="Compartir" title="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button>
           <button class="mz-t" type="button" id="mzCfg" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.24 5.12L10.47 2.52A9.6 9.6 0 0 1 13.53 2.52L13.76 5.12A7.1 7.1 0 0 1 15.62 5.89L17.62 4.22A9.6 9.6 0 0 1 19.78 6.38L18.11 8.38A7.1 7.1 0 0 1 18.88 10.24L21.48 10.47A9.6 9.6 0 0 1 21.48 13.53L18.88 13.76A7.1 7.1 0 0 1 18.11 15.62L19.78 17.62A9.6 9.6 0 0 1 17.62 19.78L15.62 18.11A7.1 7.1 0 0 1 13.76 18.88L13.53 21.48A9.6 9.6 0 0 1 10.47 21.48L10.24 18.88A7.1 7.1 0 0 1 8.38 18.11L6.38 19.78A9.6 9.6 0 0 1 4.22 17.62L5.89 15.62A7.1 7.1 0 0 1 5.12 13.76L2.52 13.53A9.6 9.6 0 0 1 2.52 10.47L5.12 10.24A7.1 7.1 0 0 1 5.89 8.38L4.22 6.38A9.6 9.6 0 0 1 6.38 4.22L8.38 5.89A7.1 7.1 0 0 1 10.24 5.12z"/><circle cx="12" cy="12" r="2.9"/></svg></button>
@@ -5152,7 +5155,7 @@ function mzStep(p) {
   mzFwdSync();
   if (mzFocusOn()) mzWake();
 }
-/* «Siguiente nivel», a lo ancho; desde el segundo, con «Regresar» (al anterior) a su izquierda; en el último, «Regresar» y «Listo» */
+/* «Siguiente nivel», al centro de abajo; desde el segundo, con «Regresar» (al anterior) a su izquierda; en el último, «Regresar» y «Listo» */
 function mzFwdSync() {
   const i = MZ_STEPS.indexOf(mz.p), last = i === MZ_STEPS.length - 1, on = $('mzOn'), bk = $('mzBack');
   on.hidden = last; $('mzOk').hidden = !last; bk.hidden = i < 1;
@@ -5167,7 +5170,7 @@ function mzOkSync() {                                   /* «Listo» cierra; en 
 function mzCtlFit() {                                   /* si algún nombre no cabe en su botón, solo los iconos */
   const r = $('mzCtl'); if (!$('mzDlg').open || !r.getClientRects().length) return;
   r.classList.remove('mz-ic');
-  r.classList.toggle('mz-ic', [...r.querySelectorAll('.mz-t > span')].some((e) => e.getClientRects().length && e.scrollWidth > e.clientWidth + 0.5));
+  r.classList.toggle('mz-ic', [...r.querySelectorAll('.mz-t:not(#mzOn):not(#mzOk) > span')].some((e) => e.getClientRects().length && e.scrollWidth > e.clientWidth + 0.5));
 }
 function mzLevel(lv) {                                  /* ocultar una, dos, tres o las cuatro cuartas partes */
   mz.lv = Math.min(4, Math.max(1, lv));
@@ -5416,14 +5419,14 @@ function mzFit() {
 }
 /* ---- la práctica, a pantalla completa ----
    Al abrir un versículo para memorizar (y con «Iniciar», desde la configuración) quedan solo la x de salir (arriba, a la
-   derecha), el texto, y el consejo, «Siguiente nivel» y los botones (abajo), en toda la ventana, con la letra aún más grande.
+   derecha), el texto, y el consejo y los botones, con «Siguiente nivel» al centro (abajo), en toda la ventana, con la letra aún más grande.
    No usa la pantalla completa del navegador (que siempre muestra su aviso para salir). A los 3 segundos sin tocarlos se
    desvanecen la x, el consejo y los botones (el texto se queda), también en «De memoria» (se sigue escribiendo); tocar
    cualquier parte de la pantalla (y la rayita de abajo, o Tab) los trae otra vez, y tocarla con los controles a la vista los
    esconde. Menos lo que se toca para responder: una palabra que se puede ver (en «Ocultar», las ocultas; en «Iniciales»,
    todas) y, en «De memoria», el texto, que trae el teclado (ya escribiendo, también muestra u oculta). Con el resultado de
    «De memoria» a la vista, o el menú de la velocidad abierto, no se esconden solos. Abajo a la derecha, compartir y la
-   configuración (la ventana con el versículo, cuántos versículos, la cita y el texto propio). La x (en rojo), «atrás» o Esc
+   configuración (la ventana con el versículo, cuántos versículos, la cita y el texto propio). La x, «atrás» o Esc
    cierran la práctica. Al pasar al siguiente de «Repasar los de hoy», sigue así. */
 const MZ_CALM_MS = 3000;
 function mzCalm(on) { $('mzDlg').classList.toggle('mz-calm', !!on); }
@@ -7098,9 +7101,9 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 82, fecha: '5 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 83, fecha: '5 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Memorizar:', ' «Siguiente nivel» te lleva al nivel que sigue; abajo están compartir y la configuración, y arriba, la x para salir.'],
+    ['Memorizar:', ' «Siguiente nivel», en verde, está al centro de los botones de abajo; a su derecha, compartir y la configuración, y arriba, la x para salir.'],
     ['Otro versículo:', ' toca el título del pasaje (por ejemplo, «Juan 3») y elige el libro, el capítulo y el versículo.'],
     ['Tu cuenta:', ' inicia sesión con Google y tendrás tus notas, estudios, versículos de memoria y ajustes en todos tus dispositivos.']
   ]
