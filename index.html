@@ -128,7 +128,7 @@ h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing
 /* flotando (la lupa de la barra de arriba): como tarjeta */
 .toolbar.toolbar.flot { margin: 0; padding: 0 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
 .toolbar.flot .tb-top { padding-top: 12px; }
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 50px; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border); }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 72px; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border); }
 .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 58px; padding: 3px 2px; border: 0; border-radius: 12px; background: none; color: var(--ink-2); font: 600 11.5px/1.15 var(--font-body); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .tab svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tab span { max-width: 100%; text-wrap: balance; }
@@ -1225,7 +1225,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .tab-ac img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .tab-ac.sync { box-shadow: 0 0 0 1.5px var(--tab-bg), 0 0 0 3.5px var(--go); }   /* sincronizando: un anillo verde */
 .tab-ac.err { box-shadow: 0 0 0 1.5px var(--tab-bg), 0 0 0 3.5px #c62; }          /* no se pudo: naranja */
-@media (max-width: 374px) { .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)) 42px; gap: 2px; padding-left: 4px; padding-right: 4px; } }
+@media (max-width: 374px) { .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)) 64px; gap: 2px; padding-left: 4px; padding-right: 4px; } }
 @media (max-width: 350px) { .tab { font-size: 10.5px; } }   /* en 320 px, «marcadores» cabe en su renglón */
 /* el buscador flotante, sin el nombre de la app (solo el buscador, el modo y los filtros) */
 .toolbar.flot .tb-head { display: none; }
@@ -1233,11 +1233,15 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 :root { --tabv: var(--tabh); }                           /* lo que ocupa abajo la barra mientras se ve */
 body.bars-hid { --tabv: 0px; }
 .rd-run, #tabbar { transition: transform 0.22s ease; }
-body.bars-hid .rd-run { transform: translateY(calc(-100% - 24px)); }
 body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 @media (min-width: 900px) { body.bars-hid #tabbar { transform: translate(-50%, calc(100% + 2px)); } }
 /* ---------- la configuración: tu cuenta, el texto (tamaño de letra, versión y palabras en rojo) y la apariencia ---------- */
 .cfgd .src-body { padding-top: 2px; }
+/* ---------- el grupo nuevo de Memorizar: su propia hoja, con un cuadro para la cita y otro para la nota de cada pasaje ---------- */
+.mzgd-rows { display: grid; gap: 8px; margin: 10px 0; }
+.mzgd-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 36px; gap: 6px; align-items: center; }
+.mzgd-row input { min-width: 0; }
+.mzgd-del { width: 36px; height: 36px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-2); font: 500 20px/1 var(--font-body); cursor: pointer; }
 .cfgd .cfg-sec { padding: 0 0 18px; }
 .cfgd .cfg-sec + .cfg-sec { border-top: 1px solid var(--grid); }
 .cfgd .src-body h3.cfg-h { margin: 18px 0 10px; }
@@ -1450,7 +1454,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 
   <footer class="credit">Hecho por <a id="authorMail" href="mailto:isperval@gmail.com" title="Escribirle un correo">Ismael Pérez Valdez</a></footer>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Notas y marcadores</span></button><button type="button" class="tab" data-tab="st"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Configuración" title="Configuración"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.24 5.12L10.47 2.52A9.6 9.6 0 0 1 13.53 2.52L13.76 5.12A7.1 7.1 0 0 1 15.62 5.89L17.62 4.22A9.6 9.6 0 0 1 19.78 6.38L18.11 8.38A7.1 7.1 0 0 1 18.88 10.24L21.48 10.47A9.6 9.6 0 0 1 21.48 13.53L18.88 13.76A7.1 7.1 0 0 1 18.11 15.62L19.78 17.62A9.6 9.6 0 0 1 17.62 19.78L15.62 18.11A7.1 7.1 0 0 1 13.76 18.88L13.53 21.48A9.6 9.6 0 0 1 10.47 21.48L10.24 18.88A7.1 7.1 0 0 1 8.38 18.11L6.38 19.78A9.6 9.6 0 0 1 4.22 17.62L5.89 15.62A7.1 7.1 0 0 1 5.12 13.76L2.52 13.53A9.6 9.6 0 0 1 2.52 10.47L5.12 10.24A7.1 7.1 0 0 1 5.89 8.38L4.22 6.38A9.6 9.6 0 0 1 6.38 4.22L8.38 5.89A7.1 7.1 0 0 1 10.24 5.12z"/><circle cx="12" cy="12" r="2.9"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span><span class="tab-sp" aria-hidden="true">&nbsp;</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Notas y marcadores</span></button><button type="button" class="tab" data-tab="st"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Configuración" title="Configuración"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.24 5.12L10.47 2.52A9.6 9.6 0 0 1 13.53 2.52L13.76 5.12A7.1 7.1 0 0 1 15.62 5.89L17.62 4.22A9.6 9.6 0 0 1 19.78 6.38L18.11 8.38A7.1 7.1 0 0 1 18.88 10.24L21.48 10.47A9.6 9.6 0 0 1 21.48 13.53L18.88 13.76A7.1 7.1 0 0 1 18.11 15.62L19.78 17.62A9.6 9.6 0 0 1 17.62 19.78L15.62 18.11A7.1 7.1 0 0 1 13.76 18.88L13.53 21.48A9.6 9.6 0 0 1 10.47 21.48L10.24 18.88A7.1 7.1 0 0 1 8.38 18.11L6.38 19.78A9.6 9.6 0 0 1 4.22 17.62L5.89 15.62A7.1 7.1 0 0 1 5.12 13.76L2.52 13.53A9.6 9.6 0 0 1 2.52 10.47L5.12 10.24A7.1 7.1 0 0 1 5.89 8.38L4.22 6.38A9.6 9.6 0 0 1 6.38 4.22L8.38 5.89A7.1 7.1 0 0 1 10.24 5.12z"/><circle cx="12" cy="12" r="2.9"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span><span>Tus ajustes</span></button></nav>
 <dialog class="src pkd" id="pkDlg" aria-labelledby="pkTitle">
   <div class="pk-head">
     <button class="pk-ic" type="button" id="pkBack" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -1555,19 +1559,26 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
       <input id="mzAddIn" placeholder="Agregar: Salmos 23:1-3" aria-label="Versículo o pasaje para memorizar (por ejemplo, Salmos 23:1-3)" spellcheck="false" enterkeyhint="done">
       <button class="btn" type="submit">Agregar</button>
     </form>
-    <button class="btn mzg-newb" type="button" id="mzGNewB" aria-expanded="false" aria-controls="mzGNew"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M12 11v6M9 14h6"/></svg><span>Nuevo grupo</span></button>
-    <form class="mzg-new" id="mzGNew" autocomplete="off" hidden>
-      <label for="mzGName">Nombre del grupo</label>
-      <input id="mzGName" type="text" maxlength="60" placeholder="Por ejemplo, Escuela Sabática, 13 de diciembre" enterkeyhint="next">
-      <label for="mzGPas">Pasajes</label>
-      <textarea id="mzGPas" rows="3" spellcheck="false" placeholder="Juan 3:16 = Jóvenes; Salmos 23:1-3 = Adultos"></textarea>
-      <p class="mzg-hint">Uno o varios, separados con punto y coma (o uno por renglón). Después de «=», una nota para saber de quién o de qué es (por ejemplo, Jóvenes).</p>
-      <div class="mzg-btns"><button class="btn" type="button" id="mzGNo">Cancelar</button><button class="btn pri" type="submit">Crear el grupo</button></div>
-    </form>
+    <button class="btn mzg-newb" type="button" id="mzGNewB" aria-expanded="false" aria-controls="mzGDlg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M12 11v6M9 14h6"/></svg><span>Nuevo grupo</span></button>
     <p class="std-msg" id="mzMsg" role="status"></p>
     <ul class="stl-list mzl-list" id="mzUl"></ul>
     <p class="mzl-bk">Se guardan en este dispositivo (y en tu cuenta, si iniciaste sesión).</p>
   </div>
+</dialog>
+<dialog class="src mzl mzgd" id="mzGDlg" aria-labelledby="mzGDTitle">
+  <div class="src-head">
+    <h2 id="mzGDTitle">Nuevo grupo</h2>
+    <button class="src-x" type="button" id="mzGDX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  </div>
+  <form class="src-body" id="mzGDF" autocomplete="off">
+    <label for="mzGDName">Nombre del grupo</label>
+    <input id="mzGDName" type="text" maxlength="60" placeholder="Por ejemplo, Escuela Sabática, 13 de diciembre" enterkeyhint="next">
+    <div class="mzgd-rows" id="mzGDRows"></div>
+    <button class="btn" type="button" id="mzGDAdd">Agregar otro pasaje</button>
+    <p class="mzg-hint">La cita es el pasaje (por ejemplo, Juan 3:16) y la nota dice de quién o de qué es (por ejemplo, Jóvenes). Puedes poner varios pasajes.</p>
+    <p class="std-msg" id="mzGDMsg" role="status"></p>
+    <div class="mzg-btns"><button class="btn" type="button" id="mzGDNo">Cancelar</button><button class="btn pri" type="submit">Crear el grupo</button></div>
+  </form>
 </dialog>
 <dialog class="src mzd" id="mzDlg" aria-labelledby="mzTitle">
 <div class="mz-box" id="mzBox">
@@ -3802,6 +3813,7 @@ function stListRender() {
       const sh = el('button', 'stl-sh'); sh.type = 'button'; sh.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
       sh.setAttribute('aria-label', 'Compartir «' + stTitle(x) + '»'); sh.title = 'Compartir';
       sh.addEventListener('click', () => stShare(x, $('stLSt')));
+      sh.hold = holdLink(() => stLinkOf(x));
       li.append(sh);
     }
     ul.append(li);
@@ -5795,7 +5807,50 @@ function tabCur() {                                   /* la de abajo marca la ve
   const k = Object.keys(TABS).find((kk) => $(TABS[kk][0]).open && !$(TABS[kk][0]).classList.contains('ask')) || 'biblia';   /* (el pedido de la sesión al abrir, no) */
   for (const b of $('tabbar').querySelectorAll('.tab')) { if (b.dataset.tab === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
 }
+/* ---------- pulsación larga: en un botón de compartir, copia solo el enlace (sin texto); en Biblia, cambia Estudio y Lectura ----------
+   Se detecta en el documento (también sirve para los botones que se hacen después), y el toque que la produjo no abre nada. */
+const HOLD_MS = 550;
+let holdT = 0, holdHit = null, holdDone = false, holdAt = null;
+const holdLink = (fn) => async () => { const u = await fn(); const ok = await copyText(u); toast(ok ? 'Enlace copiado: pégalo donde quieras.' : 'No se pudo copiar el enlace.'); };
+async function stLinkOf(x) {                          /* el enlace de un estudio (corto, si hay sesión) */
+  if (!x || !x.it || !x.it.length) return SITE;
+  const id = await linkShort('e', stHash(x).slice(9), 1500);
+  return id ? SITE + '#e=' + id : SITE + stHash(x);
+}
+async function mzLinkOf(it) {                         /* el enlace de un versículo de memoria (corto, si hay sesión) */
+  if (!it) return SITE;
+  const h = mzHash(it), id = await linkShort('m', h.slice(11), 1500);
+  return id ? SITE + '#m=' + id : SITE + h;
+}
+function holdInit() {
+  const hit = (t) => {
+    const tab = t.closest && t.closest('.tab[data-tab="biblia"]');
+    if (tab) return { fn: () => { const to = rd.on ? 'Estudio' : 'Lectura'; const b = document.querySelector('#modeSeg button[data-mode="' + (rd.on ? 'estudio' : 'lectura') + '"]'); if (b) b.click(); toast('Ahora en ' + to + '.'); } };
+    const b = t.closest && t.closest('button');
+    return b && b.hold ? { fn: b.hold } : null;
+  };
+  const setHold = (id, fn) => { const e = document.getElementById(id); if (e) e.hold = holdLink(fn); };
+  setHold('lsShare', () => SITE + curHash() + (pas.word || pas.search != null ? '' : modeSfx()));
+  setHold('rdsShare', () => (rdsCur ? SITE + hashFor(rdsCur.v, rdsCur.e - rdsCur.v) + modeSfx() : SITE));
+  setHold('stShare', () => stLinkOf(stCur));
+  setHold('mzShare', () => mzLinkOf(mz.it));
+  const stop = () => { clearTimeout(holdT); holdT = 0; };
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    stop(); holdDone = false; holdHit = hit(e.target); holdAt = [e.clientX, e.clientY];
+    if (!holdHit) return;
+    holdT = setTimeout(() => { holdT = 0; try { navigator.vibrate && navigator.vibrate(18); } catch (_) { /* sin vibración */ } try { holdHit.fn(); } finally { holdDone = true; } }, HOLD_MS);   /* (el clic que hace la acción, antes de marcar el toque como largo) */
+  }, true);
+  document.addEventListener('pointermove', (e) => {       /* si se mueve (o la página se desplaza), no es una pulsación */
+    if (holdT && holdAt && Math.hypot(e.clientX - holdAt[0], e.clientY - holdAt[1]) > 10) stop();
+  }, true);
+  document.addEventListener('pointerup', stop, true);
+  document.addEventListener('pointercancel', stop, true);
+  document.addEventListener('click', (e) => { if (holdDone) { holdDone = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('contextmenu', (e) => { if (holdHit || holdDone) e.preventDefault(); }, true);   /* (el menú del toque largo, fuera) */
+}
 function wireTabs() {
+  holdInit();
   const bar = $('tabbar'), root = document.documentElement;
   const tabH = () => root.style.setProperty('--tabh', bar.getBoundingClientRect().height + 'px');   /* con «Notas y marcadores» en dos líneas */
   if (window.ResizeObserver) new ResizeObserver(tabH).observe(bar);
@@ -5812,7 +5867,6 @@ function wireTabs() {
 function mzListOpen() {
   const d = $('mzList'), m = $('mzMsg');
   m.textContent = ''; m.classList.remove('err'); mz.undo = null; mz.gUi = null;
-  $('mzGNew').hidden = true; $('mzGNewB').setAttribute('aria-expanded', 'false');
   mzListRender(); stDlgShow(d); d.scrollTop = 0;
   const miss = mzLoad().filter((it) => !mzHas(it));
   if (miss.length) Promise.all(miss.map((it) => loadBooks(it.k, booksOf(it.v, it.v + it.x), true).catch(() => null))).then(() => { if (d.open) mzListRender(); });   /* el texto de cada uno: sus libros */
@@ -5833,6 +5887,7 @@ function mzItemLi(it, t) {                              /* un versículo de la l
   const sh = el('button', 'mzl-x mzl-sh'); sh.type = 'button'; sh.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
   sh.setAttribute('aria-label', 'Compartir ' + lab); sh.title = 'Compartir';
   sh.addEventListener('click', () => mzShare(it));
+  sh.hold = holdLink(() => mzLinkOf(it));
   li.append(b, sh, x);
   return li;
 }
@@ -6244,20 +6299,51 @@ function wireMz() {
     if (r.added.length) { box.value = ''; mzLoadMiss(); }
     mzListRender();
   });
-  const gf = $('mzGNew'), gb = $('mzGNewB');
-  const gShow = (on) => { gf.hidden = !on; gb.setAttribute('aria-expanded', String(on)); if (on) try { $('mzGName').focus(); } catch (_) { /* sin foco */ } };
-  gb.addEventListener('click', () => gShow(gf.hidden));
-  $('mzGNo').addEventListener('click', () => { gShow(false); gb.focus(); });
-  $('mzGName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('mzGPas').focus(); } });   /* Intro: a los pasajes */
-  gf.addEventListener('submit', (e) => {
+  const gd = $('mzGDlg'), gb = $('mzGNewB'), gdRows = $('mzGDRows');
+  const gdRow = (c, n) => {
+    const r = document.createElement('div'); r.className = 'mzgd-row';
+    const ci = document.createElement('input'); ci.type = 'text'; ci.className = 'mzgd-c'; ci.placeholder = 'Cita, por ejemplo Juan 3:16';
+    ci.setAttribute('aria-label', 'Cita del pasaje'); ci.spellcheck = false; ci.value = c;
+    const ni = document.createElement('input'); ni.type = 'text'; ni.className = 'mzgd-n'; ni.maxLength = 80; ni.placeholder = 'Nota, por ejemplo Jóvenes';
+    ni.setAttribute('aria-label', 'Nota del pasaje'); ni.value = n;
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'mzgd-del'; del.textContent = '×';
+    del.setAttribute('aria-label', 'Quitar este pasaje'); del.title = 'Quitar este pasaje';
+    r.append(ci, ni, del); return r;
+  };
+  const gdOpen = () => {
+    $('mzGDName').value = ''; gdRows.replaceChildren(gdRow('', ''));
+    $('mzGDMsg').textContent = ''; $('mzGDMsg').classList.remove('err');
+    gb.setAttribute('aria-expanded', 'true'); stDlgShow(gd);
+    try { $('mzGDName').focus(); } catch (_) { /* sin foco */ }
+  };
+  const gdClose = () => { stDlgHide(gd); gb.setAttribute('aria-expanded', 'false'); gb.focus(); };
+  gb.addEventListener('click', gdOpen);
+  $('mzGDX').addEventListener('click', gdClose);
+  $('mzGDNo').addEventListener('click', gdClose);
+  gd.addEventListener('cancel', (e) => { e.preventDefault(); gdClose(); });   /* Escape: como la ×, sin perder lo escrito en la lista */
+  $('mzGDAdd').addEventListener('click', () => { const r = gdRow('', ''); gdRows.append(r); r.querySelector('.mzgd-c').focus(); });
+  $('mzGDName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); gdRows.querySelector('.mzgd-c').focus(); } });   /* Intro: a la primera cita */
+  gdRows.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.classList.contains('mzgd-c')) { e.preventDefault(); e.target.closest('.mzgd-row').querySelector('.mzgd-n').focus(); }
+    else if (e.key === 'Enter' && e.target.classList.contains('mzgd-n')) { e.preventDefault(); const nx = e.target.closest('.mzgd-row').nextElementSibling; if (nx) nx.querySelector('.mzgd-c').focus(); else $('mzGDAdd').click(); }
+  });
+  gdRows.addEventListener('click', (e) => {
+    const x = e.target.closest && e.target.closest('.mzgd-del'); if (!x) return;
+    const row = x.closest('.mzgd-row');
+    if (gdRows.querySelectorAll('.mzgd-row').length > 1) row.remove();
+    else { row.querySelector('.mzgd-c').value = ''; row.querySelector('.mzgd-n').value = ''; row.querySelector('.mzgd-c').focus(); }
+  });
+  $('mzGDF').addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = mzTxt($('mzGName').value, MZ_GMAX), pas = $('mzGPas').value.trim();
-    if (!name) { mzListMsg('Escribe el nombre del grupo.', true); $('mzGName').focus(); return; }
-    if (!pas) { mzListMsg('Escribe al menos un pasaje para el grupo.', true); $('mzGPas').focus(); return; }
+    const msg = $('mzGDMsg'), fail = (t, f) => { msg.textContent = t; msg.classList.add('err'); if (f) f.focus(); };
+    const name = mzTxt($('mzGDName').value, MZ_GMAX);
+    const parts = [...gdRows.querySelectorAll('.mzgd-row')].map((r) => [r.querySelector('.mzgd-c').value.trim(), r.querySelector('.mzgd-n').value.trim()]).filter((p) => p[0]);
+    if (!name) return fail('Escribe el nombre del grupo.', $('mzGDName'));
+    if (!parts.length) return fail('Escribe al menos un pasaje para el grupo.', gdRows.querySelector('.mzgd-c'));
     mz.undo = null;
-    const r = mzAddText(pas, name);
-    if (!r.n) { mzListMsg(r.msg, true); return; }
-    $('mzGName').value = ''; $('mzGPas').value = ''; gShow(false);
+    const r = mzAddText(parts.map(([c, n]) => (n ? c + ' = ' + n : c)).join('; '), name);
+    if (!r.n) return fail(r.msg, gdRows.querySelector('.mzgd-c'));
+    msg.classList.remove('err'); stDlgHide(gd); gb.setAttribute('aria-expanded', 'false');
     mzShutSet(name, false); mz.gUi = null;
     mzListRender(); mzListMsg(r.msg); mzLoadMiss();
     mzGFocus(name, '.mzg-t');
@@ -7562,11 +7648,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 84, fecha: '5 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 85, fecha: '6 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Configuración:', ' el engrane, abajo a la derecha: tu cuenta, el tamaño de letra, la versión de la Biblia y el tema (claro, oscuro o el del sistema).'],
-    ['Al leer:', ' las barras de arriba y de abajo se esconden al bajar, para que veas más texto; sube un poco y vuelven.'],
-    ['Memorizar:', ' haz grupos (por ejemplo, los versículos de la semana de Escuela Sabática), ponle una nota a cada versículo (Jóvenes, Adultos…) y comparte un grupo con su enlace.']
+    ['Compartir:', ' una pulsación larga en un botón de compartir copia solo el enlace, sin texto.'],
+    ['Biblia:', ' una pulsación larga en su botón (abajo) cambia entre Estudio y Lectura.'],
+    ['Grupos:', ' al crear uno en Memorizar, escribe cada cita y su nota en cuadros separados.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
