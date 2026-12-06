@@ -1327,7 +1327,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .addd .src-body .add-warn { color: var(--ink); font-size: 13.5px; }
 .addd .src-body .add-warn[hidden] { display: none; }
 .addd .src-body .add-safe { color: var(--ink-2); font-size: 13px; }
-.addd .rep-go .btn { font-weight: 600; }
+.addd .rep-go .btn { font-weight: 600; white-space: nowrap; }   /* («Agregar el estudio» en un renglón; si no caben juntos, uno debajo del otro) */
 .addd .rep-go .btn.pri { color: var(--surface); }        /* (.rep-go .btn le ponía el color del texto: no se leía) */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -6125,7 +6125,7 @@ function mzGAsk(o) {                                    /* abrir un grupo compar
   }
   if (!its.length) { toast('No se pudo abrir el grupo: el enlace está incompleto.'); return; }
   addAsk({ title: 'Versículos de memoria', lead: 'Te compartieron el grupo «' + g + '», con ' + plural(its.length, 'pasaje', 'pasajes') + ':',
-    rows: its.map((it) => [mzLabel(it) + ' (' + mzVer(it) + ')', it.nt]), ok: 'Agregar el grupo',
+    rows: its.map((it) => [mzLabel(it) + ' (' + mzVer(it) + ')', it.nt]), ok: 'Agregar',
     go: () => { const msg = mzImport(g, its); mzListOpen(); mzListMsg(msg); mzGFocus(g, '.mzg-t'); } });
 }
 function wireMz() {
@@ -8726,7 +8726,7 @@ function addOpen() {                                    /* al abrir un enlace qu
   if (r.kind === 'estudio') {
     const ti = r.name || r.items.map((y) => y.label).join('; ').slice(0, 120);
     addAsk({ title: 'Agregar un estudio', lead: 'Este enlace agrega a «Mis estudios» el estudio «' + ti + '», con ' + plural(r.items.length, 'pasaje', 'pasajes') + ':',
-      rows, warn: r.errors, ok: 'Agregar el estudio', go: () => addStudy(ti, r.items) });
+      rows, warn: r.errors, ok: 'Agregar', go: () => addStudy(ti, r.items) });
   } else {
     const k = mainVer(), n = r.items.length;
     addAsk({ title: 'Agregar versículos de memoria', lead: (r.name ? 'Este enlace agrega al grupo «' + r.name + '» de tus versículos de memoria ' : 'Este enlace agrega a tus versículos de memoria ')
