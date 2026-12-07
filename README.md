@@ -50,6 +50,8 @@ Arriba, debajo del buscador, se elige cómo se ven los pasajes, y cada dispositi
 
 **La flecha para ir arriba.** En textos largos (más de tres pantallas), al subir con el dedo, la rueda del ratón o el teclado aparece por unos segundos una flecha a la derecha, a media pantalla, que lleva hasta arriba de la página. No aparece cuando la página se mueve sola (la voz, al volver al último pasaje o un enlace) ni en la primera pantalla, y se va al bajar o a los 3 segundos.
 
+**Los botones de cerrar (×)** de todas las ventanas y hojas tienen el mismo tamaño y el mismo contorno.
+
 **Los menús.** Con un menú abierto (⋮, la velocidad y la voz de la lectura en voz alta, o el de mantener presionada una flecha), tocar fuera de él solo lo cierra: ese toque no hace nada más (no abre un versículo, no sigue un enlace ni pone el cursor en el buscador). Si el dedo se desliza, la página se desplaza como siempre.
 
 **La voz deja arriba lo que lee:** cada versículo (o cada conexión, en Estudio) sube hasta quedar justo debajo de la barra, marcado. Si no es el primer versículo de su pasaje y el pasaje cabe completo en la pantalla, queda arriba el principio del pasaje. Al final de cualquier resultado hay espacio para que el último versículo también pueda subir hasta arriba.
