@@ -1239,7 +1239,10 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .cfgd .src-body { padding-top: 2px; }
 /* ---------- el grupo nuevo de Memorizar: su propia hoja, con un cuadro para la cita y otro para la nota de cada pasaje ---------- */
 /* el botón + de Memorizar y su menú */
-.mz-plus { position: relative; display: inline-block; margin-top: 10px; }
+.mz-plus { position: relative; display: inline-block; flex: none; }
+#mzList .src-head h2 { margin-right: auto; }
+#mzList .src-head { justify-content: flex-start; }
+#mzList .mz-pm { left: auto; right: 0; }
 .mz-plusb { width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
 .mz-plusb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .mz-pm { position: absolute; z-index: 3; left: 0; top: 48px; min-width: 190px; display: grid; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
@@ -1262,6 +1265,17 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .mzgd-pk { width: 36px; height: 36px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-2); cursor: pointer; }
 .mzgd-pk svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mzgd-row input { min-width: 0; }
+.mzgd-row.mzge-old { grid-template-columns: minmax(0, 1fr) 36px; }
+.mzge-old .mzge-c { font-weight: 600; overflow-wrap: anywhere; }
+.mzge-old.gone .mzge-c { text-decoration: line-through; opacity: 0.6; }
+.mzge-old.gone .mzgd-n { opacity: 0.5; }
+.mzge-old.gone .mzgd-del { background: var(--grid); color: var(--ink); }
+.mzge-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.mzge-acts .btn { height: 40px; font-weight: 600; }
+.mzge-acts .btn.mzg-del { color: var(--err, #b3261e); }
+#mzGEQ { margin: 0 0 10px; }
+#mzGEQ[hidden] { display: none; }
+.mz-del { margin-top: 14px; }
 .mzgd-del { width: 36px; height: 36px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-2); font: 500 20px/1 var(--font-body); cursor: pointer; }
 .cfgd .cfg-sec { padding: 0 0 18px; }
 .cfgd .cfg-sec + .cfg-sec { border-top: 1px solid var(--grid); }
@@ -1571,11 +1585,6 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 <dialog class="src mzl" id="mzList" aria-labelledby="mzLTitle">
   <div class="src-head">
     <h2 id="mzLTitle">Mis versículos de memoria</h2>
-    <button class="src-x" type="button" id="mzLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
-  </div>
-  <div class="src-body">
-    <p>Apréndelos poco a poco: léelos, ve ocultando palabras y dilos de memoria. Cada vez que te salen bien, el repaso siguiente se aleja: al día siguiente, a los 2 días, a los 4, a la semana… hasta varios meses.</p>
-    <button class="btn pri stl-new" type="button" id="mzGo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Repasar los de hoy</span></button>
     <div class="mz-plus">
       <button class="btn mz-plusb" type="button" id="mzPlus" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM" aria-label="Agregar" title="Agregar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
       <div class="mz-pm" id="mzPM" role="menu" hidden>
@@ -1583,6 +1592,11 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
         <button type="button" role="menuitem" data-k="g">Grupo de pasajes</button>
       </div>
     </div>
+    <button class="src-x" type="button" id="mzLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  </div>
+  <div class="src-body">
+    <p>Apréndelos poco a poco: léelos, ve ocultando palabras y dilos de memoria. Cada vez que te salen bien, el repaso siguiente se aleja: al día siguiente, a los 2 días, a los 4, a la semana… hasta varios meses.</p>
+    <button class="btn pri stl-new" type="button" id="mzGo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Repasar los de hoy</span></button>
     <p class="std-msg" id="mzMsg" role="status"></p>
     <ul class="stl-list mzl-list" id="mzUl"></ul>
     <p class="mzl-bk">Se guardan en este dispositivo (y en tu cuenta, si iniciaste sesión).</p>
@@ -1633,6 +1647,27 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <div class="mzg-btns"><button class="btn" type="button" id="mzGDNo">Cancelar</button><button class="btn pri" type="submit">Crear el grupo</button></div>
   </form>
 </dialog>
+<dialog class="src mzl mzgd" id="mzGEDlg" aria-labelledby="mzGETitle">
+  <div class="src-head">
+    <h2 id="mzGETitle">Editar el grupo</h2>
+    <button class="src-x" type="button" id="mzGEX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  </div>
+  <form class="src-body" id="mzGEF" autocomplete="off">
+    <label for="mzGEName">Nombre del grupo</label>
+    <input id="mzGEName" type="text" maxlength="60" enterkeyhint="done">
+    <div class="mzgd-rows" id="mzGERows"></div>
+    <button class="btn" type="button" id="mzGEAdd">Agregar otro pasaje</button>
+    <p class="mzg-hint">Cambia la nota de cada pasaje, o toca la × para quitarlo del grupo y de tu lista (se quita al guardar). La cita es el pasaje (por ejemplo, Juan 3:16) y la nota dice de quién o de qué es (por ejemplo, Jóvenes).</p>
+    <p class="std-msg" id="mzGEMsg" role="status"></p>
+    <div class="mzge-acts">
+      <button class="btn pri" type="button" id="mzGEPr">Practicar</button>
+      <button class="btn" type="button" id="mzGEUn" title="Los versículos se quedan en tu lista, sin grupo">Desagrupar</button>
+      <button class="btn mzg-del" type="button" id="mzGEDel" title="Borrar el grupo y sus versículos">Borrar el grupo</button>
+    </div>
+    <div class="mzl-q" id="mzGEQ" hidden><span class="mzl-qt" id="mzGEQt"></span><span class="mzl-qb"><button class="btn" type="button" id="mzGEQno">Cancelar</button><button class="btn mzl-yes" type="button" id="mzGEQyes">Borrar</button></span></div>
+    <div class="mzg-btns"><button class="btn" type="button" id="mzGENo">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div>
+  </form>
+</dialog>
 <dialog class="src mzd" id="mzDlg" aria-labelledby="mzTitle">
 <div class="mz-box" id="mzBox">
   <div class="src-head">
@@ -1669,6 +1704,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
         <input id="mzNt" type="text" maxlength="80" autocomplete="off" placeholder="Ej., Jóvenes" enterkeyhint="done">
       </div>
     </div>
+    <div class="mz-row mz-del" id="mzDelR" hidden><button class="btn mzg-del" type="button" id="mzDel">Quitar de mis versículos</button></div>
     <div class="mz-ed" id="mzEd" hidden>
       <label for="mzEdTx">Escribe o pega el texto que quieres memorizar; por ejemplo, el de otra versión.</label>
       <textarea id="mzEdTx" rows="7" spellcheck="false"></textarea>
@@ -5228,7 +5264,7 @@ function wireProject() {
    Para practicar: Leer (y escuchar), Ocultar (de una cuarta parte a todas las palabras), Iniciales (solo la primera letra)
    y De memoria (escribir la primera letra de cada palabra; con hasta 1 de cada 20 palabras mal, cuenta como bien). */
 const MZ_KEY = 'conexiones-biblia-memorizar', MZ_MAXV = 12, MZ_MAXN = 500, MZ_IV = [0, 1, 2, 4, 7, 15, 30, 60, 120], MZ_SABE = 6;
-let MZ = null;
+let MZ = null, mzSig = new Map();
 const mz = { it: null, queue: [], p: 'leer', ws: [], perm: [], lv: 1, pos: 0, err: 0, hint: 0, done: false, last: null, val: '', gen: 0, talk: false, plain: '', undo: null };
 const mzToday = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
 const mzFold = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -5250,10 +5286,10 @@ function mzClean(o) {                                   /* uno bien formado, o n
   if (!k || !(v >= 0 && x >= 0 && x < MZ_MAXV && v + x < TOTAL)) return null;
   const t0 = mzToday(), int = (y, lo, hi, dflt) => { const n = Math.floor(+y); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt; };
   const c = typeof o.c === 'string' ? o.c.replace(/\r\n?/g, '\n').trim().slice(0, MZ_MAXC) : '', cv = c && typeof o.cv === 'string' ? o.cv.replace(/\s+/g, ' ').trim().slice(0, 24) : '';
-  const g = mzTxt(o.g, MZ_GMAX), nt = mzTxt(o.nt, MZ_NMAX);
+  const g = mzTxt(o.g, MZ_GMAX), nt = mzTxt(o.nt, MZ_NMAX), u = Math.max(0, Math.floor(+o.u) || 0);
   return { v, x, k, t: Math.max(0, Math.floor(+o.t) || 0), b: int(o.b, 0, MZ_IV.length - 1, 0), d: int(o.d, 0, t0 + 400, t0),
     r: int(o.r, -1, t0 + 1, -1), f: int(o.f, -1, t0 + 1, -1), n: int(o.n, 0, 1e6, 0), ...(c ? { c, cv } : {}),   /* c: su propio texto; cv: de qué versión */
-    ...(g ? { g, gt: Math.max(0, Math.floor(+o.gt) || 0) } : {}), ...(nt ? { nt } : {}) };   /* el grupo (y desde cuándo está en él) y la nota */
+    ...(g ? { g, gt: Math.max(0, Math.floor(+o.gt) || 0) } : {}), ...(nt ? { nt } : {}), ...(u ? { u } : {}) };   /* el grupo (y desde cuándo está en él), la nota y u: la última vez que se repasó, agregó o cambió */
 }
 function mzLoad() {
   if (MZ) return MZ;
@@ -5262,9 +5298,17 @@ function mzLoad() {
   try { a = JSON.parse(localStorage.getItem(MZ_KEY) || '[]'); } catch (_) { a = []; }
   const ids = new Set();
   MZ = (Array.isArray(a) ? a : []).map(mzClean).filter((it) => it && !ids.has(mzId(it)) && ids.add(mzId(it))).slice(0, MZ_MAXN);
+  mzSig = new Map(MZ.map((it) => [mzId(it), mzSigOf(it)]));
   return MZ;
 }
+/* «u» se pone sola: al guardar, el que cambió (o es nuevo) queda con la hora de ahora (repasarlo, agregarlo, cambiar su nota,
+   su grupo o su texto) */
+function mzSigOf(it) { const { u, ...r } = it; return JSON.stringify(r, Object.keys(r).sort()); }
+const mzDayMs = (d) => (d >= 0 ? d * 864e5 + new Date().getTimezoneOffset() * 60000 : 0);
+const mzAct = (it) => Math.max(it.u || 0, it.t || 0, it.gt || 0, mzDayMs(it.r), mzDayMs(it.f));   /* (lo viejo, sin «u», por sus otras fechas) */
 function mzStore() {
+  const now = Date.now(), L = mzLoad();
+  for (const it of L) { const id = mzId(it), sg = mzSigOf(it); if (mzSig.get(id) !== sg) { it.u = now; mzSig.set(id, mzSigOf(it)); } }
   try { localStorage.setItem(MZ_KEY, JSON.stringify(mzLoad())); } catch (_) { mzSay('No se pudo guardar en este dispositivo.'); }
   tabSync();
 }
@@ -5450,7 +5494,8 @@ const mzBad = () => [mz.err ? plural(mz.err, 'error', 'errores') : '', mz.hint ?
 /* el repaso siguiente, según cómo le fue (ok); devuelve el aviso */
 function mzApply(it, ok) {
   const t = mzToday();
-  if (it.r === t) return 'Ya lo repasaste hoy. Próximo repaso: ' + mzWhen(it.d) + '.';
+  it.u = Date.now();                                    /* repasarlo lo sube en la lista (también si ya lo repasó hoy) */
+  if (it.r === t) { mzStore(); return 'Ya lo repasaste hoy. Próximo repaso: ' + mzWhen(it.d) + '.'; }
   if (ok) {
     it.b = Math.min(MZ_IV.length - 1, it.b + 1); it.d = t + MZ_IV[it.b]; it.r = t; it.n++; mzStore();
     return (it.b >= MZ_SABE ? '¡Ya lo sabes de memoria! ' : '') + 'Próximo repaso: ' + mzWhen(it.d) + '.';
@@ -5539,6 +5584,7 @@ function mzOptsSync() {
   if (document.activeElement !== gi) gi.value = it.g || '';
   if (document.activeElement !== ni) ni.value = it.nt || '';
   dl.textContent = ''; for (const G of mzGroups()) { const op = el('option'); op.value = G.g; dl.append(op); }
+  $('mzDelR').hidden = !mzLoad().includes(it);
 }
 function mzExtent(d, from) {                            /* un versículo más (d = 1) o uno menos (d = -1), al final */
   const it = mz.it; if (!it || !mzHas(it)) return;
@@ -5919,14 +5965,14 @@ function wireTabs() {
 }
 function mzListOpen() {
   const d = $('mzList'), m = $('mzMsg');
-  m.textContent = ''; m.classList.remove('err'); mz.undo = null; mz.gUi = null;
+  m.textContent = ''; m.classList.remove('err'); mz.undo = null;
   mzListRender(); stDlgShow(d); d.scrollTop = 0;
   const miss = mzLoad().filter((it) => !mzHas(it));
   if (miss.length) Promise.all(miss.map((it) => loadBooks(it.k, booksOf(it.v, it.v + it.x), true).catch(() => null))).then(() => { if (d.open) mzListRender(); });   /* el texto de cada uno: sus libros */
 }
 function mzItemLi(it, t) {                              /* un versículo de la lista, con su nota (si tiene) */
-  const li = el('li'), b = el('button', 'stl-it mzl-it'), x = el('button', 'mzl-x'), lab = mzLabel(it);
-  b.type = 'button'; x.type = 'button';
+  const li = el('li'), b = el('button', 'stl-it mzl-it'), lab = mzLabel(it);
+  b.type = 'button';
   const ti = el('span', 'stl-t', lab);
   if (it.nt) ti.append(' ', el('span', 'mzl-nt', it.nt));
   b.append(ti);
@@ -5934,17 +5980,14 @@ function mzItemLi(it, t) {                              /* un versículo de la l
   const m = el('span', 'stl-m' + (mzDue(it, t) ? ' mzl-hoy' : ''), mzVer(it) + ' · ' + mzStatus(it, t));
   b.append(m);
   b.addEventListener('click', () => mzOpen(it));
-  x.innerHTML = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  x.setAttribute('aria-label', 'Quitar ' + lab); x.title = 'Quitar de la lista';
-  x.addEventListener('click', () => mzAsk(li, it));
   const sh = el('button', 'mzl-x mzl-sh'); sh.type = 'button'; sh.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
   sh.setAttribute('aria-label', 'Compartir ' + lab); sh.title = 'Compartir';
   sh.addEventListener('click', () => mzShare(it));
   sh.hold = holdLink(() => mzLinkOf(it));
-  li.append(b, sh, x);
+  li.append(b, sh);
   return li;
 }
-/* la lista: primero los grupos (el más nuevo arriba; cada uno se abre o se cierra) y luego los que no tienen grupo */
+/* la lista: los grupos (cada uno se abre o se cierra) y los pasajes sin grupo, por lo último que se repasó, agregó o cambió */
 function mzListRender() {
   const L = mzLoad(), t = mzToday(), ul = $('mzUl'), due = L.filter((it) => mzDue(it, t)).length, go = $('mzGo');
   go.hidden = !due; go.querySelector('span').textContent = 'Repasar los de hoy (' + fmt(due) + ')';
@@ -5952,34 +5995,21 @@ function mzListRender() {
   const keep = fl ? { g: fl.dataset.g, c: fa.className, v: fa.value, a: fa.selectionStart, b: fa.selectionEnd } : null;
   ul.textContent = '';
   if (!L.length) { ul.append(el('li', 'stl-empty', 'Todavía no tienes versículos de memoria. Escribe uno aquí arriba, o toca un versículo y elige «Memorizar».')); return; }
-  const gs = mzGroups(L), shut = mzShutGet(), free = L.filter((it) => !it.g).sort((a, b) => a.d - b.d || a.v - b.v || a.x - b.x);
-  if (mz.gUi && !gs.some((G) => G.g === mz.gUi.g)) mz.gUi = null;
-  for (const G of gs) {
-    const sh = shut.has(G.g);
+  const shut = mzShutGet(), rows = [];   /* los grupos y los que no tienen grupo, juntos: lo último que se repasó, agregó o cambió, arriba */
+  for (const G of mzGroups(L)) rows.push({ a: G.a, G, n: G.g });
+  for (const it of L) if (!it.g) rows.push({ a: mzAct(it), it, n: mzLabel(it) });
+  rows.sort((p, q) => q.a - p.a || (p.it ? 1 : 0) - (q.it ? 1 : 0) || (p.it && q.it ? p.it.v - q.it.v || p.it.x - q.it.x : 0) || p.n.localeCompare(q.n, 'es'));   /* (empatados: los grupos primero) */
+  for (const r of rows) {
+    if (r.it) { ul.append(mzItemLi(r.it, t)); continue; }
+    const G = r.G, sh = shut.has(G.g);
     ul.append(mzGHead(G, sh, t));
     if (!sh) for (const it of G.items) { const li = mzItemLi(it, t); li.classList.add('mzl-ing'); ul.append(li); }
   }
-  if (gs.length && free.length) ul.append(el('li', 'mzg-free', 'Sin grupo'));
-  for (const it of free) ul.append(mzItemLi(it, t));
   if (keep) {
     const li = [...ul.querySelectorAll('li.mzg')].find((x) => x.dataset.g === keep.g), i = li && li.querySelector('input.' + keep.c.split(' ')[0]);
     if (i) { i.value = keep.v; try { i.focus({ preventScroll: true }); i.setSelectionRange(keep.a, keep.b); } catch (_) { /* sin foco */ } }
   }
 }
-function mzAsk(li, it) {                                /* antes de quitarlo, que lo confirme */
-  for (const o of $('mzUl').querySelectorAll('li.mzl-ask')) if (o !== li) mzAskOff(o);
-  if (li.classList.contains('mzl-ask')) return;
-  li.classList.add('mzl-ask');
-  const q = el('div', 'mzl-q'), no = el('button', 'btn', 'Cancelar'), yes = el('button', 'btn mzl-yes', 'Quitar');
-  no.type = 'button'; yes.type = 'button';
-  const bx = el('span', 'mzl-qb'); bx.append(no, yes);                 /* los dos juntos (si no caben, abajo a la derecha) */
-  q.append(el('span', 'mzl-qt', '¿Quitar ' + mzLabel(it) + ' de tu lista?'), bx);
-  li.append(q);
-  no.addEventListener('click', () => { mzAskOff(li); const x = li.querySelector('.mzl-x:not(.mzl-sh)'); if (x) x.focus(); });
-  yes.addEventListener('click', () => mzRemove(it));
-  try { yes.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
-}
-function mzAskOff(li) { li.classList.remove('mzl-ask'); const q = li.querySelector('.mzl-q'); if (q) q.remove(); }
 function mzRemove(it) {                                 /* quitarlo, con «Deshacer» */
   const L = mzLoad(), i = L.indexOf(it); if (i < 0) return;
   L.splice(i, 1); mzStore(); mz.undo = { it, i };
@@ -5995,16 +6025,16 @@ function mzRemove(it) {                                 /* quitarlo, con «Desha
   try { u.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
 }
 /* ---- los grupos ---- */
-function mzGroups(L = mzLoad()) {                       /* [{ g, items, t }]: el más nuevo primero; dentro, en el orden en que entraron */
+function mzGroups(L = mzLoad()) {                       /* [{ g, items, t, a }]: el de actividad más reciente primero (a); dentro, en el orden en que entraron */
   const m = new Map();
   for (const it of L) {
     if (!it.g) continue;
-    let G = m.get(it.g); if (!G) m.set(it.g, G = { g: it.g, items: [], t: Infinity });
-    G.items.push(it); G.t = Math.min(G.t, it.gt || it.t || 0);
+    let G = m.get(it.g); if (!G) m.set(it.g, G = { g: it.g, items: [], t: Infinity, a: 0 });
+    G.items.push(it); G.t = Math.min(G.t, it.gt || it.t || 0); G.a = Math.max(G.a, mzAct(it));
   }
   const gs = [...m.values()];
   for (const G of gs) G.items.sort((a, b) => (a.gt || a.t || 0) - (b.gt || b.t || 0) || a.v - b.v || a.x - b.x);
-  return gs.sort((a, b) => b.t - a.t || a.g.localeCompare(b.g, 'es'));
+  return gs.sort((a, b) => b.a - a.a || a.g.localeCompare(b.g, 'es'));
 }
 function mzShutGet() {
   let a = []; try { a = JSON.parse(localStorage.getItem(MZ_SHUT) || '[]'); } catch (_) { a = []; }
@@ -6017,78 +6047,32 @@ function mzShutSet(g, on) {
 }
 const MZ_GI = {
   chev: '<svg class="mzg-ch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>',
-  plus: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>',
-  dots: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="f" cx="12" cy="5" r="1.9"/><circle class="f" cx="12" cy="12" r="1.9"/><circle class="f" cx="12" cy="19" r="1.9"/></svg>'
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg>'
 };
-function mzGHead(G, shut, t) {                          /* el renglón del grupo: abrirlo o cerrarlo, «+» (agregar) y ⋮ */
+function mzGHead(G, shut, t) {                          /* el renglón del grupo: abrirlo o cerrarlo, compartir y editar */
   const li = el('li', 'mzg'), h = el('div', 'mzg-h'), tb = el('button', 'mzg-t'), n = G.items.length, due = G.items.filter((it) => mzDue(it, t)).length;
-  const ui = mz.gUi && mz.gUi.g === G.g ? mz.gUi.k : '';
   li.dataset.g = G.g;
   tb.type = 'button'; tb.setAttribute('aria-expanded', String(!shut)); tb.innerHTML = MZ_GI.chev;
   const tt = el('span', 'mzg-tt');
   tt.append(el('span', 'mzg-n', G.g), el('span', 'mzg-c' + (due ? ' hoy' : ''), plural(n, 'versículo', 'versículos') + (due ? ' · ' + fmt(due) + ' para hoy' : '')));
   tb.append(tt);
   tb.addEventListener('click', () => { mzShutSet(G.g, !shut); mzListRender(); mzGFocus(G.g, '.mzg-t'); });
-  const add = el('button', 'mzl-x mzg-add'), mb = el('button', 'mzl-x mzg-mb'), more = ui === 'acts' || ui === 'ren' || ui === 'del';
-  add.type = 'button'; add.innerHTML = MZ_GI.plus; add.setAttribute('aria-label', 'Agregar un pasaje a «' + G.g + '»'); add.title = 'Agregar un pasaje';
-  mb.type = 'button'; mb.innerHTML = MZ_GI.dots; mb.setAttribute('aria-label', 'Más opciones de «' + G.g + '»'); mb.title = 'Más opciones';
-  add.setAttribute('aria-expanded', String(ui === 'add')); mb.setAttribute('aria-expanded', String(more));
-  add.addEventListener('click', () => mzGUi(G.g, ui === 'add' ? '' : 'add', ui === 'add' ? '.mzg-add' : '.mzg-in'));
-  mb.addEventListener('click', () => mzGUi(G.g, more ? '' : 'acts', more ? '.mzg-mb' : '.mzg-acts .btn'));
-  h.append(tb, add, mb); li.append(h);
-  if (ui) li.append(mzGPanel(G, ui));
+  const sh = el('button', 'mzl-x mzg-sh'), ed = el('button', 'mzl-x mzg-ed');
+  sh.type = 'button'; sh.innerHTML = MZ_GI.share; sh.setAttribute('aria-label', 'Compartir «' + G.g + '»'); sh.title = 'Compartir el grupo';
+  ed.type = 'button'; ed.innerHTML = MZ_GI.edit; ed.setAttribute('aria-label', 'Editar «' + G.g + '»'); ed.title = 'Editar el grupo';
+  sh.addEventListener('click', () => mzGShare(G.g));
+  sh.hold = holdLink(() => mzGLink(G.g));
+  ed.addEventListener('click', () => window.mzGEOpen && window.mzGEOpen(G.g));
+  h.append(tb, sh, ed); li.append(h);
   return li;
 }
-function mzGUi(g, k, focus) { mz.gUi = k ? { g, k } : null; mzListRender(); if (focus) mzGFocus(g, focus); }
 function mzGFocus(g, sel) {
   const li = [...$('mzUl').querySelectorAll('li.mzg')].find((x) => x.dataset.g === g); if (!li) return;
   const f = li.querySelector(sel) || li.querySelector('.mzg-t');
   try { f.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
   const d = $('mzList'), r = li.getBoundingClientRect(), dr = d.getBoundingClientRect();
   if (r.top < dr.top + 70 || r.top > dr.bottom - 160) d.scrollTop += r.top - dr.top - 80;   /* que se vea el grupo */
-}
-function mzGPanel(G, k) {                               /* debajo del renglón del grupo: agregar, opciones, otro nombre o borrar */
-  const p = el('div', 'mzg-p'), n = G.items.length;
-  if (k === 'add') {
-    const f = el('form', 'std-add mzg-af'), inp = el('input', 'mzg-in'), b = el('button', 'btn', 'Agregar');
-    f.setAttribute('autocomplete', 'off'); inp.type = 'text'; inp.placeholder = 'Juan 3:16 = Jóvenes'; inp.spellcheck = false;
-    inp.setAttribute('enterkeyhint', 'done'); inp.setAttribute('aria-label', 'Versículo o pasaje para agregar a «' + G.g + '» (después de «=», una nota)');
-    b.type = 'submit'; f.append(inp, b);
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const v = inp.value.trim(); if (!v) return;
-      mz.undo = null;
-      const r = mzAddText(v, G.g);
-      if (r.n) { inp.value = ''; mzListRender(); mzGFocus(G.g, '.mzg-in'); mzLoadMiss(); }
-      mzListMsg(r.msg, !r.added.length);
-    });
-    p.append(f, el('p', 'mzg-hint', 'Uno o varios, separados con punto y coma. Después de «=», una nota para saber de quién o de qué es (por ejemplo, Jóvenes o Adultos).'));
-  } else if (k === 'acts') {
-    const a = el('div', 'mzg-acts');
-    const mk = (t, fn, cls, tip) => { const b = el('button', 'btn' + (cls ? ' ' + cls : ''), t); b.type = 'button'; if (tip) b.title = tip; b.addEventListener('click', fn); a.append(b); };
-    mk('Practicar', () => { mz.gUi = null; const q = G.items.slice(); mzOpen(q[0], { queue: q.slice(1) }); }, 'pri', 'Practicar todos, uno tras otro');
-    mk('Compartir', () => { mzGShare(G.g); mzGUi(G.g, '', '.mzg-mb'); }, '', 'Compartir el grupo con un enlace');
-    mk('Cambiar el nombre', () => mzGUi(G.g, 'ren', '.mzg-rin'));
-    mk('Desagrupar', () => mzGUngroup(G.g), '', 'Los versículos se quedan en tu lista, sin grupo');
-    mk('Borrar', () => mzGUi(G.g, 'del', '.mzl-yes'), 'mzg-del', 'Borrar el grupo y sus versículos');
-    p.append(a);
-  } else if (k === 'ren') {
-    const f = el('form', 'mzg-ren'), inp = el('input', 'mzg-rin'), bx = el('span', 'mzg-rb'), no = el('button', 'btn', 'Cancelar'), ok = el('button', 'btn pri', 'Guardar');
-    f.setAttribute('autocomplete', 'off'); inp.type = 'text'; inp.maxLength = MZ_GMAX; inp.value = G.g;
-    inp.setAttribute('aria-label', 'Nombre del grupo'); inp.setAttribute('enterkeyhint', 'done');
-    no.type = 'button'; ok.type = 'submit';
-    no.addEventListener('click', () => mzGUi(G.g, 'acts', '.mzg-acts .btn'));
-    f.addEventListener('submit', (e) => { e.preventDefault(); mzGRename(G.g, inp.value); });
-    bx.append(no, ok); f.append(inp, bx); p.append(f);
-  } else if (k === 'del') {
-    const q = el('div', 'mzl-q'), bx = el('span', 'mzl-qb'), no = el('button', 'btn', 'Cancelar'), yes = el('button', 'btn mzl-yes', 'Borrar');
-    no.type = 'button'; yes.type = 'button'; bx.append(no, yes);
-    q.append(el('span', 'mzl-qt', '¿Borrar «' + G.g + '» y ' + (n === 1 ? 'su versículo' : 'sus ' + n + ' versículos') + '? Se pierde lo que llevas de ' + (n === 1 ? 'él.' : 'cada uno.')), bx);
-    no.addEventListener('click', () => mzGUi(G.g, 'acts', '.mzg-del'));
-    yes.addEventListener('click', () => mzGDelete(G.g));
-    p.append(q);
-  }
-  return p;
 }
 function mzListMsg(t, err) { const m = $('mzMsg'); m.textContent = t || ''; m.classList.toggle('err', !!err); }
 function mzUndoMsg(msg, fn) {                           /* el aviso, con «Deshacer» */
@@ -6098,21 +6082,10 @@ function mzUndoMsg(msg, fn) {                           /* el aviso, con «Desha
   u.addEventListener('click', () => { if (mz.undo !== tok) return; mz.undo = null; fn(); });
   try { u.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
 }
-function mzGRename(g, name) {
-  const nw = mzTxt(name, MZ_GMAX);
-  mz.gUi = null;
-  if (!nw || nw === g) { mzListRender(); mzGFocus(g, '.mzg-mb'); return; }
-  const join = mzLoad().some((it) => it.g === nw);
-  for (const it of mzLoad()) if (it.g === g) it.g = nw;
-  if (mzShutGet().has(g)) { mzShutSet(g, false); mzShutSet(nw, true); }
-  mzStore(); mzListRender();
-  mzListMsg(join ? 'Se juntó con el grupo «' + nw + '».' : 'Ahora se llama «' + nw + '».');
-  mzGFocus(nw, '.mzg-mb');
-}
 function mzGUngroup(g) {                                /* los versículos se quedan, sin grupo */
   const was = mzLoad().filter((it) => it.g === g).map((it) => [it, it.gt]); if (!was.length) return;
   for (const [it] of was) { delete it.g; delete it.gt; }
-  mz.gUi = null; mzStore(); mzListRender();
+  mzStore(); mzListRender();
   mzUndoMsg('Se desagrupó «' + g + '»: ' + (was.length === 1 ? 'su versículo sigue' : 'sus ' + was.length + ' versículos siguen') + ' en tu lista.', () => {
     for (const [it, gt] of was) if (mzLoad().includes(it) && !it.g) { it.g = g; it.gt = gt || Date.now(); }
     mzStore(); mzListRender(); mzListMsg('Se volvió a hacer el grupo «' + g + '».');
@@ -6122,7 +6095,7 @@ function mzGDelete(g) {                                 /* el grupo y sus versí
   const L = mzLoad(), gone = [];
   for (let i = L.length - 1; i >= 0; i--) if (L[i].g === g) gone.unshift([i, L.splice(i, 1)[0]]);
   if (!gone.length) return;
-  mz.gUi = null; mzStore(); mzListRender();
+  mzStore(); mzListRender();
   mzUndoMsg('Se borró «' + g + '» (' + plural(gone.length, 'versículo', 'versículos') + ').', () => {
     const M = mzLoad();
     for (const [i, it] of gone) if (!mzFind(it.v, it.x, it.k) && M.length < MZ_MAXN) M.splice(Math.min(i, M.length), 0, it);
@@ -6178,7 +6151,7 @@ function mzAddText(text, g) {                           /* agrega los pasajes (g
   if (full) parts.push('Ya tienes ' + MZ_MAXN + ' versículos de memoria; quita alguno para agregar otro.');
   parts.push(...errs);
   if (!parts.length) parts.push('Escribe un versículo o un pasaje; por ejemplo, «Salmos 23:1».');
-  return { n, added, msg: parts.join(' ') };
+  return { n, added, had, msg: parts.join(' ') };
 }
 /* agregar lo que trae un enlace (un grupo compartido o un enlace que agrega): los nuevos, con su nota; los que ya estaban,
    con su avance (pasan al grupo, y les queda su nota si ya tenían una) */
@@ -6207,13 +6180,18 @@ function mzImport(g, its) {
 /* compartir un grupo: un mensaje con cada cita (su nota y su texto) y un enlace que lleva el grupo (#memorizar=… con G y la
    lista; con la sesión iniciada, uno corto: #m=…). Al abrirlo, se ve qué trae y se pregunta antes de agregarlo */
 const mzGHash = (g, its, own) => '#memorizar=' + stB64(JSON.stringify({ v: 1, G: g, it: its.map((it) => { const a = [it.v, it.x, it.k, it.nt || '']; if (own && it.c) a.push(it.c, it.cv || ''); return a; }) }));
-async function mzGShare(g) {
-  const G = mzGroups().find((x) => x.g === g); if (!G) return;
+async function mzGLink(g) {                            /* el enlace del grupo (corto, si hay sesión) */
+  const G = mzGroups().find((x) => x.g === g); if (!G) return SITE;
   let h = mzGHash(g, G.items, true); if (h.length > 90000) h = mzGHash(g, G.items, false);   /* (muy largo: sin los textos propios) */
   const id = await linkShort('m', h.slice(11), 1500);
+  return id ? SITE + '#m=' + id : SITE + h;
+}
+async function mzGShare(g) {
+  const G = mzGroups().find((x) => x.g === g); if (!G) return;
+  const url = await mzGLink(g);
   const out = ['«' + g + '»'];
   for (const it of G.items) { const tx = mzFullText(it); out.push('', mzLabel(it) + ' (' + mzVer(it) + ')' + (it.nt ? ' · ' + it.nt : '')); if (tx) out.push(tx); }
-  out.push('', 'Apréndelos de memoria en Conexiones de la Biblia:', SITE + (id ? '#m=' + id : h));
+  out.push('', 'Apréndelos de memoria en Conexiones de la Biblia:', url);
   const text = out.join('\n'), data = { title: g + ' · Conexiones de la Biblia', text };
   let can = false;
   try { can = !!navigator.share && (!navigator.canShare || navigator.canShare(data)); } catch (_) { can = false; }
@@ -6477,9 +6455,108 @@ function wireMz() {
     const r = mzAddText(parts.map(([c, n]) => (n ? c + ' = ' + n : c)).join('; '), name);
     if (!r.n) return fail(r.msg, gdRows.querySelector('.mzgd-c'));
     msg.classList.remove('err'); stDlgHide(gd); gb.setAttribute('aria-expanded', 'false');
-    mzShutSet(name, false); mz.gUi = null;
+    mzShutSet(name, false);
     mzListRender(); mzListMsg(r.msg); mzLoadMiss();
     mzGFocus(name, '.mzg-t');
+  });
+  /* editar un grupo: su nombre, la nota de cada pasaje, quitar pasajes y agregar otros; practicar, desagrupar o borrar */
+  const ge = $('mzGEDlg'), geRows = $('mzGERows'), geQ = $('mzGEQ');
+  let geG = '';
+  const geMsg = (t, err) => { const m = $('mzGEMsg'); m.textContent = t || ''; m.classList.toggle('err', !!err); };
+  const geClose = (back) => { stDlgHide(ge); geQ.hidden = true; if (back) mzGFocus(back, '.mzg-ed'); };
+  window.mzGEOpen = (g) => {
+    const items = mzGroups().find((x) => x.g === g); if (!items) return;
+    geG = g; $('mzGEName').value = g; geMsg(''); geQ.hidden = true; geRows.replaceChildren();
+    for (const it of items.items) {
+      const r = document.createElement('div'); r.className = 'mzgd-row mzge-old'; r.dataset.id = mzId(it);
+      const c = document.createElement('span'); c.className = 'mzge-c'; c.textContent = mzLabel(it) + ' (' + mzVer(it) + ')';
+      const ni = document.createElement('input'); ni.type = 'text'; ni.className = 'mzgd-n'; ni.maxLength = MZ_NMAX; ni.placeholder = 'Nota, ej. Jóvenes';
+      ni.setAttribute('aria-label', 'Nota de ' + mzLabel(it)); ni.value = it.nt || '';
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'mzgd-del'; del.textContent = '×'; del.setAttribute('aria-pressed', 'false');
+      del.setAttribute('aria-label', 'Quitar ' + mzLabel(it) + ' al guardar'); del.title = 'Quitar al guardar';
+      r.append(c, del, ni); geRows.append(r);
+    }
+    stDlgShow(ge); try { $('mzGEName').focus(); } catch (_) { /* sin foco */ }
+  };
+  $('mzGEX').addEventListener('click', () => geClose(geG));
+  $('mzGENo').addEventListener('click', () => geClose(geG));
+  ge.addEventListener('cancel', (e) => { e.preventDefault(); geClose(geG); });
+  $('mzGEAdd').addEventListener('click', () => { const r = gdRow('', ''); geRows.append(r); r.querySelector('.mzgd-c').focus(); });
+  $('mzGEName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const f = geRows.querySelector('input'); if (f) f.focus(); } });
+  geRows.addEventListener('click', (e) => {
+    const pkb = e.target.closest && e.target.closest('.mzgd-pk');
+    if (pkb) { const ci = pkb.closest('.mzgd-row').querySelector('.mzgd-c'); mzPickOpen('Usar', (t) => { ci.value = t; ci.focus(); }); return; }
+    const x = e.target.closest && e.target.closest('.mzgd-del'); if (!x) return;
+    const row = x.closest('.mzgd-row');
+    if (row.classList.contains('mzge-old')) { const on = row.classList.toggle('gone'); x.setAttribute('aria-pressed', String(on)); return; }   /* uno de los que ya estaban: se quita al guardar */
+    row.remove();
+  });
+  geRows.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (e.target.classList.contains('mzgd-c')) { e.preventDefault(); e.target.closest('.mzgd-row').querySelector('.mzgd-n').focus(); }
+    else if (e.target.classList.contains('mzgd-n')) { e.preventDefault(); e.target.blur(); }
+  });
+  $('mzGEPr').addEventListener('click', () => {
+    const G = mzGroups().find((x) => x.g === geG); if (!G) return;
+    const q = G.items.slice(); geClose(); mzOpen(q[0], { queue: q.slice(1) });
+  });
+  $('mzGEUn').addEventListener('click', () => { const g = geG; geClose(); mzGUngroup(g); });
+  $('mzGEDel').addEventListener('click', () => {
+    const G = mzGroups().find((x) => x.g === geG); if (!G) return;
+    const n = G.items.length;
+    $('mzGEQt').textContent = '¿Borrar «' + geG + '» y ' + (n === 1 ? 'su versículo' : 'sus ' + n + ' versículos') + '? Se pierde lo que llevas de ' + (n === 1 ? 'él.' : 'cada uno.');
+    geQ.hidden = false; try { $('mzGEQyes').focus(); } catch (_) { /* sin foco */ }
+  });
+  $('mzGEQno').addEventListener('click', () => { geQ.hidden = true; $('mzGEDel').focus(); });
+  $('mzGEQyes').addEventListener('click', () => { const g = geG; geClose(); mzGDelete(g); });
+  $('mzGEF').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fail = (t, f) => { geMsg(t, true); if (f) f.focus(); };
+    const g = geG, nw = mzTxt($('mzGEName').value, MZ_GMAX);
+    if (!nw) return fail('Escribe el nombre del grupo.', $('mzGEName'));
+    const L = mzLoad(), mine = L.filter((it) => it.g === g);
+    if (!mine.length) { geClose(); mzListRender(); return; }
+    const newRows = [...geRows.querySelectorAll('.mzgd-row:not(.mzge-old)')].map((r) => [r.querySelector('.mzgd-c').value.trim(), r.querySelector('.mzgd-n').value.trim()]).filter((p) => p[0]);
+    const goneIds = new Set([...geRows.querySelectorAll('.mzge-old.gone')].map((r) => r.dataset.id));
+    let added = null;
+    if (newRows.length) {                               /* primero lo nuevo: si algo no se entiende, no se cambia nada */
+      mz.undo = null;
+      added = mzAddText(newRows.map(([c, n]) => (n ? c + ' = ' + n : c)).join('; '), g);
+      if (!added.n && !added.had.length) return fail(added.msg, geRows.querySelector('.mzgd-c'));   /* (los que ya estaban en el grupo no lo impiden) */
+    }
+    for (const r of geRows.querySelectorAll('.mzge-old')) {   /* las notas */
+      const it = L.find((q) => mzId(q) === r.dataset.id); if (!it || goneIds.has(r.dataset.id)) continue;
+      const nt = mzTxt(r.querySelector('.mzgd-n').value, MZ_NMAX);
+      if (nt) it.nt = nt; else delete it.nt;
+    }
+    const gone = [];                                    /* los que se quitan (con «Deshacer») */
+    for (let i = L.length - 1; i >= 0; i--) if (L[i].g === g && goneIds.has(mzId(L[i]))) gone.unshift([i, L.splice(i, 1)[0]]);
+    let join = false;
+    if (nw !== g) {                                     /* otro nombre (si ya hay un grupo así, se juntan) */
+      join = L.some((it) => it.g === nw);
+      for (const it of L) if (it.g === g) it.g = nw;
+      if (mzShutGet().has(g)) { mzShutSet(g, false); mzShutSet(nw, true); }
+    }
+    mzStore(); geClose(); mzListRender(); mzLoadMiss();
+    const parts = [];
+    if (nw !== g) parts.push(join ? 'Se juntó con el grupo «' + nw + '».' : 'Ahora se llama «' + nw + '».');
+    if (added) parts.push(added.msg);
+    const left = L.some((it) => it.g === nw);
+    if (gone.length) {
+      parts.push('Se quitó ' + gone.map(([, it]) => mzLabel(it)).join('; ') + '.');
+      mzUndoMsg(parts.join(' '), () => {
+        const M = mzLoad();
+        for (const [i, it] of gone) if (!mzFind(it.v, it.x, it.k) && M.length < MZ_MAXN) M.splice(Math.min(i, M.length), 0, it);
+        mzStore(); mzListRender(); mzListMsg('Se volvió a poner ' + gone.map(([, it]) => mzLabel(it)).join('; ') + '.');
+      });
+    } else mzListMsg(parts.join(' ') || 'Se guardó «' + nw + '».');
+    mzGFocus(left ? nw : g, '.mzg-ed');
+  });
+  /* quitar el que se practica (si no tiene grupo, es la forma de borrarlo) */
+  $('mzDel').addEventListener('click', () => {
+    const it = mz.it; if (!it || !mzLoad().includes(it)) return;
+    $('mzX').click();
+    if (li.open) mzRemove(it); else { const L = mzLoad(), i = L.indexOf(it); if (i >= 0) { L.splice(i, 1); mzStore(); toast('Se quitó ' + mzLabel(it) + ' de tus versículos de memoria.'); } }
   });
   const gIn = $('mzG'), nIn = $('mzNt');                 /* en la configuración del versículo: su grupo y su nota */
   const keepIt = () => {                                 /* si no estaba en la lista, al ponerle grupo o nota se agrega */
@@ -7781,10 +7858,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 86, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 87, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Memorizar:', ' el botón + agrega pasajes (escritos, por palabras del versículo o eligiendo libro, capítulo y versículo) o un grupo de pasajes.'],
-    ['Mis ajustes:', ' el engrane de abajo a la derecha se llama ahora «Mis ajustes».']
+    ['Mis versículos de memoria:', ' el + está arriba, junto a la ×. Cada grupo tiene un ícono para compartirlo y otro para editarlo, y la lista sale con lo más reciente arriba.'],
+    ['Editar un grupo:', ' en su ventana cambias el nombre y la nota de cada pasaje, quitas o agregas pasajes, y puedes practicarlo, desagruparlo o borrarlo.'],
+    ['Quitar un versículo:', ' ya no tiene × en la lista. Desde la configuración del versículo, con «Quitar de mis versículos», y se puede deshacer.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
