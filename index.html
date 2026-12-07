@@ -1238,8 +1238,29 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 /* ---------- la configuración: tu cuenta, el texto (tamaño de letra, versión y palabras en rojo) y la apariencia ---------- */
 .cfgd .src-body { padding-top: 2px; }
 /* ---------- el grupo nuevo de Memorizar: su propia hoja, con un cuadro para la cita y otro para la nota de cada pasaje ---------- */
+/* el botón + de Memorizar y su menú */
+.mz-plus { position: relative; display: inline-block; margin-top: 10px; }
+.mz-plusb { width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
+.mz-plusb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mz-pm { position: absolute; z-index: 3; left: 0; top: 48px; min-width: 190px; display: grid; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.mz-pm[hidden] { display: none; }
+.mz-pm button { text-align: left; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 15px/1.2 var(--font-body); cursor: pointer; }
+.mz-pm button:hover, .mz-pm button:focus-visible { background: var(--fill, rgba(127,127,127,.12)); }
+.mzpd-pk { margin-top: 10px; }
+.mzpd-res { margin-top: 12px; }
+.mzpd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.mzpd-row .lv-ref { font-weight: 600; }
+.mzpd-row .lv-txt { display: block; margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.mzpd-row .btn { height: 38px; border-radius: 8px; font-weight: 600; }
+.mzpk select { width: 100%; height: 44px; margin: 2px 0 12px; font: 16px var(--font-body); }
+.mzpk label { display: block; font-weight: 600; }
+.mzpk-cur { margin: 4px 0 12px; font-weight: 600; }
 .mzgd-rows { display: grid; gap: 8px; margin: 10px 0; }
-.mzgd-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 36px; gap: 6px; align-items: center; }
+.mzgd-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px 36px; gap: 6px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.mzgd-row .mzgd-n { grid-column: 1 / -1; }
+#mzGDName { width: 100%; box-sizing: border-box; }
+.mzgd-pk { width: 36px; height: 36px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-2); cursor: pointer; }
+.mzgd-pk svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mzgd-row input { min-width: 0; }
 .mzgd-del { width: 36px; height: 36px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-2); font: 500 20px/1 var(--font-body); cursor: pointer; }
 .cfgd .cfg-sec { padding: 0 0 18px; }
@@ -1454,7 +1475,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 
   <footer class="credit">Hecho por <a id="authorMail" href="mailto:isperval@gmail.com" title="Escribirle un correo">Ismael Pérez Valdez</a></footer>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Notas y marcadores</span></button><button type="button" class="tab" data-tab="st"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Configuración" title="Configuración"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.24 5.12L10.47 2.52A9.6 9.6 0 0 1 13.53 2.52L13.76 5.12A7.1 7.1 0 0 1 15.62 5.89L17.62 4.22A9.6 9.6 0 0 1 19.78 6.38L18.11 8.38A7.1 7.1 0 0 1 18.88 10.24L21.48 10.47A9.6 9.6 0 0 1 21.48 13.53L18.88 13.76A7.1 7.1 0 0 1 18.11 15.62L19.78 17.62A9.6 9.6 0 0 1 17.62 19.78L15.62 18.11A7.1 7.1 0 0 1 13.76 18.88L13.53 21.48A9.6 9.6 0 0 1 10.47 21.48L10.24 18.88A7.1 7.1 0 0 1 8.38 18.11L6.38 19.78A9.6 9.6 0 0 1 4.22 17.62L5.89 15.62A7.1 7.1 0 0 1 5.12 13.76L2.52 13.53A9.6 9.6 0 0 1 2.52 10.47L5.12 10.24A7.1 7.1 0 0 1 5.89 8.38L4.22 6.38A9.6 9.6 0 0 1 6.38 4.22L8.38 5.89A7.1 7.1 0 0 1 10.24 5.12z"/><circle cx="12" cy="12" r="2.9"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span><span>Tus ajustes</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Notas y marcadores</span></button><button type="button" class="tab" data-tab="st"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Configuración" title="Configuración"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.24 5.12L10.47 2.52A9.6 9.6 0 0 1 13.53 2.52L13.76 5.12A7.1 7.1 0 0 1 15.62 5.89L17.62 4.22A9.6 9.6 0 0 1 19.78 6.38L18.11 8.38A7.1 7.1 0 0 1 18.88 10.24L21.48 10.47A9.6 9.6 0 0 1 21.48 13.53L18.88 13.76A7.1 7.1 0 0 1 18.11 15.62L19.78 17.62A9.6 9.6 0 0 1 17.62 19.78L15.62 18.11A7.1 7.1 0 0 1 13.76 18.88L13.53 21.48A9.6 9.6 0 0 1 10.47 21.48L10.24 18.88A7.1 7.1 0 0 1 8.38 18.11L6.38 19.78A9.6 9.6 0 0 1 4.22 17.62L5.89 15.62A7.1 7.1 0 0 1 5.12 13.76L2.52 13.53A9.6 9.6 0 0 1 2.52 10.47L5.12 10.24A7.1 7.1 0 0 1 5.89 8.38L4.22 6.38A9.6 9.6 0 0 1 6.38 4.22L8.38 5.89A7.1 7.1 0 0 1 10.24 5.12z"/><circle cx="12" cy="12" r="2.9"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span><span>Mis ajustes</span></button></nav>
 <dialog class="src pkd" id="pkDlg" aria-labelledby="pkTitle">
   <div class="pk-head">
     <button class="pk-ic" type="button" id="pkBack" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -1504,7 +1525,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     </div>
     <div id="stEditBox" hidden>
       <label class="std-lb" for="stTi">Título</label>
-      <input id="stTi" maxlength="120" placeholder="Por ejemplo: La segunda venida de Cristo" autocomplete="off">
+      <input id="stTi" maxlength="120" placeholder="Ej.: La segunda venida de Cristo" autocomplete="off">
       <label class="std-lb" for="stDeIn">Descripción (opcional)</label>
       <textarea id="stDeIn" rows="2" maxlength="2000" placeholder="De qué trata, para quién es…"></textarea>
       <h3>Pasajes</h3>
@@ -1555,24 +1576,56 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
   <div class="src-body">
     <p>Apréndelos poco a poco: léelos, ve ocultando palabras y dilos de memoria. Cada vez que te salen bien, el repaso siguiente se aleja: al día siguiente, a los 2 días, a los 4, a la semana… hasta varios meses.</p>
     <button class="btn pri stl-new" type="button" id="mzGo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Repasar los de hoy</span></button>
-    <form class="std-add" id="mzAddF" autocomplete="off">
-      <input id="mzAddIn" placeholder="Agregar: Salmos 23:1-3" aria-label="Versículo o pasaje para memorizar (por ejemplo, Salmos 23:1-3)" spellcheck="false" enterkeyhint="done">
-      <button class="btn" type="submit">Agregar</button>
-    </form>
-    <button class="btn mzg-newb" type="button" id="mzGNewB" aria-expanded="false" aria-controls="mzGDlg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M12 11v6M9 14h6"/></svg><span>Nuevo grupo</span></button>
+    <div class="mz-plus">
+      <button class="btn mz-plusb" type="button" id="mzPlus" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM" aria-label="Agregar" title="Agregar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="mz-pm" id="mzPM" role="menu" hidden>
+        <button type="button" role="menuitem" data-k="p">Pasaje(s)</button>
+        <button type="button" role="menuitem" data-k="g">Grupo de pasajes</button>
+      </div>
+    </div>
     <p class="std-msg" id="mzMsg" role="status"></p>
     <ul class="stl-list mzl-list" id="mzUl"></ul>
     <p class="mzl-bk">Se guardan en este dispositivo (y en tu cuenta, si iniciaste sesión).</p>
   </div>
 </dialog>
+<dialog class="src mzl mzpd" id="mzPDlg" aria-labelledby="mzPDTitle">
+  <div class="src-head">
+    <h2 id="mzPDTitle">Agregar pasaje(s)</h2>
+    <button class="src-x" type="button" id="mzPDX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  </div>
+  <div class="src-body">
+    <form class="std-add" id="mzPDF" autocomplete="off">
+      <input id="mzPDIn" placeholder="Ej.: Salmos 23:1-3, o palabras del versículo" aria-label="Pasaje o palabras del versículo" spellcheck="false" enterkeyhint="search">
+      <button class="btn" type="submit">Agregar</button>
+    </form>
+    <button class="btn mzpd-pk" type="button" id="mzPDPk">Elegir libro, capítulo y versículo</button>
+    <p class="mzg-hint">Escribe un pasaje (varios, separados con punto y coma; después de «=», una nota) o palabras que recuerdes del versículo: te muestro los que las tienen para que elijas.</p>
+    <p class="std-msg" id="mzPDMsg" role="status"></p>
+    <ul class="stl-list mzpd-res" id="mzPDRes"></ul>
+  </div>
+</dialog>
+<dialog class="src mzl mzpk" id="mzPk" aria-labelledby="mzPkTitle">
+  <div class="src-head">
+    <h2 id="mzPkTitle">Elegir la cita</h2>
+    <button class="src-x" type="button" id="mzPkX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  </div>
+  <form class="src-body" id="mzPkF">
+    <label for="mzPkB">Libro</label><select id="mzPkB"></select>
+    <label for="mzPkC">Capítulo</label><select id="mzPkC"></select>
+    <label for="mzPkV1">Versículo</label><select id="mzPkV1"></select>
+    <label for="mzPkV2">Hasta el versículo (si son varios)</label><select id="mzPkV2"></select>
+    <p class="mzpk-cur" id="mzPkCur"></p>
+    <div class="mzg-btns"><button class="btn" type="button" id="mzPkNo">Cancelar</button><button class="btn pri" type="submit" id="mzPkOk">Usar</button></div>
+  </form>
+</dialog>
 <dialog class="src mzl mzgd" id="mzGDlg" aria-labelledby="mzGDTitle">
   <div class="src-head">
-    <h2 id="mzGDTitle">Nuevo grupo</h2>
+    <h2 id="mzGDTitle">Grupo de pasajes</h2>
     <button class="src-x" type="button" id="mzGDX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <form class="src-body" id="mzGDF" autocomplete="off">
     <label for="mzGDName">Nombre del grupo</label>
-    <input id="mzGDName" type="text" maxlength="60" placeholder="Por ejemplo, Escuela Sabática, 13 de diciembre" enterkeyhint="next">
+    <input id="mzGDName" type="text" maxlength="60" placeholder="Ej., Escuela Sabática" enterkeyhint="next">
     <div class="mzgd-rows" id="mzGDRows"></div>
     <button class="btn" type="button" id="mzGDAdd">Agregar otro pasaje</button>
     <p class="mzg-hint">La cita es el pasaje (por ejemplo, Juan 3:16) y la nota dice de quién o de qué es (por ejemplo, Jóvenes). Puedes poner varios pasajes.</p>
@@ -1613,14 +1666,14 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
         <input id="mzG" type="text" list="mzGl" maxlength="60" autocomplete="off" placeholder="Sin grupo" enterkeyhint="done">
         <datalist id="mzGl"></datalist>
         <label for="mzNt">Nota</label>
-        <input id="mzNt" type="text" maxlength="80" autocomplete="off" placeholder="Por ejemplo, Jóvenes" enterkeyhint="done">
+        <input id="mzNt" type="text" maxlength="80" autocomplete="off" placeholder="Ej., Jóvenes" enterkeyhint="done">
       </div>
     </div>
     <div class="mz-ed" id="mzEd" hidden>
       <label for="mzEdTx">Escribe o pega el texto que quieres memorizar; por ejemplo, el de otra versión.</label>
       <textarea id="mzEdTx" rows="7" spellcheck="false"></textarea>
       <label for="mzEdV">Versión (si quieres)</label>
-      <input id="mzEdV" type="text" maxlength="24" autocomplete="off" placeholder="Por ejemplo, RV1960">
+      <input id="mzEdV" type="text" maxlength="24" autocomplete="off" placeholder="Ej., RV1960">
       <div class="mz-row"><button class="btn" type="button" id="mzEdNo">Cancelar</button><button class="btn pri" type="button" id="mzEdOk">Guardar</button></div>
     </div>
     <div class="mz-foot" id="mzFoot" hidden>
@@ -1664,7 +1717,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 </dialog>
 <dialog class="src rep ac cfgd" id="acctDlg" aria-labelledby="acTitle">
   <div class="src-head">
-    <h2 id="acTitle" tabindex="-1">Configuración</h2>
+    <h2 id="acTitle" tabindex="-1">Mis ajustes</h2>
     <button class="src-x" type="button" id="acX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
@@ -6290,25 +6343,104 @@ function wireMz() {
     const t = mzToday(), q = mzLoad().filter((it) => mzDue(it, t)).sort((a, b) => a.d - b.d || a.v - b.v || a.x - b.x);
     if (q.length) mzOpen(q[0], { queue: q.slice(1) });
   });
-  $('mzAddF').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const box = $('mzAddIn'), t = box.value.trim(); if (!t) return;
-    mz.undo = null;
-    const r = mzAddText(t, '');
-    mzListMsg(r.msg, !r.added.length);
-    if (r.added.length) { box.value = ''; mzLoadMiss(); }
-    mzListRender();
+  /* el botón +: dos opciones */
+  const pm = $('mzPM'), plus = $('mzPlus');
+  const pmShut = () => { pm.hidden = true; plus.setAttribute('aria-expanded', 'false'); };
+  plus.addEventListener('click', (e) => { e.stopPropagation(); const on = pm.hidden; pm.hidden = !on; plus.setAttribute('aria-expanded', String(on)); if (on) pm.querySelector('button').focus(); });
+  document.addEventListener('click', (e) => { if (!pm.hidden && !pm.contains(e.target) && e.target !== plus) pmShut(); });
+  pm.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); pmShut(); plus.focus(); } });
+  pm.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button[data-k]'); if (!b) return;
+    pmShut();
+    if (b.dataset.k === 'g') gdOpen(); else pdOpen();
   });
-  const gd = $('mzGDlg'), gb = $('mzGNewB'), gdRows = $('mzGDRows');
+
+  /* la pantalla de pasaje(s): se escribe con los criterios de la búsqueda principal (pasajes o palabras del versículo), o se elige */
+  const pd = $('mzPDlg'), pdIn = $('mzPDIn'), pdRes = $('mzPDRes');
+  const pdMsg = (t, err) => { const m = $('mzPDMsg'); m.textContent = t || ''; m.classList.toggle('err', !!err); };
+  const pdAdd = (text) => {
+    mz.undo = null;
+    const r = mzAddText(text, '');
+    pdMsg(r.msg, !r.added.length && !r.n);
+    if (r.added.length) mzLoadMiss();
+    mzListRender();
+    return r;
+  };
+  const pdOpen = () => { pdIn.value = ''; pdRes.replaceChildren(); pdMsg(''); stDlgShow(pd); try { pdIn.focus(); } catch (_) { /* sin foco */ } };
+  const pdClose = () => { stDlgHide(pd); plus.focus(); };
+  $('mzPDX').addEventListener('click', pdClose);
+  pd.addEventListener('cancel', (e) => { e.preventDefault(); pdClose(); });
+  const pdRows = (q) => {                                  /* palabras: los versículos que las tienen, para elegir cuál agregar */
+    const show = () => {
+      if (pdIn.value.trim() !== q) return;
+      const r = searchVerses(q), list = r.full.length ? r.full : r.part, relax = !r.full.length;
+      pdRes.replaceChildren();
+      if (!list.length) { pdMsg('Ningún versículo tiene esas palabras. Prueba con menos palabras o con otras.', true); return; }
+      pdMsg((relax ? plural(list.length, 'versículo tiene', 'versículos tienen') + ' algunas de las palabras' : plural(list.length, 'versículo', 'versículos') + ' con esas palabras') + (list.length > SR_MAX ? ' · se ven los primeros ' + SR_MAX : '') + '. Toca Agregar en el que buscas.');
+      for (const it of list.slice(0, SR_MAX)) {
+        const i = it.i, x = rowAt(i).e - i, li = el('li', 'mzpd-row'), d = el('div');
+        d.append(el('span', 'lv-ref', refText(i, x)));
+        const t = el('span', 'lv-txt'); t.append(wjNodes(mainVer(), i, markWords(vtext[i].normalize('NFC'), vnorm[i], r.words, relax))); t.dataset.done = '1'; d.append(t);
+        const b = el('button', 'btn', 'Agregar'); b.type = 'button'; b.setAttribute('aria-label', 'Agregar ' + refText(i, x));
+        b.addEventListener('click', () => { const rr = pdAdd(refText(i, x)); if (rr.added.length || rr.n) { b.textContent = 'Agregado'; b.disabled = true; } });
+        li.append(d, b); pdRes.append(li);
+      }
+    };
+    pdMsg('Buscando…'); pdRes.replaceChildren();
+    loadVerseText().then(() => { if (vstate !== 'ready') pdMsg('No se pudo cargar el texto para buscar. Revisa la conexión y vuelve a intentarlo.', true); else show(); });
+  };
+  $('mzPDF').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = pdIn.value.trim(); if (!t) { pdMsg('Escribe un pasaje o palabras del versículo.', true); return; }
+    if (wordQuery(t)) { pdMsg('Aquí no se busca por número Strong: escribe un pasaje o palabras del versículo.', true); return; }
+    const sq = textQuery(t);
+    if (sq) { pdRows(sq); return; }
+    pdRes.replaceChildren();
+    const r = pdAdd(t);
+    if (r.added.length) pdIn.value = '';
+  });
+  $('mzPDPk').addEventListener('click', () => mzPickOpen('Agregar', (t) => { pdAdd(t); }));
+
+  /* el selector: libro, capítulo y versículo(s) */
+  const pk = $('mzPk'), pkB = $('mzPkB'), pkC = $('mzPkC'), pkV1 = $('mzPkV1'), pkV2 = $('mzPkV2');
+  let pkCb = null;
+  const opts = (sel, n, from, first) => { const keep = sel.value; sel.replaceChildren(); if (first) { const o = document.createElement('option'); o.value = ''; o.textContent = first; sel.append(o); } for (let k = from; k <= n; k++) { const o = document.createElement('option'); o.value = String(k); o.textContent = String(k); sel.append(o); } if ([...sel.options].some((o) => o.value === keep)) sel.value = keep; };
+  const pkText = () => {
+    const b = +pkB.value, c = +pkC.value, v1 = +pkV1.value, v2 = pkV2.value ? +pkV2.value : 0;
+    return BOOKS[b][0] + ' ' + c + ':' + v1 + (v2 > v1 ? '-' + v2 : '');
+  };
+  const pkSync = (lvl) => {
+    const b = +pkB.value;
+    if (lvl <= 0) opts(pkC, BOOKS[b][4], 1);
+    const h = bookFirst[b] + (+pkC.value || 1) - 1, nv = chapVerses[h];
+    if (lvl <= 1) opts(pkV1, nv, 1);
+    const v1 = +pkV1.value || 1;
+    opts(pkV2, Math.min(nv, v1 + MZ_MAXV - 1), v1 + 1, 'Solo este versículo');
+    $('mzPkCur').textContent = pkText();
+  };
+  pkB.replaceChildren(...BOOKS.map((bk, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = bk[0]; return o; }));
+  pkB.addEventListener('change', () => { pkC.value = '1'; pkSync(0); });
+  pkC.addEventListener('change', () => pkSync(1));
+  pkV1.addEventListener('change', () => pkSync(2));
+  pkV2.addEventListener('change', () => { $('mzPkCur').textContent = pkText(); });
+  window.mzPickOpen = (label, cb) => { pkCb = cb; $('mzPkOk').textContent = label; if (!pkC.options.length) pkSync(0); else $('mzPkCur').textContent = pkText(); stDlgShow(pk); pkB.focus(); };
+  const pkClose = () => stDlgHide(pk);
+  $('mzPkX').addEventListener('click', pkClose);
+  $('mzPkNo').addEventListener('click', pkClose);
+  pk.addEventListener('cancel', (e) => { e.preventDefault(); pkClose(); });
+  $('mzPkF').addEventListener('submit', (e) => { e.preventDefault(); const t = pkText(), cb = pkCb; pkClose(); if (cb) cb(t); });
+  const gd = $('mzGDlg'), gb = $('mzPlus'), gdRows = $('mzGDRows');
   const gdRow = (c, n) => {
     const r = document.createElement('div'); r.className = 'mzgd-row';
-    const ci = document.createElement('input'); ci.type = 'text'; ci.className = 'mzgd-c'; ci.placeholder = 'Cita, por ejemplo Juan 3:16';
+    const ci = document.createElement('input'); ci.type = 'text'; ci.className = 'mzgd-c'; ci.placeholder = 'Cita, ej. Juan 3:16';
     ci.setAttribute('aria-label', 'Cita del pasaje'); ci.spellcheck = false; ci.value = c;
-    const ni = document.createElement('input'); ni.type = 'text'; ni.className = 'mzgd-n'; ni.maxLength = 80; ni.placeholder = 'Nota, por ejemplo Jóvenes';
+    const ni = document.createElement('input'); ni.type = 'text'; ni.className = 'mzgd-n'; ni.maxLength = 80; ni.placeholder = 'Nota, ej. Jóvenes';
     ni.setAttribute('aria-label', 'Nota del pasaje'); ni.value = n;
+    const pk = document.createElement('button'); pk.type = 'button'; pk.className = 'mzgd-pk'; pk.title = 'Elegir libro, capítulo y versículo'; pk.setAttribute('aria-label', 'Elegir libro, capítulo y versículo');
+    pk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>';
     const del = document.createElement('button'); del.type = 'button'; del.className = 'mzgd-del'; del.textContent = '×';
     del.setAttribute('aria-label', 'Quitar este pasaje'); del.title = 'Quitar este pasaje';
-    r.append(ci, ni, del); return r;
+    r.append(ci, pk, del, ni); return r;
   };
   const gdOpen = () => {
     $('mzGDName').value = ''; gdRows.replaceChildren(gdRow('', ''));
@@ -6317,7 +6449,6 @@ function wireMz() {
     try { $('mzGDName').focus(); } catch (_) { /* sin foco */ }
   };
   const gdClose = () => { stDlgHide(gd); gb.setAttribute('aria-expanded', 'false'); gb.focus(); };
-  gb.addEventListener('click', gdOpen);
   $('mzGDX').addEventListener('click', gdClose);
   $('mzGDNo').addEventListener('click', gdClose);
   gd.addEventListener('cancel', (e) => { e.preventDefault(); gdClose(); });   /* Escape: como la ×, sin perder lo escrito en la lista */
@@ -6328,6 +6459,8 @@ function wireMz() {
     else if (e.key === 'Enter' && e.target.classList.contains('mzgd-n')) { e.preventDefault(); const nx = e.target.closest('.mzgd-row').nextElementSibling; if (nx) nx.querySelector('.mzgd-c').focus(); else $('mzGDAdd').click(); }
   });
   gdRows.addEventListener('click', (e) => {
+    const pkb = e.target.closest && e.target.closest('.mzgd-pk');
+    if (pkb) { const ci = pkb.closest('.mzgd-row').querySelector('.mzgd-c'); mzPickOpen('Usar', (t) => { ci.value = t; ci.focus(); }); return; }
     const x = e.target.closest && e.target.closest('.mzgd-del'); if (!x) return;
     const row = x.closest('.mzgd-row');
     if (gdRows.querySelectorAll('.mzgd-row').length > 1) row.remove();
@@ -7648,11 +7781,10 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 85, fecha: '6 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 86, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Compartir:', ' una pulsación larga en un botón de compartir copia solo el enlace, sin texto.'],
-    ['Biblia:', ' una pulsación larga en su botón (abajo) cambia entre Estudio y Lectura.'],
-    ['Grupos:', ' al crear uno en Memorizar, escribe cada cita y su nota en cuadros separados.']
+    ['Memorizar:', ' el botón + agrega pasajes (escritos, por palabras del versículo o eligiendo libro, capítulo y versículo) o un grupo de pasajes.'],
+    ['Mis ajustes:', ' el engrane de abajo a la derecha se llama ahora «Mis ajustes».']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -8669,7 +8801,7 @@ function acctBadge(t) {                                 /* el engrane: encima, l
     const ini = b.querySelector('.ac-ini');
     if (on) { acctFace(ini, false); const im = ini.querySelector('img'); if (im) b.append(im); } else ini.textContent = '';
   }
-  t.setAttribute('aria-label', 'Configuración' + (!FB_ON ? '' : !on ? ' (sin iniciar sesión)'
+  t.setAttribute('aria-label', 'Mis ajustes' + (!FB_ON ? '' : !on ? ' (sin iniciar sesión)'
     : ' (' + (acct.email || acct.name) + (syBusy ? ', sincronizando' : syState.err ? ', no se pudo sincronizar' : '') + ')'));
 }
 function acctUi() {
@@ -8678,7 +8810,7 @@ function acctUi() {
   $('cfgAcct').hidden = !FB_ON;                         /* (sin cuentas, la configuración es solo el texto y la apariencia) */
   if (!FB_ON || !d.open) return;
   const ask = d.classList.contains('ask') && !acct;     /* al abrir la app: «Inicia sesión», con «Ahora no» */
-  $('acTitle').textContent = ask ? 'Inicia sesión' : 'Configuración'; $('acLater').hidden = !ask;
+  $('acTitle').textContent = ask ? 'Inicia sesión' : 'Mis ajustes'; $('acLater').hidden = !ask;
   $('acOut').hidden = !!acct; $('acIn').hidden = !acct;
   if (!acct) return;
   acctFace($('acAv'), true);
@@ -8709,7 +8841,7 @@ function acctInit() {
   $('acX').addEventListener('click', acctClose);
   $('acLater').addEventListener('click', acctClose);
   d.addEventListener('click', (e) => { if (e.target === d) acctClose(); });     /* clic en el fondo */
-  d.addEventListener('close', () => { d.classList.remove('ask'); $('acTitle').textContent = 'Configuración'; $('acLater').hidden = true; });
+  d.addEventListener('close', () => { d.classList.remove('ask'); $('acTitle').textContent = 'Mis ajustes'; $('acLater').hidden = true; });
   acctUi();
   if (!FB_ON) return;
   $('acSync').addEventListener('click', () => syncRun());
