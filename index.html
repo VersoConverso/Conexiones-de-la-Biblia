@@ -591,6 +591,15 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .std #stTi { font: 600 18px/1.3 var(--font-display); }
 .std-eh { display: flex; align-items: center; gap: 6px; }
 .std-eh b { flex: 1 1 auto; min-width: 0; font-size: 15.5px; }
+.std-cit { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 6px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.std-cit:hover { background: var(--grid); }
+.std-cit:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.std-chv { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--ink-2); transition: transform 0.15s; }
+.std-cit[aria-expanded="true"] .std-chv { transform: rotate(180deg); }
+.src-body .std-ptx { margin: 6px 0 0 36px; padding: 8px 10px; border-left: 3px solid var(--axis); border-radius: 0 6px 6px 0; background: var(--grid); font: 400 calc(15.5px * var(--fsr)) / 1.5 var(--font-display); overflow-wrap: anywhere; }
+.src-body .std-ptx.std-big { margin: 0; padding: 10px 12px; font-size: calc(18px * var(--fsr)); line-height: 1.6; }
+#stTx .src-head h2 { flex: 1 1 auto; min-width: 0; text-align: left; }
+#stTx { z-index: 5; }
 .std-ib { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: 400 18px/1 var(--font-body); cursor: pointer; }
 .std-ib:hover { background: var(--grid); }
 .std-ib:disabled { opacity: 0.35; cursor: default; }
@@ -1569,6 +1578,14 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <ul class="stl-list" id="stPUl"></ul>
     <button class="btn stl-new stp-new" type="button" id="stPNew"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo estudio</span></button>
   </div>
+</dialog>
+<dialog class="src stp stx" id="stTx" aria-labelledby="stTxTitle">
+  <div class="src-head">
+    <button class="src-x" type="button" id="stTxBack" aria-label="Volver al estudio" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <h2 id="stTxTitle"></h2>
+    <button class="src-x" type="button" id="stTxX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  </div>
+  <div class="src-body"><p class="std-ptx std-big" id="stTxBody"></p></div>
 </dialog>
 <dialog class="src mkl" id="mkList" aria-labelledby="mkTitle">
   <div class="src-head">
@@ -3777,6 +3794,7 @@ function wireMk() {
    quien lo compartió llega como otro estudio. Al recorrer sus pasajes, una barra arriba de la lista dice cuál es
    («2 de 5») y pasa al anterior o al siguiente. */
 const ST_KEY = 'conexiones-biblia-estudios', ST_MAXP = 60, ST_MAXN = 2000, ST_MAXQ = 200;   /* q: el título o la pregunta de un pasaje */
+const ST_TXSHORT = 260, stOpenTx = new Set();   /* el texto de una cita al editar: hasta 260 letras, debajo de ella; más largo, en una hoja encima */
 let ST = null, stCur = null, stCtx = '', stEditing = false, stSaveT = 0, stDelT = 0, stPickItems = null, stUndo = null, stCover = null;
 function stCovers(v) {                                  /* ¿el versículo está en algún estudio? */
   if (!stCover) { stCover = new Set(); for (const x of stLoad()) for (const p of x.it) for (let i = p.v; i <= p.v + p.x; i++) stCover.add(i); }
@@ -3917,7 +3935,7 @@ function stListRender() {
 }
 /* ---- un estudio: verlo o editarlo ---- */
 function stOpen(x, edit, msg) {
-  stCur = x; stEditing = !!edit; stUndo = null;
+  stCur = x; stEditing = !!edit; stUndo = null; stOpenTx.clear();
   $('stSt').textContent = msg || ''; $('stAddMsg').textContent = ''; $('stAddMsg').classList.remove('err'); $('stAddIn').value = '';
   stDelReset();
   stRender();
@@ -3952,6 +3970,25 @@ function stRenderView() {
     ol.append(li);
   });
 }
+/* el texto de la cita, al editar: corto, debajo de ella (sin salir de la hoja); largo, en una hoja encima, con «volver» */
+function stTxNode(p) { const n = el('p', 'std-ptx'); n.append(stTextNodes(p.v, p.x, 12)); return n; }
+function stTxToggle(btn) {
+  const k = +btn.dataset.k, p = stCur && stCur.it[k]; if (!p || btn.dataset.busy) return;
+  const li = btn.closest('li'), key = p.v + ':' + p.x, old = li.querySelector('.std-ptx');
+  if (old) { old.remove(); stOpenTx.delete(key); btn.setAttribute('aria-expanded', 'false'); return; }
+  const go = () => {
+    const t = stTextPlain(p.v, p.x, 12);
+    if (!t) { const m = el('p', 'std-ptx', 'No se pudo cargar el texto.'); li.querySelector('.std-eh').after(m); setTimeout(() => m.remove(), 3000); return; }
+    if (t.length <= ST_TXSHORT) { li.querySelector('.std-eh').after(stTxNode(p)); stOpenTx.add(key); btn.setAttribute('aria-expanded', 'true'); return; }
+    const d = $('stTx'), body = $('stTxBody'); $('stTxTitle').textContent = stLabel(p.v, p.x);
+    body.textContent = ''; body.append(stTextNodes(p.v, p.x, 12));
+    stDlgShow(d); d.scrollTop = 0;
+  };
+  if (vstate === 'ready') { go(); return; }
+  btn.dataset.busy = '1';
+  const w = el('p', 'std-ptx', 'Cargando el texto…'); li.querySelector('.std-eh').after(w);
+  loadVerseText().then(() => { w.remove(); delete btn.dataset.busy; if (stCur && stCur.it[k] === p && $('stDlg').open) go(); }, () => { w.remove(); delete btn.dataset.busy; });
+}
 function stGrow(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 360) + 'px'; }
 function stRenderEdit() {
   const x = stCur, ol = $('stEdOl');
@@ -3962,7 +3999,11 @@ function stRenderEdit() {
   if (!x.it.length) ol.append(el('li', 'std-empty', 'Todavía no hay pasajes. Escríbelos abajo, uno o varios a la vez: «Juan 14:1-3; Hechos 1:9-11».'));
   x.it.forEach((p, k) => {
     const li = el('li', 'std-ei'), h = el('div', 'std-eh'), lab = stLabel(p.v, p.x);
-    h.append(el('span', 'std-n', String(k + 1)), stLabEl(lab));
+    const cit = el('button', 'std-cit'); cit.type = 'button'; cit.dataset.k = String(k);
+    cit.title = 'Ver el texto del pasaje'; cit.setAttribute('aria-label', 'Ver el texto de ' + lab);
+    cit.setAttribute('aria-expanded', String(stOpenTx.has(p.v + ':' + p.x)));
+    cit.append(stLabEl(lab)); cit.insertAdjacentHTML('beforeend', '<svg class="std-chv" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>');
+    h.append(el('span', 'std-n', String(k + 1)), cit);
     for (const [a, sym, name, off] of [['up', ST_UP, 'Subir', k === 0], ['dn', ST_DN, 'Bajar', k === x.it.length - 1], ['rm', XI_SVG, 'Quitar', false]]) {
       const b = el('button', 'std-ib'); b.innerHTML = sym; b.type = 'button'; b.dataset.a = a; b.dataset.k = String(k); b.disabled = off;
       b.title = name; b.setAttribute('aria-label', name + ' ' + lab); h.append(b);
@@ -3971,7 +4012,9 @@ function stRenderEdit() {
     qi.placeholder = 'Título o pregunta (opcional)'; qi.setAttribute('aria-label', 'Título o pregunta de ' + lab); qi.autocomplete = 'off'; qi.enterKeyHint = 'next';
     const ta = el('textarea', 'std-nin'); ta.rows = 2; ta.dataset.k = String(k); ta.maxLength = ST_MAXN; ta.value = p.n;
     ta.placeholder = 'Nota (opcional)'; ta.setAttribute('aria-label', 'Nota de ' + lab);
-    li.append(h, qi, ta); ol.append(li);
+    li.append(h);
+    if (stOpenTx.has(p.v + ':' + p.x) && vstate === 'ready') li.append(stTxNode(p));   /* sigue abierto al volver a dibujar la lista */
+    li.append(qi, ta); ol.append(li);
   });
   requestAnimationFrame(() => { for (const ta of ol.querySelectorAll('textarea')) stGrow(ta); stGrow($('stDeIn')); });
 }
@@ -4142,7 +4185,7 @@ function wireSt() {
   ttsMenuKeys(sm, () => stMenu(false), smb);
   MENUS.push(['stMenu', () => stMenu(false)]);
   dl.addEventListener('cancel', (e) => { if (!sm.hidden) { e.preventDefault(); stMenu(false); smb.focus({ preventScroll: true }); } });
-  dl.addEventListener('close', () => stMenu(false));
+  dl.addEventListener('close', () => { stMenu(false); stDlgHide($('stTx')); });
   $('stDe').addEventListener('click', () => { if (stCur) stEditFocus(-1); });   /* la descripción, también */
   $('stCopy').addEventListener('click', stCopy);
   $('stRead').addEventListener('click', () => stReadAll(stCur));
@@ -4151,6 +4194,10 @@ function wireSt() {
   $('stTi').addEventListener('input', () => { if (!stCur) return; stCur.ti = $('stTi').value.slice(0, 120); stTouch(stCur); });
   $('stDeIn').addEventListener('input', () => { if (!stCur) return; stCur.de = $('stDeIn').value.slice(0, ST_MAXN); stTouch(stCur); stGrow($('stDeIn')); });
   $('stEdOl').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('std-qin')) { e.preventDefault(); const t = e.target.closest('li').querySelector('.std-nin'); if (t) t.focus(); } });
+  $('stEdOl').addEventListener('click', (e) => { const c = e.target.closest && e.target.closest('.std-cit'); if (c) stTxToggle(c); });
+  const tx = $('stTx');                                  /* la hoja con el texto largo: «volver» y × cierran solo esta hoja; el estudio queda como estaba */
+  for (const x of ['stTxBack', 'stTxX']) $(x).addEventListener('click', () => stDlgHide(tx));
+  tx.addEventListener('click', (e) => { if (e.target === tx) stDlgHide(tx); });
   $('stEdOl').addEventListener('input', (e) => {
     const ta = e.target; if (!stCur || !ta.classList) return;
     const p = stCur.it[+ta.dataset.k]; if (!p) return;
@@ -7877,11 +7924,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 89, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 90, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Botones de cerrar:', ' todos tienen ahora el mismo tamaño, también el de la hoja de un versículo y el de la práctica de Memorizar.'],
-    ['Mis versículos de memoria:', ' el lápiz de cada pasaje abre su configuración, donde también puedes quitarlo de tu lista.'],
-    ['Mis estudios:', ' cada pasaje puede llevar un título o una pregunta, y cada estudio tiene un lápiz para editarlo desde la lista.']
+    ['Editar un estudio:', ' toca la cita de un pasaje para ver su texto: si es corto, sale debajo; si es largo, en una hoja encima, con «volver».'],
+    ['Botones de cerrar:', ' todos tienen ahora el mismo tamaño.'],
+    ['Mis versículos de memoria:', ' el lápiz de cada pasaje abre su configuración, donde también puedes quitarlo de tu lista.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
