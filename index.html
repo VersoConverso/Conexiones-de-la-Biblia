@@ -596,6 +596,8 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .std-ib:disabled { opacity: 0.35; cursor: default; }
 .std-ib:disabled:hover { background: var(--surface); }
 .std .std-nin { min-height: 44px; margin-top: 8px; font-size: 15px; }
+.std .std-qin { width: 100%; margin-top: 8px; font-size: 15px; font-weight: 600; }
+.src-body .std-q { margin: 6px 0 0 36px; font-weight: 600; font-size: calc(15.5px * var(--fsr)); line-height: 1.35; overflow-wrap: anywhere; }
 .std-add { display: flex; gap: 8px; margin-top: 12px; }
 .std-add input { flex: 1 1 auto; min-width: 0; }
 .std-add .btn { flex: none; height: 42px; border-radius: 8px; font-weight: 600; }
@@ -1242,13 +1244,14 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .mz-plus { position: relative; display: inline-block; flex: none; }
 #mzList .src-head h2 { margin-right: auto; }
 #mzList .src-head { justify-content: flex-start; }
-#mzList .mz-pm { left: auto; right: 0; }
-.mz-plusb { width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
+#mzList .mz-pmenu { left: auto; right: 0; }
+.mz-plusb { width: 38px; height: 38px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .mz-plusb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.mz-pm { position: absolute; z-index: 3; left: 0; top: 48px; min-width: 190px; display: grid; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
-.mz-pm[hidden] { display: none; }
-.mz-pm button { text-align: left; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 15px/1.2 var(--font-body); cursor: pointer; }
-.mz-pm button:hover, .mz-pm button:focus-visible { background: var(--fill, rgba(127,127,127,.12)); }
+.mz-plusb:hover, .mz-plusb[aria-expanded="true"] { background: var(--grid); }
+.mz-pmenu { position: absolute; z-index: 3; left: 0; top: 44px; min-width: 190px; display: grid; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.mz-pmenu[hidden] { display: none; }
+.mz-pmenu button { text-align: left; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 15px/1.2 var(--font-body); cursor: pointer; }
+.mz-pmenu button:hover, .mz-pmenu button:focus-visible { background: var(--fill, rgba(127,127,127,.12)); }
 .mzpd-pk { margin-top: 10px; }
 .mzpd-res { margin-top: 12px; }
 .mzpd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -1586,8 +1589,8 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
   <div class="src-head">
     <h2 id="mzLTitle">Mis versículos de memoria</h2>
     <div class="mz-plus">
-      <button class="btn mz-plusb" type="button" id="mzPlus" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM" aria-label="Agregar" title="Agregar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
-      <div class="mz-pm" id="mzPM" role="menu" hidden>
+      <button class="src-x mz-plusb" type="button" id="mzPlus" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM" aria-label="Agregar" title="Agregar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="mz-pmenu" id="mzPM" role="menu" hidden>
         <button type="button" role="menuitem" data-k="p">Pasaje(s)</button>
         <button type="button" role="menuitem" data-k="g">Grupo de pasajes</button>
       </div>
@@ -1703,8 +1706,8 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
         <label for="mzNt">Nota</label>
         <input id="mzNt" type="text" maxlength="80" autocomplete="off" placeholder="Ej., Jóvenes" enterkeyhint="done">
       </div>
+      <div class="mz-row mz-del" id="mzDelR" hidden><button class="btn mzg-del" type="button" id="mzDel">Quitar de mis versículos</button></div>
     </div>
-    <div class="mz-row mz-del" id="mzDelR" hidden><button class="btn mzg-del" type="button" id="mzDel">Quitar de mis versículos</button></div>
     <div class="mz-ed" id="mzEd" hidden>
       <label for="mzEdTx">Escribe o pega el texto que quieres memorizar; por ejemplo, el de otra versión.</label>
       <textarea id="mzEdTx" rows="7" spellcheck="false"></textarea>
@@ -3773,7 +3776,7 @@ function wireMk() {
    abre lo ve y queda en sus estudios. Si lo cambia, pasa a ser suyo (con otro nombre interno), y un enlace más nuevo de
    quien lo compartió llega como otro estudio. Al recorrer sus pasajes, una barra arriba de la lista dice cuál es
    («2 de 5») y pasa al anterior o al siguiente. */
-const ST_KEY = 'conexiones-biblia-estudios', ST_MAXP = 60, ST_MAXN = 2000;
+const ST_KEY = 'conexiones-biblia-estudios', ST_MAXP = 60, ST_MAXN = 2000, ST_MAXQ = 200;   /* q: el título o la pregunta de un pasaje */
 let ST = null, stCur = null, stCtx = '', stEditing = false, stSaveT = 0, stDelT = 0, stPickItems = null, stUndo = null, stCover = null;
 function stCovers(v) {                                  /* ¿el versículo está en algún estudio? */
   if (!stCover) { stCover = new Set(); for (const x of stLoad()) for (const p of x.it) for (let i = p.v; i <= p.v + p.x; i++) stCover.add(i); }
@@ -3783,10 +3786,10 @@ function stClean(x) {                                   /* un estudio bien forma
   if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !/^[a-z0-9]{4,16}$/.test(x.id)) return null;
   const it = [];
   for (const p of Array.isArray(x.it) ? x.it : []) {
-    const a = Array.isArray(p) ? p : [p && p.v, p && p.x, p && p.n];
+    const a = Array.isArray(p) ? p : [p && p.v, p && p.x, p && p.n, p && p.q];
     const v = Math.floor(+a[0]), w = Math.floor(+a[1] || 0);
     if (!(v >= 0 && w >= 0 && v + w < TOTAL) || it.some((q) => q.v === v && q.x === w)) continue;
-    it.push({ v, x: w, n: typeof a[2] === 'string' ? a[2].slice(0, ST_MAXN) : '' });
+    it.push({ v, x: w, n: typeof a[2] === 'string' ? a[2].slice(0, ST_MAXN) : '', q: typeof a[3] === 'string' ? a[3].replace(/\s+/g, ' ').trim().slice(0, ST_MAXQ) : '' });
     if (it.length >= ST_MAXP) break;
   }
   const s = { id: x.id, t: Math.max(0, Math.floor(+x.t) || 0), ti: typeof x.ti === 'string' ? x.ti.slice(0, 120) : '', de: typeof x.de === 'string' ? x.de.slice(0, ST_MAXN) : '', it };
@@ -3860,7 +3863,7 @@ function stUnB64(t) {
   for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return new TextDecoder().decode(u);
 }
-const stHash = (x) => '#estudio=' + stB64(JSON.stringify({ v: 1, id: x.id, t: x.t, ti: x.ti, de: x.de || undefined, it: x.it.map((p) => (p.n ? [p.v, p.x, p.n] : [p.v, p.x])) }));
+const stHash = (x) => '#estudio=' + stB64(JSON.stringify({ v: 1, id: x.id, t: x.t, ti: x.ti, de: x.de || undefined, it: x.it.map((p) => (p.q ? [p.v, p.x, p.n || '', p.q] : p.n ? [p.v, p.x, p.n] : [p.v, p.x])) }));
 const stLink = (x) => SITE + stHash(x);
 function stDecode(h) {
   try { const x = stClean(JSON.parse(stUnB64(decodeURIComponent(h)))); return x && (x.ti.trim() || x.it.length) ? x : null; } catch (_) { return null; }
@@ -3905,6 +3908,10 @@ function stListRender() {
       sh.hold = holdLink(() => stLinkOf(x));
       li.append(sh);
     }
+    const ed = el('button', 'stl-sh stl-ed'); ed.type = 'button'; ed.dataset.id = x.id;   /* editarlo, sin pasar por la vista */
+    ed.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg>';
+    ed.setAttribute('aria-label', 'Editar «' + stTitle(x) + '»'); ed.title = 'Editar';
+    li.append(ed);
     ul.append(li);
   }
 }
@@ -3939,6 +3946,7 @@ function stRenderView() {
     a.append(el('span', 'std-n', String(k + 1)), stLabEl(lab));
     a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>');
     li.append(a);
+    if (p.q && p.q.trim()) li.append(el('p', 'std-q', p.q.trim()));   /* el título o la pregunta del pasaje */
     if (vstate === 'ready') { const t = el('p', 'std-tx'); t.append(stTextNodes(p.v, p.x, 12)); if (t.textContent) li.append(t); }
     if (p.n.trim()) { const nt = el('p', 'std-nt', p.n.trim()); nt.dataset.k = String(k); nt.title = 'Toca para editarla'; li.append(nt); }
     ol.append(li);
@@ -3959,9 +3967,11 @@ function stRenderEdit() {
       const b = el('button', 'std-ib'); b.innerHTML = sym; b.type = 'button'; b.dataset.a = a; b.dataset.k = String(k); b.disabled = off;
       b.title = name; b.setAttribute('aria-label', name + ' ' + lab); h.append(b);
     }
+    const qi = el('input', 'std-qin'); qi.type = 'text'; qi.dataset.k = String(k); qi.maxLength = ST_MAXQ; qi.value = p.q || '';
+    qi.placeholder = 'Título o pregunta (opcional)'; qi.setAttribute('aria-label', 'Título o pregunta de ' + lab); qi.autocomplete = 'off'; qi.enterKeyHint = 'next';
     const ta = el('textarea', 'std-nin'); ta.rows = 2; ta.dataset.k = String(k); ta.maxLength = ST_MAXN; ta.value = p.n;
     ta.placeholder = 'Nota (opcional)'; ta.setAttribute('aria-label', 'Nota de ' + lab);
-    li.append(h, ta); ol.append(li);
+    li.append(h, qi, ta); ol.append(li);
   });
   requestAnimationFrame(() => { for (const ta of ol.querySelectorAll('textarea')) stGrow(ta); stGrow($('stDeIn')); });
 }
@@ -3970,14 +3980,14 @@ function stAddItems(x, items) {                         /* sin repetir; devuelve
   for (const q of items) {
     if (x.it.length >= ST_MAXP) break;
     if (x.it.some((p) => p.v === q.v && p.x === q.x)) continue;
-    x.it.push({ v: q.v, x: q.x, n: '' }); n++;
+    x.it.push({ v: q.v, x: q.x, n: '', q: '' }); n++;
   }
   if (n) stTouch(x);
   return n;
 }
 function stNew(items) {
   const x = { id: stNewId(), t: Date.now(), ti: '', de: '', it: [] };
-  for (const q of items || []) if (!x.it.some((p) => p.v === q.v && p.x === q.x)) x.it.push({ v: q.v, x: q.x, n: '' });
+  for (const q of items || []) if (!x.it.some((p) => p.v === q.v && p.x === q.x)) x.it.push({ v: q.v, x: q.x, n: '', q: '' });
   stLoad().unshift(x); stStore();
   stOpen(x, true);
 }
@@ -4051,7 +4061,7 @@ function stShareText(x, link) {
   const out = [stTitle(x)];
   if (x.de.trim()) out.push(x.de.trim());
   out.push('');
-  x.it.forEach((p, k) => out.push((k + 1) + '. ' + stLabel(p.v, p.x) + (p.n.trim() ? ' — ' + p.n.trim() : '')));
+  x.it.forEach((p, k) => out.push((k + 1) + '. ' + stLabel(p.v, p.x) + (p.q && p.q.trim() ? ' · ' + p.q.trim() : '') + (p.n.trim() ? ' — ' + p.n.trim() : '')));
   out.push('', 'Ábrelo en Conexiones de la Biblia:', link || stLink(x));
   return out.join('\n');
 }
@@ -4080,7 +4090,7 @@ async function stCopy() {
   const out = [stTitle(x)];
   if (x.de.trim()) out.push(x.de.trim());
   x.it.forEach((p, k) => {
-    out.push('', (k + 1) + '. ' + stLabel(p.v, p.x) + ' (' + verShort() + ')');
+    out.push('', (k + 1) + '. ' + stLabel(p.v, p.x) + ' (' + verShort() + ')' + (p.q && p.q.trim() ? ' · ' + p.q.trim() : ''));
     const t = stTextPlain(p.v, p.x, 80); if (t) out.push(t);
     if (p.n.trim()) out.push('Nota: ' + p.n.trim());
   });
@@ -4111,7 +4121,10 @@ function wireSt() {
     d.addEventListener('click', (e) => { if (e.target === d) stDlgHide(d); });     /* clic en el fondo */
   }
   $('stLNew').addEventListener('click', () => stNew());
-  $('stUl').addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.stl-it'); if (b) { const x = stGet(b.dataset.id); if (x) stOpen(x, false); } });
+  $('stUl').addEventListener('click', (e) => {
+    const ed = e.target.closest && e.target.closest('.stl-ed'); if (ed) { const x = stGet(ed.dataset.id); if (x) stOpen(x, true); return; }
+    const b = e.target.closest && e.target.closest('.stl-it'); if (b) { const x = stGet(b.dataset.id); if (x) stOpen(x, false); }
+  });
   $('stPUl').addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.stl-it'); if (b) stPickDone(b.dataset.id); });
   $('stPNew').addEventListener('click', () => { const it = stPickItems; stDlgHide(pk); if ($('rdSheet').open) rdSheetClose(); stNew(it); });
   /* ver */
@@ -4137,9 +4150,12 @@ function wireSt() {
   /* editar */
   $('stTi').addEventListener('input', () => { if (!stCur) return; stCur.ti = $('stTi').value.slice(0, 120); stTouch(stCur); });
   $('stDeIn').addEventListener('input', () => { if (!stCur) return; stCur.de = $('stDeIn').value.slice(0, ST_MAXN); stTouch(stCur); stGrow($('stDeIn')); });
+  $('stEdOl').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('std-qin')) { e.preventDefault(); const t = e.target.closest('li').querySelector('.std-nin'); if (t) t.focus(); } });
   $('stEdOl').addEventListener('input', (e) => {
-    const ta = e.target; if (!stCur || !ta.classList || !ta.classList.contains('std-nin')) return;
+    const ta = e.target; if (!stCur || !ta.classList) return;
     const p = stCur.it[+ta.dataset.k]; if (!p) return;
+    if (ta.classList.contains('std-qin')) { p.q = ta.value.replace(/\s+/g, ' ').slice(0, ST_MAXQ); stTouch(stCur); return; }   /* el título o la pregunta */
+    if (!ta.classList.contains('std-nin')) return;
     p.n = ta.value.slice(0, ST_MAXN); stTouch(stCur); stGrow(ta);
   });
   $('stEdOl').addEventListener('click', (e) => {
@@ -5984,7 +6000,10 @@ function mzItemLi(it, t) {                              /* un versículo de la l
   sh.setAttribute('aria-label', 'Compartir ' + lab); sh.title = 'Compartir';
   sh.addEventListener('click', () => mzShare(it));
   sh.hold = holdLink(() => mzLinkOf(it));
-  li.append(b, sh);
+  const ed = el('button', 'mzl-x mzl-ed'); ed.type = 'button'; ed.innerHTML = MZ_GI.edit;
+  ed.setAttribute('aria-label', 'Editar ' + lab); ed.title = 'Editar';
+  ed.addEventListener('click', () => { mzOpen(it); mzFocus(false); });   /* su configuración: grupo, nota, texto y quitarlo */
+  li.append(b, sh, ed);
   return li;
 }
 /* la lista: los grupos (cada uno se abre o se cierra) y los pasajes sin grupo, por lo último que se repasó, agregó o cambió */
@@ -7858,11 +7877,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 87, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 88, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Mis versículos de memoria:', ' el + está arriba, junto a la ×. Cada grupo tiene un ícono para compartirlo y otro para editarlo, y la lista sale con lo más reciente arriba.'],
-    ['Editar un grupo:', ' en su ventana cambias el nombre y la nota de cada pasaje, quitas o agregas pasajes, y puedes practicarlo, desagruparlo o borrarlo.'],
-    ['Quitar un versículo:', ' ya no tiene × en la lista. Desde la configuración del versículo, con «Quitar de mis versículos», y se puede deshacer.']
+    ['Mis versículos de memoria:', ' el lápiz de cada pasaje abre su configuración, donde también puedes quitarlo de tu lista.'],
+    ['Mis estudios:', ' cada pasaje puede llevar un título o una pregunta, y cada estudio tiene un lápiz para editarlo desde la lista.'],
+    ['Configuración del versículo:', ' el − y el + del número de versículos vuelven a verse en su lugar.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
