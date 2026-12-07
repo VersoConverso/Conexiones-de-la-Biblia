@@ -1,0 +1,21 @@
+from playwright.sync_api import sync_playwright
+def wait_list(page):
+    page.wait_for_selector('#listBody .ls-grp', timeout=60000)
+    page.wait_for_function("!document.getElementById('lsCopy').disabled && !document.querySelector('#listBody .lv-txt.wait')", timeout=60000)
+    page.wait_for_timeout(150)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    ctx=b.new_context(viewport={'width':1440,'height':900}); ctx.route('**/fonts.g*apis.com/**', lambda r: r.abort())
+    page=ctx.new_page(); page.on('console', lambda m: print('LOG', m.text))
+    page.goto('http://127.0.0.1:8765/index.html#isaias-53'); wait_list(page)
+    page.locator('#listBody a.ls-go').nth(3).click(); wait_list(page)
+    print(page.evaluate("[document.getElementById('lsTitle').textContent, history.length, JSON.stringify(history.state)]"))
+    page.evaluate('window.scrollTo(0, 400)'); page.wait_for_timeout(100)
+    print('y antes', page.evaluate('scrollY'), page.evaluate('document.scrollingElement.scrollHeight'))
+    page.locator('#listBody a.lv-go').first.click(); wait_list(page)
+    print(page.evaluate("[document.getElementById('lsTitle').textContent, history.length, JSON.stringify(history.state), scrollY]"))
+    page.go_back(); page.wait_for_timeout(400)
+    print(page.evaluate("[document.getElementById('lsTitle').textContent, document.getElementById('lsBack').textContent, scrollY, location.hash, document.scrollingElement.scrollHeight]"))
+    page.wait_for_timeout(800)
+    print(page.evaluate("[document.getElementById('lsTitle').textContent, scrollY]"))
+    b.close()

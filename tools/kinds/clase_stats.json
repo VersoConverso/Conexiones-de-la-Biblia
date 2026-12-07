@@ -1,0 +1,124 @@
+{
+ "cross": [
+  256956,
+  33679,
+  3954,
+  260
+ ],
+ "same": [
+  7352,
+  3988,
+  1009,
+  0
+ ],
+ "cross3": [
+  74346,
+  14606,
+  2161,
+  213
+ ],
+ "same3": [
+  2741,
+  1877,
+  544,
+  0
+ ],
+ "formulas": 159,
+ "rows": 31085,
+ "common": [
+  "a",
+  "al",
+  "asi",
+  "casa",
+  "como",
+  "con",
+  "de",
+  "del",
+  "delan",
+  "dijo",
+  "dios",
+  "el",
+  "ello",
+  "en",
+  "enton",
+  "es",
+  "esta",
+  "ha",
+  "habia",
+  "he",
+  "hijo",
+  "hombr",
+  "israe",
+  "jehov",
+  "la",
+  "las",
+  "le",
+  "lo",
+  "los",
+  "mano",
+  "mas",
+  "me",
+  "mi",
+  "no",
+  "para",
+  "por",
+  "porqu",
+  "puebl",
+  "que",
+  "rey",
+  "se",
+  "sera",
+  "si",
+  "sobre",
+  "su",
+  "sus",
+  "te",
+  "tierr",
+  "toda",
+  "todo",
+  "tu",
+  "un",
+  "y",
+  "yo"
+ ],
+ "P": {
+  "Q_LCS": 8,
+  "Q_NSH": 2,
+  "Q_REL": 0.8,
+  "Q_COV": 0.35,
+  "Q_LCS_HI": 12,
+  "PAR_LCS": 18,
+  "PAR_COV": 0.45,
+  "PAR_NSH": 4,
+  "PAR_LONG": 30,
+  "PAR_LONG_COV": 0.3,
+  "PAR_RUN": 15,
+  "ECO_BAG": 12,
+  "ECO_NSH": 3,
+  "ECO_BAG2": 14,
+  "ECO_M3": 8.5,
+  "ECO_RUN": 6
+ },
+ "known": {
+  "citas": {
+   "n": 82,
+   "porClase": [
+    15,
+    19,
+    0,
+    48
+   ]
+  },
+  "paralelos": {
+   "n": 15,
+   "porClase": [
+    0,
+    3,
+    12,
+    0
+   ]
+  }
+ },
+ "bytes": 76816,
+ "b64": 102424
+}

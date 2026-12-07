@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    ctx = b.new_context(viewport={'width': 390, 'height': 760}, device_scale_factor=1)
+    ctx.add_init_script("try { sessionStorage.setItem('conexiones-biblia-pedir-sesion', '1'); } catch (e) {}")
+    ctx.route('**/*', lambda r: r.abort() if not r.request.url.startswith('http://127.0.0.1') else r.continue_())
+    pg = ctx.new_page(); pg.goto('http://127.0.0.1:8791/index.html', wait_until='domcontentloaded'); pg.wait_for_timeout(2500)
+    pg.locator('#tabbar .tab[data-tab="mz"]').first.click(); pg.wait_for_timeout(500)
+    pg.click('#mzPlus'); pg.wait_for_timeout(200); pg.screenshot(path='../l86_1.png')
+    pg.click('#mzPM button[data-k="p"]'); pg.wait_for_timeout(300)
+    pg.fill('#mzPDIn', 'amó Dios mundo'); pg.press('#mzPDIn','Enter'); pg.wait_for_timeout(2500); pg.screenshot(path='../l86_2.png')
+    pg.click('#mzPDPk'); pg.wait_for_timeout(300); pg.screenshot(path='../l86_3.png')
+    pg.click('#mzPkNo'); pg.click('#mzPDX'); pg.click('#mzPlus'); pg.click('#mzPM button[data-k="g"]'); pg.wait_for_timeout(300)
+    pg.click('#mzGDAdd'); pg.screenshot(path='../l86_4.png')
+    b.close()

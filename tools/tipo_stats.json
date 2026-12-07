@@ -1,0 +1,42 @@
+{
+ "totalRows": 31085,
+ "cross": {
+  "n": 288507,
+  "tema": 275832,
+  "frase": 9506,
+  "paralelo": 3169
+ },
+ "same": {
+  "n": 12054,
+  "tema": 9647,
+  "frase": 1594,
+  "paralelo": 813
+ },
+ "bytes": 90508,
+ "b64": 120680,
+ "votes3": {
+  "cross": {
+   "n": 89611,
+   "tema": 83026,
+   "frase": 4748,
+   "paralelo": 1837
+  },
+  "same": {
+   "n": 5082,
+   "tema": 3829,
+   "frase": 793,
+   "paralelo": 460
+  }
+ },
+ "thresholds": {
+  "paralelo": {
+   "n": 4,
+   "s": 20
+  },
+  "frase": {
+   "n": 3,
+   "s": 12
+  },
+  "maxRows": 60
+ }
+}

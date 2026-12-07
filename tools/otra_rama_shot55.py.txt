@@ -1,0 +1,156 @@
+"""v55: «+» y listón separados; tocar un versículo, su cita o una conexión abre su hoja (Copiar, Compartir, Leer en contexto,
+Estudiar este versículo, En tus estudios); deslizar un estudio para eliminarlo."""
+import sys, os, json, re
+sys.path.insert(0, '.')
+from fontpeek import ctx
+from playwright.sync_api import sync_playwright
+base = 'http://127.0.0.1:8765/index.html'
+ORIGIN = 'http://127.0.0.1:8765'
+OUT = '../shots55/'
+os.makedirs(OUT, exist_ok=True)
+fails = []
+def check(name, cond, info=''):
+    print(('  ok ' if cond else '  ** FALLA ') + name + (' — ' + str(info)[:300] if info else ''))
+    if not cond: fails.append(name)
+V = 26136   # Juan 3:16
+NOSHARE = "try { delete Navigator.prototype.share; delete Navigator.prototype.canShare; } catch (e) {}"
+HEAD = """([v]) => { const h = document.querySelector('#listBody .ls-grp[data-v="' + v + '"] > .lv-head');
+  return [getComputedStyle(h.querySelector('.lv-mk')).display !== 'none', getComputedStyle(h.querySelector('.lv-rb')).display !== 'none', h.dataset.mk || '']; }"""
+SHEET = """() => { const d = document.getElementById('rdSheet'), vis = (id) => !document.getElementById(id).hidden && getComputedStyle(document.getElementById(id)).display !== 'none';
+  return { open: d.open, mode: ['m-rd', 'm-head', 'm-row'].find((c) => d.classList.contains(c)) || '', range: d.classList.contains('m-range'), title: document.getElementById('rdsTitle').textContent,
+    go: vis('rdsGo'), listen: vis('rdsListen'), study: vis('rdsStudy'), copy: vis('rdsCopy'), share: vis('rdsShare'), ctx: vis('rdsCtx'),
+    sec: getComputedStyle(d.querySelector('.rds-sec')).display !== 'none', txt: vis('rdsTxt') ? document.getElementById('rdsTxt').textContent : '',
+    colors: getComputedStyle(document.getElementById('rdsMk')).display !== 'none', actsFirst: d.querySelector('.rds-acts').compareDocumentPosition(d.querySelector('.rds-mk')) === 4,
+    sts: vis('rdsSts') ? [...document.querySelectorAll('#rdsSts .rds-stb')].map((b) => b.textContent) : [] }; }"""
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    errs = []
+    def watch(p):
+        p.on('pageerror', lambda e: errs.append(str(e)))
+        p.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'ERR_' not in m.text else None)
+    c = ctx(b, ver='bes', viewport={'width': 412, 'height': 820}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    c.add_init_script(NOSHARE)
+    c.grant_permissions(['clipboard-read', 'clipboard-write'], origin=ORIGIN)
+    p = c.new_page(); watch(p)
+    p.goto(base + '#juan-3:16'); p.wait_for_selector('#listBody .ls-grp .ls-vt', timeout=60000); p.evaluate('document.fonts.ready'); p.wait_for_timeout(1000)
+    def close(): p.keyboard.press('Escape'); p.wait_for_timeout(250)
+
+    # ----- + y listón, separados -----
+    check('al principio: solo el +', p.evaluate(HEAD, [V]) == [True, False, ''], p.evaluate(HEAD, [V]))
+    p.click('#listBody .ls-grp[data-v="%d"] .lv-mk' % V); p.wait_for_timeout(350)
+    s = p.evaluate(SHEET)
+    check('el + abre la hoja del versículo: color, nota, estudio, Copiar, Compartir y Leer en contexto', s['open'] and s['mode'] == 'm-head' and s['copy'] and s['share'] and s['ctx'] and not s['go'] and not s['listen'] and not s['study'] and not s['sec'] and not s['txt'], s)
+    p.screenshot(path=OUT + 'hoja_estudio.png')
+    p.click('#rdsMk [data-mk="amarillo"]'); p.wait_for_timeout(250)
+    check('con solo color: no hay listón (el versículo se pinta)', p.evaluate(HEAD, [V]) == [True, False, 'amarillo'], p.evaluate(HEAD, [V]))
+    p.click('#rdsNoteBtn'); p.keyboard.type('Una nota'); p.wait_for_timeout(700)
+    check('con nota: aparece el listón, aparte', p.evaluate(HEAD, [V])[:2] == [True, True], p.evaluate(HEAD, [V]))
+    p.fill('#rdsNote', ''); p.wait_for_timeout(700); p.click('#rdsMkNone'); p.wait_for_timeout(200)
+    check('sin nota: se va el listón', p.evaluate(HEAD, [V]) == [True, False, ''], p.evaluate(HEAD, [V]))
+
+    # ----- Copiar y Compartir -----
+    p.click('#rdsCopy'); p.wait_for_timeout(300)
+    clip = p.evaluate('navigator.clipboard.readText()')
+    check('«Copiar»: la cita y el texto', clip.startswith('Juan 3:16 (BES)\nPorque de tal manera') and p.inner_text('#rdsSt') == 'Se copió Juan 3:16.', [clip[:80], p.inner_text('#rdsSt')])
+    p.click('#rdsShare'); p.wait_for_timeout(300)
+    clip = p.evaluate('navigator.clipboard.readText()')
+    check('«Compartir» (sin menú de compartir): con su enlace', clip.startswith('Juan 3:16 (BES)\n') and clip.endswith('\n\nhttps://versoconverso.github.io/Conexiones-de-la-Biblia/#juan-3:16') and p.inner_text('#rdsSt').startswith('Se copió con su enlace'), clip[-90:])
+    close()
+
+    # ----- tocar el texto o la cita -----
+    p.evaluate("([v]) => document.querySelector('#listBody .ls-grp[data-v=\"' + v + '\"] .lv-vt').dispatchEvent(new MouseEvent('click', { bubbles: true }))", [V]); p.wait_for_timeout(300)
+    check('tocar el texto del versículo abre su hoja', p.evaluate(SHEET)['open'] and p.evaluate(SHEET)['mode'] == 'm-head')
+    close()
+    p.click('#listBody .ls-grp[data-v="%d"] .lv-hr' % V); p.wait_for_timeout(300)
+    check('tocar su cita también', p.evaluate(SHEET)['open'] and p.evaluate(SHEET)['title'] == 'Juan 3:16')
+    close()
+    p.evaluate("""([v]) => { const t = document.querySelector('#listBody .ls-grp[data-v="' + v + '"] .lv-vt'), r = document.createRange(); r.selectNodeContents(t);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }""", [V]); p.wait_for_timeout(300)
+    check('si estás seleccionando texto, no se abre', not p.evaluate(SHEET)['open'])
+    p.evaluate('getSelection().removeAllRanges()')
+
+    # ----- Leer en contexto, y ← vuelve a Estudio -----
+    p.click('#listBody .ls-grp[data-v="%d"] .lv-hr' % V); p.wait_for_timeout(300)
+    p.click('#rdsCtx'); p.wait_for_timeout(1500)
+    st = p.evaluate("([v]) => { const sp = document.querySelector('#listBody .rd-v[data-v=\"' + v + '\"]'); return [document.body.classList.contains('rd-on'), document.getElementById('lsTitle').textContent, !!sp && sp.classList.contains('flash'), sp ? Math.round(sp.getBoundingClientRect().top) : -1]; }", [V])
+    check('«Leer en contexto»: el capítulo en Lectura, en ese versículo (marcado)', st[0] and st[1].startswith('Juan 3') and st[2] and 30 <= st[3] <= 200, st)
+    p.screenshot(path=OUT + 'contexto.png')
+    p.click('#lsBack'); p.wait_for_timeout(1500)
+    st = p.evaluate("() => [document.body.classList.contains('rd-on'), document.getElementById('lsTitle').textContent]")
+    check('← regresa a Juan 3:16, otra vez en Estudio', st[0] is False and st[1].startswith('Juan 3:16'), st)
+    p.click('#lsFwd'); p.wait_for_timeout(1500)
+    st = p.evaluate("() => [document.body.classList.contains('rd-on'), document.getElementById('lsTitle').textContent]")
+    check('→ vuelve a la lectura del capítulo', st[0] is True and st[1].startswith('Juan 3'), st)
+    # en Lectura: tocar el texto; en el capítulo completo no hace falta «Leer en contexto»
+    p.evaluate("([v]) => document.querySelector('#listBody .rd-v[data-v=\"' + v + '\"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))", [V]); p.wait_for_timeout(500)
+    s = p.evaluate(SHEET)
+    check('en Lectura, tocar el texto (no solo el número) abre la hoja, con Copiar y Compartir', s['open'] and s['mode'] == 'm-rd' and s['copy'] and s['share'] and s['study'] and s['sec'] and not s['ctx'], s)
+    close()
+    p.click('#lsBack'); p.wait_for_timeout(1500)
+
+    # ----- una conexión: su hoja, con «Estudiar este versículo» primero -----
+    a = p.evaluate("() => { const a = document.querySelector('#listBody a.lv-go[data-x=\"0\"]'); return [a.dataset.go, +a.dataset.v]; }")
+    p.click('#listBody a.lv-go[data-v="%d"][data-x="0"]' % a[1]); p.wait_for_timeout(400)
+    s = p.evaluate(SHEET)
+    check('tocar una conexión abre su hoja: su texto y «Estudiar este versículo» primero', s['open'] and s['mode'] == 'm-row' and s['title'] == a[0] and len(s['txt']) > 20 and s['go'] and s['actsFirst'] and s['colors'] and s['copy'] and s['ctx'] and not s['sec'], s)
+    p.screenshot(path=OUT + 'hoja_conexion.png')
+    p.click('#rdsGo'); p.wait_for_timeout(1200)
+    check('«Estudiar este versículo» te lleva a ella', not p.evaluate(SHEET)['open'] and p.inner_text('#lsTitle').startswith(a[0]), p.inner_text('#lsTitle'))
+    p.click('#lsBack'); p.wait_for_timeout(1200)
+    r = p.evaluate("() => { const a = [...document.querySelectorAll('#listBody a.lv-go')].find((x) => +x.dataset.x > 0); return a ? [a.dataset.go, +a.dataset.v, +a.dataset.x] : null; }")
+    if r:
+        p.click('#listBody a.lv-go[data-v="%d"][data-x="%d"]' % (r[1], r[2])); p.wait_for_timeout(400)
+        s = p.evaluate(SHEET)
+        check('una conexión de varios versículos: «Estudiar este pasaje», sin color ni nota', s['mode'] == 'm-row' and s['range'] and not s['colors'] and p.inner_text('#rdsGo').startswith('Estudiar este pasaje'), s)
+        p.click('#rdsStAdd'); p.wait_for_timeout(400)                       # sin estudios: uno nuevo con el pasaje
+        p.keyboard.type('Conexiones de Juan 3:16'); p.wait_for_timeout(600)
+        check('«Agregar a un estudio» agrega el pasaje completo', [x['x'] for x in p.evaluate("() => JSON.parse(localStorage.getItem('conexiones-biblia-estudios'))")[0]['it']] == [r[2]])
+        p.click('#stX'); p.wait_for_timeout(400)
+    # «En tus estudios»
+    p.click('#listBody .ls-grp[data-v="%d"] .lv-mk' % V); p.wait_for_timeout(300)
+    p.click('#rdsStAdd'); p.wait_for_timeout(300); p.click('#stPUl .stl-it'); p.wait_for_timeout(400)
+    s = p.evaluate(SHEET)
+    check('la hoja dice en qué estudios está el versículo', s['sts'] == ['Conexiones de Juan 3:16'] and p.evaluate(HEAD, [V])[1], s['sts'])
+    p.click('#rdsSts .rds-stb'); p.wait_for_timeout(400)
+    check('…y tocarlo abre el estudio', p.evaluate("() => document.getElementById('stDlg').open") and p.inner_text('#stTitle') == 'Conexiones de Juan 3:16')
+    p.click('#stX'); p.wait_for_timeout(300)
+
+    # ----- resultados de una búsqueda por palabras -----
+    p.fill('#jump', '"Jehová es mi pastor"'); p.click('#jumpGo'); p.wait_for_selector('#listBody .sr-row a.lv-go', timeout=30000); p.wait_for_timeout(600)
+    p.click('#listBody .sr-row a.lv-go'); p.wait_for_timeout(400)
+    s = p.evaluate(SHEET)
+    check('un resultado de búsqueda: su hoja, con «Estudiar este versículo»', s['open'] and s['mode'] == 'm-row' and s['title'] == 'Salmos 23:1' and s['go'], s)
+    p.click('#rdsGo'); p.wait_for_timeout(1200)
+    check('…y te lleva al versículo', p.inner_text('#lsTitle').startswith('Salmos 23:1'), p.inner_text('#lsTitle'))
+
+    # ----- deslizar un estudio para eliminarlo -----
+    p.evaluate("""() => { const a = JSON.parse(localStorage.getItem('conexiones-biblia-estudios')); a.push({ id: 'otro1234', t: 1, ti: 'Otro estudio', de: '', it: [{ v: 26136, x: 0, n: '' }] }); localStorage.setItem('conexiones-biblia-estudios', JSON.stringify(a)); }""")
+    p.reload(); p.wait_for_selector('#listBody .ls-grp', timeout=60000); p.wait_for_timeout(700)
+    p.click('#lsMenuBtn'); p.wait_for_timeout(200); p.click('#lsStList'); p.wait_for_timeout(400)
+    cdp = c.new_cdp_session(p)
+    def swipe(sel, dx, steps=10):
+        bx = p.locator(sel).bounding_box(); y = bx['y'] + bx['height'] / 2; x0 = bx['x'] + bx['width'] - 40
+        cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x0, 'y': y}]})
+        for i in range(1, steps + 1):
+            cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x0 + dx * i / steps, 'y': y}]}); p.wait_for_timeout(16)
+        cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); p.wait_for_timeout(350)
+    SW = "() => [...document.querySelectorAll('#stUl > li')].map((li) => [li.querySelector('.stl-t').textContent, Math.round(new DOMMatrixReadOnly(getComputedStyle(li.querySelector('.stl-it')).transform).m41)])"
+    swipe('#stUl > li:nth-child(1) .stl-it', -30)
+    check('un deslizamiento corto no abre nada', p.evaluate(SW)[0][1] == 0 and not p.evaluate("() => document.getElementById('stDlg').open"), p.evaluate(SW))
+    swipe('#stUl > li:nth-child(2) .stl-it', -150)
+    st = p.evaluate(SW)
+    check('deslizar un estudio a la izquierda muestra «Eliminar»', st[1][1] == -96 and st[0][1] == 0 and p.is_visible('#stUl > li:nth-child(2) .stl-del'), st)
+    p.screenshot(path=OUT + 'deslizar.png')
+    name = st[1][0]
+    p.click('#stUl > li:nth-child(2) .stl-del'); p.wait_for_timeout(400)
+    check('tocar «Eliminar» lo elimina, con «Deshacer»', [x[0] for x in p.evaluate(SW)] == [st[0][0]] and p.inner_text('#stLSt').startswith('Se eliminó «' + name + '».') and p.is_visible('#stLUndo'), p.inner_text('#stLSt'))
+    p.click('#stLUndo'); p.wait_for_timeout(300)
+    check('«Deshacer» lo regresa', sorted(x[0] for x in p.evaluate(SW)) == sorted([st[0][0], name]) and p.inner_text('#stLSt') == 'Se recuperó «' + name + '».', p.evaluate(SW))
+    swipe('#stUl > li:nth-child(1) .stl-it', -150); swipe('#stUl > li:nth-child(1) .stl-it', 150)
+    check('deslizarlo de regreso lo cierra', p.evaluate(SW)[0][1] == 0, p.evaluate(SW))
+    p.click('#stUl > li:nth-child(1) .stl-it'); p.wait_for_timeout(400)
+    check('tocar un estudio (sin deslizar) lo abre', p.evaluate("() => document.getElementById('stDlg').open"))
+    c.close()
+    check('sin errores en la consola', not errs, errs[:3])
+    b.close()
+print('FALLAS:', len(fails), fails)

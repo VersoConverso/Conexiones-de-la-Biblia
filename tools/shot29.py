@@ -1,0 +1,63 @@
+"""v25: tamaño de letra («Aa» junto a «Filtros»)."""
+from playwright.sync_api import sync_playwright
+import sys; sys.path.insert(0, '.')
+from fontpeek import ctx, wait, estudio, cfg_open, cfg_close, set_size, cur_size
+BASE = 'http://127.0.0.1:8765/index.html'
+fails, errs = [], []
+def check(c, m):
+    print(('OK   ' if c else 'FAIL ') + m)
+    if not c: fails.append(m)
+FS = "parseFloat(getComputedStyle(document.querySelector('#listBody .lv-txt')).fontSize)"
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    c = ctx(b, viewport={'width': 1280, 'height': 860})
+    pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + '#mateo-7:7'); wait(pg)
+    # v84: el tamaño de letra está en la configuración (el engrane de abajo), con la versión, el rojo y el tema
+    top = pg.evaluate("() => [!document.querySelector('#sizeBtn, #verBtn'), !!document.querySelector('#tabbar .tab[data-tab=cfg]')]")
+    check(top == [True, True], f'arriba ya no está «Aa» (ni la versión): están en el engrane de abajo (v84) {top}')
+    f0 = pg.evaluate(FS)
+    cfg_open(pg)
+    items = pg.evaluate("[...document.querySelectorAll('#cfgSize label')].map(l => [l.querySelector('.cfg-sn').textContent, String(l.querySelector('input').checked)])")
+    check(items == [['Pequeña', 'false'], ['Normal', 'true'], ['Grande', 'false'], ['Muy grande', 'false']], f'configuración: los cuatro tamaños y «Normal» marcado {items}')
+    pg.screenshot(path='../shots28/tam_menu.png', clip={'x': 0, 'y': 0, 'width': 1280, 'height': 860})
+    pg.click('#cfgSize label:has(input[value="xl"])'); pg.wait_for_timeout(400)
+    cfg_close(pg)
+    f1 = pg.evaluate(FS)
+    tr = pg.evaluate("[...document.querySelectorAll('#listBody .lv-row')].every(li => !li.querySelector('.lv-exp').hidden === ((t => t.scrollHeight > t.clientHeight + 2)(li.querySelector('.lv-txt')) || li.classList.contains('open')))")
+    check(abs(f1 - f0 * 1.32) < 0.2 and pg.evaluate("document.documentElement.dataset.tam") == 'xl' and tr, f'«Muy grande»: {f0} → {f1:.2f} px y ⌄ recalculado')
+    pg.reload(); wait(pg)
+    check(abs(pg.evaluate(FS) - f1) < 0.2 and cur_size(pg) == 'xl', 'al volver a abrir la página conserva «Muy grande»')
+    set_size(pg, 's')
+    check(abs(pg.evaluate(FS) - f0 * 0.88) < 0.2, f'«Pequeña»: {pg.evaluate(FS):.2f} px')
+    cfg_open(pg); pg.focus('#cfgSize input:checked'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(250)
+    check(cur_size(pg) == 'm' and abs(pg.evaluate(FS) - f0) < 0.2 and pg.evaluate("document.activeElement.value") == 'm', 'teclado: con las flechas, el tamaño siguiente («Normal»)')
+    cfg_close(pg)
+    pg.keyboard.press('Escape'); c.close()
+    # celular angosto con «Muy grande»
+    for w in (360, 320):
+        c = ctx(b, viewport={'width': w, 'height': 740}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(BASE); estudio(pg)
+        pg.evaluate("localStorage.setItem('conexiones-biblia-tamano', 'xl')")
+        pg.goto(BASE + '#1-tesalonicenses-4:16'); pg.reload(); wait(pg)
+        sw = pg.evaluate('document.scrollingElement.scrollWidth')
+        over = pg.evaluate("[...document.querySelectorAll('#listBody .lv-ref, #toolbar .ord-row')].filter(e => e.scrollWidth > e.clientWidth + 1).length")
+        cfg_open(pg)
+        mr = pg.evaluate("(() => { const d = document.getElementById('acctDlg'), r = document.getElementById('cfgSize').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), d.scrollWidth <= d.clientWidth]; })()")
+        check(sw <= w and over == 0 and mr[0] >= 0 and mr[1] <= w and mr[2], f'{w}px con «Muy grande»: sin desbordes ({sw}px), la configuración dentro de la pantalla {mr}')
+        pg.screenshot(path=f'../shots28/tam_{w}_menu.png')
+        cfg_close(pg)
+        pg.evaluate("document.getElementById('lsTitle').scrollIntoView()"); pg.wait_for_timeout(200)
+        pg.screenshot(path=f'../shots28/tam_{w}_xl.png')
+        pg.goto(BASE + '#juan-3'); wait(pg)
+        sw = pg.evaluate('document.scrollingElement.scrollWidth')
+        check(sw <= w and pg.evaluate("!!document.querySelector('#listBody .ls-grp.lv')"), f'{w}px «Muy grande»: un capítulo empieza con textos y sin desbordes ({sw}px)')
+        pg.click('#lsMenuBtn'); pg.wait_for_timeout(150); pg.click('#lsView'); wait(pg)
+        sw = pg.evaluate('document.scrollingElement.scrollWidth')
+        check(sw <= w and pg.evaluate("!document.querySelector('#listBody .ls-grp.lv')"), f'{w}px «Muy grande» en vista compacta: sin desbordes ({sw}px)')
+        pg.evaluate("document.getElementById('lsTitle').scrollIntoView()"); pg.wait_for_timeout(200)
+        pg.screenshot(path=f'../shots28/tam_{w}_cap.png')
+        c.close()
+    b.close()
+print('errores:', errs or 'ninguno'); print('FALLAS:', len(fails))
