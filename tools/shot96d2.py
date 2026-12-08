@@ -1,7 +1,7 @@
 """v96 (d): en Memorizar, al quitar el último versículo vuelve el botón grande; con «Deshacer», el + de arriba."""
 import sys
 from playwright.sync_api import sync_playwright
-URL = 'http://127.0.0.1:8791/index.html'
+URL = 'http://127.0.0.1:8792/index.html'
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp'
 errs = []
 def check(name, ok, extra=''):
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     pg.fill('#mzPDIn', 'Juan 3:16'); pg.press('#mzPDIn', 'Enter'); pg.wait_for_timeout(800); pg.click('#mzPDX'); pg.wait_for_timeout(400)
     pg.locator('#mzUl .mzl-it').first.click(); pg.wait_for_timeout(800)
     pg.click('#mzCfg'); pg.wait_for_timeout(400)
-    pg.click('#mzDel'); pg.wait_for_timeout(600)
+    pg.click('#mzDel'); pg.click('#mzDelOk'); pg.wait_for_timeout(600)   # v97: pregunta antes
     check('al quitar el último: botón grande y sin +', pg.is_visible('#mzNew') and not pg.is_visible('#mzPlus'), pg.inner_text('#mzMsg'))
     pg.screenshot(path=f'{OUT}/v96_mas_memorizar_quitado.png')
     pg.locator('#mzMsg .linkbtn').click(); pg.wait_for_timeout(400)
