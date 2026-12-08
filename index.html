@@ -159,6 +159,10 @@ h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing
 input[type="text"], select { height: 34px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); padding: 0 10px; min-width: 0; }
 select { padding-right: 6px; }
 .jumprow { display: flex; gap: 6px; }
+.jbook { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.jbook svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.jbook:hover { background: var(--grid); }
+.jbook:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .jumprow input { width: 190px; }
 .toolbar .field.grow { flex: 1 1 380px; max-width: 680px; }
 .jumpbox { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
@@ -1434,6 +1438,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
       <div class="field grow">
         <label for="jump" id="jumpLab" class="sr">Pasajes a leer</label>
         <div class="jumprow">
+          <button class="jbook" type="button" id="jumpBook" aria-label="Buscar por libro, capítulo y versículo" title="Buscar por libro, capítulo y versículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 3.5 5.2V19c3.5-.6 6.5-.2 8.5 1.3 2-1.5 5-1.9 8.5-1.3V5.2C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13.8"/><path d="M6 9.2h3M6 12.2h3M6 15.2h3"/><path d="M15 9.2h3M15 12.2h3M15 15.2h3"/></svg></button>
           <div class="jumpbox">
             <input id="jump" type="text" placeholder="Busca un pasaje, una palabra o Strong" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="jumpMsg">
             <button class="jclear" type="button" id="jumpClear" aria-label="Borrar el texto del buscador" title="Borrar" hidden>×</button>
@@ -6830,7 +6835,7 @@ const QM_IC = {
   compartir: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
   lupa: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
   version: '<path d="M4 6h10M4 10h7M4 14h10M4 18h7"/><path d="M17 8l3 3-3 3"/>',
-  libros: '<path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5z"/><path d="M15.8 5.4l3.2-.9 3 14.4-3.2.9z"/>',
+  libros: '<path d="M12 6.5C10 5 7 4.6 3.5 5.2V19c3.5-.6 6.5-.2 8.5 1.3 2-1.5 5-1.9 8.5-1.3V5.2C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13.8"/><path d="M6 9.2h3M6 12.2h3M6 15.2h3"/><path d="M15 9.2h3M15 12.2h3M15 15.2h3"/>',
   reloj: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.2h3.2"/><path d="M12 8v4.2l2.8 1.8"/>'
 };
 const qmIc = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + QM_IC[k] + '</svg>';
@@ -7983,11 +7988,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 93, fecha: '7 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 94, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
+    ['Buscar por libro y capítulo:', ' a la izquierda del buscador hay un libro abierto: tócalo para elegir libro, capítulo y versículo.'],
     ['Nombre del grupo:', ' en Grupo de pasajes y en Editar el grupo, el campo tiene la misma letra y el mismo borde que el título de Nuevo Estudio.'],
-    ['Memorizar, ventanas nuevas:', ' Agregar pasaje(s), Grupo de pasajes, Editar el grupo y Editar pasaje tienen el diseño de Editar el estudio: títulos con línea abajo, campos claros y los botones al pie.'],
-    ['Editar el texto del pasaje:', ' el texto se ve de tamaño normal, como en la lista, no en el tamaño grande de la pantalla completa.']
+    ['Memorizar, ventanas nuevas:', ' Agregar pasaje(s), Grupo de pasajes, Editar el grupo y Editar pasaje tienen el diseño de Editar el estudio.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -8548,6 +8553,7 @@ function buildStaticUi() {
     if (runPassages($('jump').value, { clearNav: true })) { addRecent(pas.text); $('jump').blur(); qClose(); }
   });
   $('jump').addEventListener('input', () => { $('jumpMsg').textContent = ''; $('jumpMsg').classList.remove('err'); syncClear(); showRecent(true); });
+  $('jumpBook').addEventListener('click', () => { pkOpen(); });   /* libro, capítulo y versículo */
   $('jumpClear').addEventListener('click', () => {
     $('jump').value = ''; syncClear(); $('jumpMsg').textContent = ''; $('jumpMsg').classList.remove('err'); $('jump').focus(); showRecent(true);
   });
