@@ -110,7 +110,7 @@ h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-ic { box-shadow: 0 0 0 1px var(--axis); } }
 .brand h1 b { font-weight: 700; }
 .toolbar .field.grow { max-width: 760px; }
-.toolbar .jumpbox #jump { height: 44px; padding: 0 82px 0 13px; border-radius: 12px; font-size: 16px; }
+.toolbar .jumpbox #jump { height: 44px; padding: 0 82px 0 46px; border-radius: 12px; font-size: 16px; }   /* a la izquierda, el libro */
 .toolbar .jumpbox #jump:placeholder-shown { padding-right: 46px; }
 .toolbar .jumpbox #jump { text-overflow: ellipsis; }
 .toolbar .jumpbox #jump::placeholder { font-size: 14.5px; }
@@ -159,10 +159,15 @@ h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing
 input[type="text"], select { height: 34px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); padding: 0 10px; min-width: 0; }
 select { padding-right: 6px; }
 .jumprow { display: flex; gap: 6px; }
-.jbook { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
-.jbook svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.jbook:hover { background: var(--grid); }
-.jbook:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.jbook { position: absolute; top: 50%; left: 4px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
+.jbook svg, .bkin svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.jbook:hover, .bkin:hover { background: var(--grid); }
+.jbook:focus-visible, .bkin:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* el mismo libro dentro de los demás cuadros donde se escribe una cita */
+.bkbox { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.bkbox > input { width: 100%; }
+.std .bkbox > input, .bkbox > input { padding-left: 44px; }
+.bkin { position: absolute; top: 50%; left: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
 .jumprow input { width: 190px; }
 .toolbar .field.grow { flex: 1 1 380px; max-width: 680px; }
 .jumpbox { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
@@ -973,6 +978,12 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .pk-all { flex: none; height: 38px; padding: 0 14px; border: 1px solid var(--axis); border-radius: 19px; background: var(--surface); color: var(--ink); font: 600 14px/1 var(--font-body); cursor: pointer; }
 .pk-all:hover { background: var(--grid); }
 .pk-all:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+/* al elegir una cita para un cuadro: abajo, la cita elegida y «Usar» */
+.pk-foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--surface); }
+.pk-fcur { min-width: 0; margin: 0; font: 700 17px/1.3 var(--font-body); }
+.pk-fcur.hint { color: var(--ink-2); font: 400 14px/1.35 var(--font-body); }
+.pk-use { flex: none; height: 42px; padding: 0 22px; border-radius: 10px; font-weight: 600; }
+.pk-use:disabled { opacity: 0.45; cursor: default; }
 .pk-rc { display: block; width: 100%; padding: 13px 20px; border: 0; background: none; color: var(--ink); font: 400 17px/1.3 var(--font-body); text-align: left; cursor: pointer; }
 .pk-rc:hover { background: var(--grid); }
 .pk-empty { margin: 16px 20px; color: var(--ink-2); }
@@ -1270,21 +1281,15 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .mz-pmenu[hidden] { display: none; }
 .mz-pmenu button { text-align: left; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 15px/1.2 var(--font-body); cursor: pointer; }
 .mz-pmenu button:hover, .mz-pmenu button:focus-visible { background: var(--fill, rgba(127,127,127,.12)); }
-.mzpd-pk { margin-top: 10px; }
 .mzpd-res { margin-top: 12px; }
 .mzpd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 .mzpd-row .lv-ref { font-weight: 600; }
 .mzpd-row .lv-txt { display: block; margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
 .mzpd-row .btn { height: 38px; border-radius: 8px; font-weight: 600; }
-.mzpk select { width: 100%; height: 44px; margin: 2px 0 12px; font: 16px var(--font-body); }
-.mzpk label { display: block; font-weight: 600; }
-.mzpk-cur { margin: 4px 0 12px; font-weight: 600; }
 .mzgd-rows { display: grid; gap: 8px; margin: 10px 0; }
-.mzgd-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px 36px; gap: 6px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.mzgd-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 6px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .mzgd-row .mzgd-n { grid-column: 1 / -1; }
 #mzGDName { width: 100%; box-sizing: border-box; }
-.mzgd-pk { width: 36px; height: 36px; border: 0; border-radius: var(--radius); background: none; color: var(--ink-2); cursor: pointer; }
-.mzgd-pk svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mzgd-row input { min-width: 0; }
 .mzgd-row.mzge-old { grid-template-columns: minmax(0, 1fr) 36px; }
 .mzge-old .mzge-c { font-weight: 600; overflow-wrap: anywhere; }
@@ -1382,25 +1387,22 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .src-body h3.std-h { margin: 18px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--grid); }
 .std .std-lb + .std-add, .std .std-lb + input { margin-top: 0; }
 .std .mzg-hint { margin: 6px 2px 0; }
-.std .mzpd-pk, .std .mzgd-more { display: inline-flex; align-items: center; height: 42px; margin-top: 12px; border-radius: 10px; font-weight: 600; }
+.std .mzgd-more { display: inline-flex; align-items: center; height: 42px; margin-top: 12px; border-radius: 10px; font-weight: 600; }
 .std .mzpd-res { margin-top: 0; }
 .std .mzpd-row { padding: 12px 0; border-top: 1px solid var(--grid); }
 .mzpd-rh { display: none; }
 .src-body:has(#mzPDRes li) .mzpd-rh { display: block; }
 .std .mzgd-rows { margin: 0; gap: 0; }
-.std .mzgd-row { grid-template-columns: minmax(0, 1fr) 38px 38px; gap: 6px; padding: 12px 0; border-top: 1px solid var(--grid); border-bottom: 0; }
+.std .mzgd-row { grid-template-columns: minmax(0, 1fr) 38px; gap: 6px; padding: 12px 0; border-top: 1px solid var(--grid); border-bottom: 0; }
 .std .mzgd-row.mzge-old { grid-template-columns: minmax(0, 1fr) 38px; }
 .std .mzgd-row .mzgd-n { margin-top: 2px; }
-.std .mzgd-pk, .std .mzgd-del { width: 38px; height: 38px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); }
-.std .mzgd-pk:hover, .std .mzgd-del:hover { background: var(--grid); }
+.std .mzgd-del { width: 38px; height: 38px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.std .mzgd-del:hover { background: var(--grid); }
 .std .mzge-old .mzge-c { font: 700 15.5px/1.3 var(--font-body); }
 .std .mzge-old.gone .mzgd-del { background: var(--grid); }
 .std .std-acts { margin: 10px 0 2px; }
 .std .mzge-rb { display: flex; gap: 8px; }
 .std .std-foot .btn { height: 42px; }
-.mzpk label { margin: 12px 0 4px; color: var(--ink-2); font-size: 12.5px; font-weight: 600; }
-.mzpk select { height: 44px; margin: 0 0 4px; padding: 0 10px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: 400 16px var(--font-body); }
-.mzpk .std-foot, .mzpk .mzg-btns { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--grid); }
 /* editar pasaje: el panel de configuración del versículo */
 .mz-opts { margin-top: 12px; }
 .mz-opts .mz-row .btn:not(.mz-pm), .mz-opts .mz-del .btn { height: 42px; border-radius: 10px; font-weight: 600; }
@@ -1438,8 +1440,8 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
       <div class="field grow">
         <label for="jump" id="jumpLab" class="sr">Pasajes a leer</label>
         <div class="jumprow">
-          <button class="jbook" type="button" id="jumpBook" aria-label="Buscar por libro, capítulo y versículo" title="Buscar por libro, capítulo y versículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 3.5 5.2V19c3.5-.6 6.5-.2 8.5 1.3 2-1.5 5-1.9 8.5-1.3V5.2C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13.8"/><path d="M6 9.2h3M6 12.2h3M6 15.2h3"/><path d="M15 9.2h3M15 12.2h3M15 15.2h3"/></svg></button>
           <div class="jumpbox">
+            <button class="jbook" type="button" id="jumpBook" aria-label="Buscar por libro, capítulo y versículo" title="Buscar por libro, capítulo y versículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 3.5 5.2V19c3.5-.6 6.5-.2 8.5 1.3 2-1.5 5-1.9 8.5-1.3V5.2C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13.8"/><path d="M6 9.2h3M6 12.2h3M6 15.2h3"/><path d="M15 9.2h3M15 12.2h3M15 15.2h3"/></svg></button>
             <input id="jump" type="text" placeholder="Busca un pasaje, una palabra o Strong" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="jumpMsg">
             <button class="jclear" type="button" id="jumpClear" aria-label="Borrar el texto del buscador" title="Borrar" hidden>×</button>
             <button class="jgo" type="submit" id="jumpGo" aria-label="Ver" title="Ver (mantenla presionada: más opciones)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
@@ -1681,25 +1683,9 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     </form>
     <p class="mzg-hint">Escribe un pasaje (varios, separados con punto y coma; después de «=», una nota) o palabras que recuerdes del versículo: te muestro los que las tienen para que elijas.</p>
     <p class="std-msg" id="mzPDMsg" role="status"></p>
-    <h3 class="std-h">O elígelo</h3>
-    <button class="btn mzpd-pk" type="button" id="mzPDPk">Elegir libro, capítulo y versículo</button>
     <h3 class="std-h mzpd-rh">Resultados</h3>
     <ul class="stl-list mzpd-res" id="mzPDRes"></ul>
   </div>
-</dialog>
-<dialog class="src mzl mzpk std" id="mzPk" aria-labelledby="mzPkTitle">
-  <div class="src-head">
-    <h2 id="mzPkTitle">Elegir la cita</h2>
-    <button class="src-x" type="button" id="mzPkX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
-  </div>
-  <form class="src-body" id="mzPkF">
-    <label for="mzPkB">Libro</label><select id="mzPkB"></select>
-    <label for="mzPkC">Capítulo</label><select id="mzPkC"></select>
-    <label for="mzPkV1">Versículo</label><select id="mzPkV1"></select>
-    <label for="mzPkV2">Hasta el versículo (si son varios)</label><select id="mzPkV2"></select>
-    <p class="mzpk-cur" id="mzPkCur"></p>
-    <div class="mzg-btns"><button class="btn" type="button" id="mzPkNo">Cancelar</button><button class="btn pri" type="submit" id="mzPkOk">Usar</button></div>
-  </form>
 </dialog>
 <dialog class="src mzl mzgd std" id="mzGDlg" aria-labelledby="mzGDTitle">
   <div class="src-head">
@@ -4291,6 +4277,7 @@ function wireSt() {
     stCur.it.splice(Math.min(stUndo.k, stCur.it.length), 0, stUndo.p); stUndo = null;
     stTouch(stCur); stRenderEdit(); $('stAddMsg').textContent = 'Se volvió a poner.';
   });
+  bkField($('stAddIn'), { chap: true });
   $('stAddF').addEventListener('submit', (e) => {
     e.preventDefault();
     const inp = $('stAddIn'), t = inp.value.trim(), msg = $('stAddMsg'); if (!t || !stCur) return;
@@ -4426,7 +4413,8 @@ function wireBars() {
    tocar un capítulo, sus versículos, y tocar uno lo abre en su lugar («Todo el capítulo», el capítulo). En ⋮: las
    búsquedas recientes y el orden de los libros (tradicional o alfabético), que se recuerda en el dispositivo. */
 const PK_KEY = 'conexiones-biblia-libros';
-const pk = { view: 'libros', open: -1, c: -1, pick: null };
+const pk = { view: 'libros', open: -1, c: -1, pick: null, a: -1, z: -1 };   /* a-z: los versículos elegidos para un cuadro */
+const BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 3.5 5.2V19c3.5-.6 6.5-.2 8.5 1.3 2-1.5 5-1.9 8.5-1.3V5.2C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13.8"/><path d="M6 9.2h3M6 12.2h3M6 15.2h3"/><path d="M15 9.2h3M15 12.2h3M15 15.2h3"/></svg>';
 function pkCfg() {
   let o = null;
   try { o = JSON.parse(localStorage.getItem(PK_KEY) || 'null'); } catch (_) { o = null; }
@@ -4443,7 +4431,8 @@ function pkSync() {                                     /* el título del pasaje
 /* el versículo de donde se parte: el que se memoriza (al elegir otro para Memorizar) o el primero del pasaje que se ve */
 const pkCurV = () => (pk.pick ? pk.pick.v : pkHas() ? pas.blocks[0].v0 : -1);
 const pkKey = (b) => { const m = /^(\d) (.*)$/.exec(BOOKS[b][0]); return m ? m[2] + ' ' + m[1] : BOOKS[b][0]; };   /* «1 Corintios» va con la C */
-function pkOpen(view, pick) {                           /* pick: { v, go(v) }: elegir un versículo (Memorizar), en vez de abrirlo */
+function pkOpen(view, pick) {                           /* pick: { v, go(v) }: elegir un versículo (Memorizar), en vez de abrirlo;
+                                                           con fill: la cita para un cuadro, go(texto) (ver bkField) */
   if (!ready) return;
   const d = $('pkDlg');
   pk.pick = pick || null;
@@ -4489,6 +4478,7 @@ function pkExpand(b) {                                  /* sus capítulos, debaj
   if (r.bottom > innerHeight - 8) d.scrollTop += Math.min(r.bottom - innerHeight + 16, bt.getBoundingClientRect().top - 70);   /* que se vean */
 }
 function pkVerses(c) {                                  /* los versículos del capítulo */
+  if (pk.pick && pk.pick.fill) { pkFillVerses(c); return; }
   pk.view = 'versiculos'; pk.c = c; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
   const body = $('pkBody'), grid = el('div', 'pk-grid');
   grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Versículos de ' + chapterName(c));
@@ -4506,6 +4496,53 @@ function pkVerses(c) {                                  /* los versículos del c
     top.append(h, all); body.append(top, grid);
   }
   $('pkDlg').scrollTop = 0;
+}
+function pkFillVerses(c) {                              /* para un cuadro: uno, o el primero y el último de varios; luego «Usar» */
+  pk.view = 'versiculos'; pk.c = c; pk.a = pk.z = -1; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
+  const body = $('pkBody'), grid = el('div', 'pk-grid'), top = el('div', 'pk-subr');
+  grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Versículos de ' + chapterName(c));
+  for (let i = 0; i < chapVerses[c]; i++) {
+    const n = el('button', 'pk-n', String(i + 1)); n.type = 'button'; n.dataset.v = String(chapStart[c] + i);
+    n.setAttribute('aria-label', refText(chapStart[c] + i, 0)); n.setAttribute('aria-pressed', 'false'); grid.append(n);
+  }
+  top.append(el('h3', 'pk-sub', chapterName(c)));
+  if (pk.pick.chap) { const all = el('button', 'pk-all', 'Todo el capítulo'); all.type = 'button'; all.dataset.all = String(c); top.append(all); }
+  const foot = el('div', 'pk-foot'), cur = el('p', 'pk-fcur'), use = el('button', 'btn pri pk-use', 'Usar');
+  cur.id = 'pkFCur'; cur.setAttribute('aria-live', 'polite'); use.type = 'button'; use.id = 'pkUse';
+  foot.append(cur, use);
+  body.textContent = ''; body.append(top, grid, foot); pkFillPaint();
+  $('pkDlg').scrollTop = 0;
+}
+function pkFillTap(v) {                                 /* el primero; otro después, el último (hasta max); antes, empieza ahí */
+  const max = pk.pick.max || 0;
+  if (pk.a < 0 || v < pk.a || (max && v - pk.a >= max)) pk.a = pk.z = v;
+  else if (v === pk.a && pk.z === pk.a) pk.a = pk.z = -1;   /* tocar otra vez el único: se quita */
+  else pk.z = v;
+  pkFillPaint();
+}
+function pkFillPaint() {
+  for (const n of $('pkBody').querySelectorAll('.pk-n[data-v]')) { const on = pk.a >= 0 && +n.dataset.v >= pk.a && +n.dataset.v <= pk.z; n.classList.toggle('cur', on); n.setAttribute('aria-pressed', String(on)); }
+  const cur = $('pkFCur'), use = $('pkUse'), max = pk.pick.max || 0; if (!cur) return;
+  cur.classList.toggle('hint', pk.a < 0);
+  cur.textContent = pk.a >= 0 ? refText(pk.a, pk.z - pk.a) : 'Toca un versículo; para varios, toca también el último' + (max ? ' (hasta ' + max + ')' : '') + '.';
+  use.disabled = pk.a < 0;
+}
+function pkFillUse(t) { const go = pk.pick.go; pkClose(); go(t); }
+/* el libro abierto dentro de un cuadro donde se escribe una cita: o: { max (versículos), chap (se puede «Todo el capítulo») } */
+function bkField(inp, o) {
+  const box = el('span', 'bkbox'), b = el('button', 'bkin');
+  b.type = 'button'; b.title = 'Elegir libro, capítulo y versículo'; b.setAttribute('aria-label', b.title); b.innerHTML = BOOK_SVG;
+  if (inp.parentNode) inp.parentNode.insertBefore(box, inp);
+  box.append(b, inp);
+  b.addEventListener('click', () => {
+    let v = -1;                                         /* si ya tiene una cita, se abre en su libro */
+    try { const p = parsePassages(inp.value); if (p.blocks.length) v = p.blocks[0].v0; } catch (_) { v = -1; }
+    pkOpen(v >= 0 ? 'cap' : null, { fill: true, v, max: (o && o.max) || 0, chap: !!(o && o.chap), go: (t) => {
+      inp.value = t; inp.dispatchEvent(new Event('input', { bubbles: true }));
+      if (matchMedia('(pointer: fine)').matches) { try { inp.focus(); inp.setSelectionRange(t.length, t.length); } catch (_) { /* sin foco */ } }
+    } });
+  });
+  return box;
 }
 function pkRecent() {
   pk.view = 'recientes'; pkHeadSet('Recientes', 'Volver a los libros');
@@ -4532,8 +4569,9 @@ function pkGo(text, v) {                                /* abrir lo elegido (y, 
   requestAnimationFrame(seek);
 }
 function pkChapGo(c) { pkVerses(c); }                   /* después del capítulo, el versículo */
-function pkChapAll(c) { const b = chapBook[c]; pkGo(BOOKS[b][4] === 1 ? BOOKS[b][0] : chapterName(c)); }   /* «Todo el capítulo» */
+function pkChapAll(c) { const b = chapBook[c], t = BOOKS[b][4] === 1 ? BOOKS[b][0] : chapterName(c); if (pk.pick && pk.pick.fill) pkFillUse(t); else pkGo(t); }   /* «Todo el capítulo» */
 function pkVerseGo(v) {                                 /* en Lectura, el capítulo con ese versículo; en Estudio, el versículo */
+  if (pk.pick && pk.pick.fill) { pkFillTap(v); return; }  /* (para un cuadro: se marca) */
   if (pk.pick) { const go = pk.pick.go; pkClose(); go(v); return; }   /* (o el que se va a memorizar) */
   const c = verseChap[v], b = chapBook[c];
   if (rd.on) pkGo(BOOKS[b][4] === 1 ? BOOKS[b][0] : chapterName(c), v); else pkGo(refText(v, 0));
@@ -4580,6 +4618,7 @@ function wirePk() {
     else if (t.dataset.c != null) pkChapGo(+t.dataset.c);
     else if (t.dataset.v != null) pkVerseGo(+t.dataset.v);
     else if (t.dataset.t != null) pkGo(t.dataset.t);
+    else if (t.id === 'pkUse' && pk.a >= 0) pkFillUse(refText(pk.a, pk.z - pk.a));
   });
   $('pkMenuBtn').addEventListener('click', () => pkMenu($('pkMenu').hidden));
   $('pkMenu').addEventListener('click', (e) => {
@@ -6507,36 +6546,8 @@ function wireMz() {
     const r = pdAdd(t);
     if (r.added.length) pdIn.value = '';
   });
-  $('mzPDPk').addEventListener('click', () => mzPickOpen('Agregar', (t) => { pdAdd(t); }));
+  bkField(pdIn, { max: MZ_MAXV });
 
-  /* el selector: libro, capítulo y versículo(s) */
-  const pk = $('mzPk'), pkB = $('mzPkB'), pkC = $('mzPkC'), pkV1 = $('mzPkV1'), pkV2 = $('mzPkV2');
-  let pkCb = null;
-  const opts = (sel, n, from, first) => { const keep = sel.value; sel.replaceChildren(); if (first) { const o = document.createElement('option'); o.value = ''; o.textContent = first; sel.append(o); } for (let k = from; k <= n; k++) { const o = document.createElement('option'); o.value = String(k); o.textContent = String(k); sel.append(o); } if ([...sel.options].some((o) => o.value === keep)) sel.value = keep; };
-  const pkText = () => {
-    const b = +pkB.value, c = +pkC.value, v1 = +pkV1.value, v2 = pkV2.value ? +pkV2.value : 0;
-    return BOOKS[b][0] + ' ' + c + ':' + v1 + (v2 > v1 ? '-' + v2 : '');
-  };
-  const pkSync = (lvl) => {
-    const b = +pkB.value;
-    if (lvl <= 0) opts(pkC, BOOKS[b][4], 1);
-    const h = bookFirst[b] + (+pkC.value || 1) - 1, nv = chapVerses[h];
-    if (lvl <= 1) opts(pkV1, nv, 1);
-    const v1 = +pkV1.value || 1;
-    opts(pkV2, Math.min(nv, v1 + MZ_MAXV - 1), v1 + 1, 'Solo este versículo');
-    $('mzPkCur').textContent = pkText();
-  };
-  pkB.replaceChildren(...BOOKS.map((bk, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = bk[0]; return o; }));
-  pkB.addEventListener('change', () => { pkC.value = '1'; pkSync(0); });
-  pkC.addEventListener('change', () => pkSync(1));
-  pkV1.addEventListener('change', () => pkSync(2));
-  pkV2.addEventListener('change', () => { $('mzPkCur').textContent = pkText(); });
-  window.mzPickOpen = (label, cb) => { pkCb = cb; $('mzPkOk').textContent = label; if (!pkC.options.length) pkSync(0); else $('mzPkCur').textContent = pkText(); stDlgShow(pk); pkB.focus(); };
-  const pkClose = () => stDlgHide(pk);
-  $('mzPkX').addEventListener('click', pkClose);
-  $('mzPkNo').addEventListener('click', pkClose);
-  pk.addEventListener('cancel', (e) => { e.preventDefault(); pkClose(); });
-  $('mzPkF').addEventListener('submit', (e) => { e.preventDefault(); const t = pkText(), cb = pkCb; pkClose(); if (cb) cb(t); });
   const gd = $('mzGDlg'), gb = $('mzPlus'), gdRows = $('mzGDRows');
   const gdRow = (c, n) => {
     const r = document.createElement('div'); r.className = 'mzgd-row';
@@ -6544,11 +6555,9 @@ function wireMz() {
     ci.setAttribute('aria-label', 'Cita del pasaje'); ci.spellcheck = false; ci.value = c;
     const ni = document.createElement('input'); ni.type = 'text'; ni.className = 'mzgd-n'; ni.maxLength = 80; ni.placeholder = 'Nota, ej. Jóvenes';
     ni.setAttribute('aria-label', 'Nota del pasaje'); ni.value = n;
-    const pk = document.createElement('button'); pk.type = 'button'; pk.className = 'mzgd-pk'; pk.title = 'Elegir libro, capítulo y versículo'; pk.setAttribute('aria-label', 'Elegir libro, capítulo y versículo');
-    pk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>';
     const del = document.createElement('button'); del.type = 'button'; del.className = 'mzgd-del'; del.textContent = '×';
     del.setAttribute('aria-label', 'Quitar este pasaje'); del.title = 'Quitar este pasaje';
-    r.append(ci, pk, del, ni); return r;
+    r.append(bkField(ci, { max: MZ_MAXV }), del, ni); return r;
   };
   const gdOpen = () => {
     $('mzGDName').value = ''; gdRows.replaceChildren(gdRow('', ''));
@@ -6567,8 +6576,6 @@ function wireMz() {
     else if (e.key === 'Enter' && e.target.classList.contains('mzgd-n')) { e.preventDefault(); const nx = e.target.closest('.mzgd-row').nextElementSibling; if (nx) nx.querySelector('.mzgd-c').focus(); else $('mzGDAdd').click(); }
   });
   gdRows.addEventListener('click', (e) => {
-    const pkb = e.target.closest && e.target.closest('.mzgd-pk');
-    if (pkb) { const ci = pkb.closest('.mzgd-row').querySelector('.mzgd-c'); mzPickOpen('Usar', (t) => { ci.value = t; ci.focus(); }); return; }
     const x = e.target.closest && e.target.closest('.mzgd-del'); if (!x) return;
     const row = x.closest('.mzgd-row');
     if (gdRows.querySelectorAll('.mzgd-row').length > 1) row.remove();
@@ -6614,8 +6621,6 @@ function wireMz() {
   $('mzGEAdd').addEventListener('click', () => { const r = gdRow('', ''); geRows.append(r); r.querySelector('.mzgd-c').focus(); });
   $('mzGEName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const f = geRows.querySelector('input'); if (f) f.focus(); } });
   geRows.addEventListener('click', (e) => {
-    const pkb = e.target.closest && e.target.closest('.mzgd-pk');
-    if (pkb) { const ci = pkb.closest('.mzgd-row').querySelector('.mzgd-c'); mzPickOpen('Usar', (t) => { ci.value = t; ci.focus(); }); return; }
     const x = e.target.closest && e.target.closest('.mzgd-del'); if (!x) return;
     const row = x.closest('.mzgd-row');
     if (row.classList.contains('mzge-old')) { const on = row.classList.toggle('gone'); x.setAttribute('aria-pressed', String(on)); return; }   /* uno de los que ya estaban: se quita al guardar */
@@ -7988,11 +7993,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 94, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 95, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Buscar por libro y capítulo:', ' a la izquierda del buscador hay un libro abierto: tócalo para elegir libro, capítulo y versículo.'],
-    ['Nombre del grupo:', ' en Grupo de pasajes y en Editar el grupo, el campo tiene la misma letra y el mismo borde que el título de Nuevo Estudio.'],
-    ['Memorizar, ventanas nuevas:', ' Agregar pasaje(s), Grupo de pasajes, Editar el grupo y Editar pasaje tienen el diseño de Editar el estudio.']
+    ['Buscar por libro y capítulo:', ' el libro abierto ahora está dentro del buscador, en el extremo izquierdo.'],
+    ['Elegir la cita:', ' el mismo libro está dentro de los cuadros donde escribes una cita: al agregar a un estudio y en Memorizar. Toca un versículo (o el primero y el último de varios) y luego «Usar».'],
+    ['Memorizar:', ' en Agregar pasaje(s), Grupo de pasajes y Editar el grupo, el libro está dentro de cada cuadro de la cita, en lugar del botón aparte.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
