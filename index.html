@@ -567,6 +567,20 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .stl-sh:hover { background: var(--grid); color: var(--ink); }
 .stl-sh svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .stl-sh:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* el ⋮ de cada fila (Mis estudios y Memorizar) y su menú, fijo junto al botón */
+.row-mb { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer; }
+.mzl-list > li > .row-mb { margin-top: 7px; }
+.mzg-h .row-mb { margin-top: 0; }
+.row-mb:hover, .row-mb[aria-expanded="true"] { background: var(--grid); color: var(--ink); }
+.row-mb:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.row-mb svg { width: 20px; height: 20px; }
+#rowMenu { position: fixed; top: 0; left: 0; right: auto; z-index: 90; min-width: 180px; }
+#rowMenu button { height: 44px; font-size: 15px; }
+#rowMenu .rm-del { color: #c62828; }
+:root[data-theme="dark"] #rowMenu .rm-del { color: #ff8a80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #rowMenu .rm-del { color: #ff8a80; } }
+.src-body .stl-list > li.mzl-ask { flex-wrap: wrap; }
+.stl-list > li.mzl-ask > .mzl-q { margin: 0 0 10px; }
 .stl-it { display: block; width: 100%; padding: 11px 6px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .stl-it:hover { background: var(--grid); }
 .stl-t { display: block; font: 600 17px/1.3 var(--font-display); overflow-wrap: anywhere; }
@@ -697,8 +711,11 @@ body.tts-on .toast { bottom: calc(84px + max(var(--tabv), env(safe-area-inset-bo
 .tts { bottom: var(--tabv); padding-bottom: 8px; transition: bottom 0.22s ease, padding-bottom 0.22s ease; }      /* la voz, encima de la barra de abajo (si se esconde, hasta abajo) */
 body.bars-hid .tts { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
 /* ---------- la flecha para ir arriba (debajo del aviso, encima de la voz) ---------- */
-.totop { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); top: 50%; z-index: 65; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 10px)); transition: opacity 0.18s, transform 0.18s, visibility 0s linear 0.18s; }
-.totop.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 0.18s, transform 0.18s; }   /* a media pantalla, a la derecha */
+.totop { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); top: min(66.667%, calc(100% - var(--tabh) - 36px)); z-index: 65; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 10px)); transition: opacity 0.18s, transform 0.18s, visibility 0s linear 0.18s; }
+.totop.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 0.18s, transform 0.18s; }   /* a un tercio de la pantalla desde abajo, a la derecha; al menos 12 px arriba de la barra de abajo */
+/* con el teclado abierto, hasta abajo: sobre la barra de las secciones (o el teclado, si la barra no se ve o el teclado la tapa) */
+body.kb-open .totop { top: calc(100% - var(--tabv) - 36px); }
+body.kb-open.kb-over .totop { top: calc(100% - var(--kbb, 0px) - 36px); }   /* donde el teclado tapa la página en lugar de achicarla (iPhone) */
 .totop svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .totop:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 @media print { .totop { display: none; } }
@@ -1118,6 +1135,19 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .og-g { unicode-bidi: isolate; max-width: 14em; font: 400 calc(12.5px * var(--fsr))/1.25 var(--font-body); color: var(--ink); overflow-wrap: break-word; }
 .og-vn { align-self: center; padding: 0 2px; font: 600 11px/1 var(--font-body); color: var(--ink-2); }
 .og-hint { margin: 8px 0 0; max-width: 70ch; color: var(--ink-2); font-size: calc(12.5px * var(--fsr)); line-height: 1.4; }
+/* ---------- los textos de ayuda: un recuadro redondeado con título y × para cerrarlo (se recuerda en el dispositivo) ---------- */
+.tip { position: relative; margin: 4px 0 14px; padding: 12px 46px 13px 15px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--ink) 4%, var(--surface)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
+.tip[hidden] { display: none; }
+.tip p.tip-t, .src-body .tip p.tip-t { margin: 0 0 3px; color: var(--ink); font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+.tip p.tip-d, .src-body .tip p.tip-d, .cfgd .src-body .tip p.tip-d { max-width: none; margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.tip-x { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; }
+.tip-x .xi { width: 17px; height: 17px; }
+.tip-x:hover { background: var(--grid); }
+.tip-x:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.og .tip, .tip.og-tip { margin: 12px 0 2px; }
+.cfgd .src-body .tip { margin: 12px 0 0; }
+.cfg-tips { display: inline-flex; align-items: center; min-height: 40px; margin: 8px 0 0; padding: 0 2px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cfg-tips[hidden] { display: none; }
 .og-wait { margin: 2px 0; color: var(--ink-2); font-size: 13px; }
 .ls-lemma { font-family: var(--font-heb); font-weight: 400; }
 .ls-lemma:lang(grc) { font-family: var(--font-grc); }
@@ -1274,10 +1304,15 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 #mzList .src-head h2 { margin-right: auto; }
 #mzList .src-head { justify-content: flex-start; }
 #mzList .mz-pmenu { left: auto; right: 0; }
+#mzList .mz-new .mz-pmenu { left: 0; right: auto; top: 48px; }   /* vacío: el menú baja del botón grande */
+.mz-plus[hidden], .mz-new[hidden], .stl-new[hidden] { display: none; }
+.mz-new { position: relative; display: inline-block; }
+#stList .src-head h2 { margin-right: auto; }
+#stList .src-head { justify-content: flex-start; }
 .mz-plusb { width: 38px; height: 38px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .mz-plusb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .mz-plusb:hover, .mz-plusb[aria-expanded="true"] { background: var(--grid); }
-.mz-pmenu { position: absolute; z-index: 3; left: 0; top: 44px; min-width: 190px; display: grid; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.mz-pmenu { position: absolute; z-index: 3; left: 0; top: 44px; min-width: 190px; display: grid; padding: 4px; background: var(--surface); border: 1px solid var(--axis); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .mz-pmenu[hidden] { display: none; }
 .mz-pmenu button { text-align: left; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 500 15px/1.2 var(--font-body); cursor: pointer; }
 .mz-pmenu button:hover, .mz-pmenu button:focus-visible { background: var(--fill, rgba(127,127,127,.12)); }
@@ -1286,6 +1321,23 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .mzpd-row .lv-ref { font-weight: 600; }
 .mzpd-row .lv-txt { display: block; margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
 .mzpd-row .btn { height: 38px; border-radius: 8px; font-weight: 600; }
+/* la lupa, dentro del cuadro a la derecha */
+.bkbox > input.has-go { padding-right: 46px; }
+.bkgo { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.bkgo svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.bkgo:hover { background: var(--grid); }
+.bkgo:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* cada resultado: toda la fila marca o desmarca su casilla */
+.mzpd-row { cursor: pointer; }
+.mzpd-row.had { cursor: default; }
+.mzpd-row .mzpd-ck { flex: none; justify-self: end; width: 24px; height: 24px; margin: 0 4px 0 6px; accent-color: var(--ink); cursor: pointer; }
+.mzpd-row.had .mzpd-ck { cursor: default; opacity: 0.55; }
+.mzpd-row .mzpd-had { display: block; margin-top: 1px; color: var(--ink-2); font-size: 12px; font-weight: 500; }
+.mzpd-row .lv-ref { overflow-wrap: normal; word-break: normal; }
+.mzpd-foot { position: sticky; bottom: 0; z-index: 2; margin: 12px -18px -20px; padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--grid); }
+.mzpd-foot[hidden] { display: none; }
+.mzpd-foot .btn { width: 100%; height: 46px; border-radius: 10px; font-weight: 600; }
+.mzpd-foot .btn.pri:disabled, .mzpd-foot .btn.pri:disabled:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); opacity: 0.4; cursor: default; }
 .mzgd-rows { display: grid; gap: 8px; margin: 10px 0; }
 .mzgd-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 6px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .mzgd-row .mzgd-n { grid-column: 1 / -1; }
@@ -1564,10 +1616,11 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 <dialog class="src stl" id="stList" aria-labelledby="stLTitle">
   <div class="src-head">
     <h2 id="stLTitle">Mis estudios</h2>
+    <div class="mz-plus" id="stLPlusW" hidden><button class="src-x mz-plusb" type="button" id="stLPlus" aria-label="Nuevo estudio" title="Nuevo estudio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <button class="src-x" type="button" id="stLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
-    <p>Un estudio reúne pasajes en orden, con un título y tus notas, para una clase, un sermón o un estudio bíblico. Se comparte con un enlace.</p>
+    <div class="tip" data-tip="st"><p class="tip-t">Qué es un estudio</p><p class="tip-d">Un estudio reúne pasajes en orden, con un título y tus notas, para una clase, un sermón o un estudio bíblico. Se comparte con un enlace.</p><button type="button" class="tip-x" aria-label="Cerrar esta ayuda" title="Cerrar esta ayuda"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
     <button class="btn pri stl-new" type="button" id="stLNew"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo estudio</span></button>
     <p class="std-st" id="stLSt" role="status"></p>
     <ul class="stl-list" id="stUl"></ul>
@@ -1653,7 +1706,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 <dialog class="src mzl" id="mzList" aria-labelledby="mzLTitle">
   <div class="src-head">
     <h2 id="mzLTitle">Mis versículos de memoria</h2>
-    <div class="mz-plus">
+    <div class="mz-plus" id="mzPlusW">
       <button class="src-x mz-plusb" type="button" id="mzPlus" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM" aria-label="Agregar" title="Agregar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
       <div class="mz-pmenu" id="mzPM" role="menu" hidden>
         <button type="button" role="menuitem" data-k="p">Pasaje(s)</button>
@@ -1663,7 +1716,8 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <button class="src-x" type="button" id="mzLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
-    <p>Apréndelos poco a poco: léelos, ve ocultando palabras y dilos de memoria. Cada vez que te salen bien, el repaso siguiente se aleja: al día siguiente, a los 2 días, a los 4, a la semana… hasta varios meses.</p>
+    <div class="tip" data-tip="mz"><p class="tip-t">Cómo se memoriza</p><p class="tip-d">Apréndelos poco a poco: léelos, ve ocultando palabras y dilos de memoria. Cada vez que te salen bien, el repaso siguiente se aleja: al día siguiente, a los 2 días, a los 4, a la semana… hasta varios meses.</p><button type="button" class="tip-x" aria-label="Cerrar esta ayuda" title="Cerrar esta ayuda"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <div class="mz-new" id="mzNewW" hidden><button class="btn pri stl-new" type="button" id="mzNew" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo pasaje a memorizar</span></button></div>
     <button class="btn pri stl-new" type="button" id="mzGo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Repasar los de hoy</span></button>
     <p class="std-msg" id="mzMsg" role="status"></p>
     <ul class="stl-list mzl-list" id="mzUl"></ul>
@@ -1679,12 +1733,12 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <label class="std-lb" for="mzPDIn">Pasaje o palabras del versículo</label>
     <form class="std-add" id="mzPDF" autocomplete="off">
       <input id="mzPDIn" placeholder="Ej.: Salmos 23:1-3, o palabras del versículo" aria-label="Pasaje o palabras del versículo" spellcheck="false" enterkeyhint="search">
-      <button class="btn" type="submit">Agregar</button>
     </form>
-    <p class="mzg-hint">Escribe un pasaje (varios, separados con punto y coma; después de «=», una nota) o palabras que recuerdes del versículo: te muestro los que las tienen para que elijas.</p>
+    <p class="mzg-hint">Escribe un pasaje (varios, separados con punto y coma; después de «=», una nota) y toca la lupa para agregarlo, o palabras que recuerdes del versículo: te muestro los que las tienen para que marques los que quieras.</p>
     <p class="std-msg" id="mzPDMsg" role="status"></p>
     <h3 class="std-h mzpd-rh">Resultados</h3>
     <ul class="stl-list mzpd-res" id="mzPDRes"></ul>
+    <div class="mzpd-foot" id="mzPDFoot" hidden><button class="btn pri" type="button" id="mzPDGo" disabled>Agregar</button></div>
   </div>
 </dialog>
 <dialog class="src mzl mzgd std" id="mzGDlg" aria-labelledby="mzGDTitle">
@@ -1848,7 +1902,8 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
         <label><input type="radio" name="cfgTheme" value="claro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.35 5.35L7 7M17 17l1.65 1.65M5.35 18.65L7 17M17 7l1.65-1.65"/></svg><span>Claro</span></label>
         <label><input type="radio" name="cfgTheme" value="oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg><span>Oscuro</span></label>
       </div>
-      <p class="cfg-note">Sistema: claro u oscuro, según tu teléfono o tu computadora. Cada dispositivo recuerda el suyo, como el tamaño de letra.</p>
+      <div class="tip" data-tip="tema"><p class="tip-t">Qué hace «Sistema»</p><p class="tip-d">Sistema: claro u oscuro, según tu teléfono o tu computadora. Cada dispositivo recuerda el suyo, como el tamaño de letra.</p><button type="button" class="tip-x" aria-label="Cerrar esta ayuda" title="Cerrar esta ayuda"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+      <button type="button" class="cfg-tips" id="cfgTips" hidden>Volver a mostrar las ayudas</button>
     </section>
   </div>
 </dialog>
@@ -3950,26 +4005,32 @@ function stDlgShow(d) { if (d.showModal) { if (!d.open) d.showModal(); } else d.
 function stDlgHide(d) { if (d.close) { if (d.open) d.close(); } else d.removeAttribute('open'); }
 /* ---- al abrir la página ---- */
 /* ---- la lista de estudios ---- */
+function stRowDel(x) {                                 /* borrarlo desde la lista, con «Deshacer» */
+  const name = stTitle(x); stRemove(x.id); stListRender();
+  const m = $('stLSt'), u = el('button', 'linkbtn', 'Deshacer');
+  m.textContent = 'Se borró «' + name + '». '; u.type = 'button'; m.append(u);
+  u.addEventListener('click', () => {
+    if (!stGet(x.id)) { ST = stLoad(); ST.push(x); stStore(); stBarSync(); }
+    stListRender(); m.textContent = 'Se volvió a poner «' + name + '».';
+  });
+  try { u.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
+}
 function stListOpen() { $('stLSt').textContent = ''; stListRender(); stDlgShow($('stList')); }
 function stListRender() {
   const ul = $('stUl'), list = stLoad().slice().sort((a, b) => b.t - a.t);
+  $('stLNew').hidden = !!list.length; $('stLPlusW').hidden = !list.length;   /* vacío: el botón grande; con estudios: el + de arriba */
   ul.textContent = '';
   if (!list.length) ul.append(el('li', 'stl-empty', 'Todavía no tienes estudios. Toca «Nuevo estudio», ponle un título y agrega los pasajes en el orden en que los vas a ver.'));
   for (const x of list) {
     const li = el('li'), b = el('button', 'stl-it'); b.type = 'button'; b.dataset.id = x.id;
     b.append(el('span', 'stl-t', stTitle(x)), el('span', 'stl-m', (x.rec ? 'Recibido · ' : '') + plural(x.it.length, 'pasaje', 'pasajes') + ' · ' + stDate(x.t)));
     li.append(b);
-    if (x.it.length) {                                  /* compartirlo (el mensaje con su enlace) sin abrirlo */
-      const sh = el('button', 'stl-sh'); sh.type = 'button'; sh.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
-      sh.setAttribute('aria-label', 'Compartir «' + stTitle(x) + '»'); sh.title = 'Compartir';
-      sh.addEventListener('click', () => stShare(x, $('stLSt')));
-      sh.hold = holdLink(() => stLinkOf(x));
-      li.append(sh);
-    }
-    const ed = el('button', 'stl-sh stl-ed'); ed.type = 'button'; ed.dataset.id = x.id;   /* editarlo, sin pasar por la vista */
-    ed.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg>';
-    ed.setAttribute('aria-label', 'Editar «' + stTitle(x) + '»'); ed.title = 'Editar';
-    li.append(ed);
+    li.append(rowMenuBtnMake('«' + stTitle(x) + '»', () => {   /* el ⋮: Editar, Compartir (si tiene pasajes) y Borrar */
+      const its = [['Editar', ROW_IC.edit, () => stOpen(x, true)]];
+      if (x.it.length) its.push(['Compartir', ROW_IC.share, () => stShare(x, $('stLSt')), false, () => stLinkOf(x)]);
+      its.push(['Borrar', ROW_IC.del, () => rowAsk(li, '¿Borrar «' + stTitle(x) + '»?', () => stRowDel(x), () => li.querySelector('.row-mb').focus()), true]);
+      return its;
+    }));
     ul.append(li);
   }
 }
@@ -4213,8 +4274,8 @@ function wireSt() {
     d.addEventListener('click', (e) => { if (e.target === d) stDlgHide(d); });     /* clic en el fondo */
   }
   $('stLNew').addEventListener('click', () => stNew());
+  $('stLPlus').addEventListener('click', () => stNew());
   $('stUl').addEventListener('click', (e) => {
-    const ed = e.target.closest && e.target.closest('.stl-ed'); if (ed) { const x = stGet(ed.dataset.id); if (x) stOpen(x, true); return; }
     const b = e.target.closest && e.target.closest('.stl-it'); if (b) { const x = stGet(b.dataset.id); if (x) stOpen(x, false); }
   });
   $('stPUl').addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.stl-it'); if (b) stPickDone(b.dataset.id); });
@@ -4336,8 +4397,9 @@ function wireKeyboard() {
 
 /* ---------- la flecha para ir arriba ----------
    En textos largos (más de tres pantallas), al subir con el dedo, la rueda o el teclado aparece unos segundos una flecha
-   abajo a la derecha que lleva hasta arriba de la página. No sale cuando la página se mueve sola (la voz, «Continuar»,
-   un enlace) ni en la primera pantalla; se va al bajar o a los 3 segundos. */
+   a la derecha, a un tercio de la pantalla desde abajo (con el teclado abierto, hasta abajo), que lleva hasta arriba de la
+   página. No sale cuando la página se mueve sola (la voz, «Continuar», un enlace) ni en la primera pantalla; se va al bajar
+   o a los 3 segundos. */
 const TT = { y: 0, up: 0, down: 0, t: 0, inp: -1e9, q: false, busy: 0 };
 function toTopSet(on) {
   const b = $('toTop'); clearTimeout(TT.t);
@@ -4358,7 +4420,31 @@ function toTopCheck() {
     if (TT.down >= 30 && on) toTopSet(false);
   }
 }
+/* ¿el teclado está abierto? Hay un cuadro de texto con el foco y lo que se ve es al menos 120 px más bajo que lo más
+   alto visto con ese ancho. --kbb: lo que el teclado tapa de la página cuando no la achica (iPhone). */
+const KB = { w: 0, h: 0, t: 0 };
+function kbCheck() {
+  const vv = window.visualViewport, a = document.activeElement, w = innerWidth;
+  const vh = vv ? Math.min(innerHeight, vv.height) : innerHeight;
+  if (w !== KB.w) { KB.w = w; KB.h = 0; }                /* otro ancho (girar el teléfono): se mide otra vez */
+  KB.h = Math.max(KB.h, innerHeight, vv ? vv.height : 0);
+  let ed = false;
+  try { ed = !!(a && (a.isContentEditable || a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(button|submit|reset|checkbox|radio|range|color|file|image|hidden)$/i.test(a.type)))); } catch (_) { /* sin foco */ }
+  const open = ed && vh < KB.h - 120, kbb = vv ? Math.max(0, Math.round(innerHeight - vv.offsetTop - vv.height)) : 0;
+  document.body.classList.toggle('kb-open', open);
+  document.body.classList.toggle('kb-over', open && kbb > 40);
+  document.documentElement.style.setProperty('--kbb', kbb + 'px');
+}
+function wireKbArrow() {
+  const later = () => { clearTimeout(KB.t); KB.t = setTimeout(kbCheck, 60); };
+  const vv = window.visualViewport;
+  if (vv) { vv.addEventListener('resize', later); vv.addEventListener('scroll', later); }
+  window.addEventListener('resize', later);
+  document.addEventListener('focusin', later); document.addEventListener('focusout', later);
+  kbCheck();
+}
 function wireToTop() {
+  wireKbArrow();
   const b = $('toTop'), inp = () => { TT.inp = performance.now(); };
   window.addEventListener('wheel', inp, { passive: true });
   window.addEventListener('touchmove', inp, { passive: true });
@@ -6076,6 +6162,80 @@ function tabCur() {                                   /* la de abajo marca la ve
    Se detecta en el documento (también sirve para los botones que se hacen después), y el toque que la produjo no abre nada. */
 const HOLD_MS = 550;
 let holdT = 0, holdHit = null, holdDone = false, holdAt = null;
+/* ---------- el ⋮ de cada fila: Editar, Compartir y Borrar ----------
+   Un solo menú, que se pone dentro de la ventana del botón (para quedar encima de ella) y fijo junto a él: abajo y a la
+   derecha si cabe; si no, arriba. Borrar no borra todavía: abre la pregunta debajo de la fila. */
+const ROW_DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="currentColor" cx="12" cy="5.5" r="1.8"/><circle fill="currentColor" cx="12" cy="12" r="1.8"/><circle fill="currentColor" cx="12" cy="18.5" r="1.8"/></svg>';
+const ROW_IC = {
+  edit: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
+  del: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10.5 11v5M13.5 11v5"/></svg>'
+};
+let rowMenuBtn = null, rowMenuT = 0;
+function rowMenuClose(back) {
+  const m = document.getElementById('rowMenu'); if (!m || m.hidden) return;
+  m.hidden = true; m.textContent = '';
+  if (rowMenuBtn) { rowMenuBtn.setAttribute('aria-expanded', 'false'); if (back) try { rowMenuBtn.focus({ preventScroll: true }); } catch (_) { /* sin foco */ } }
+  rowMenuBtn = null;
+}
+function rowMenuBtnMake(label, items) {                  /* items: () => [[texto, ícono, función, borrar?, enlace?], …] */
+  const b = el('button', 'row-mb'); b.type = 'button'; b.innerHTML = ROW_DOTS;
+  b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false');
+  b.setAttribute('aria-label', 'Opciones de ' + label); b.title = 'Más opciones';
+  b.addEventListener('click', (e) => { e.stopPropagation(); if (rowMenuBtn === b) { rowMenuClose(); return; } rowMenuOpen(b, items(), e.detail === 0); });
+  return b;
+}
+function rowMenuOpen(b, items, kb) {
+  rowMenuClose();
+  let m = document.getElementById('rowMenu');
+  if (!m) {
+    m = el('div', 'menu-pop'); m.id = 'rowMenu'; m.setAttribute('role', 'menu'); m.hidden = true;
+    m.addEventListener('keydown', (e) => {
+      const bs = [...m.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus(); }
+      else if (e.key === 'Tab') rowMenuClose();
+    });
+    window.addEventListener('keydown', (e) => {          /* Esc, con el menú abierto: cierra solo el menú (no la ventana) */
+      if (e.key !== 'Escape' || m.hidden) return;
+      e.preventDefault(); e.stopPropagation(); rowMenuClose(true);
+    }, true);
+    window.addEventListener('resize', () => rowMenuClose());
+    document.addEventListener('scroll', () => { if (performance.now() - rowMenuT > 350) rowMenuClose(); }, true);   /* al desplazar la lista, se cierra (no se queda suelto); no por el desplazamiento que venía de antes */
+    MENUS.push(['rowMenu', () => rowMenuClose()]);     /* tocar fuera lo cierra (y ese toque no hace nada más) */
+  }
+  (b.closest('dialog') || document.body).append(m);    /* dentro de la ventana, para quedar encima de ella */
+  m.setAttribute('aria-label', b.getAttribute('aria-label'));
+  for (const [t, ic, fn, del, hold] of items) {
+    const it = el('button', del ? 'rm-del' : ''); it.type = 'button'; it.setAttribute('role', 'menuitem');
+    if (hold) it.hold = holdLink(hold);                  /* Compartir: con pulsación larga, solo el enlace */
+    it.innerHTML = ic; it.append(el('span', '', t));
+    it.addEventListener('click', (e) => { e.stopPropagation(); rowMenuClose(); fn(); });
+    m.append(it);
+  }
+  m.hidden = false; rowMenuBtn = b; rowMenuT = performance.now(); b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight, vw = innerWidth, vh = (window.visualViewport ? visualViewport.height : innerHeight);
+  const bar = document.getElementById('tabbar'), bt = bar && bar.getBoundingClientRect().top < vh && b.closest('dialog') && !b.closest('dialog').contains(bar) ? Math.min(vh, bar.getBoundingClientRect().top) : vh;
+  const left = Math.max(8, Math.min(r.right - mw, vw - mw - 8));
+  let top = r.bottom + 4;
+  if (top + mh > bt - 8) top = Math.max(8, r.top - mh - 4);   /* no cabe abajo: arriba del botón */
+  m.style.left = left + 'px'; m.style.top = top + 'px';
+  if (kb) m.querySelector('button').focus();
+}
+/* Borrar: la pregunta, debajo de la fila (como al borrar un grupo) */
+function rowAsk(li, q, yes, focusBack) {
+  const ul = li.parentNode; if (!ul) return;
+  for (const x of ul.querySelectorAll('.mzl-q.row-q')) { x.parentNode.classList.remove('mzl-ask'); x.remove(); }
+  const box = el('div', 'mzl-q row-q'), bs = el('span', 'mzl-qb'), no = el('button', 'btn', 'Cancelar'), ok = el('button', 'btn mzl-yes', 'Borrar');
+  no.type = ok.type = 'button'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-label', q);
+  bs.append(no, ok); box.append(el('span', 'mzl-qt', q), bs);
+  const host = li;
+  host.classList.add('mzl-ask'); host.append(box);
+  no.addEventListener('click', () => { host.classList.remove('mzl-ask'); box.remove(); if (focusBack) focusBack(); });
+  ok.addEventListener('click', () => { box.remove(); host.classList.remove('mzl-ask'); yes(); });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); no.click(); } });
+  try { ok.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
+  box.scrollIntoView({ block: 'nearest' });
+}
 const holdLink = (fn) => async () => { const u = await fn(); const ok = await copyText(u); toast(ok ? 'Enlace copiado: pégalo donde quieras.' : 'No se pudo copiar el enlace.'); };
 async function stLinkOf(x) {                          /* el enlace de un estudio (corto, si hay sesión) */
   if (!x || !x.it || !x.it.length) return SITE;
@@ -6146,24 +6306,31 @@ function mzItemLi(it, t) {                              /* un versículo de la l
   const m = el('span', 'stl-m' + (mzDue(it, t) ? ' mzl-hoy' : ''), mzVer(it) + ' · ' + mzStatus(it, t));
   b.append(m);
   b.addEventListener('click', () => mzOpen(it));
-  const sh = el('button', 'mzl-x mzl-sh'); sh.type = 'button'; sh.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
-  sh.setAttribute('aria-label', 'Compartir ' + lab); sh.title = 'Compartir';
-  sh.addEventListener('click', () => mzShare(it));
-  sh.hold = holdLink(() => mzLinkOf(it));
-  const ed = el('button', 'mzl-x mzl-ed'); ed.type = 'button'; ed.innerHTML = MZ_GI.edit;
-  ed.setAttribute('aria-label', 'Editar ' + lab); ed.title = 'Editar';
-  ed.addEventListener('click', () => { mzOpen(it); mzFocus(false); });   /* su configuración: grupo, nota, texto y quitarlo */
-  li.append(b, sh, ed);
+  li.append(b, rowMenuBtnMake(lab, () => [           /* el ⋮: Editar, Compartir y Borrar */
+    ['Editar', ROW_IC.edit, () => { mzOpen(it); mzFocus(false); }],   /* su configuración: grupo, nota y texto */
+    ['Compartir', ROW_IC.share, () => mzShare(it), false, () => mzLinkOf(it)],
+    ['Borrar', ROW_IC.del, () => rowAsk(li, '¿Quitar ' + lab + ' de tus versículos de memoria? Se pierde lo que llevas de él.', () => mzRemove(it), () => li.querySelector('.row-mb').focus()), true]
+  ]));
   return li;
 }
 /* la lista: los grupos (cada uno se abre o se cierra) y los pasajes sin grupo, por lo último que se repasó, agregó o cambió */
+/* vacío: «+ Nuevo pasaje a memorizar» en la página; con versículos o grupos: el + de arriba. Los dos abren el mismo menú. */
+function mzPlusShow(n) {
+  const w = $('mzPlusW'), nw = $('mzNewW'), pm = $('mzPM');
+  if (w.hidden === !n && nw.hidden === !!n) return;
+  if (!pm.hidden) { pm.hidden = true; $('mzPlus').setAttribute('aria-expanded', 'false'); $('mzNew').setAttribute('aria-expanded', 'false'); }
+  w.hidden = !n; nw.hidden = !!n;
+  (n ? w : nw).append(pm);                              /* el menú va junto al botón que se ve */
+}
+const mzTrig = () => ($('mzPlusW').hidden ? $('mzNew') : $('mzPlus'));   /* adonde vuelve el foco */
 function mzListRender() {
   const L = mzLoad(), t = mzToday(), ul = $('mzUl'), due = L.filter((it) => mzDue(it, t)).length, go = $('mzGo');
   go.hidden = !due; go.querySelector('span').textContent = 'Repasar los de hoy (' + fmt(due) + ')';
   const fa = document.activeElement, fl = fa && ul.contains(fa) && fa.tagName === 'INPUT' ? fa.closest('li.mzg') : null;   /* lo que se escribe en un grupo no se pierde */
   const keep = fl ? { g: fl.dataset.g, c: fa.className, v: fa.value, a: fa.selectionStart, b: fa.selectionEnd } : null;
   ul.textContent = '';
-  if (!L.length) { ul.append(el('li', 'stl-empty', 'Todavía no tienes versículos de memoria. Escribe uno aquí arriba, o toca un versículo y elige «Memorizar».')); return; }
+  mzPlusShow(L.length);
+  if (!L.length) { ul.append(el('li', 'stl-empty', 'Todavía no tienes versículos de memoria. Toca «Nuevo pasaje a memorizar», o toca un versículo y elige «Memorizar».')); return; }
   const shut = mzShutGet(), rows = [];   /* los grupos y los que no tienen grupo, juntos: lo último que se repasó, agregó o cambió, arriba */
   for (const G of mzGroups(L)) rows.push({ a: G.a, G, n: G.g });
   for (const it of L) if (!it.g) rows.push({ a: mzAct(it), it, n: mzLabel(it) });
@@ -6227,13 +6394,12 @@ function mzGHead(G, shut, t) {                          /* el renglón del grupo
   tt.append(el('span', 'mzg-n', G.g), el('span', 'mzg-c' + (due ? ' hoy' : ''), plural(n, 'versículo', 'versículos') + (due ? ' · ' + fmt(due) + ' para hoy' : '')));
   tb.append(tt);
   tb.addEventListener('click', () => { mzShutSet(G.g, !shut); mzListRender(); mzGFocus(G.g, '.mzg-t'); });
-  const sh = el('button', 'mzl-x mzg-sh'), ed = el('button', 'mzl-x mzg-ed');
-  sh.type = 'button'; sh.innerHTML = MZ_GI.share; sh.setAttribute('aria-label', 'Compartir «' + G.g + '»'); sh.title = 'Compartir el grupo';
-  ed.type = 'button'; ed.innerHTML = MZ_GI.edit; ed.setAttribute('aria-label', 'Editar «' + G.g + '»'); ed.title = 'Editar el grupo';
-  sh.addEventListener('click', () => mzGShare(G.g));
-  sh.hold = holdLink(() => mzGLink(G.g));
-  ed.addEventListener('click', () => window.mzGEOpen && window.mzGEOpen(G.g));
-  h.append(tb, sh, ed); li.append(h);
+  h.append(tb, rowMenuBtnMake('«' + G.g + '»', () => [   /* el ⋮: Editar, Compartir y Borrar */
+    ['Editar', ROW_IC.edit, () => window.mzGEOpen && window.mzGEOpen(G.g)],
+    ['Compartir', ROW_IC.share, () => mzGShare(G.g), false, () => mzGLink(G.g)],
+    ['Borrar', ROW_IC.del, () => rowAsk(li, '¿Borrar «' + G.g + '» y ' + (n === 1 ? 'su versículo' : 'sus ' + n + ' versículos') + '? Se pierde lo que llevas de ' + (n === 1 ? 'él.' : 'cada uno.'), () => mzGDelete(G.g), () => li.querySelector('.row-mb').focus()), true]
+  ]));
+  li.append(h);
   return li;
 }
 function mzGFocus(g, sel) {
@@ -6492,10 +6658,10 @@ function wireMz() {
   });
   /* el botón +: dos opciones */
   const pm = $('mzPM'), plus = $('mzPlus');
-  const pmShut = () => { pm.hidden = true; plus.setAttribute('aria-expanded', 'false'); };
-  plus.addEventListener('click', (e) => { e.stopPropagation(); const on = pm.hidden; pm.hidden = !on; plus.setAttribute('aria-expanded', String(on)); if (on) pm.querySelector('button').focus(); });
-  document.addEventListener('click', (e) => { if (!pm.hidden && !pm.contains(e.target) && e.target !== plus) pmShut(); });
-  pm.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); pmShut(); plus.focus(); } });
+  const pmShut = () => { pm.hidden = true; plus.setAttribute('aria-expanded', 'false'); $('mzNew').setAttribute('aria-expanded', 'false'); };
+  for (const b of [plus, $('mzNew')]) b.addEventListener('click', (e) => { e.stopPropagation(); const on = pm.hidden; pm.hidden = !on; b.setAttribute('aria-expanded', String(on)); if (on) pm.querySelector('button').focus(); });
+  document.addEventListener('click', (e) => { if (!pm.hidden && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#mzPlus, #mzNew'))) pmShut(); });
+  pm.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); pmShut(); mzTrig().focus(); } });
   pm.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('button[data-k]'); if (!b) return;
     pmShut();
@@ -6513,8 +6679,33 @@ function wireMz() {
     mzListRender();
     return r;
   };
-  const pdOpen = () => { pdIn.value = ''; pdRes.replaceChildren(); pdMsg(''); stDlgShow(pd); try { pdIn.focus(); } catch (_) { /* sin foco */ } };
-  const pdClose = () => { stDlgHide(pd); plus.focus(); };
+  const pdOpen = () => { pdIn.value = ''; pdRes.replaceChildren(); pdCount(); pdMsg(''); stDlgShow(pd); try { pdIn.focus(); } catch (_) { /* sin foco */ } };
+  /* la cita de un resultado: el nombre completo si cabe en su columna; si no, el corto («Deuteronomio» → «Deut» → «Dt») */
+  const pdFit = (span, v, x) => { for (const t of refVariants(v, x)) { span.textContent = t; if (span.scrollWidth <= span.clientWidth + 0.5) return; } };
+  const pdHad = (li) => {                                 /* ya está en tu lista: marcado, sin poder cambiarlo */
+    li.classList.add('had'); const c = li.querySelector('.mzpd-ck'); c.checked = true; c.disabled = true;
+    if (!li.querySelector('.mzpd-had')) li.querySelector('.lv-ref').append(el('span', 'mzpd-had', 'Ya está'));   /* debajo de la cita */
+  };
+  const pdSel = () => [...pdRes.querySelectorAll('.mzpd-ck:checked:not(:disabled)')];
+  const pdCount = () => {                                 /* abajo: «Agregar (N)», con los marcados */
+    const n = pdSel().length, b = $('mzPDGo');
+    $('mzPDFoot').hidden = !pdRes.querySelector('.mzpd-ck');
+    b.disabled = !n; b.textContent = n ? 'Agregar (' + fmt(n) + ')' : 'Agregar';
+  };
+  pdRes.addEventListener('change', (e) => { if (e.target.classList && e.target.classList.contains('mzpd-ck')) pdCount(); });
+  pdRes.addEventListener('click', (e) => {                /* tocar la fila marca o desmarca su casilla */
+    const li = e.target.closest && e.target.closest('.mzpd-row'); if (!li || e.target.classList.contains('mzpd-ck')) return;
+    const c = li.querySelector('.mzpd-ck'); if (!c || c.disabled) return;
+    c.checked = !c.checked; pdCount();
+  });
+  $('mzPDGo').addEventListener('click', () => {
+    const cs = pdSel(); if (!cs.length) return;
+    const r = pdAdd(cs.map((c) => c.dataset.ref).join('; '));
+    for (const c of cs) { const li = c.closest('.mzpd-row'); const p = parsePassages(c.dataset.ref).blocks[0]; if (p && mzFind(p.v0, p.v1 - p.v0, mainVer())) pdHad(li); }
+    pdCount();
+    if (r.added.length) { const m = $('mzPDMsg'); m.scrollIntoView({ block: 'nearest' }); }
+  });
+  const pdClose = () => { stDlgHide(pd); mzTrig().focus(); };
   $('mzPDX').addEventListener('click', pdClose);
   pd.addEventListener('cancel', (e) => { e.preventDefault(); pdClose(); });
   const pdRows = (q) => {                                  /* palabras: los versículos que las tienen, para elegir cuál agregar */
@@ -6523,17 +6714,19 @@ function wireMz() {
       const r = searchVerses(q), list = r.full.length ? r.full : r.part, relax = !r.full.length;
       pdRes.replaceChildren();
       if (!list.length) { pdMsg('Ningún versículo tiene esas palabras. Prueba con menos palabras o con otras.', true); return; }
-      pdMsg((relax ? plural(list.length, 'versículo tiene', 'versículos tienen') + ' algunas de las palabras' : plural(list.length, 'versículo', 'versículos') + ' con esas palabras') + (list.length > SR_MAX ? ' · se ven los primeros ' + SR_MAX : '') + '. Toca Agregar en el que buscas.');
+      pdMsg((relax ? plural(list.length, 'versículo tiene', 'versículos tienen') + ' algunas de las palabras' : plural(list.length, 'versículo', 'versículos') + ' con esas palabras') + (list.length > SR_MAX ? ' · se ven los primeros ' + SR_MAX : '') + '. Marca los que quieras y toca «Agregar».');
       for (const it of list.slice(0, SR_MAX)) {
-        const i = it.i, x = rowAt(i).e - i, li = el('li', 'mzpd-row'), d = el('div');
-        d.append(el('span', 'lv-ref', refText(i, x)));
+        const i = it.i, x = rowAt(i).e - i, ref = refText(i, x), li = el('li', 'mzpd-row'), d = el('div'), rs = el('span', 'lv-ref', ref);
+        d.append(rs);
         const t = el('span', 'lv-txt'); t.append(wjNodes(mainVer(), i, markWords(vtext[i].normalize('NFC'), vnorm[i], r.words, relax))); t.dataset.done = '1'; d.append(t);
-        const b = el('button', 'btn', 'Agregar'); b.type = 'button'; b.setAttribute('aria-label', 'Agregar ' + refText(i, x));
-        b.addEventListener('click', () => { const rr = pdAdd(refText(i, x)); if (rr.added.length || rr.n) { b.textContent = 'Agregado'; b.disabled = true; } });
-        li.append(d, b); pdRes.append(li);
+        const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'mzpd-ck'; c.dataset.ref = ref; c.setAttribute('aria-label', ref);
+        li.append(d, c); pdRes.append(li);
+        pdFit(rs, i, x);
+        if (mzFind(i, x, mainVer())) pdHad(li);
       }
+      pdCount();
     };
-    pdMsg('Buscando…'); pdRes.replaceChildren();
+    pdMsg('Buscando…'); pdRes.replaceChildren(); pdCount();
     loadVerseText().then(() => { if (vstate !== 'ready') pdMsg('No se pudo cargar el texto para buscar. Revisa la conexión y vuelve a intentarlo.', true); else show(); });
   };
   $('mzPDF').addEventListener('submit', (e) => {
@@ -6542,11 +6735,16 @@ function wireMz() {
     if (wordQuery(t)) { pdMsg('Aquí no se busca por número Strong: escribe un pasaje o palabras del versículo.', true); return; }
     const sq = textQuery(t);
     if (sq) { pdRows(sq); return; }
-    pdRes.replaceChildren();
+    pdRes.replaceChildren(); pdCount();
     const r = pdAdd(t);
     if (r.added.length) pdIn.value = '';
   });
   bkField(pdIn, { max: MZ_MAXV });
+  {                                                        /* la lupa, dentro del cuadro a la derecha: busca (o agrega el pasaje escrito) */
+    const go = el('button', 'bkgo'); go.type = 'submit'; go.title = 'Buscar'; go.setAttribute('aria-label', 'Buscar o agregar');
+    go.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>';
+    pdIn.classList.add('has-go'); pdIn.parentNode.append(go);
+  }
 
   const gd = $('mzGDlg'), gb = $('mzPlus'), gdRows = $('mzGDRows');
   const gdRow = (c, n) => {
@@ -6565,7 +6763,7 @@ function wireMz() {
     gb.setAttribute('aria-expanded', 'true'); stDlgShow(gd);
     try { $('mzGDName').focus(); } catch (_) { /* sin foco */ }
   };
-  const gdClose = () => { stDlgHide(gd); gb.setAttribute('aria-expanded', 'false'); gb.focus(); };
+  const gdClose = () => { stDlgHide(gd); gb.setAttribute('aria-expanded', 'false'); mzTrig().focus(); };
   $('mzGDX').addEventListener('click', gdClose);
   $('mzGDNo').addEventListener('click', gdClose);
   gd.addEventListener('cancel', (e) => { e.preventDefault(); gdClose(); });   /* Escape: como la ×, sin perder lo escrito en la lista */
@@ -6600,7 +6798,7 @@ function wireMz() {
   const ge = $('mzGEDlg'), geRows = $('mzGERows'), geQ = $('mzGEQ');
   let geG = '';
   const geMsg = (t, err) => { const m = $('mzGEMsg'); m.textContent = t || ''; m.classList.toggle('err', !!err); };
-  const geClose = (back) => { stDlgHide(ge); geQ.hidden = true; if (back) mzGFocus(back, '.mzg-ed'); };
+  const geClose = (back) => { stDlgHide(ge); geQ.hidden = true; if (back) mzGFocus(back, '.row-mb'); };   /* al ⋮ del grupo */
   window.mzGEOpen = (g) => {
     const items = mzGroups().find((x) => x.g === g); if (!items) return;
     geG = g; $('mzGEName').value = g; geMsg(''); geQ.hidden = true; geRows.replaceChildren();
@@ -6685,7 +6883,7 @@ function wireMz() {
         mzStore(); mzListRender(); mzListMsg('Se volvió a poner ' + gone.map(([, it]) => mzLabel(it)).join('; ') + '.');
       });
     } else mzListMsg(parts.join(' ') || 'Se guardó «' + nw + '».');
-    mzGFocus(left ? nw : g, '.mzg-ed');
+    mzGFocus(left ? nw : g, '.row-mb');
   });
   /* quitar el que se practica (si no tiene grupo, es la forma de borrarlo) */
   $('mzDel').addEventListener('click', () => {
@@ -7378,8 +7576,8 @@ function ogFill(box, v) {
     for (const w of ogWords(k)) ws.append(ogCard(w, k, t));
   }
   box.textContent = '';
-  box.append(ws, el('p', 'og-hint', (t === 'H' ? 'Debajo de cada palabra va su significado básico, no la traducción del versículo.'
-    : 'Debajo de cada palabra va una traducción literal.') + ' Toca una palabra para ver su forma, su significado y dónde más aparece.'));
+  box.append(ws, tipBox('og', 'Cómo leer el interlineal', (t === 'H' ? 'Debajo de cada palabra va su significado básico, no la traducción del versículo.'
+    : 'Debajo de cada palabra va una traducción literal.') + ' Toca una palabra para ver su forma, su significado y dónde más aparece.', 'og-tip'));
 }
 function ogCard(w, k, t) {
   const b = el('button', 'og-w'), o = el('span', 'og-o'), parts = w.o.split('/');
@@ -7993,11 +8191,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 95, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 96, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Buscar por libro y capítulo:', ' el libro abierto ahora está dentro del buscador, en el extremo izquierdo.'],
-    ['Elegir la cita:', ' el mismo libro está dentro de los cuadros donde escribes una cita: al agregar a un estudio y en Memorizar. Toca un versículo (o el primero y el último de varios) y luego «Usar».'],
-    ['Memorizar:', ' en Agregar pasaje(s), Grupo de pasajes y Editar el grupo, el libro está dentro de cada cuadro de la cita, en lugar del botón aparte.']
+    ['Ir arriba:', ' la flecha que aparece al subir en un texto largo ahora está más abajo, a un tercio de la pantalla, más a la mano del pulgar; con el teclado abierto, hasta abajo.'],
+    ['Menú ⋮ en tus listas:', ' en Mis estudios y en Memorizar, cada estudio, versículo o grupo tiene un ⋮ con Editar, Compartir y Borrar (pregunta antes, y se puede deshacer).'],
+    ['Mis estudios y Memorizar:', ' vacíos, muestran un botón para empezar («Nuevo estudio», «Nuevo pasaje a memorizar»); con uno o más, el + está arriba, junto a la ×. Al agregar pasajes buscando por palabras, marca los que quieras y toca «Agregar».']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -8506,7 +8704,38 @@ function applyTheme(t, save) {
   if (save) { try { if (t === 'sistema') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ } }
   document.querySelectorAll('#cfgTheme input').forEach((i) => { i.checked = i.value === t; });
 }
+/* ---------- los textos de ayuda ----------
+   Cada recuadro tiene su clave (data-tip). Al tocar su ×, se cierra y ya no sale en ese dispositivo (como el tamaño de letra);
+   «Volver a mostrar las ayudas», en Mis ajustes, los trae todos otra vez. */
+const TIP_KEY = 'conexiones-biblia-ayudas-cerradas';
+function tipsClosed() { try { const a = JSON.parse(localStorage.getItem(TIP_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+function tipsSave(a) { try { if (a.length) localStorage.setItem(TIP_KEY, JSON.stringify(a)); else localStorage.removeItem(TIP_KEY); } catch (_) { /* sin almacenamiento: solo por ahora */ } }
+function tipsApply() {
+  const c = tipsClosed();
+  for (const d of document.querySelectorAll('.tip[data-tip]')) d.hidden = c.includes(d.dataset.tip);
+  const b = document.getElementById('cfgTips'); if (b) b.hidden = !c.length;
+}
+function tipBox(k, title, text, cls) {
+  const d = el('div', 'tip' + (cls ? ' ' + cls : '')), x = el('button', 'tip-x');
+  d.dataset.tip = k; d.hidden = tipsClosed().includes(k);
+  x.type = 'button'; x.setAttribute('aria-label', 'Cerrar esta ayuda'); x.title = 'Cerrar esta ayuda';
+  x.innerHTML = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+  d.append(el('p', 'tip-t', title), el('p', 'tip-d', text), x);
+  return d;
+}
+function wireTips() {
+  document.addEventListener('click', (e) => {
+    const x = e.target.closest && e.target.closest('.tip-x'); if (!x) return;
+    const d = x.closest('.tip'), k = d && d.dataset.tip; if (!k) return;
+    const c = tipsClosed(); if (!c.includes(k)) c.push(k);
+    tipsSave(c); tipsApply();
+  });
+  const b = document.getElementById('cfgTips');
+  if (b) b.addEventListener('click', () => { tipsSave([]); tipsApply(); });
+  tipsApply();
+}
 function wireCfg() {
+  wireTips();
   /* la versión, también en el menú ⋮ (el del título y el de la barra de arriba) */
   const lm = $('lsMenu'), lab2 = (t) => { const d = el('div', 'mn-lab', t); d.setAttribute('role', 'presentation'); return d; };
   const sp2 = el('div', 'mn-sep');
