@@ -71,7 +71,7 @@ with sync_playwright() as p:
         if pg.evaluate("document.getElementById('stList').open"): pg.click('#stLX'); pg.wait_for_timeout(300)
         # ---- 3. Memorizar: Agregar pasaje(s)
         pg.locator('#tabbar .tab[data-tab="mz"]').first.click(); pg.wait_for_timeout(500)
-        pg.click('#mzPlus'); pg.click('#mzPM button[data-k="p"]'); pg.wait_for_timeout(400)
+        pg.click('#mzPlus:visible, #mzNew:visible'); pg.click('#mzPM button[data-k="p"]'); pg.wait_for_timeout(400)
         check('sin «O elígelo» ni el botón aparte', pg.locator('#mzPDPk').count() == 0 and pg.locator('#mzPk').count() == 0)
         check('libro dentro del cuadro de pasajes', pg.locator('#mzPDF .bkbox .bkin + #mzPDIn').count() == 1)
         pg.screenshot(path=f'{OUT}/v95_mz_pasajes.png')
@@ -91,7 +91,7 @@ with sync_playwright() as p:
         pg.keyboard.press('Escape'); pg.wait_for_timeout(150); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
         pg.click('#mzPDX'); pg.wait_for_timeout(300)
         # ---- 4. Grupo de pasajes
-        pg.click('#mzPlus'); pg.click('#mzPM button[data-k="g"]'); pg.wait_for_timeout(400)
+        pg.click('#mzPlus:visible, #mzNew:visible'); pg.click('#mzPM button[data-k="g"]'); pg.wait_for_timeout(400)
         check('grupo: libro dentro de la cita', pg.locator('#mzGDRows .mzgd-row .bkbox .bkin + .mzgd-c').count() == 1)
         pg.fill('#mzGDName', 'Grupo prueba')
         pg.click('#mzGDRows .bkin'); pg.wait_for_timeout(300); book(pg, 'Romanos', '5'); verse(pg, '8'); pg.click('#pkUse'); pg.wait_for_timeout(300)
