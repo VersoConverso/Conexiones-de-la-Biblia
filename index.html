@@ -425,8 +425,6 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-meta .linkbtn { font-size: 13px; font-weight: 600; }
 .mzd .src-head h2 { margin-right: auto; overflow-wrap: anywhere; }
 .mzd .mz-h { flex: 1 1 auto; min-width: 0; }
-.mzd.mz-editing .mz-tb { pointer-events: none; }
-.mzd.mz-editing .mz-tb::after { display: none; }
 /* la práctica: arriba, a la derecha, la x de salir (el texto la rodea: no lo tapa); abajo, el consejo, «Siguiente nivel» y los
    controles. Los pasos ya no se ven: se avanza con «Siguiente nivel» */
 .mz-txw { display: flow-root; }
@@ -1359,6 +1357,33 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .mzpd-foot { position: sticky; bottom: 0; z-index: 2; margin: 12px -18px -20px; padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--grid); }
 .mzpd-foot[hidden] { display: none; }
 .mzpd-foot .btn { width: 100%; height: 46px; border-radius: 10px; font-weight: 600; }
+.mzpd-foot { display: flex; gap: 8px; }
+.mzpd-foot .btn[hidden] { display: none; }
+.mzpd-foot .btn { flex: 1 1 0; }
+.mzpd-adw[hidden] { display: none; }
+.std .mzpd-adw .mzgd-rows { margin-top: 4px; }
+.std .mzpd-adw .mzg-hint { margin-top: 8px; }
+.std .mzpd-adw .mzgd-row:first-child { border-top: 0; padding-top: 6px; }
+@media (max-width: 640px) {
+  .src.mzpd[open] > .src-body { display: flex; flex-direction: column; }
+  .src.mzpd > .src-body > .mzpd-foot { margin-top: auto; }
+  .src.mzpd > .src-body > .mzpd-rh + .mzpd-res:empty { display: none; }
+}
+/* la ✓ de arriba (con cambios por guardar: guarda y cierra), y «Guardado» (donde todo se guarda solo) */
+.src-x.src-ok { border-color: var(--focus); background: var(--focus); color: #ffffff; }
+.src-x.src-ok:hover { background: var(--focus); opacity: 0.88; }
+.src-x.src-ok[hidden] { display: none; }
+.src-x .xi, .rds-x .xi { pointer-events: none; }
+.src-head.dq-on { flex-wrap: wrap; }
+.mzl-q.dq { order: 9; margin: 8px 0 0; }
+.mzl-q.dq[hidden] { display: none; }
+.sv-ok { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--ink-2); font: 600 13px/1 var(--font-body); white-space: nowrap; animation: sv-in 0.18s ease-out; }
+.sv-ok[hidden] { display: none; }
+.sv-ok .xi { width: 15px; height: 15px; color: var(--go); }
+.std .src-head > .sv-ok, .mzd .src-head > .sv-ok { margin-left: 0; }
+@keyframes sv-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sv-ok { animation: none; } }
+.mn-chk .xi, .sz-chk .xi { width: 16px; height: 16px; margin: 0 auto; }
 .mzpd-foot .btn.pri:disabled, .mzpd-foot .btn.pri:disabled:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); opacity: 0.4; cursor: default; }
 .mzgd-rows { display: grid; gap: 8px; margin: 10px 0; }
 .mzgd-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 6px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
@@ -1794,11 +1819,16 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <form class="std-add" id="mzPDF" autocomplete="off">
       <input id="mzPDIn" placeholder="Ej.: Salmos 23:1-3, o palabras del versículo" aria-label="Pasaje o palabras del versículo" spellcheck="false" enterkeyhint="search">
     </form>
-    <p class="mzg-hint">Escribe un pasaje (varios, separados con punto y coma; después de «=», una nota) y toca la lupa para agregarlo, o palabras que recuerdes del versículo: te muestro los que las tienen para que marques los que quieras.</p>
+    <p class="mzg-hint">Escribe un pasaje y toca la lupa para agregarlo (varios, separados con punto y coma), o palabras que recuerdes del versículo: te muestro los que las tienen para que marques los que quieras.</p>
     <p class="std-msg" id="mzPDMsg" role="status"></p>
+    <div class="mzpd-adw" id="mzPDAdW" hidden>
+      <h3 class="std-h" id="mzPDAdH">Agregados</h3>
+      <div class="mzgd-rows" id="mzPDAd"></div>
+      <p class="mzg-hint">Se guardan al momento. La nota dice de quién o de qué es (por ejemplo, Jóvenes); el cesto lo quita.</p>
+    </div>
     <h3 class="std-h mzpd-rh">Resultados</h3>
     <ul class="stl-list mzpd-res" id="mzPDRes"></ul>
-    <div class="mzpd-foot" id="mzPDFoot" hidden><button class="btn pri" type="button" id="mzPDGo" disabled>Agregar</button></div>
+    <div class="mzpd-foot" id="mzPDFoot"><button class="btn pri" type="button" id="mzPDGo" disabled hidden>Agregar</button><button class="btn" type="button" id="mzPDOk">Listo</button></div>
   </div>
 </dialog>
 <dialog class="src mzl mzgd std" id="mzGDlg" aria-labelledby="mzGDTitle">
@@ -3690,6 +3720,56 @@ const lvStOpen = new Set(), lvNtOpen = new Set();       /* versículos con sus e
 const rdNtOpen = new Set();                             /* en Lectura: versículos con su nota a la vista */
 const TRASH_SVG = '<svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10.5 11v5M13.5 11v5"/></svg>';   /* el cesto: borrar o quitar (la ×, XI_SVG, es para cerrar) */
 const XI_SVG = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+const OK_SVG = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';   /* la palomita: el mismo trazo que la × */
+const chkEl = (c) => { const e = el('span', c); e.innerHTML = OK_SVG; return e; };
+/* «Guardado», un momento, a la izquierda de la × (donde todo se guarda solo) */
+function savedFlash(d) {
+  const h = d && d.querySelector('.src-head, .rds-head'); if (!h) return;
+  let t = h.querySelector(':scope > .sv-ok');
+  if (!t) {
+    t = el('span', 'sv-ok'); t.setAttribute('role', 'status'); t.innerHTML = OK_SVG + '<span>Guardado</span>';
+    const xs = h.querySelectorAll(':scope > .src-x:not(.src-ok), :scope > .rds-x'), x = xs[xs.length - 1];
+    const ok = h.querySelector(':scope > .src-ok');
+    h.insertBefore(t, ok || x || null);
+  }
+  t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+  clearTimeout(t._tm); t._tm = setTimeout(() => { t.hidden = true; }, 1800);
+}
+/* con cambios por guardar: la ✓ a la izquierda de la × (guarda y cierra); la ×, Esc o «atrás» preguntan antes de descartarlos.
+   snap: lo que hay escrito (se compara con lo que había al abrir); save: guardar; watch: al abrirse o mostrarse, se toma de nuevo */
+function dirtyWire(d, xId, snap, save, watch, also) {   /* also: { sel, go }, otro botón que también pregunta (go: descartar y seguir) */
+  const x = $(xId), h = x.parentNode;
+  const ok = el('button', 'src-x src-ok'); ok.type = 'button'; ok.hidden = true; ok.innerHTML = OK_SVG;
+  ok.setAttribute('aria-label', 'Guardar y cerrar'); ok.title = 'Guardar y cerrar';
+  h.insertBefore(ok, x);
+  const q = el('div', 'mzl-q dq'); q.hidden = true; q.setAttribute('role', 'alertdialog');
+  const qt = el('span', 'mzl-qt', '¿Descartar los cambios?'), qb = el('span', 'mzl-qb');
+  const no = el('button', 'btn', 'Seguir editando'), yes = el('button', 'btn mzl-yes', 'Descartar'); no.type = yes.type = 'button';
+  qb.append(no, yes); q.append(qt, qb); h.append(q);
+  let base = null, pass = false, then = null;
+  const qShow = (on) => { q.hidden = !on; h.classList.toggle('dq-on', on); };   /* (la cabecera pasa la pregunta abajo) */
+  const dirty = () => base != null && snap() !== base;
+  const sync = () => { const on = dirty(); ok.hidden = !on; if (!on) qShow(false); else { const sv = h.querySelector(':scope > .sv-ok'); if (sv) sv.hidden = true; } };   /* (con la ✓, «Guardado» confundiría) */
+  const rebase = () => { base = d.open ? snap() : null; qShow(false); sync(); };
+  const ask = () => { qShow(true); try { yes.focus({ preventScroll: true }); } catch (_) { /* sin foco */ } };
+  const mo = new MutationObserver(rebase);
+  for (const w of watch || [d]) mo.observe(w, { attributes: true, attributeFilter: ['open', 'hidden'] });
+  for (const ev of ['input', 'change']) d.addEventListener(ev, sync);
+  d.addEventListener('click', (e) => {
+    const hit = !pass && e.target.closest && (e.target.closest('#' + xId) ? 'x' : also && e.target.closest(also.sel) ? 'also' : '');
+    if (hit && dirty()) { e.preventDefault(); e.stopImmediatePropagation(); then = hit === 'also' ? also.go : null; ask(); return; }
+    setTimeout(sync, 0);                                 /* (agregar o quitar una fila) */
+  }, true);
+  d.addEventListener('cancel', (e) => {                  /* Esc o «atrás» */
+    if (pass || !dirty()) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (q.hidden) { then = null; ask(); } else no.click();
+  }, true);
+  no.addEventListener('click', () => { qShow(false); try { x.focus({ preventScroll: true }); } catch (_) { /* sin foco */ } });
+  yes.addEventListener('click', () => { qShow(false); const f = then; then = null; pass = true; try { if (f) f(); else x.click(); } finally { pass = false; } rebase(); });
+  ok.addEventListener('click', () => { save(); setTimeout(sync, 0); });
+  return { sync, rebase, dirty };
+}
 const ST_UP = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5.5M6.5 11L12 5.5l5.5 5.5"/></svg>';
 const ST_DN = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v13.5M6.5 13l5.5 5.5 5.5-5.5"/></svg>';
 let MK = null, mkCur = -1, mkNoteT = 0;
@@ -3885,7 +3965,7 @@ function mkNoteFlush() {
   const x = mkGet(mkCur), n = ta.value;
   if ((x ? x.n || '' : '') === n) return;
   mkSet(mkCur, { n });
-  $('rdsNoteSt').textContent = n.trim() ? 'Nota guardada ✓' : 'Nota borrada';
+  $('rdsNoteSt').textContent = n.trim() ? 'Nota guardada' : 'Nota borrada';
   mkNoteLabel(n);
 }
 /* al abrir la página sin un pasaje */
@@ -3948,7 +4028,7 @@ function wireMk() {
     const x = mkGet(mkCur), c = x ? x.c || '' : '', k = b.dataset.mk;
     const nc = k === c ? '' : k, last = rdsCur && rdsCur.v === mkCur ? rdsCur.e : mkCur;   /* tocar el color que ya tiene lo quita */
     for (let i = mkCur; i <= last; i++) mkSet(i, { c: nc });
-    mkSwatchSync(mkCur);
+    mkSwatchSync(mkCur); savedFlash($('rdSheet'));
   });
   $('rdsNoteBtn').addEventListener('click', mkNoteEdit);
   $('rdsIn').addEventListener('click', (e) => {
@@ -4383,6 +4463,10 @@ function wireSt() {
   /* editar */
   $('stTi').addEventListener('input', () => { if (!stCur) return; stCur.ti = $('stTi').value.slice(0, 120); stTouch(stCur); });
   $('stDeIn').addEventListener('input', () => { if (!stCur) return; stCur.de = $('stDeIn').value.slice(0, ST_MAXN); stTouch(stCur); stGrow($('stDeIn')); });
+  {                                                      /* se guarda solo: «Guardado» al dejar de escribir */
+    let t = 0;
+    $('stEditBox').addEventListener('input', (e) => { if (e.target.id === 'stAddIn' || !stCur) return; clearTimeout(t); t = setTimeout(() => { if (dl.open && stEditing) savedFlash(dl); }, 700); });
+  }
   $('stEdOl').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('std-qin')) { e.preventDefault(); const t = e.target.closest('li').querySelector('.std-nin'); if (t) t.focus(); } });
   $('stEdOl').addEventListener('click', (e) => { const c = e.target.closest && e.target.closest('.std-cit'); if (c) stTxToggle(c); });
   window.addEventListener('resize', () => { if ($('stDlg').open && stEditing) for (const c of $('stEdOl').querySelectorAll('.std-cn')) stCitFit(c); });
@@ -4761,7 +4845,7 @@ function pkMenu(open) {
     for (const [v, lab] of opts) {
       const b = el('button', 'pk-opt'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(v === val));
       b.dataset.pk = key; b.dataset.val = String(v);
-      const chk = el('span', 'mn-chk', '✓'); chk.setAttribute('aria-hidden', 'true'); b.append(chk, el('span', null, lab)); m.append(b);
+      const chk = chkEl('mn-chk'); chk.setAttribute('aria-hidden', 'true'); b.append(chk, el('span', null, lab)); m.append(b);
     }
   };
   group('Orden del libro', '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9 9.5v5.5M7 13l2 2 2-2M15 15V9.5M13 11.5l2-2 2 2"/>', cfg.orden, [['tradicional', 'Tradicional'], ['alfabetico', 'Alfabético']], 'orden');
@@ -6099,6 +6183,7 @@ function mzFit() {
    cierran la práctica. Al pasar al siguiente de «Repasar los de hoy», sigue así. */
 const MZ_CALM_MS = 3000;
 function mzCalm(on) { $('mzDlg').classList.toggle('mz-calm', !!on); }
+function mzShowByHand() { mz.manual = true; mzWake(); }   /* mostrados a mano: desde ahora, solo a mano (hasta cerrar la pantalla) */
 function mzTapKind(t) {                                 /* un toque sin distracciones: 'ctl' (un control), 'act' (responder) o 'tog' */
   if (!t || !t.closest) return 'ctl';
   if (t.closest('button, input, textarea, select, label, a, .menu-pop, #mzEd, #mzTop, #mzFoot')) return 'ctl';   /* (escondidos no reciben toques) */
@@ -6111,7 +6196,7 @@ function mzTapKind(t) {                                 /* un toque sin distracc
 }
 function mzWake() {                                     /* los controles a la vista, y contar otra vez (también en «De memoria») */
   clearTimeout(mz.calmT); mzCalm(false);
-  if (!mzFocusOn() || mzStay()) return;
+  if (!mzFocusOn() || mzStay() || mz.manual) return;    /* ya los mostró a mano: se quedan hasta otro toque */
   mz.calmT = setTimeout(() => { if (mzFocusOn() && !mzStay()) mzCalm(true); }, MZ_CALM_MS);
 }
 function mzStay() { return (mz.p === 'memoria' && mz.done) || !$('mzRates').hidden || !!mz.voz; }   /* (también mientras escucha o se califica lo dicho) */   /* el resultado, o el menú de la velocidad: no se esconden */
@@ -6155,7 +6240,7 @@ function mzRateMenu(open) {                             /* al tocarla: las cinco
   for (const [r, name] of TTS_SPEEDS) {
     const it = el('button'); it.type = 'button'; it.dataset.rate = String(r);
     it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(r === TTS.rate));
-    const chk = el('span', 'mn-chk', '✓'), nm = el('span', 'sz-name', r + '×');
+    const chk = chkEl('mn-chk'), nm = el('span', 'sz-name', r + '×');
     chk.setAttribute('aria-hidden', 'true'); nm.append(el('small', null, name));
     it.append(chk, nm); m.append(it);
   }
@@ -6292,7 +6377,7 @@ function mzOpen(it, o = {}) {                            /* o.keep: lo tocado (�
   mzMeta(o.msg);
   mzEdClose(); $('mzOpts').hidden = true; mz.cite = mzCiteGet(); $('mzDelQ').hidden = true; $('mzDel').parentNode.hidden = false;
   stDlgShow(d); if (!kp) { d.scrollTop = 0; $('mzBox').scrollTop = 0; }
-  if (fresh) { mzFocus(true); if (o.msg) mzToast(o.msg); }   /* al empezar a memorizar: sin distracciones (el aviso, arriba) */
+  if (fresh) { mz.manual = false; mzFocus(true); if (o.msg) mzToast(o.msg); }   /* al empezar a memorizar: sin distracciones (el aviso, arriba) */
   if (!o.msg && it.nt && mzFocusOn()) mzToast(it.nt);   /* su nota («Jóvenes»), unos segundos arriba */
   const go = () => {
     if (!d.open || mz.it !== it) return;
@@ -6679,7 +6764,7 @@ function mzEntries(text) {
   return out;
 }
 function mzAddText(text, g) {                           /* agrega los pasajes (g: a ese grupo; los que ya estaban, pasan a él) */
-  const k = mainVer(), added = [], had = [], moved = [], noted = [], long = [], errs = [], t0 = Date.now();
+  const k = mainVer(), added = [], items = [], had = [], moved = [], noted = [], long = [], errs = [], t0 = Date.now();
   let full = false, n = 0, seq = 0;                     /* (seq: en el grupo, en el orden en que se escribieron) */
   for (const en of mzEntries(text)) {
     const r = parsePassages(en.q);
@@ -6693,7 +6778,7 @@ function mzAddText(text, g) {                           /* agrega los pasajes (g
         if (!it) { full = true; continue; }
         if (g) it.gt = t0 + seq++;
         if (en.nt) it.nt = en.nt;
-        added.push(mzLabel(it)); n++; continue;
+        added.push(mzLabel(it)); items.push(it); n++; continue;
       }
       let ch = false;
       if (g && old.g !== g) { old.g = g; old.gt = t0 + seq++; moved.push(mzLabel(old)); ch = true; }
@@ -6711,7 +6796,7 @@ function mzAddText(text, g) {                           /* agrega los pasajes (g
   if (full) parts.push('Ya tienes ' + MZ_MAXN + ' versículos de memoria; quita alguno para agregar otro.');
   parts.push(...errs);
   if (!parts.length) parts.push('Escribe un versículo o un pasaje; por ejemplo, «Salmos 23:1».');
-  return { n, added, had, msg: parts.join(' ') };
+  return { n, added, items, had, msg: parts.join(' ') };
 }
 /* agregar lo que trae un enlace (un grupo compartido o un enlace que agrega): los nuevos, con su nota; los que ya estaban,
    con su avance (pasan al grupo, y les queda su nota si ya tenían una) */
@@ -6787,14 +6872,18 @@ function wireMz() {
   $('mzX').addEventListener('click', () => { mzFocus(false); stDlgHide(d); });
   $('mzShare').addEventListener('click', () => mzShare(mz.it));
   for (const g of [d, li]) g.addEventListener('click', (e) => { if (e.target === g) stDlgHide(g); });   /* clic en el fondo */
-  d.addEventListener('close', () => { mzRateMenu(false); mzFocus(false); mzHush(); $('mzIn').blur(); mz.queue = []; if (li.open) mzListRender(); tabSync(); });
+  d.addEventListener('close', () => { mz.manual = false; clearTimeout(mz.calmT); mzRateMenu(false); mzFocus(false); mzHush(); $('mzIn').blur(); mz.queue = []; if (li.open) mzListRender(); tabSync(); });
   $('mzFull').addEventListener('click', () => {
     mzFocus(!mzFocusOn());
     if (mz.p === 'memoria' && !mz.done) try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }   /* de memoria: seguir escribiendo */
   });
-  $('mzWake').addEventListener('click', () => mzWake());   /* la rayita de abajo */
+  $('mzWake').addEventListener('click', mzShowByHand);   /* la rayita de abajo */
   $('mzExit').addEventListener('click', () => stDlgHide(d));   /* la x de arriba: cierra la práctica */
-  $('mzTitle').addEventListener('click', () => { if (mz.it && !d.classList.contains('mz-editing')) pkOpen('cap', { v: mz.it.v, go: mzPick }); });   /* otro versículo */
+  $('mzTitle').addEventListener('click', () => {         /* otro versículo (editando el texto sin cambios, se deja de editar; con cambios, antes pregunta) */
+    if (!mz.it) return;
+    if (d.classList.contains('mz-editing')) mzEdClose();
+    pkOpen('cap', { v: mz.it.v, go: mzPick });
+  });
   $('mzCfg').addEventListener('click', () => mzFocus(false));   /* la configuración: la misma ventana, sin pantalla completa */
   d.addEventListener('pointerdown', (e) => {            /* tocar un control: siguen a la vista otros 3 segundos */
     if (mzFocusOn() && !d.classList.contains('mz-calm') && e.target.closest && e.target.closest('#mzTop, #mzFoot')) mzWake();
@@ -6806,9 +6895,9 @@ function wireMz() {
   d.addEventListener('click', () => {                   /* tocar cualquier parte: muestra u oculta los controles */
     const k = mz.tap; mz.tap = '';
     if (k !== 'tog' || !mzFocusOn()) return;
-    if (d.classList.contains('mz-calm')) mzWake(); else { clearTimeout(mz.calmT); mzCalm(true); }
+    if (d.classList.contains('mz-calm')) mzShowByHand(); else { clearTimeout(mz.calmT); mzCalm(true); }
   });
-  d.addEventListener('keydown', (e) => { if (e.key === 'Tab' && mzFocusOn()) mzWake(); });
+  d.addEventListener('keydown', (e) => { if (e.key === 'Tab' && mzFocusOn()) { if (d.classList.contains('mz-calm')) mzShowByHand(); else mzWake(); } });
   const rm = $('mzRates'), rb = $('mzRate');
   rb.addEventListener('click', () => mzRateMenu(rm.hidden));
   rm.addEventListener('click', (e) => {
@@ -6903,17 +6992,70 @@ function wireMz() {
   });
 
   /* la pantalla de pasaje(s): se escribe con los criterios de la búsqueda principal (pasajes o palabras del versículo), o se elige */
-  const pd = $('mzPDlg'), pdIn = $('mzPDIn'), pdRes = $('mzPDRes');
+  const pd = $('mzPDlg'), pdIn = $('mzPDIn'), pdRes = $('mzPDRes'), pdAd = $('mzPDAd');
+  let pdIts = [];                                          /* los que se agregaron en esta pantalla: arriba, con su nota y el cesto */
   const pdMsg = (t, err) => { const m = $('mzPDMsg'); m.textContent = t || ''; m.classList.toggle('err', !!err); };
+  const pdAdRow = (it) => {
+    const r = el('div', 'mzgd-row mzge-old mzpd-ad'); r._it = it;
+    const c = el('span', 'mzge-c', mzLabel(it) + ' (' + mzVer(it) + ')');
+    const ni = document.createElement('input'); ni.type = 'text'; ni.className = 'mzgd-n'; ni.maxLength = MZ_NMAX; ni.placeholder = 'Nota (si quieres), ej. Jóvenes';
+    ni.setAttribute('aria-label', 'Nota de ' + mzLabel(it)); ni.value = it.nt || ''; ni.enterKeyHint = 'done'; ni.autocomplete = 'off';
+    const del = el('button', 'mzgd-del'); del.type = 'button'; del.innerHTML = TRASH_SVG;
+    del.setAttribute('aria-label', 'Quitar ' + mzLabel(it)); del.title = 'Quitar';
+    r.append(c, del, ni); return r;
+  };
+  const pdList = () => {                                   /* «Agregados (N)» (las filas que ya estaban se quedan: no se pierde el foco) */
+    pdIts = pdIts.filter((it) => mzLoad().includes(it));
+    const keep = new Map([...pdAd.children].map((r) => [r._it, r]));
+    pdAd.replaceChildren(...pdIts.map((it) => keep.get(it) || pdAdRow(it)));
+    $('mzPDAdH').textContent = 'Agregados (' + fmt(pdIts.length) + ')';
+    $('mzPDAdW').hidden = !pdIts.length;
+  };
+  const pdSync = () => {                                   /* los resultados: «Ya está» según la lista de ahora */
+    for (const li of pdRes.querySelectorAll('.mzpd-row')) {
+      const c = li.querySelector('.mzpd-ck'), p = parsePassages(c.dataset.ref).blocks[0];
+      if (p && mzFind(p.v0, p.v1 - p.v0, mainVer())) pdHad(li);
+      else if (li.classList.contains('had')) { li.classList.remove('had'); c.checked = false; c.disabled = false; const h = li.querySelector('.mzpd-had'); if (h) h.remove(); }
+    }
+    pdCount();
+  };
+  const pdNote = (ni) => {                                 /* la nota se guarda sola */
+    const r = ni.closest('.mzpd-ad'), it = r && r._it; if (!it || !mzLoad().includes(it)) return;
+    const nt = mzTxt(ni.value, MZ_NMAX);
+    if (nt === (it.nt || '')) return;
+    if (nt) it.nt = nt; else delete it.nt;
+    mzStore(); mzListRender(); savedFlash(pd);
+  };
+  let pdNoteT = 0;
+  pdAd.addEventListener('input', (e) => { if (!e.target.classList.contains('mzgd-n')) return; clearTimeout(pdNoteT); const ni = e.target; pdNoteT = setTimeout(() => pdNote(ni), 600); });
+  pdAd.addEventListener('change', (e) => { if (!e.target.classList.contains('mzgd-n')) return; clearTimeout(pdNoteT); e.target.value = mzTxt(e.target.value, MZ_NMAX); pdNote(e.target); });
+  pdAd.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('mzgd-n')) { e.preventDefault(); e.target.blur(); } });
+  pdAd.addEventListener('click', (e) => {                  /* el cesto: lo quita de Memorizar (con «Deshacer») */
+    const x = e.target.closest && e.target.closest('.mzgd-del'); if (!x) return;
+    const r = x.closest('.mzpd-ad'), it = r._it, L = mzLoad(), i = L.indexOf(it), k = pdIts.indexOf(it);
+    clearTimeout(pdNoteT); pdNote(r.querySelector('.mzgd-n'));
+    if (i >= 0) { L.splice(i, 1); mzStore(); }
+    pdList(); pdSync(); mzListRender();
+    const m = $('mzPDMsg'), u = el('button', 'linkbtn', 'Deshacer'); u.type = 'button';
+    m.classList.remove('err'); m.textContent = 'Se quitó ' + mzLabel(it) + '. '; m.append(u);
+    u.addEventListener('click', () => {
+      if (!mzFind(it.v, it.x, it.k)) { const M = mzLoad(); if (M.length < MZ_MAXN) { M.splice(Math.min(i < 0 ? M.length : i, M.length), 0, it); mzStore(); } }
+      if (mzLoad().includes(it) && !pdIts.includes(it)) pdIts.splice(Math.min(k < 0 ? pdIts.length : k, pdIts.length), 0, it);
+      pdList(); pdSync(); mzListRender(); pdMsg('Se volvió a poner ' + mzLabel(it) + '.');
+    });
+    const nx = pdAd.querySelectorAll('.mzgd-del')[Math.min(k, pdIts.length - 1)];
+    try { (nx || u).focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
+  });
   const pdAdd = (text) => {
     mz.undo = null;
     const r = mzAddText(text, '');
     pdMsg(r.msg, !r.added.length && !r.n);
+    if (r.items.length) { for (const it of r.items) if (!pdIts.includes(it)) pdIts.push(it); }
     if (r.added.length) mzLoadMiss();
-    mzListRender();
+    pdList(); mzListRender();
     return r;
   };
-  const pdOpen = () => { pdIn.value = ''; pdRes.replaceChildren(); pdCount(); pdMsg(''); stDlgShow(pd); try { pdIn.focus(); } catch (_) { /* sin foco */ } };
+  const pdOpen = () => { pdIn.value = ''; pdIts = []; pdList(); pdRes.replaceChildren(); pdCount(); pdMsg(''); stDlgShow(pd); pd.scrollTop = 0; try { pdIn.focus(); } catch (_) { /* sin foco */ } };
   /* la cita de un resultado: el nombre completo si cabe en su columna; si no, el corto («Deuteronomio» → «Deut» → «Dt») */
   const pdFit = (span, v, x) => { for (const t of refVariants(v, x)) { span.textContent = t; if (span.scrollWidth <= span.clientWidth + 0.5) return; } };
   const pdHad = (li) => {                                 /* ya está en tu lista: marcado, sin poder cambiarlo */
@@ -6921,9 +7063,9 @@ function wireMz() {
     if (!li.querySelector('.mzpd-had')) li.querySelector('.lv-ref').append(el('span', 'mzpd-had', 'Ya está'));   /* debajo de la cita */
   };
   const pdSel = () => [...pdRes.querySelectorAll('.mzpd-ck:checked:not(:disabled)')];
-  const pdCount = () => {                                 /* abajo: «Agregar (N)», con los marcados */
-    const n = pdSel().length, b = $('mzPDGo');
-    $('mzPDFoot').hidden = !pdRes.querySelector('.mzpd-ck');
+  const pdCount = () => {                                 /* abajo: «Agregar (N)», con los marcados (si hay resultados), y «Listo» */
+    const n = pdSel().length, b = $('mzPDGo'), res = !!pdRes.querySelector('.mzpd-ck');
+    b.hidden = !res; $('mzPDOk').classList.toggle('pri', !res);
     b.disabled = !n; b.textContent = n ? 'Agregar (' + fmt(n) + ')' : 'Agregar';
   };
   pdRes.addEventListener('change', (e) => { if (e.target.classList && e.target.classList.contains('mzpd-ck')) pdCount(); });
@@ -6935,12 +7077,12 @@ function wireMz() {
   $('mzPDGo').addEventListener('click', () => {
     const cs = pdSel(); if (!cs.length) return;
     const r = pdAdd(cs.map((c) => c.dataset.ref).join('; '));
-    for (const c of cs) { const li = c.closest('.mzpd-row'); const p = parsePassages(c.dataset.ref).blocks[0]; if (p && mzFind(p.v0, p.v1 - p.v0, mainVer())) pdHad(li); }
-    pdCount();
+    pdSync();
     if (r.added.length) { const m = $('mzPDMsg'); m.scrollIntoView({ block: 'nearest' }); }
   });
-  const pdClose = () => { stDlgHide(pd); mzTrig().focus(); };
+  const pdClose = () => { clearTimeout(pdNoteT); for (const ni of pdAd.querySelectorAll('.mzgd-n')) pdNote(ni); stDlgHide(pd); mzTrig().focus(); };
   $('mzPDX').addEventListener('click', pdClose);
+  $('mzPDOk').addEventListener('click', pdClose);
   pd.addEventListener('cancel', (e) => { e.preventDefault(); pdClose(); });
   const pdRows = (q) => {                                  /* palabras: los versículos que las tienen, para elegir cuál agregar */
     const show = () => {
@@ -7137,6 +7279,17 @@ function wireMz() {
     if (li.open) mzRemove(it); else { const L = mzLoad(), i = L.indexOf(it); if (i >= 0) { L.splice(i, 1); mzStore(); toast('Se quitó ' + mzLabel(it) + ' de Memorizar.'); } }
   });
   $('mzVerSel').addEventListener('change', () => mzVerSet($('mzVerSel').value, $('mzVerSel')));
+  {                                                      /* la ✓ (con cambios por guardar) y «Guardado» (lo que se guarda solo) */
+    const vals = (box) => [...box.querySelectorAll('input')].map((i) => i.value.trim());
+    dirtyWire(gd, 'mzGDX', () => JSON.stringify([$('mzGDName').value.trim(), ...vals(gdRows).filter(Boolean)]), () => $('mzGDF').requestSubmit());
+    dirtyWire(ge, 'mzGEX', () => JSON.stringify([$('mzGEName').value.trim(), ...[...geRows.querySelectorAll('.mzgd-row')].map((r) => r.classList.contains('mzge-old')
+      ? r.dataset.id + (r.classList.contains('gone') ? '-' : '+') + r.querySelector('.mzgd-n').value.trim() : vals(r).join('')).filter(Boolean)]), () => $('mzGEF').requestSubmit());
+    dirtyWire(d, 'mzX', () => ($('mzEd').hidden ? '' : $('mzEdTx').value + '\n' + $('mzEdV').value), mzEdSave, [d, $('mzEd')],
+      { sel: '#mzTitle', go: () => { mzEdClose(); $('mzTitle').click(); } });   /* el título (otro versículo), también */
+    const op = $('mzOpts');
+    op.addEventListener('change', (e) => { if (mz.it && mzLoad().includes(mz.it) && !e.target.closest('#mzDelR')) savedFlash(d); });
+    op.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#mzSts button[data-s], #mzFewer, #mzMoreV') && mz.it && mzLoad().includes(mz.it)) savedFlash(d); });
+  }
   $('mzPause').addEventListener('change', () => {
     const it = mz.it; if (!it || !mzLoad().includes(it)) return;
     if ($('mzPause').checked) it.pa = 1; else delete it.pa;
@@ -8267,8 +8420,8 @@ async function onCopy() {
   const t = listAsText(), fb = $('lsFallback');
   fb.hidden = true;
   if (await copyText(t)) {
-    const m = $('lsMsg'); m.textContent = 'Lista copiada ✓'; sr.textContent = 'Lista copiada.';
-    clearTimeout(copyTimer); copyTimer = setTimeout(() => { if (m.textContent === 'Lista copiada ✓') m.textContent = ''; }, 2500);
+    const m = $('lsMsg'); m.textContent = 'Lista copiada'; sr.textContent = 'Lista copiada.';
+    clearTimeout(copyTimer); copyTimer = setTimeout(() => { if (m.textContent === 'Lista copiada') m.textContent = ''; }, 2500);
   } else {
     fb.value = t; fb.hidden = false; fb.focus(); fb.select(); fb.scrollTop = 0;
     $('lsMsg').textContent = 'No se pudo copiar automáticamente: el texto quedó seleccionado aquí abajo; cópialo con Ctrl+C (o Cmd+C).';
@@ -8461,12 +8614,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 97, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 99, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Mensajes de ayuda:', ' en Mis ajustes, «Mantener los mensajes de ayuda» los deja siempre a la vista (y trae de vuelta los que cerraste).'],
-    ['Etapa de cada pasaje:', ' en la configuración de un pasaje de Memorizar, una línea de tiempo (Nuevo, Aprendiendo, En repaso, Memorizado) con su ícono; toca una etapa para cambiarla, y «En pausa» lo saca de los repasos de hoy sin perder nada.'],
-    ['Versión del pasaje:', ' ahora se elige en una lista, preparada para más versiones; el pasaje conserva lo que llevas.'],
-    ['Decirlo en voz alta:', ' en «De memoria», el micrófono escucha el pasaje y te dice la precisión y las palabras que fallaron.']
+    ['Agregar pasaje(s):', ' en Memorizar, los que agregas se ven en «Agregados», cada uno con su nota y un cesto para quitarlo; «Listo», abajo, para salir.'],
+    ['Guardar o cerrar:', ' si hay cambios por guardar, junto a la × aparece una palomita que guarda y cierra; la × pregunta antes de descartarlos. Donde todo se guarda solo, verás «Guardado».'],
+    ['Controles a mano:', ' al practicar en Memorizar, los controles se esconden solos la primera vez; si tocas la pantalla para verlos, ya se quedan, y otro toque los oculta.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -8788,7 +8940,7 @@ function setVoiceMenu(open) {
   for (const v of ttsVoices()) {
     const it = el('button'); it.type = 'button'; it.dataset.uri = v.voiceURI;
     it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(!!TTS.voice && v.voiceURI === TTS.voice.voiceURI));
-    const chk = el('span', 'sz-chk', '✓'), nm = el('span', 'sz-name', v.name);
+    const chk = chkEl('sz-chk'), nm = el('span', 'sz-name', v.name);
     chk.setAttribute('aria-hidden', 'true');
     nm.append(el('small', null, ttsLangName(v.lang) + (v.localService === false ? ' · por internet' : '')));
     it.append(chk, nm); m.append(it);
@@ -8805,7 +8957,7 @@ function setRateMenu(open) {
   for (const [r, name] of TTS_SPEEDS) {
     const it = el('button'); it.type = 'button'; it.dataset.rate = String(r);
     it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(r === TTS.rate));
-    const chk = el('span', 'sz-chk', '✓'), nm = el('span', 'sz-name', r + '×');
+    const chk = chkEl('sz-chk'), nm = el('span', 'sz-name', r + '×');
     chk.setAttribute('aria-hidden', 'true');
     nm.append(el('small', null, name));
     it.append(chk, nm); m.append(it);
@@ -9020,7 +9172,7 @@ function wireCfg() {
   sp2.setAttribute('role', 'separator');
   lm.append(sp2, lab2('Versión'));                      /* después de «Este pasaje» y «Vista» */
   for (const [k, name] of VER_OPTS) {
-    const it = el('button'), chk = el('span', 'mn-chk', '✓');
+    const it = el('button'), chk = chkEl('mn-chk');
     it.type = 'button'; it.dataset.ver = k; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(k === verPref));
     chk.setAttribute('aria-hidden', 'true'); it.append(chk, el('span', null, name)); lm.append(it);
   }
@@ -9050,6 +9202,7 @@ function wireCfg() {
   const wj = $('cfgWj'); wj.checked = wjOn;
   wj.addEventListener('change', () => applyWj(wj.checked, true));
   $('cfgTheme').addEventListener('change', (e) => { if (e.target.name === 'cfgTheme') applyTheme(e.target.value, true); });
+  $('acctDlg').addEventListener('change', (e) => { if (e.target.closest && e.target.closest('.cfg-more')) savedFlash($('acctDlg')); });   /* se guarda solo */
   applyTheme(savedTheme(), false);
   applySize(savedSize(), false);
 }
@@ -9097,7 +9250,7 @@ function wireSources() {
   dlg.addEventListener('close', () => { if (location.hash === '#fuentes') syncHash(); });
   $('srcCopy').addEventListener('click', async () => {
     const b = $('srcCopy'), t = $('srcCite').textContent;
-    if (await copyText(t)) { b.textContent = 'Copiada ✓'; setTimeout(() => { b.textContent = 'Copiar cita'; }, 2200); }
+    if (await copyText(t)) { b.textContent = 'Copiada'; setTimeout(() => { b.textContent = 'Copiar cita'; }, 2200); }
     else { const r = document.createRange(); r.selectNodeContents($('srcCite')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selecciona y copia'; }
   });
 }
