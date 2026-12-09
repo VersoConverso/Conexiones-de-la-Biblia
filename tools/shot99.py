@@ -27,6 +27,7 @@ with sync_playwright() as p:
         pg.click('#mzPlus'); pg.click('#mzPM [data-k="p"]'); pg.wait_for_timeout(400)
         check(f'{n} al abrir: sin «Agregados», con «Listo»', not vis(pg, '#mzPDAdW') and vis(pg, '#mzPDOk') and not vis(pg, '#mzPDGo'))
         check(f'{n} sin cambios: sin ✓', not vis(pg, '#mzPDlg .src-ok'))
+        check(f'{n} sin el texto de ayuda debajo del cuadro', pg.evaluate("!document.querySelector('#mzPDF + .mzg-hint') && !document.getElementById('mzPDlg').textContent.includes('te muestro')"))
         pg.screenshot(path=f'{OUT}/v99_pd_vacio_{w}_{theme}.png')
         for q in ['Salmos 23:1-3', 'Romanos 8:28']:
             pg.fill('#mzPDIn', q); pg.press('#mzPDIn', 'Enter'); pg.wait_for_timeout(500)
