@@ -680,6 +680,8 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .std-add .btn { flex: none; height: 42px; border-radius: 8px; font-weight: 600; }
 .src-body .std-msg { min-height: 1.3em; margin: 6px 2px 0; color: var(--ink-2); font-size: 13px; }
 .src-body .std-msg.err { color: var(--ink); }
+.std-gone { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 0; margin: 6px 0; padding: 8px 10px; border: 1px dashed var(--axis); border-radius: 8px; background: var(--grid); color: var(--ink); font-size: 14px; line-height: 1.35; }
+.std-gone-li { list-style: none; }
 .std-undo { margin-left: 6px; padding: 2px 4px; border: 0; background: none; color: var(--ink); font: 600 13px/1.3 var(--font-body); text-decoration: underline; cursor: pointer; }
 .std-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--grid); }
 .std-del.sure { background: var(--danger); border-color: var(--danger); color: var(--surface); }
@@ -1035,12 +1037,10 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .pk-all { flex: none; height: 38px; padding: 0 14px; border: 1px solid var(--axis); border-radius: 19px; background: var(--surface); color: var(--ink); font: 600 14px/1 var(--font-body); cursor: pointer; }
 .pk-all:hover { background: var(--grid); }
 .pk-all:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-/* al elegir una cita para un cuadro: abajo, la cita elegida y «Usar» */
-.pk-foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--surface); }
-.pk-fcur { min-width: 0; margin: 0; font: 700 17px/1.3 var(--font-body); }
-.pk-fcur.hint { color: var(--ink-2); font: 400 14px/1.35 var(--font-body); }
-.pk-use { flex: none; height: 42px; padding: 0 22px; border-radius: 10px; font-weight: 600; }
-.pk-use:disabled { opacity: 0.45; cursor: default; }
+/* al elegir una cita para un cuadro: un toque la usa; para varios, pulsación larga en el primero y toque en el último */
+.pk-hint { margin: 0 20px 12px; color: var(--ink-2); font: 400 14px/1.35 var(--font-body); }
+.pk-hint.on { color: var(--ink); font-weight: 600; }
+.pk-fill .pk-n { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 .pk-rc { display: block; width: 100%; padding: 13px 20px; border: 0; background: none; color: var(--ink); font: 400 17px/1.3 var(--font-body); text-align: left; cursor: pointer; }
 .pk-rc:hover { background: var(--grid); }
 .pk-empty { margin: 16px 20px; color: var(--ink-2); }
@@ -1365,6 +1365,11 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .mzpd-row .btn { height: 38px; border-radius: 8px; font-weight: 600; }
 /* la lupa, dentro del cuadro a la derecha */
 .bkbox > input.has-go { padding-right: 46px; }
+.bkbox > input.has-go2 { padding-right: 82px; }
+.bkx { position: absolute; top: 50%; right: 41px; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.bkx[hidden] { display: none; }
+.bkx:hover { background: var(--grid); }
+.bkx:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .bkgo { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
 .bkgo svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .bkgo:hover { background: var(--grid); }
@@ -1522,7 +1527,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .std .mzgd-del:hover { background: var(--grid); }
 .std .mzge-old .mzge-c { font: 700 15.5px/1.3 var(--font-body); }
 .std .mzge-old.gone .mzgd-del { background: var(--grid); }
-/* un pasaje nuevo: el cesto dentro del cuadro de la cita, a la derecha */
+/* un pasaje nuevo: la × dentro del cuadro de la cita, a la derecha */
 .mzgd-row:not(.mzge-old), .std .mzgd-row:not(.mzge-old) { grid-template-columns: minmax(0, 1fr); }
 .bkbox > .mzgd-del, .std .bkbox > .mzgd-del { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: 500 22px/1 var(--font-body); }
 .bkbox > .mzgd-del:hover { background: var(--grid); }
@@ -1767,7 +1772,6 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
       <ol class="std-list" id="stEdOl"></ol>
       <form class="std-add" id="stAddF" autocomplete="off">
         <input id="stAddIn" placeholder="Agregar: Juan 14:1-3" aria-label="Pasaje para agregar (por ejemplo, Juan 14:1-3)" spellcheck="false" enterkeyhint="done">
-        <button class="btn" type="submit">Agregar</button>
       </form>
       <p class="std-msg" id="stAddMsg" role="status"></p>
       <div class="std-foot">
@@ -4306,8 +4310,24 @@ function stTxToggle(btn) {
   loadVerseText().then(() => { w.remove(); delete btn.dataset.busy; if (stCur && stCur.it[k] === p && $('stDlg').open) go(); }, () => { w.remove(); delete btn.dataset.busy; });
 }
 function stGrow(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 360) + 'px'; }
+/* el aviso «Se quitó … Deshacer»: en el mismo lugar de la cita; se va con la siguiente acción (ver stGoneClear) */
+function stGoneNode(asLi) {
+  const d = el('div', 'std-gone'), b = el('button', 'std-undo', 'Deshacer');
+  d.id = 'stGone'; d.setAttribute('role', 'status'); b.type = 'button'; b.id = 'stUndo';
+  d.append(el('span', null, stUndo.msg), b);
+  if (!asLi) return d;
+  const li = el('li', 'std-ei std-gone-li'); li.append(d); return li;
+}
+function stGoneClear(t) {                               /* lo quita sin mover lo que la persona toca: se compensa el desplazamiento */
+  const g = $('stGone'); stUndo = null; if (!g) return;
+  const w = g.parentNode && g.parentNode.classList.contains('std-gone-li') ? g.parentNode : g, dl = $('stDlg');
+  const a = t && t.closest ? (t.closest('button, textarea, input, select, a, label') || t) : null;
+  const y0 = a && a.isConnected && !w.contains(a) ? a.getBoundingClientRect().top : null;
+  w.remove();
+  if (y0 !== null) { const d = a.getBoundingClientRect().top - y0; if (d) dl.scrollTop += d; }
+}
 function stRenderEdit() {
-  const x = stCur, ol = $('stEdOl');
+  const x = stCur, ol = $('stEdOl'), U = stUndo && stUndo.at ? stUndo.at : null;
   $('stTitle').textContent = x.ti.trim() ? 'Editar el estudio' : 'Nuevo estudio';
   if ($('stTi').value !== x.ti) $('stTi').value = x.ti;
   if ($('stDeIn').value !== x.de) $('stDeIn').value = x.de;
@@ -4316,6 +4336,7 @@ function stRenderEdit() {
   const G = stGroups(x.it);
   if (stMore && (stMore.g || !x.it.includes(stMore))) stMore = null;
   G.forEach(([k0, k1], gi) => {
+    if (U && U.whole && U.gi === gi) ol.append(stGoneNode(true));
     const li = el('li', 'std-ei' + (k1 - k0 > 1 ? ' std-grp' : '')), many = k1 - k0 > 1, hp = x.it[k0], qh = el('div', 'std-qh');
     const qi = el('input', 'std-qin'); qi.type = 'text'; qi.dataset.k = String(k0); qi.maxLength = ST_MAXQ; qi.value = hp.q || '';
     qi.placeholder = 'Título o pregunta (opcional)'; qi.autocomplete = 'off'; qi.enterKeyHint = 'next';
@@ -4329,6 +4350,7 @@ function stRenderEdit() {
     for (let k = k0; k < k1; k++) {
       const p = x.it[k], c = el('div', 'std-ec'), h = el('div', 'std-eh'), lab = stLabel(p.v, p.x);
       c.dataset.k = String(k);
+      if (U && !U.whole && (U.it ? U.it === p : U.gi === gi && U.j === k - k0)) li.append(stGoneNode());
       const cit = el('button', 'std-cit'); cit.type = 'button'; cit.dataset.k = String(k);
       cit.title = 'Ver el texto del pasaje'; cit.setAttribute('aria-label', 'Ver el texto de ' + lab);
       cit.setAttribute('aria-expanded', String(stOpenTx.has(p.v + ':' + p.x)));
@@ -4346,6 +4368,7 @@ function stRenderEdit() {
       if (stOpenTx.has(p.v + ':' + p.x) && vstate === 'ready') c.append(stTxNode(p));   /* sigue abierto al volver a dibujar la lista */
       c.append(ta); li.append(c);
     }
+    if (U && !U.whole && !U.it && U.gi === gi && U.j >= k1 - k0) li.append(stGoneNode());
     const mb = el('button', 'std-more'); mb.type = 'button'; mb.dataset.k = String(k0);
     mb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
     mb.append(el('span', null, 'Otra cita con este título')); mb.setAttribute('aria-expanded', String(stMore === hp));
@@ -4354,14 +4377,15 @@ function stRenderEdit() {
     if (stMore === hp) li.append(...stMoreForm());
     ol.append(li);
   });
+  if (U && U.whole && U.gi >= G.length) ol.append(stGoneNode(true));
   requestAnimationFrame(() => { for (const ta of ol.querySelectorAll('textarea')) stGrow(ta); stGrow($('stDeIn')); for (const c of ol.querySelectorAll('.std-cn')) stCitFit(c); });
 }
 /* «Otra cita con este título»: el cuadro (con el libro a la izquierda) y su aviso */
 function stMoreForm() {
-  const f = el('form', 'std-add std-addg'), inp = el('input', 'std-gin'), b = el('button', 'btn', 'Agregar'), m = el('p', 'std-msg std-gmsg');
+  const f = el('form', 'std-add std-addg'), inp = el('input', 'std-gin'), m = el('p', 'std-msg std-gmsg');
   f.autocomplete = 'off'; inp.placeholder = 'Otra cita: Juan 14:1-3'; inp.spellcheck = false; inp.enterKeyHint = 'done';
-  inp.setAttribute('aria-label', 'Otra cita con este título (por ejemplo, Juan 14:1-3)'); b.type = 'submit'; m.setAttribute('role', 'status');
-  f.append(inp, b); bkField(inp, { chap: true });
+  inp.setAttribute('aria-label', 'Otra cita con este título (por ejemplo, Juan 14:1-3)'); m.setAttribute('role', 'status');
+  f.append(inp); bkField(inp, { chap: true }); bkSearch(inp);
   return [f, m];
 }
 function stAddTo(x, k0, items) {                         /* después de la última cita de ese título; devuelve las que se agregaron */
@@ -4641,23 +4665,30 @@ function wireSt() {
     }
     stCur.it = stFlat(G);
     msg.classList.remove('err'); msg.textContent = ''; stUndo = null;
-    if (a === 'rm' || sep) {
-      stUndo = { its: before, rm: a === 'rm' };
-      msg.textContent = a === 'rm' ? 'Se quitó ' + lab + '.' : lab + ' quedó aparte, sin título.';
-      const u = el('button', 'std-undo', 'Deshacer'); u.type = 'button'; u.id = 'stUndo'; msg.append(u);
+    if (a === 'rm' || sep) {                             /* el aviso va en el lugar de la cita (no abajo): ver stGoneNode */
+      stUndo = { its: before, rm: a === 'rm', msg: a === 'rm' ? 'Se quitó ' + lab + '.' : lab + ' quedó aparte, sin título.',
+        at: a === 'rm' ? { gi, j, whole: !g.ps.length } : { it: p } };
     }
-    stTouch(stCur); stRenderEdit();
+    const st0 = dl.scrollTop;
+    stTouch(stCur); stRenderEdit(); dl.scrollTop = st0;
     const fk = focus ? stCur.it.indexOf(focus) : -1;
     const nb = fk < 0 ? null : $('stEdOl').querySelector('.std-ib[data-a="' + a + '"][data-k="' + fk + '"]:not(:disabled)') || $('stEdOl').querySelector('.std-ib[data-k="' + fk + '"]:not(:disabled)');
-    if (nb) nb.focus(); else $('stAddIn').focus();
+    const fo = nb || $('stUndo') || $('stAddIn');
+    try { fo.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
   });
-  $('stAddMsg').addEventListener('click', (e) => {
-    if (!e.target.closest || !e.target.closest('#stUndo') || !stUndo || !stCur) return;
-    const rm = stUndo.rm;
+  $('stEdOl').addEventListener('click', (e) => {         /* «Deshacer», en el lugar de la cita */
+    if (!e.target.closest || !e.target.closest('#stUndo') || !stCur) return;
+    if (!stUndo) { stGoneClear(null); return; }
     stCur.it = stUndo.its.map(([o, old]) => { const n = o.n; Object.assign(o, old); o.n = n; if (!old.g) delete o.g; return o; }); stUndo = null;
-    stTouch(stCur); stRenderEdit(); $('stAddMsg').textContent = rm ? 'Se volvió a poner.' : 'Volvió a su título.';
+    const st0 = dl.scrollTop; stTouch(stCur); stRenderEdit(); dl.scrollTop = st0;
   });
-  bkField($('stAddIn'), { chap: true });
+  document.addEventListener('click', (e) => { if ($('stGone') && !(e.target.closest && e.target.closest('#stUndo'))) stGoneClear(e.target); }, true);   /* la siguiente acción lo quita */
+  document.addEventListener('keydown', (e) => {
+    if (!$('stGone') || /^(Tab|Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) return;
+    const a = document.activeElement; if (a && a.closest && a.closest('#stUndo')) return;
+    stGoneClear(a);
+  }, true);
+  bkField($('stAddIn'), { chap: true }); bkSearch($('stAddIn'));
   $('stAddF').addEventListener('submit', (e) => {
     e.preventDefault();
     const inp = $('stAddIn'), t = inp.value.trim(), msg = $('stAddMsg'); if (!t || !stCur) return;
@@ -4669,7 +4700,7 @@ function wireSt() {
     msg.classList.toggle('err', !n || r.errors.length > 0);
     msg.textContent = (n ? 'Se agregó ' + stCur.it.slice(before).map((p) => stLabel(p.v, p.x)).join('; ') + '.' : full ? 'Un estudio puede tener hasta ' + ST_MAXP + ' pasajes.' : 'Ya estaba en el estudio.')
       + (r.errors.length ? ' ' + r.errors.join(' ') : '');
-    if (n) { inp.value = ''; stRenderEdit(); }
+    if (n) { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); stRenderEdit(); }
   });
   $('stDone').addEventListener('click', () => { stFlush(); stEditing = false; stUndo = null; stDelReset(); $('stSt').textContent = ''; stRender(); dl.scrollTop = 0; });
   $('stDel').addEventListener('click', () => {
@@ -4936,37 +4967,47 @@ function pkVerses(c) {                                  /* los versículos del c
   }
   $('pkDlg').scrollTop = 0;
 }
-function pkFillVerses(c) {                              /* para un cuadro: uno, o el primero y el último de varios; luego «Usar» */
-  pk.view = 'versiculos'; pk.c = c; pk.a = pk.z = -1; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
-  const body = $('pkBody'), grid = el('div', 'pk-grid'), top = el('div', 'pk-subr');
+function pkFillVerses(c) {                              /* para un cuadro: un toque lo usa; para varios, pulsación larga en el primero y toque en el último */
+  pk.view = 'versiculos'; pk.c = c; pk.a = pk.z = -1; pk.lp = false; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
+  const body = $('pkBody'), grid = el('div', 'pk-grid pk-fill'), top = el('div', 'pk-subr');
   grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Versículos de ' + chapterName(c));
   for (let i = 0; i < chapVerses[c]; i++) {
     const n = el('button', 'pk-n', String(i + 1)); n.type = 'button'; n.dataset.v = String(chapStart[c] + i);
-    n.setAttribute('aria-label', refText(chapStart[c] + i, 0)); n.setAttribute('aria-pressed', 'false'); grid.append(n);
+    n.setAttribute('aria-label', refText(chapStart[c] + i, 0)); grid.append(n);
   }
   top.append(el('h3', 'pk-sub', chapterName(c)));
   if (pk.pick.chap) { const all = el('button', 'pk-all', 'Todo el capítulo'); all.type = 'button'; all.dataset.all = String(c); top.append(all); }
-  const foot = el('div', 'pk-foot'), cur = el('p', 'pk-fcur'), use = el('button', 'btn pri pk-use', 'Usar');
-  cur.id = 'pkFCur'; cur.setAttribute('aria-live', 'polite'); use.type = 'button'; use.id = 'pkUse';
-  foot.append(cur, use);
-  body.textContent = ''; body.append(top, grid, foot); pkFillPaint();
+  const hint = el('p', 'pk-hint'); hint.id = 'pkFCur'; hint.setAttribute('aria-live', 'polite');
+  body.textContent = ''; body.append(top, hint, grid); pkFillPaint();
   $('pkDlg').scrollTop = 0;
 }
-function pkFillTap(v) {                                 /* el primero; otro después, el último (hasta max); antes, empieza ahí */
+function pkFillTap(v, long) {                           /* un toque: ese versículo (o, si ya se empezó un rango, hasta ese); pulsación larga: empieza un rango */
   const max = pk.pick.max || 0;
-  if (pk.a < 0 || v < pk.a || (max && v - pk.a >= max)) pk.a = pk.z = v;
-  else if (v === pk.a && pk.z === pk.a) pk.a = pk.z = -1;   /* tocar otra vez el único: se quita */
-  else pk.z = v;
-  pkFillPaint();
+  if (long) { pk.a = pk.z = v; pkFillPaint(); return; }
+  if (pk.a < 0) { pkFillUse(refText(v, 0)); return; }
+  const lo = Math.min(pk.a, v), hi = Math.max(pk.a, v);
+  if (max && hi - lo >= max) { pkFillPaint('Pueden ser hasta ' + max + ' versículos seguidos.'); return; }
+  pkFillUse(refText(lo, hi - lo));
 }
-function pkFillPaint() {
-  for (const n of $('pkBody').querySelectorAll('.pk-n[data-v]')) { const on = pk.a >= 0 && +n.dataset.v >= pk.a && +n.dataset.v <= pk.z; n.classList.toggle('cur', on); n.setAttribute('aria-pressed', String(on)); }
-  const cur = $('pkFCur'), use = $('pkUse'), max = pk.pick.max || 0; if (!cur) return;
-  cur.classList.toggle('hint', pk.a < 0);
-  cur.textContent = pk.a >= 0 ? refText(pk.a, pk.z - pk.a) : 'Toca un versículo; para varios, toca también el último' + (max ? ' (hasta ' + max + ')' : '') + '.';
-  use.disabled = pk.a < 0;
+function pkFillPaint(warn) {
+  for (const n of $('pkBody').querySelectorAll('.pk-n[data-v]')) n.classList.toggle('cur', pk.a >= 0 && +n.dataset.v === pk.a);
+  const cur = $('pkFCur'), max = pk.pick.max || 0; if (!cur) return;
+  cur.classList.toggle('on', pk.a >= 0);
+  cur.textContent = warn || (pk.a >= 0
+    ? 'Desde ' + refText(pk.a, 0) + ': toca el último versículo' + (max ? ' (hasta ' + max + ')' : '') + '. Si es solo este, tócalo otra vez.'
+    : 'Toca un versículo. Para varios, mantén presionado el primero y toca el último' + (max ? ' (hasta ' + max + ')' : '') + '.');
 }
 function pkFillUse(t) { const go = pk.pick.go; pkClose(); go(t); }
+/* dentro del cuadro, a la derecha: la × (borra el texto, solo si hay) y, a su derecha, la lupa (busca o agrega; envía el formulario) */
+function bkSearch(inp) {
+  const box = inp.parentNode, x = el('button', 'bkx'), go = el('button', 'bkgo');
+  x.type = 'button'; x.title = 'Borrar el texto'; x.setAttribute('aria-label', 'Borrar el texto'); x.innerHTML = XI_SVG; x.hidden = !inp.value;
+  go.type = 'submit'; go.title = 'Agregar'; go.setAttribute('aria-label', 'Agregar');
+  go.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>';
+  box.append(x, go); inp.classList.add('has-go2');
+  inp.addEventListener('input', () => { x.hidden = !inp.value; });
+  x.addEventListener('click', () => { inp.value = ''; x.hidden = true; inp.dispatchEvent(new Event('input', { bubbles: true })); try { inp.focus(); } catch (_) { /* sin foco */ } });
+}
 /* el libro abierto dentro de un cuadro donde se escribe una cita: o: { max (versículos), chap (se puede «Todo el capítulo») } */
 function bkField(inp, o) {
   const box = el('span', 'bkbox'), b = el('button', 'bkin');
@@ -5009,8 +5050,8 @@ function pkGo(text, v) {                                /* abrir lo elegido (y, 
 }
 function pkChapGo(c) { pkVerses(c); }                   /* después del capítulo, el versículo */
 function pkChapAll(c) { const b = chapBook[c], t = BOOKS[b][4] === 1 ? BOOKS[b][0] : chapterName(c); if (pk.pick && pk.pick.fill) pkFillUse(t); else pkGo(t); }   /* «Todo el capítulo» */
-function pkVerseGo(v) {                                 /* en Lectura, el capítulo con ese versículo; en Estudio, el versículo */
-  if (pk.pick && pk.pick.fill) { pkFillTap(v); return; }  /* (para un cuadro: se marca) */
+function pkVerseGo(v, shift) {                          /* en Lectura, el capítulo con ese versículo; en Estudio, el versículo */
+  if (pk.pick && pk.pick.fill) { if (pk.lp) { pk.lp = false; return; } pkFillTap(v, shift); return; }  /* (para un cuadro: se usa; Mayús o pulsación larga empieza un rango) */
   if (pk.pick) { const go = pk.pick.go; pkClose(); go(v); return; }   /* (o el que se va a memorizar) */
   const c = verseChap[v], b = chapBook[c];
   if (rd.on) pkGo(BOOKS[b][4] === 1 ? BOOKS[b][0] : chapterName(c), v); else pkGo(refText(v, 0));
@@ -5055,10 +5096,20 @@ function wirePk() {
     if (t.classList.contains('pk-b')) pkExpand(+t.dataset.b);
     else if (t.dataset.all != null) pkChapAll(+t.dataset.all);
     else if (t.dataset.c != null) pkChapGo(+t.dataset.c);
-    else if (t.dataset.v != null) pkVerseGo(+t.dataset.v);
+    else if (t.dataset.v != null) pkVerseGo(+t.dataset.v, e.shiftKey);
     else if (t.dataset.t != null) pkGo(t.dataset.t);
-    else if (t.id === 'pkUse' && pk.a >= 0) pkFillUse(refText(pk.a, pk.z - pk.a));
   });
+  {                                                       /* pulsación larga en un versículo (para un cuadro): empieza un rango */
+    let lt = 0;
+    const lpStop = () => { clearTimeout(lt); lt = 0; };
+    $('pkBody').addEventListener('pointerdown', (e) => {
+      const n = e.target.closest && e.target.closest('.pk-n[data-v]'); pk.lp = false; lpStop();
+      if (!n || !pk.pick || !pk.pick.fill || e.button > 0) return;
+      lt = setTimeout(() => { lt = 0; pk.lp = true; pkFillTap(+n.dataset.v, true); try { navigator.vibrate && navigator.vibrate(12); } catch (_) { /* sin vibración */ } }, 450);
+    });
+    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('pkBody').addEventListener(ev, lpStop);
+    $('pkBody').addEventListener('contextmenu', (e) => { if (pk.pick && pk.pick.fill && e.target.closest && e.target.closest('.pk-n')) e.preventDefault(); });
+  }
   $('pkMenuBtn').addEventListener('click', () => pkMenu($('pkMenu').hidden));
   $('pkMenu').addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('button[data-pk]'); if (!b) return;
@@ -7331,7 +7382,7 @@ function wireMz() {
     const ni = document.createElement('input'); ni.type = 'text'; ni.className = 'mzgd-n'; ni.maxLength = 80; ni.placeholder = 'Nota, ej. Jóvenes';
     ni.setAttribute('aria-label', 'Nota del pasaje'); ni.value = n;
     const del = document.createElement('button'); del.type = 'button'; del.className = 'mzgd-del'; del.innerHTML = TRASH_SVG;
-    del.setAttribute('aria-label', 'Quitar este pasaje'); del.title = 'Quitar este pasaje';
+    del.setAttribute('aria-label', 'Quitar este pasaje'); del.title = 'Quitar este pasaje'; del.innerHTML = XI_SVG;   /* dentro del cuadro: la × (nunca el cesto) */
     const box = bkField(ci, { max: MZ_MAXV }); ci.classList.add('has-go'); box.append(del);   /* el cesto, dentro del cuadro a la derecha */
     r.append(box, ni); return r;
   };
@@ -8815,11 +8866,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 101, fecha: '9 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 102, fecha: '9 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Varias citas con un título:', ' en «Editar el estudio», toca «Otra cita con este título» para poner más pasajes bajo el mismo título, cada uno con su nota.'],
-    ['Pantalla completa:', ' al practicar en Memorizar y al leer en Biblia con las barras escondidas, se oculta también la barra del teléfono (la hora y la batería), donde el navegador lo permite.'],
-    ['En voz alta, al final:', ' en Memorizar, después de «De memoria» (escribir la primera letra de cada palabra) viene una etapa aparte para decirlo con el micrófono.']
+    ['Elegir un versículo:', ' toca uno y ya queda en el cuadro. Para varios, mantén presionado el primero y toca el último.'],
+    ['Quitar una cita:', ' en «Editar el estudio», el aviso con «Deshacer» sale en el mismo lugar de la cita y se va con tu siguiente toque, sin mover la pantalla.'],
+    ['Agregar una cita:', ' en el cuadro, la × borra lo escrito y la lupa agrega el pasaje; ya no hay botón «Agregar».']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
