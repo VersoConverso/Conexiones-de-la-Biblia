@@ -25,12 +25,17 @@ with sync_playwright() as p:
         pg.locator('#tabbar .tab[data-tab="mz"]').first.click(); pg.wait_for_timeout(500)
         # ---------- Parte 1: Agregar pasaje(s) ----------
         pg.click('#mzPlus'); pg.click('#mzPM [data-k="p"]'); pg.wait_for_timeout(400)
-        check(f'{n} al abrir: sin «Agregados», con «Listo»', not vis(pg, '#mzPDAdW') and vis(pg, '#mzPDOk') and not vis(pg, '#mzPDGo'))
+        check(f'{n} al abrir: sin «Agregados» ni botones abajo', not vis(pg, '#mzPDAdW') and not vis(pg, '#mzPDOk') and not vis(pg, '#mzPDGo') and not vis(pg, '#mzPDFoot'))
+        pg.fill('#mzPDIn', 'Sal 23 1'); pg.wait_for_timeout(200)
+        check(f'{n} escribiendo, sin agregar: sin «Listo»', not vis(pg, '#mzPDOk'))
+        pg.screenshot(path=f'{OUT}/v99_pd_escribiendo_{w}_{theme}.png')
+        pg.fill('#mzPDIn', '')
         check(f'{n} sin cambios: sin ✓', not vis(pg, '#mzPDlg .src-ok'))
         check(f'{n} sin el texto de ayuda debajo del cuadro', pg.evaluate("!document.querySelector('#mzPDF + .mzg-hint') && !document.getElementById('mzPDlg').textContent.includes('te muestro')"))
         pg.screenshot(path=f'{OUT}/v99_pd_vacio_{w}_{theme}.png')
         for q in ['Salmos 23:1-3', 'Romanos 8:28']:
             pg.fill('#mzPDIn', q); pg.press('#mzPDIn', 'Enter'); pg.wait_for_timeout(500)
+        check(f'{n} ya con agregados: «Listo»', vis(pg, '#mzPDOk') and not vis(pg, '#mzPDGo'))
         check(f'{n} «Agregados (2)»', pg.text_content('#mzPDAdH') == 'Agregados (2)', pg.text_content('#mzPDAdH'))
         pg.locator('#mzPDAd .mzgd-n').first.fill('Jóvenes'); pg.wait_for_timeout(800)
         st = store(pg); it = [x for x in st if x.get('nt') == 'Jóvenes']
@@ -45,8 +50,13 @@ with sync_playwright() as p:
         rows = pg.locator('#mzPDRes .mzpd-row:not(.had)')
         check(f'{n} resultados por palabras', rows.count() > 0, rows.count())
         if rows.count():
+            check(f'{n} resultados sin marcar: «Listo», sin «Agregar»', vis(pg, '#mzPDOk') and not vis(pg, '#mzPDGo'))
             rows.first.click(); pg.wait_for_timeout(200)
-            check(f'{n} abajo «Agregar (1)» y «Listo»', vis(pg, '#mzPDGo') and pg.inner_text('#mzPDGo') == 'Agregar (1)' and vis(pg, '#mzPDOk'))
+            check(f'{n} con uno marcado: solo «Agregar (1)»', vis(pg, '#mzPDGo') and pg.inner_text('#mzPDGo') == 'Agregar (1)' and not vis(pg, '#mzPDOk'))
+            rows.first.click(); pg.wait_for_timeout(200)
+            check(f'{n} al desmarcarlo: otra vez «Listo»', not vis(pg, '#mzPDGo') and vis(pg, '#mzPDOk'))
+            rows.first.locator('.mzpd-ck').check(); pg.wait_for_timeout(200)
+            check(f'{n} con la casilla: «Agregar (1)»', vis(pg, '#mzPDGo') and not vis(pg, '#mzPDOk'))
             pg.screenshot(path=f'{OUT}/v99_pd_resultados_{w}_{theme}.png')
             pg.click('#mzPDGo'); pg.wait_for_timeout(400)
             check(f'{n} el marcado pasa a «Agregados»', pg.text_content('#mzPDAdH') == 'Agregados (3)', pg.text_content('#mzPDAdH'))
