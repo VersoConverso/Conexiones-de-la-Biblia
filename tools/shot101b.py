@@ -72,7 +72,7 @@ with sync_playwright() as p:
         pg.locator('#stEdOl .std-ib[data-a="up"][data-k="0"]').click(); pg.wait_for_timeout(300)
         it3 = items(pg)
         check(f'{n} subir la primera: queda aparte, sin título', it3[0][:2] == it2[0][:2] and it3[0][4] == 0 and it3[0][2] == '' and it3[1][2] == 'Lo que importa' and it3[1][4] == 0, it3)
-        check(f'{n} aviso con Deshacer', 'quedó aparte' in pg.evaluate("document.getElementById('stAddMsg').textContent") and pg.locator('#stUndo').count() == 1)
+        check(f'{n} aviso con Deshacer', 'quedó aparte' in pg.evaluate("document.getElementById('stGone').textContent") and pg.locator('#stUndo').count() == 1)
         pg.locator('#stUndo').click(); pg.wait_for_timeout(300)
         check(f'{n} Deshacer: vuelve a su título', items(pg) == it2, items(pg))
         # ---- bajar el título con sus citas ----
