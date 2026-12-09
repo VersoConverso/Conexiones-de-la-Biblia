@@ -695,6 +695,8 @@ button.std-vr:focus-visible, .std-vm:focus-visible { outline: 2px solid var(--fo
 .std .std-addg { margin-top: 8px; }
 .std-add { display: flex; gap: 8px; margin-top: 12px; }
 .std-add input { flex: 1 1 auto; min-width: 0; }
+#stAddF { align-items: center; margin-top: 0; padding-top: 12px; border-top: 1px solid var(--grid); }   /* como la línea entre títulos; el número es el del título nuevo */
+#stAddF .bkf, #stAddF > :not(.std-n) { flex: 1 1 auto; min-width: 0; }
 .std-add .btn { flex: none; height: 42px; border-radius: 8px; font-weight: 600; }
 .src-body .std-msg { min-height: 1.3em; margin: 6px 2px 0; color: var(--ink-2); font-size: 13px; }
 .src-body .std-msg.err { color: var(--ink); }
@@ -1389,6 +1391,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .bkx:hover { background: var(--grid); }
 .bkx:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .bkgo { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.bkbox > input:placeholder-shown ~ .bkgo { display: none; }   /* sin texto no hay nada que agregar: sin ✓ */
 .bkgo svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .bkgo svg.xi { width: 18px; height: 18px; stroke-width: 2.2; stroke-linejoin: round; }   /* la ✓, del mismo trazo que la × */
 .bkgo:hover { background: var(--grid); }
@@ -1764,6 +1767,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <div class="menu std-mbox">
       <button class="src-x std-mb" type="button" id="stMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="stMenu" aria-label="Más opciones del estudio" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="f" fill="currentColor" stroke="none" cx="12" cy="5.5" r="1.8"/><circle class="f" fill="currentColor" stroke="none" cx="12" cy="12" r="1.8"/><circle class="f" fill="currentColor" stroke="none" cx="12" cy="18.5" r="1.8"/></svg></button>
       <div class="menu-pop" id="stMenu" role="menu" aria-label="Opciones del estudio" hidden>
+        <button type="button" role="menuitem" id="stRead"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Ver los pasajes</span></button>
         <button type="button" role="menuitem" id="stShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button>
         <button type="button" role="menuitem" id="stProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button>
         <button type="button" role="menuitem" id="stCopy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar el texto</span></button>
@@ -1776,9 +1780,6 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <div id="stView">
       <p class="std-meta" id="stMeta"></p>
       <p class="std-de" id="stDe" hidden></p>
-      <div class="std-acts">
-        <button class="btn pri" type="button" id="stRead"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Ver los pasajes</span></button>
-      </div>
       <p class="std-st" id="stSt" role="status"></p>
       <ol class="std-list" id="stOl"></ol>
     </div>
@@ -1790,6 +1791,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
       <h3>Pasajes</h3>
       <ol class="std-list" id="stEdOl"></ol>
       <form class="std-add" id="stAddF" autocomplete="off">
+        <span class="std-n" id="stAddN" aria-hidden="true"></span>
         <input id="stAddIn" placeholder="Agregar: Juan 14:1-3" aria-label="Pasaje para agregar (por ejemplo, Juan 14:1-3)" spellcheck="false" enterkeyhint="done">
       </form>
       <p class="std-msg" id="stAddMsg" role="status"></p>
@@ -4350,7 +4352,7 @@ function stRenderEdit() {
   if ($('stDeIn').value !== x.de) $('stDeIn').value = x.de;
   ol.textContent = '';
   if (!x.it.length) ol.append(el('li', 'std-empty', 'Todavía no hay pasajes. Escríbelos abajo, uno o varios a la vez: «Juan 14:1-3; Hechos 1:9-11».'));
-  const G = stGroups(x.it);
+  const G = stGroups(x.it); $('stAddN').textContent = String(G.length + 1);
   if (stMore && (stMore.g || !x.it.includes(stMore))) stMore = null;
   if (stEditCit && !x.it.includes(stEditCit)) stEditCit = null;
   G.forEach(([k0, k1], gi) => {
@@ -4409,7 +4411,7 @@ function stRenderEdit() {
     if (U && !U.whole && !U.it && U.gi === gi && U.j >= k1 - k0) li.append(stGoneNode());
     const mb = el('button', 'std-more'); mb.type = 'button'; mb.dataset.k = String(k0);
     mb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
-    mb.append(el('span', null, 'Otra cita con este título')); mb.setAttribute('aria-expanded', String(stMore === hp));
+    mb.append(el('span', null, 'Otra cita en este título')); mb.setAttribute('aria-expanded', String(stMore === hp));
     if (x.it.length >= ST_MAXP) mb.disabled = true;
     li.append(mb);
     if (stMore === hp) li.append(...stMoreForm());
@@ -4490,11 +4492,11 @@ function stExtNode(p) {
   if (moreA) box.append(more('a', false));
   return box;
 }
-/* «Otra cita con este título»: el cuadro (con el libro a la izquierda) y su aviso */
+/* «Otra cita en este título»: el cuadro (con el libro a la izquierda) y su aviso */
 function stMoreForm() {
   const f = el('form', 'std-add std-addg'), inp = el('input', 'std-gin'), m = el('p', 'std-msg std-gmsg');
   f.autocomplete = 'off'; inp.placeholder = 'Otra cita: Juan 14:1-3'; inp.spellcheck = false; inp.enterKeyHint = 'done';
-  inp.setAttribute('aria-label', 'Otra cita con este título (por ejemplo, Juan 14:1-3)'); m.setAttribute('role', 'status');
+  inp.setAttribute('aria-label', 'Otra cita en este título (por ejemplo, Juan 14:1-3)'); m.setAttribute('role', 'status');
   f.append(inp); bkField(inp, { chap: true }); bkSearch(inp);
   return [f, m];
 }
@@ -4748,12 +4750,12 @@ function wireSt() {
     if (!t) { close(); return; }                                                   /* vacío: queda como estaba */
     const r = parsePassages(t);
     if (r.errors.length || !r.blocks.length) { m.textContent = r.errors.join(' ') || 'Escribe una cita; por ejemplo, «Juan 14:1-3».'; return; }
-    if (r.blocks.length > 1) { m.textContent = 'Escribe una sola cita. Para agregar otra, usa «Otra cita con este título».'; return; }
+    if (r.blocks.length > 1) { m.textContent = 'Escribe una sola cita. Para agregar otra, usa «Otra cita en este título».'; return; }
     const b = r.blocks[0], v = b.v0, x = b.v1 - b.v0;
     if (v === p.v && x === p.x) { close(); return; }
     if (stCitChange(p, v, x)) { const nb = $('stEdOl').querySelector('.std-cl[data-k="' + k + '"]'); if (nb) { try { nb.focus({ preventScroll: true }); } catch (_) { /* sin foco */ } } }
   });
-  $('stEdOl').addEventListener('click', (e) => {         /* «Otra cita con este título»: abre o cierra su cuadro */
+  $('stEdOl').addEventListener('click', (e) => {         /* «Otra cita en este título»: abre o cierra su cuadro */
     const b = e.target.closest && e.target.closest('.std-more'); if (!b || b.disabled || !stCur) return;
     const hp = stCur.it[+b.dataset.k]; if (!hp) return;
     stMore = stMore === hp ? null : hp; stRenderEdit();
@@ -5944,7 +5946,7 @@ function pjShow() {
     tx.append(pjText(mainVer(), s.s, s.e));
     if (two) { const b = el('span', 'pj-2'); b.append(el('span', 'pj-lb', 'Español Sencillo'), pjText('bes', s.s, s.e)); tx.append(b); }
     say = ref + '. ' + tx.textContent;
-    const ct = el('span', 'pj-cite', two ? ref : ref + ' · ' + verShort()); ct.id = 'pjRef'; tx.append(ct);   /* la cita, debajo del versículo (cuenta al ajustar la letra) */
+    const ct = el('span', 'pj-cite', ref); ct.id = 'pjRef'; tx.append(ct);   /* la cita, debajo del versículo (cuenta al ajustar la letra) */
   }
   $('pjN').textContent = (pj.i + 1) + ' / ' + pj.slides.length;
   $('pjPrev').disabled = pj.i <= 0; $('pjNext').disabled = pj.i >= pj.slides.length - 1;
@@ -9023,11 +9025,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 103, fecha: '9 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 104, fecha: '9 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Cambiar una cita:', ' en «Editar el estudio», toca su nombre y escribe o elige la nueva en su mismo lugar; la nota se queda.'],
-    ['Ampliar viendo el texto:', ' abre el ⌄ de una cita: salen en gris versículos antes y después. Toca uno gris para llegar hasta él, o el primero o el último de la cita para quitarlo.'],
-    ['Subir, bajar o quitar:', ' ahora están en el menú ⋮ de cada cita, y el cuadro para agregar lleva una palomita en vez de la lupa.']
+    ['Proyectar:', ' la cita ya no lleva la versión («Juan 14:6»); queda más limpia en la pantalla.'],
+    ['Ver los pasajes:', ' pasó al menú ⋮ del estudio, y el botón de arriba se quitó.'],
+    ['Cambiar una cita:', ' en «Editar el estudio», toca su nombre y escribe o elige la nueva en su mismo lugar; la nota se queda.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
