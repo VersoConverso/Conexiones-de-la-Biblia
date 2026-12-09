@@ -438,6 +438,12 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-seg .mz-s { display: none; }                         /* en un teléfono angosto, junto a ⋮: «Memoria» */
 @container (max-width: 61px) { .mz-seg .mz-l { display: none; } .mz-seg .mz-s { display: block; } }
 .mz-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mz-seg.mz-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mz-seg button[hidden] { display: none; }
+/* las dos etapas de memoria: «De memoria» solo escribe las iniciales; «En voz alta» solo el micrófono */
+.mz-mem:not(.mz-ov) .mz-voz { display: none; }
+.mz-mem.mz-ov #mzType > .mz-in, .mz-mem.mz-ov #mzType > .mz-row { display: none; }
+.mz-mem.mz-ov .mz-voz { margin-top: 0; padding-top: 0; border-top: 0; }
 .mz-seg button { height: 34px; padding: 0 2px; container-type: inline-size; }
 /* en un teléfono angosto, los nombres se achican un poco para que quepa «De memoria» (5.8 veces el tamaño de la letra) */
 .mz-seg button > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: clamp(11px, 16.8cqi, 13.5px); }
@@ -1884,6 +1890,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
         <button type="button" data-p="ocultar" aria-pressed="false"><span>Ocultar</span></button>
         <button type="button" data-p="letras" aria-pressed="false"><span>Iniciales</span></button>
         <button type="button" data-p="memoria" aria-pressed="false" aria-label="De memoria"><span class="mz-l">De memoria</span><span class="mz-s" aria-hidden="true">Memoria</span></button>
+        <button type="button" data-p="voz" aria-pressed="false" aria-label="En voz alta"><span class="mz-l">En voz alta</span><span class="mz-s" aria-hidden="true">Voz</span></button>
       </div>
       <button class="mz-xb" type="button" id="mzExit" aria-label="Salir de la práctica" title="Salir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
     </div>
@@ -5878,10 +5885,13 @@ const MZ_TIPS = {
   leer: 'Léelo con calma, mejor en voz alta, y fíjate en la cita.',
   ocultar: 'Dilo completo, también lo que está oculto. Toca una raya para ver la palabra.',
   letras: 'Dilo completo viendo solo la primera letra de cada palabra. Toca una para verla.',
-  memoria: 'Escribe la primera letra de cada palabra, en orden. Si no te acuerdas, toca «Pista».'
+  memoria: 'Escribe la primera letra de cada palabra, en orden. Si no te acuerdas, toca «Pista».',
+  voz: 'Ahora dilo completo, de memoria y en voz alta: toca el micrófono para empezar y otra vez al terminar.'
 };
-const MZ_STEPS = ['leer', 'ocultar', 'letras', 'memoria'];
-const MZ_NAME = { leer: ['Leer', 'Leer'], ocultar: ['Ocultar', 'Ocultar palabras'], letras: ['Iniciales', 'Solo las iniciales'], memoria: ['De memoria', 'Decirlo de memoria'] };
+/* la última etapa, decirlo en voz alta, solo donde el navegador reconoce la voz */
+const MZ_STEPS = ['leer', 'ocultar', 'letras', 'memoria'].concat(window.SpeechRecognition || window.webkitSpeechRecognition ? ['voz'] : []);
+const MZ_NAME = { leer: ['Leer', 'Leer'], ocultar: ['Ocultar', 'Ocultar palabras'], letras: ['Iniciales', 'Solo las iniciales'], memoria: ['De memoria', 'Decirlo de memoria'], voz: ['En voz alta', 'Decirlo en voz alta'] };
+const mzMemo = (p = mz.p) => p === 'memoria' || p === 'voz';   /* las dos de memoria: el texto oculto y, al final, el resultado */
 function mzStep(p) {
   if (p !== mz.p) mzHush();                             /* otro paso: la voz se calla */
   mz.p = p;
@@ -5889,12 +5899,12 @@ function mzStep(p) {
   const ok = mz.ws.length > 0;
   $('mzTip').textContent = ok ? MZ_TIPS[p] : '';
   $('mzFoot').hidden = !ok;
-  $('mzOcultar').hidden = p !== 'ocultar'; $('mzMem').hidden = p !== 'memoria';
+  $('mzOcultar').hidden = p !== 'ocultar'; $('mzMem').hidden = !mzMemo(p); $('mzMem').classList.toggle('mz-ov', p === 'voz');
   $('mzOpts').hidden = p !== 'leer';                   /* cuántos versículos, la cita y el texto: al leerlo */
-  $('mzTx').className = 'mz-tx p-' + p;
+  $('mzTx').className = 'mz-tx p-' + (p === 'voz' ? 'memoria p-voz' : p);
   for (const w of mz.ws) w.e.className = 'mz-w' + (w.wj ? ' wj' : '');
   if (p === 'ocultar') mzLevel(mz.lv);
-  if (p === 'memoria' && ok) mzRound(); else $('mzIn').blur();
+  if (mzMemo(p) && ok) mzRound(); else $('mzIn').blur();
   mzFwdSync();
   if (mzFocusOn()) mzWake();
 }
@@ -5928,9 +5938,10 @@ function mzRound() {                                    /* De memoria: otra vez 
   const inp = $('mzIn'); inp.value = ''; inp.disabled = false;
   $('mzType').hidden = false; $('mzRes').hidden = true;
   for (const w of mz.ws) w.e.classList.remove('v', 'ok', 'mal', 'pista', 'cur');
-  if (mz.ws[0]) mz.ws[0].e.classList.add('cur');
+  if (mz.ws[0] && mz.p === 'memoria') mz.ws[0].e.classList.add('cur');
   mzProg();
-  try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
+  if (mz.p === 'memoria') try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
+  else inp.blur();
   if (mzFocusOn()) mzWake();
 }
 function mzProg() {
@@ -6006,7 +6017,7 @@ function mzAddCur() {                                   /* agregar el que se est
   const [got] = mzAdd(it.v, it.x, it.k, it.g);
   if (!got) { mzMeta('Ya tienes ' + MZ_MAXN + ' versículos de memoria; quita alguno para agregar otro.'); return; }
   mz.it = got;
-  if (mz.done && mz.p === 'memoria' && mz.last != null) { $('mzRn').textContent = mzApply(got, mz.last); $('mzAddR').hidden = true; }
+  if (mz.done && mzMemo() && mz.last != null) { $('mzRn').textContent = mzApply(got, mz.last); $('mzAddR').hidden = true; }
   mzMeta('Se agregó a «Mis versículos de memoria».');
 }
 /* el versículo de al lado (d = 1, el siguiente; d = -1, el anterior), en la misma versión: su fila (la RV1909 a veces
@@ -6146,7 +6157,7 @@ function mzFit() {
     d.classList.add('mz-meas');                        /* sin estirarse (en pantalla completa, los botones van abajo) */
     tx.style.overflowWrap = 'normal';                  /* para notar una palabra que no quepa a lo ancho */
     $('mzFoot').hidden = false; $('mzOpts').hidden = focus; $('mzType').hidden = false; $('mzRes').hidden = true;   /* en la configuración, el texto y sus opciones a la vista */
-    const tip = $('mzTip'), t0 = tip.textContent;      /* el consejo: el lugar del más largo de los cuatro (el texto no se mueve) */
+    const tip = $('mzTip'), t0 = tip.textContent;      /* el consejo: el lugar del más largo de todos (el texto no se mueve) */
     tip.style.minHeight = '';
     let th = 0;
     for (const k of MZ_STEPS) { tip.textContent = MZ_TIPS[k]; th = Math.max(th, tip.offsetHeight); }
@@ -6154,10 +6165,13 @@ function mzFit() {
     const org = sc.getBoundingClientRect().top + sc.clientTop - sc.scrollTop;
     const above = tx.getBoundingClientRect().top - org;
     let below = 0;
-    for (const id of focus ? ids : [null]) {           /* lo más alto de abajo, en cualquiera de los pasos (en la configuración no hay pasos) */
-      for (const k of ids) $(k).hidden = k !== id;
+    const mem = $('mzMem'), ov = mem.classList.contains('mz-ov');
+    for (const id of focus ? [...ids, 'voz'] : [null]) {   /* lo más alto de abajo, en cualquiera de los pasos (en la configuración no hay pasos) */
+      for (const k of ids) $(k).hidden = k !== (id === 'voz' ? 'mzMem' : id);
+      mem.classList.toggle('mz-ov', id === 'voz' || (id !== 'mzMem' && ov));
       below = Math.max(below, $('mzBody').getBoundingClientRect().bottom - tx.getBoundingClientRect().bottom);
     }
+    mem.classList.toggle('mz-ov', ov);
     const room = H - above - below;
     const fits = (f) => { tx.style.fontSize = f + 'px'; return tx.offsetHeight <= room && tx.scrollWidth <= tx.clientWidth + 1; };
     let f = floor;
@@ -6189,6 +6203,7 @@ function mzTapKind(t) {                                 /* un toque sin distracc
   if (t.closest('button, input, textarea, select, label, a, .menu-pop, #mzEd, #mzTop, #mzFoot')) return 'ctl';   /* (escondidos no reciben toques) */
   if (t.closest('#mzTx')) {
     if (mz.p === 'memoria') return !mz.done && document.activeElement !== $('mzIn') ? 'act' : 'tog';   /* el texto trae el teclado */
+    if (mz.p === 'voz') return mz.voz && mz.voz.state === 'review' && t.closest('.mz-w') ? 'act' : 'tog';   /* una palabra en rosa: dada por dicha */
     const w = t.closest('.mz-w');
     if (w && (mz.p === 'letras' || (mz.p === 'ocultar' && w.classList.contains('h')))) return 'act';   /* ver la palabra */
   }
@@ -6199,7 +6214,7 @@ function mzWake() {                                     /* los controles a la vi
   if (!mzFocusOn() || mzStay() || mz.manual) return;    /* ya los mostró a mano: se quedan hasta otro toque */
   mz.calmT = setTimeout(() => { if (mzFocusOn() && !mzStay()) mzCalm(true); }, MZ_CALM_MS);
 }
-function mzStay() { return (mz.p === 'memoria' && mz.done) || !$('mzRates').hidden || !!mz.voz; }   /* (también mientras escucha o se califica lo dicho) */   /* el resultado, o el menú de la velocidad: no se esconden */
+function mzStay() { return (mzMemo() && mz.done) || !$('mzRates').hidden || !!mz.voz; }   /* (también mientras escucha o se califica lo dicho) */   /* el resultado, o el menú de la velocidad: no se esconden */
 const MZ_I = {                                          /* los iconos de los botones de abajo */
   spk: '<path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/>',
   stop: '<rect class="f" x="6.5" y="6.5" width="11" height="11" rx="2"/>',
@@ -6300,7 +6315,7 @@ function mzVozReview(err) {
   mzVozUi(); mzVozShow();
 }
 function mzVozStart() {
-  if (!MZ_SR || mz.p !== 'memoria' || mz.done) return;
+  if (!MZ_SR || mz.p !== 'voz' || mz.done) return;
   mzHush();                                             /* (calla la voz de la bocina y cualquier escucha anterior) */
   const v = mz.voz = { state: 'on', fin: '', live: '', base: '', tries: 0, stop: false, rec: null, msg: '' }, r = new MZ_SR();
   v.rec = r; r.lang = /^es/i.test(navigator.language || '') ? navigator.language : 'es-MX'; r.continuous = true; r.interimResults = true;
@@ -6928,7 +6943,8 @@ function wireMz() {
   $('mzLess').addEventListener('click', () => mzLevel(mz.lv - 1));
   $('mzMore').addEventListener('click', () => mzLevel(mz.lv + 1));
   $('mzTx').addEventListener('click', (e) => {
-    if (mz.p === 'memoria' && mz.voz) {                  /* en lo dicho en voz alta, una palabra en rosa se da por dicha (y al revés) */
+    if (mz.p === 'voz') {                                /* en lo dicho en voz alta, una palabra en rosa se da por dicha (y al revés) */
+      if (!mz.voz) return;
       const w = e.target.closest && e.target.closest('.mz-w'), v = mz.voz; if (!w || v.state !== 'review' || w.closest('.mz-ct')) return;
       const i = mz.ws.findIndex((x) => x.e === w); if (v.ok.has(i)) v.ok.delete(i); else v.ok.add(i);
       mzVozShow(); return;
@@ -6950,10 +6966,11 @@ function wireMz() {
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
   $('mzHint').addEventListener('mousedown', (e) => e.preventDefault());   /* el cuadro no pierde el foco (ni el teclado se cierra) */
   $('mzHint').addEventListener('click', () => { if (mz.p !== 'memoria' || mz.done) return; mz.hint++; mzReveal('pista'); if (!mz.done) inp.focus(); });
-  $('mzAgain').addEventListener('click', () => { if (mz.ws.length) mzStep('memoria'); });
+  $('mzAgain').addEventListener('click', () => { if (mz.ws.length) mzStep(mzMemo() ? mz.p : 'memoria'); });   /* la misma etapa, otra vez */
   $('mzVoz').hidden = !MZ_SR;                           /* sin reconocimiento de voz (Firefox), no se ofrece */
+  $('mzSeg').querySelector('[data-p="voz"]').hidden = !MZ_SR; $('mzSeg').classList.toggle('mz-5', !!MZ_SR);
   $('mzMic').addEventListener('click', () => { const v = mz.voz; if (v && v.state === 'on') { v.stop = true; try { v.rec.stop(); } catch (_) { mzVozReview(); } } else mzVozStart(); });
-  $('mzVozAg').addEventListener('click', () => { if (mz.ws.length) mzStep('memoria'); });
+  $('mzVozAg').addEventListener('click', () => { if (mz.ws.length) mzStep('voz'); });
   $('mzVozOk').addEventListener('click', mzVozGrade);
   $('mzAddR').addEventListener('click', mzAddCur);
   $('mzFewer').addEventListener('click', () => mzExtent(-1, $('mzFewer')));
@@ -8616,11 +8633,11 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 99, fecha: '8 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 100, fecha: '9 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
     ['Agregar pasaje(s):', ' en Memorizar, los que agregas se ven en «Agregados», cada uno con su nota y un cesto para quitarlo; «Listo», abajo, para salir.'],
     ['Guardar o cerrar:', ' si hay cambios por guardar, junto a la × aparece una palomita que guarda y cierra; la × pregunta antes de descartarlos. Donde todo se guarda solo, verás «Guardado».'],
-    ['Controles a mano:', ' al practicar en Memorizar, los controles se esconden solos la primera vez; si tocas la pantalla para verlos, ya se quedan, y otro toque los oculta.']
+    ['En voz alta, al final:', ' en Memorizar, después de «De memoria» (escribir la primera letra de cada palabra) viene una etapa aparte para decirlo con el micrófono.']
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
