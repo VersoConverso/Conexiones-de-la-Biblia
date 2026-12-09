@@ -1358,6 +1358,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .mzpd-foot[hidden] { display: none; }
 .mzpd-foot .btn { width: 100%; height: 46px; border-radius: 10px; font-weight: 600; }
 .mzpd-foot { display: flex; gap: 8px; }
+.mzpd-foot[hidden] { display: none; }
 .mzpd-foot .btn[hidden] { display: none; }
 .mzpd-foot .btn { flex: 1 1 0; }
 .mzpd-adw[hidden] { display: none; }
@@ -1827,7 +1828,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     </div>
     <h3 class="std-h mzpd-rh">Resultados</h3>
     <ul class="stl-list mzpd-res" id="mzPDRes"></ul>
-    <div class="mzpd-foot" id="mzPDFoot"><button class="btn pri" type="button" id="mzPDGo" disabled hidden>Agregar</button><button class="btn" type="button" id="mzPDOk">Listo</button></div>
+    <div class="mzpd-foot" id="mzPDFoot" hidden><button class="btn pri" type="button" id="mzPDGo" disabled hidden>Agregar</button><button class="btn pri" type="button" id="mzPDOk" hidden>Listo</button></div>
   </div>
 </dialog>
 <dialog class="src mzl mzgd std" id="mzGDlg" aria-labelledby="mzGDTitle">
@@ -7009,6 +7010,7 @@ function wireMz() {
     pdAd.replaceChildren(...pdIts.map((it) => keep.get(it) || pdAdRow(it)));
     $('mzPDAdH').textContent = 'Agregados (' + fmt(pdIts.length) + ')';
     $('mzPDAdW').hidden = !pdIts.length;
+    pdCount();
   };
   const pdSync = () => {                                   /* los resultados: «Ya está» según la lista de ahora */
     for (const li of pdRes.querySelectorAll('.mzpd-row')) {
@@ -7062,10 +7064,11 @@ function wireMz() {
     if (!li.querySelector('.mzpd-had')) li.querySelector('.lv-ref').append(el('span', 'mzpd-had', 'Ya está'));   /* debajo de la cita */
   };
   const pdSel = () => [...pdRes.querySelectorAll('.mzpd-ck:checked:not(:disabled)')];
-  const pdCount = () => {                                 /* abajo: «Agregar (N)», con los marcados (si hay resultados), y «Listo» */
-    const n = pdSel().length, b = $('mzPDGo'), res = !!pdRes.querySelector('.mzpd-ck');
-    b.hidden = !res; $('mzPDOk').classList.toggle('pri', !res);
-    b.disabled = !n; b.textContent = n ? 'Agregar (' + fmt(n) + ')' : 'Agregar';
+  const pdCount = () => {                                 /* abajo, un botón: «Agregar (N)» con algo marcado; si no, «Listo» si ya agregaste algo */
+    const n = pdSel().length, b = $('mzPDGo'), ok = $('mzPDOk');
+    b.hidden = !n; b.disabled = !n; b.textContent = 'Agregar (' + fmt(n) + ')';
+    ok.hidden = !!n || !pdIts.length; ok.classList.add('pri');
+    $('mzPDFoot').hidden = b.hidden && ok.hidden;
   };
   pdRes.addEventListener('change', (e) => { if (e.target.classList && e.target.classList.contains('mzpd-ck')) pdCount(); });
   pdRes.addEventListener('click', (e) => {                /* tocar la fila marca o desmarca su casilla */
