@@ -658,7 +658,23 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .std-ib:disabled:hover { background: var(--surface); }
 .std .std-nin { min-height: 44px; margin-top: 8px; font-size: 15px; }
 .std .std-qin { width: 100%; margin-top: 8px; font-size: 15px; font-weight: 600; }
-.src-body .std-q { margin: 6px 0 0 36px; font-weight: 600; font-size: calc(15.5px * var(--fsr)); line-height: 1.35; overflow-wrap: anywhere; }
+.src-body .std-q { margin: 0 0 8px; font-weight: 700; font-size: calc(16px * var(--fsr)); line-height: 1.35; overflow-wrap: anywhere; }   /* el título, arriba de sus citas */
+.std-c + .std-c { margin-top: 14px; }
+.std-th { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }   /* el número y el título */
+.src-body .std-th .std-q { flex: 1 1 auto; min-width: 0; margin: 0; }
+.std-n.std-n0 { visibility: hidden; }                    /* sin número: la cita queda alineada con las demás */
+.std-qh .std-n { margin-right: 2px; }
+.std-qh { display: flex; align-items: center; gap: 6px; }
+.std .std-qh .std-qin { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+.std-ec { margin-top: 6px; }
+.std-grp .std-ec + .std-ec { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--axis); }   /* varias citas con el mismo título */
+.std-more { display: inline-flex; align-items: center; gap: 6px; height: 36px; margin-top: 8px; padding: 0 10px; border: 1px dashed var(--axis); border-radius: 8px; background: none; color: var(--ink); font: 600 14px/1 var(--font-body); cursor: pointer; }
+.std-more:hover { background: var(--grid); }
+.std-more:disabled { opacity: 0.4; cursor: default; }
+.std-more[aria-expanded="true"] { display: none; }
+.std-more svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.std-more:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.std .std-addg { margin-top: 8px; }
 .std-add { display: flex; gap: 8px; margin-top: 12px; }
 .std-add input { flex: 1 1 auto; min-width: 0; }
 .std-add .btn { flex: none; height: 42px; border-radius: 8px; font-weight: 600; }
@@ -4054,22 +4070,29 @@ function wireMk() {
    Se guardan en el dispositivo y se comparten con un enlace que lleva todo el estudio (#estudio=…, en base64): quien lo
    abre lo ve y queda en sus estudios. Si lo cambia, pasa a ser suyo (con otro nombre interno), y un enlace más nuevo de
    quien lo compartió llega como otro estudio. Al recorrer sus pasajes, una barra arriba de la lista dice cuál es
-   («2 de 5») y pasa al anterior o al siguiente. */
+   («2 de 5») y pasa al anterior o al siguiente.
+   Un título puede tener varias citas, cada una con su nota: siguen siendo una sola lista de pasajes, y el que va con el
+   título del de arriba lleva g: 1 (sin título propio). Así los estudios y los enlaces de antes se ven igual, y una versión
+   anterior de la página que abra un enlace nuevo muestra cada cita aparte. */
 const ST_KEY = 'conexiones-biblia-estudios', ST_MAXP = 60, ST_MAXN = 2000, ST_MAXQ = 200;   /* q: el título o la pregunta de un pasaje */
 const ST_TXSHORT = 260, stOpenTx = new Set();   /* el texto de una cita al editar: hasta 260 letras, debajo de ella; más largo, en una hoja encima */
-let ST = null, stCur = null, stCtx = '', stEditing = false, stSaveT = 0, stDelT = 0, stPickItems = null, stUndo = null, stCover = null;
+let ST = null, stCur = null, stCtx = '', stEditing = false, stSaveT = 0, stDelT = 0, stPickItems = null, stUndo = null, stCover = null, stMore = null;   /* stMore: el título con el cuadro «Otra cita» abierto */
 function stCovers(v) {                                  /* ¿el versículo está en algún estudio? */
   if (!stCover) { stCover = new Set(); for (const x of stLoad()) for (const p of x.it) for (let i = p.v; i <= p.v + p.x; i++) stCover.add(i); }
   return stCover.has(v);
 }
 function stClean(x) {                                   /* un estudio bien formado, o null */
   if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !/^[a-z0-9]{4,16}$/.test(x.id)) return null;
-  const it = [];
+  const it = []; let g0 = 0;                            /* g0: dónde empieza el título de ahora */
   for (const p of Array.isArray(x.it) ? x.it : []) {
-    const a = Array.isArray(p) ? p : [p && p.v, p && p.x, p && p.n, p && p.q];
-    const v = Math.floor(+a[0]), w = Math.floor(+a[1] || 0);
-    if (!(v >= 0 && w >= 0 && v + w < TOTAL) || it.some((q) => q.v === v && q.x === w)) continue;
-    it.push({ v, x: w, n: typeof a[2] === 'string' ? a[2].slice(0, ST_MAXN) : '', q: typeof a[3] === 'string' ? a[3].replace(/\s+/g, ' ').trim().slice(0, ST_MAXQ) : '' });
+    const a = Array.isArray(p) ? p : [p && p.v, p && p.x, p && p.n, p && p.q, p && p.g];
+    const v = Math.floor(+a[0]), w = Math.floor(+a[1] || 0), g = +a[4] === 1 && it.length > 0;
+    if (!(v >= 0 && w >= 0 && v + w < TOTAL)) continue;
+    if (g && it.slice(g0).some((q) => q.v === v && q.x === w)) continue;   /* no se repite con el mismo título */
+    if (!g) g0 = it.length;
+    const o = { v, x: w, n: typeof a[2] === 'string' ? a[2].slice(0, ST_MAXN) : '', q: !g && typeof a[3] === 'string' ? a[3].replace(/\s+/g, ' ').trim().slice(0, ST_MAXQ) : '' };
+    if (g) o.g = 1;
+    it.push(o);
     if (it.length >= ST_MAXP) break;
   }
   const s = { id: x.id, t: Math.max(0, Math.floor(+x.t) || 0), ti: typeof x.ti === 'string' ? x.ti.slice(0, 120) : '', de: typeof x.de === 'string' ? x.de.slice(0, ST_MAXN) : '', it };
@@ -4089,6 +4112,14 @@ function stStore() {
   try { localStorage.setItem(ST_KEY, JSON.stringify(stLoad())); return true; } catch (_) { toast('No se pudo guardar en este dispositivo.'); return false; }
 }
 const stGet = (id) => stLoad().find((x) => x.id === id) || null;
+/* los títulos de un estudio: [desde, hasta) en su lista de pasajes; y la lista por títulos ({ q, ps }) y de vuelta */
+function stGroups(it) { const out = []; it.forEach((p, k) => { if (!p.g || !out.length) out.push([k, k + 1]); else out[out.length - 1][1] = k + 1; }); return out; }
+function stGrp(it) { const G = []; for (const p of it) { if (!p.g || !G.length) G.push({ q: p.q || '', ps: [p] }); else G[G.length - 1].ps.push(p); } return G; }
+function stFlat(G) {
+  const it = [];
+  for (const g of G) g.ps.forEach((p, j) => { if (j) { p.g = 1; p.q = ''; } else { delete p.g; p.q = g.q; } it.push(p); });
+  return it;
+}
 const stNewId = () => (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).slice(-10);
 const stTitle = (x) => x.ti.trim() || 'Estudio sin título';
 const stEmpty = (x) => !x.ti.trim() && !x.de.trim() && !x.it.length;
@@ -4132,7 +4163,7 @@ function stTextNodes(v, x, max) {
   stRows(v, x, max, (num, t, i) => { if (f.childNodes.length) f.append(' '); if (num) f.append(el('span', 'std-vn', num)); f.append(i === undefined ? t : wjNodes(mainVer(), i, [t])); });
   return f;
 }
-/* el enlace lleva todo el estudio: { v: 1, id, t, ti, de, it: [[v, x, nota]] } en JSON y base64 (para URL) */
+/* el enlace lleva todo el estudio: { v: 1, id, t, ti, de, it: [[v, x, nota, título, 1 si va con el título de arriba]] } en JSON y base64 (para URL) */
 function stB64(str) {
   const u = new TextEncoder().encode(str); let b = '';
   for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
@@ -4143,7 +4174,7 @@ function stUnB64(t) {
   for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return new TextDecoder().decode(u);
 }
-const stHash = (x) => '#estudio=' + stB64(JSON.stringify({ v: 1, id: x.id, t: x.t, ti: x.ti, de: x.de || undefined, it: x.it.map((p) => (p.q ? [p.v, p.x, p.n || '', p.q] : p.n ? [p.v, p.x, p.n] : [p.v, p.x])) }));
+const stHash = (x) => '#estudio=' + stB64(JSON.stringify({ v: 1, id: x.id, t: x.t, ti: x.ti, de: x.de || undefined, it: x.it.map((p) => (p.g ? [p.v, p.x, p.n || '', '', 1] : p.q ? [p.v, p.x, p.n || '', p.q] : p.n ? [p.v, p.x, p.n] : [p.v, p.x])) }));
 const stLink = (x) => SITE + stHash(x);
 function stDecode(h) {
   try { const x = stClean(JSON.parse(stUnB64(decodeURIComponent(h)))); return x && (x.ti.trim() || x.it.length) ? x : null; } catch (_) { return null; }
@@ -4203,7 +4234,7 @@ function stListRender() {
 }
 /* ---- un estudio: verlo o editarlo ---- */
 function stOpen(x, edit, msg) {
-  stCur = x; stEditing = !!edit; stUndo = null; stOpenTx.clear();
+  stCur = x; stEditing = !!edit; stUndo = null; stMore = null; stOpenTx.clear();
   $('stSt').textContent = msg || ''; $('stAddMsg').textContent = ''; $('stAddMsg').classList.remove('err'); $('stAddIn').value = '';
   stDelReset();
   stRender();
@@ -4225,23 +4256,31 @@ function stRenderView() {
   for (const id of ['stShare', 'stRead', 'stCopy', 'stProj']) $(id).disabled = !x.it.length;
   ol.textContent = '';
   if (!x.it.length) ol.append(el('li', 'std-empty', 'Este estudio todavía no tiene pasajes. Toca «Editar» para agregarlos.'));
-  x.it.forEach((p, k) => {
-    const li = el('li', 'std-it'), a = el('a', 'std-ref'), lab = stLabel(p.v, p.x);
-    a.href = hashFor(p.v, p.x); a.dataset.k = String(k);
-    a.setAttribute('aria-label', 'Pasaje ' + (k + 1) + ': ' + lab);
-    a.append(el('span', 'std-n', String(k + 1)), stLabEl(lab));
-    a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>');
-    li.append(a);
-    if (p.q && p.q.trim()) li.append(el('p', 'std-q', p.q.trim()));   /* el título o la pregunta del pasaje */
-    if (vstate === 'ready') { const t = el('p', 'std-tx'); t.append(stTextNodes(p.v, p.x, 12)); if (t.textContent) li.append(t); }
-    if (p.n.trim()) { const nt = el('p', 'std-nt', p.n.trim()); nt.dataset.k = String(k); nt.title = 'Toca para editarla'; li.append(nt); }
+  stGroups(x.it).forEach(([k0, k1], gi) => {            /* cada título con su número, arriba de sus citas (cada una con su texto y su nota) */
+    const li = el('li', 'std-it' + (k1 - k0 > 1 ? ' std-grp' : '')), q = (x.it[k0].q || '').trim();
+    if (q) { const th = el('div', 'std-th'); th.append(el('span', 'std-n', String(gi + 1)), el('p', 'std-q', q)); li.append(th); }
+    for (let k = k0; k < k1; k++) {
+      const p = x.it[k], c = el('div', 'std-c'), a = el('a', 'std-ref'), lab = stLabel(p.v, p.x), num = !q && k === k0;   /* sin título: el número, en su primera cita */
+      a.href = hashFor(p.v, p.x); a.dataset.k = String(k);
+      a.setAttribute('aria-label', (num || (q && k === k0) ? (gi + 1) + ': ' : '') + lab);
+      a.append(el('span', 'std-n' + (num ? '' : ' std-n0'), num ? String(gi + 1) : ''), stLabEl(lab));
+      a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>');
+      c.append(a);
+      if (vstate === 'ready') { const t = el('p', 'std-tx'); t.append(stTextNodes(p.v, p.x, 12)); if (t.textContent) c.append(t); }
+      if (p.n.trim()) { const nt = el('p', 'std-nt', p.n.trim()); nt.dataset.k = String(k); nt.title = 'Toca para editarla'; c.append(nt); }
+      li.append(c);
+    }
     ol.append(li);
   });
 }
 /* la cita, al editar: el nombre completo si cabe en una línea; si no, el nombre corto («2 Tesalonicenses» → «2 Tes» → «2 Ts») */
 function stCitFit(span) {
   const cit = span.closest('.std-cit'), p = stCur && cit && stCur.it[+cit.dataset.k]; if (!p) return;
-  const vs = nameVariants(chapBook[verseChap[p.v]], stLabel(p.v, p.x)), fits = () => span.scrollWidth <= span.clientWidth + 0.5;
+  const vs = nameVariants(chapBook[verseChap[p.v]], stLabel(p.v, p.x)), fits = () => {
+    if (span.scrollWidth > span.clientWidth) return false;
+    const r = document.createRange(); r.selectNodeContents(span);   /* con fracciones de píxel: el ancho exacto del texto */
+    return r.getBoundingClientRect().width <= span.getBoundingClientRect().width + 0.05;
+  };
   cit.classList.remove('tight');
   for (const t of vs) { span.textContent = t; if (fits()) return; }
   cit.classList.add('tight');                            /* ni la abreviatura cabe: letra un poco menor y sin la flecha */
@@ -4251,7 +4290,7 @@ function stCitFit(span) {
 function stTxNode(p) { const n = el('p', 'std-ptx'); n.append(stTextNodes(p.v, p.x, 12)); return n; }
 function stTxToggle(btn) {
   const k = +btn.dataset.k, p = stCur && stCur.it[k]; if (!p || btn.dataset.busy) return;
-  const li = btn.closest('li'), key = p.v + ':' + p.x, old = li.querySelector('.std-ptx');
+  const li = btn.closest('.std-ec'), key = p.v + ':' + p.x, old = li.querySelector('.std-ptx');
   if (old) { old.remove(); stOpenTx.delete(key); btn.setAttribute('aria-expanded', 'false'); return; }
   const go = () => {
     const t = stTextPlain(p.v, p.x, 12);
@@ -4274,26 +4313,67 @@ function stRenderEdit() {
   if ($('stDeIn').value !== x.de) $('stDeIn').value = x.de;
   ol.textContent = '';
   if (!x.it.length) ol.append(el('li', 'std-empty', 'Todavía no hay pasajes. Escríbelos abajo, uno o varios a la vez: «Juan 14:1-3; Hechos 1:9-11».'));
-  x.it.forEach((p, k) => {
-    const li = el('li', 'std-ei'), h = el('div', 'std-eh'), lab = stLabel(p.v, p.x);
-    const cit = el('button', 'std-cit'); cit.type = 'button'; cit.dataset.k = String(k);
-    cit.title = 'Ver el texto del pasaje'; cit.setAttribute('aria-label', 'Ver el texto de ' + lab);
-    cit.setAttribute('aria-expanded', String(stOpenTx.has(p.v + ':' + p.x)));
-    cit.append(el('span', 'std-cn', lab)); cit.insertAdjacentHTML('beforeend', '<svg class="std-chv" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>');
-    h.append(el('span', 'std-n', String(k + 1)), cit);
-    for (const [a, sym, name, off] of [['up', ST_UP, 'Subir', k === 0], ['dn', ST_DN, 'Bajar', k === x.it.length - 1], ['rm', TRASH_SVG, 'Quitar', false]]) {
-      const b = el('button', 'std-ib'); b.innerHTML = sym; b.type = 'button'; b.dataset.a = a; b.dataset.k = String(k); b.disabled = off;
-      b.title = name; b.setAttribute('aria-label', name + ' ' + lab); h.append(b);
+  const G = stGroups(x.it);
+  if (stMore && (stMore.g || !x.it.includes(stMore))) stMore = null;
+  G.forEach(([k0, k1], gi) => {
+    const li = el('li', 'std-ei' + (k1 - k0 > 1 ? ' std-grp' : '')), many = k1 - k0 > 1, hp = x.it[k0], qh = el('div', 'std-qh');
+    const qi = el('input', 'std-qin'); qi.type = 'text'; qi.dataset.k = String(k0); qi.maxLength = ST_MAXQ; qi.value = hp.q || '';
+    qi.placeholder = 'Título o pregunta (opcional)'; qi.autocomplete = 'off'; qi.enterKeyHint = 'next';
+    qi.setAttribute('aria-label', 'Título o pregunta de ' + (many ? 'estas citas' : stLabel(hp.v, hp.x)));
+    qh.append(el('span', 'std-n', String(gi + 1)), qi);
+    if (many) for (const [a, sym, name, off] of [['gup', ST_UP, 'Subir el título con sus citas', gi === 0], ['gdn', ST_DN, 'Bajar el título con sus citas', gi === G.length - 1]]) {
+      const b = el('button', 'std-ib'); b.innerHTML = sym; b.type = 'button'; b.dataset.a = a; b.dataset.k = String(k0); b.disabled = off;
+      b.title = name; b.setAttribute('aria-label', name); qh.append(b);
     }
-    const qi = el('input', 'std-qin'); qi.type = 'text'; qi.dataset.k = String(k); qi.maxLength = ST_MAXQ; qi.value = p.q || '';
-    qi.placeholder = 'Título o pregunta (opcional)'; qi.setAttribute('aria-label', 'Título o pregunta de ' + lab); qi.autocomplete = 'off'; qi.enterKeyHint = 'next';
-    const ta = el('textarea', 'std-nin'); ta.rows = 2; ta.dataset.k = String(k); ta.maxLength = ST_MAXN; ta.value = p.n;
-    ta.placeholder = 'Nota (opcional)'; ta.setAttribute('aria-label', 'Nota de ' + lab);
-    li.append(h);
-    if (stOpenTx.has(p.v + ':' + p.x) && vstate === 'ready') li.append(stTxNode(p));   /* sigue abierto al volver a dibujar la lista */
-    li.append(qi, ta); ol.append(li);
+    li.append(qh);
+    for (let k = k0; k < k1; k++) {
+      const p = x.it[k], c = el('div', 'std-ec'), h = el('div', 'std-eh'), lab = stLabel(p.v, p.x);
+      c.dataset.k = String(k);
+      const cit = el('button', 'std-cit'); cit.type = 'button'; cit.dataset.k = String(k);
+      cit.title = 'Ver el texto del pasaje'; cit.setAttribute('aria-label', 'Ver el texto de ' + lab);
+      cit.setAttribute('aria-expanded', String(stOpenTx.has(p.v + ':' + p.x)));
+      cit.append(el('span', 'std-cn', lab)); cit.insertAdjacentHTML('beforeend', '<svg class="std-chv" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>');
+      h.append(cit);
+      /* sola, la cita sube o baja con su título; con otras, se mueve entre ellas y, desde la orilla, sale y queda aparte */
+      for (const [a, sym, name, off] of [['up', ST_UP, 'Subir', !many && gi === 0], ['dn', ST_DN, 'Bajar', !many && gi === G.length - 1], ['rm', TRASH_SVG, 'Quitar', false]]) {
+        const b = el('button', 'std-ib'); b.innerHTML = sym; b.type = 'button'; b.dataset.a = a; b.dataset.k = String(k); b.disabled = off;
+        const nm = many && ((a === 'up' && k === k0) || (a === 'dn' && k === k1 - 1)) ? name + ' (sale de este título)' : name;
+        b.title = nm; b.setAttribute('aria-label', nm + ' ' + lab); h.append(b);
+      }
+      const ta = el('textarea', 'std-nin'); ta.rows = 2; ta.dataset.k = String(k); ta.maxLength = ST_MAXN; ta.value = p.n;
+      ta.placeholder = 'Nota (opcional)'; ta.setAttribute('aria-label', 'Nota de ' + lab);
+      c.append(h);
+      if (stOpenTx.has(p.v + ':' + p.x) && vstate === 'ready') c.append(stTxNode(p));   /* sigue abierto al volver a dibujar la lista */
+      c.append(ta); li.append(c);
+    }
+    const mb = el('button', 'std-more'); mb.type = 'button'; mb.dataset.k = String(k0);
+    mb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
+    mb.append(el('span', null, 'Otra cita con este título')); mb.setAttribute('aria-expanded', String(stMore === hp));
+    if (x.it.length >= ST_MAXP) mb.disabled = true;
+    li.append(mb);
+    if (stMore === hp) li.append(...stMoreForm());
+    ol.append(li);
   });
   requestAnimationFrame(() => { for (const ta of ol.querySelectorAll('textarea')) stGrow(ta); stGrow($('stDeIn')); for (const c of ol.querySelectorAll('.std-cn')) stCitFit(c); });
+}
+/* «Otra cita con este título»: el cuadro (con el libro a la izquierda) y su aviso */
+function stMoreForm() {
+  const f = el('form', 'std-add std-addg'), inp = el('input', 'std-gin'), b = el('button', 'btn', 'Agregar'), m = el('p', 'std-msg std-gmsg');
+  f.autocomplete = 'off'; inp.placeholder = 'Otra cita: Juan 14:1-3'; inp.spellcheck = false; inp.enterKeyHint = 'done';
+  inp.setAttribute('aria-label', 'Otra cita con este título (por ejemplo, Juan 14:1-3)'); b.type = 'submit'; m.setAttribute('role', 'status');
+  f.append(inp, b); bkField(inp, { chap: true });
+  return [f, m];
+}
+function stAddTo(x, k0, items) {                         /* después de la última cita de ese título; devuelve las que se agregaron */
+  let k1 = k0 + 1; while (k1 < x.it.length && x.it[k1].g) k1++;
+  const out = [];
+  for (const q of items) {
+    if (x.it.length >= ST_MAXP) break;
+    if (x.it.slice(k0, k1).some((p) => p.v === q.v && p.x === q.x)) continue;
+    const p = { v: q.v, x: q.x, n: '', q: '', g: 1 }; x.it.splice(k1++, 0, p); out.push(p);
+  }
+  if (out.length) stTouch(x);
+  return out;
 }
 function stAddItems(x, items) {                         /* sin repetir; devuelve cuántos se agregaron */
   let n = 0;
@@ -4347,7 +4427,10 @@ function stBarSync() {
   if (k === -2) { bar.hidden = true; return; }
   const n = x.it.length;
   $('stBarName').textContent = stTitle(x);
-  $('stBarPos').textContent = k >= 0 ? 'Pasaje ' + (k + 1) + ' de ' + n : 'Todos: ' + plural(n, 'pasaje', 'pasajes');
+  const G = stGroups(x.it), gi = k >= 0 ? G.findIndex(([a, z]) => k >= a && k < z) : -1;
+  $('stBarPos').textContent = k < 0 ? 'Todos: ' + plural(n, 'pasaje', 'pasajes')
+    : G.length === n ? 'Pasaje ' + (k + 1) + ' de ' + n                       /* cada pasaje con su título: como antes */
+    : 'Título ' + (gi + 1) + ' de ' + G.length + (G[gi][1] - G[gi][0] > 1 ? ', cita ' + (k - G[gi][0] + 1) + ' de ' + (G[gi][1] - G[gi][0]) : '');
   $('stBarT').setAttribute('aria-label', 'Ver el estudio «' + stTitle(x) + '»' + (k >= 0 ? ': pasaje ' + (k + 1) + ' de ' + n : ''));
   $('stBarPrev').hidden = $('stBarNext').hidden = k < 0 || n < 2;
   $('stBarPrev').disabled = k <= 0; $('stBarNext').disabled = k < 0 || k >= n - 1;
@@ -4381,7 +4464,14 @@ function stShareText(x, link) {
   const out = [stTitle(x)];
   if (x.de.trim()) out.push(x.de.trim());
   out.push('');
-  x.it.forEach((p, k) => out.push((k + 1) + '. ' + stLabel(p.v, p.x) + (p.q && p.q.trim() ? ' · ' + p.q.trim() : '') + (p.n.trim() ? ' — ' + p.n.trim() : '')));
+  stGroups(x.it).forEach(([k0, k1], gi) => {
+    const q = (x.it[k0].q || '').trim(), many = k1 - k0 > 1;
+    if (many && q) out.push((gi + 1) + '. ' + q + ':');
+    for (let k = k0; k < k1; k++) {
+      const p = x.it[k], pre = k === k0 && !(many && q) ? (gi + 1) + '. ' : '   ';
+      out.push(pre + stLabel(p.v, p.x) + (!many && q ? ' · ' + q : '') + (p.n.trim() ? ' — ' + p.n.trim() : ''));
+    }
+  });
   out.push('', 'Ábrelo en Conexiones de la Biblia:', link || stLink(x));
   return out.join('\n');
 }
@@ -4409,10 +4499,15 @@ async function stCopy() {
   if (vstate !== 'ready') { $('stSt').textContent = 'Espera: el texto aún se está cargando.'; return; }
   const out = [stTitle(x)];
   if (x.de.trim()) out.push(x.de.trim());
-  x.it.forEach((p, k) => {
-    out.push('', (k + 1) + '. ' + stLabel(p.v, p.x) + ' (' + verShort() + ')' + (p.q && p.q.trim() ? ' · ' + p.q.trim() : ''));
-    const t = stTextPlain(p.v, p.x, 80); if (t) out.push(t);
-    if (p.n.trim()) out.push('Nota: ' + p.n.trim());
+  stGroups(x.it).forEach(([k0, k1], gi) => {
+    const q = (x.it[k0].q || '').trim(), many = k1 - k0 > 1;
+    if (many && q) out.push('', (gi + 1) + '. ' + q.toUpperCase());
+    for (let k = k0; k < k1; k++) {
+      const p = x.it[k];
+      out.push('', (k === k0 && !(many && q) ? (gi + 1) + '. ' : '') + stLabel(p.v, p.x) + ' (' + verShort() + ')' + (!many && q ? ' · ' + q : ''));
+      const t = stTextPlain(p.v, p.x, 80); if (t) out.push(t);
+      if (p.n.trim()) out.push('Nota: ' + p.n.trim());
+    }
   });
   out.push('', stLink(x));
   const ok = await copyText(out.join('\n'));
@@ -4472,11 +4567,50 @@ function wireSt() {
   $('stDeIn').addEventListener('input', () => { if (!stCur) return; stCur.de = $('stDeIn').value.slice(0, ST_MAXN); stTouch(stCur); stGrow($('stDeIn')); });
   {                                                      /* se guarda solo: «Guardado» al dejar de escribir */
     let t = 0;
-    $('stEditBox').addEventListener('input', (e) => { if (e.target.id === 'stAddIn' || !stCur) return; clearTimeout(t); t = setTimeout(() => { if (dl.open && stEditing) savedFlash(dl); }, 700); });
+    $('stEditBox').addEventListener('input', (e) => { if (e.target.id === 'stAddIn' || e.target.classList.contains('std-gin') || !stCur) return; clearTimeout(t); t = setTimeout(() => { if (dl.open && stEditing) savedFlash(dl); }, 700); });
   }
   $('stEdOl').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('std-qin')) { e.preventDefault(); const t = e.target.closest('li').querySelector('.std-nin'); if (t) t.focus(); } });
   $('stEdOl').addEventListener('click', (e) => { const c = e.target.closest && e.target.closest('.std-cit'); if (c) stTxToggle(c); });
+  $('stEdOl').addEventListener('click', (e) => {         /* «Otra cita con este título»: abre o cierra su cuadro */
+    const b = e.target.closest && e.target.closest('.std-more'); if (!b || b.disabled || !stCur) return;
+    const hp = stCur.it[+b.dataset.k]; if (!hp) return;
+    stMore = stMore === hp ? null : hp; stRenderEdit();
+    const f = stMore && $('stEdOl').querySelector('.std-gin');
+    if (f) { try { f.focus({ preventScroll: true }); f.closest('form').scrollIntoView({ block: 'nearest' }); } catch (_) { /* sin foco */ } }
+    else { const nb = $('stEdOl').querySelector('.std-more[data-k="' + b.dataset.k + '"]'); if (nb) nb.focus(); }
+  });
+  $('stEdOl').addEventListener('keydown', (e) => {       /* Esc en ese cuadro: solo lo cierra */
+    if (e.key !== 'Escape' || !e.target.classList || !e.target.classList.contains('std-gin')) return;
+    e.preventDefault(); e.stopPropagation();
+    const k = stMore && stCur ? stCur.it.indexOf(stMore) : -1; stMore = null; stRenderEdit();
+    const nb = $('stEdOl').querySelector('.std-more[data-k="' + k + '"]'); if (nb) nb.focus();
+  });
+  $('stEdOl').addEventListener('submit', (e) => {
+    const f = e.target.closest && e.target.closest('.std-addg'); if (!f || !stCur) return;
+    e.preventDefault();
+    const inp = f.querySelector('.std-gin'), m = f.nextElementSibling, t = inp.value.trim(), k0 = stCur.it.indexOf(stMore);
+    if (!t || k0 < 0) return;
+    const r = parsePassages(t);
+    if (!r.blocks.length) { m.textContent = r.errors.join(' ') || 'Escribe un pasaje; por ejemplo, «Juan 14:1-3».'; m.classList.add('err'); return; }
+    const add = stAddTo(stCur, k0, r.blocks.map((b) => ({ v: b.v0, x: b.v1 - b.v0 })));
+    if (!add.length) { m.classList.add('err'); m.textContent = stCur.it.length >= ST_MAXP ? 'Un estudio puede tener hasta ' + ST_MAXP + ' pasajes.' : 'Ya está con este título.'; return; }
+    const msg = $('stAddMsg');
+    stUndo = null; stMore = null;
+    msg.classList.toggle('err', r.errors.length > 0);
+    msg.textContent = 'Se agregó ' + add.map((p) => stLabel(p.v, p.x)).join('; ') + ' con este título.' + (r.errors.length ? ' ' + r.errors.join(' ') : '');
+    stRenderEdit();
+    const ta = $('stEdOl').querySelector('.std-nin[data-k="' + stCur.it.indexOf(add[0]) + '"]');   /* a escribir su nota */
+    if (ta) { try { ta.focus({ preventScroll: true }); ta.scrollIntoView({ block: 'center' }); } catch (_) { /* sin foco */ } }
+  });
   window.addEventListener('resize', () => { if ($('stDlg').open && stEditing) for (const c of $('stEdOl').querySelectorAll('.std-cn')) stCitFit(c); });
+  if (window.ResizeObserver) {                            /* también si cambia el ancho de la lista (por ejemplo, al aparecer la barra de desplazamiento) */
+    let w0 = 0;
+    new ResizeObserver((es) => {
+      const w = Math.round(es[0].contentRect.width); if (w === w0) return;
+      const had = w0; w0 = w;
+      if (had && w && $('stDlg').open && stEditing) for (const c of $('stEdOl').querySelectorAll('.std-cn')) stCitFit(c);
+    }).observe($('stEdOl'));
+  }
   const tx = $('stTx');                                  /* la hoja con el texto largo: «volver» y × cierran solo esta hoja; el estudio queda como estaba */
   for (const x of ['stTxBack', 'stTxX']) $(x).addEventListener('click', () => stDlgHide(tx));
   tx.addEventListener('click', (e) => { if (e.target === tx) stDlgHide(tx); });
@@ -4489,25 +4623,39 @@ function wireSt() {
   });
   $('stEdOl').addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('.std-ib'); if (!b || b.disabled || !stCur) return;
-    const k = +b.dataset.k, it = stCur.it, a = b.dataset.a, msg = $('stAddMsg');
-    if (!it[k]) return;
-    let fk = k;
+    const k = +b.dataset.k, a = b.dataset.a, msg = $('stAddMsg'), p = stCur.it[k];
+    if (!p) return;
+    const before = stCur.it.map((y) => [y, Object.assign({}, y)]);   /* para «Deshacer» (las notas que se escriban después se quedan) */
+    const G = stGrp(stCur.it), gi = G.findIndex((g) => g.ps.includes(p)), g = G[gi], j = g.ps.indexOf(p), lab = stLabel(p.v, p.x);
+    let sep = false, focus = p;
     if (a === 'rm') {
-      stUndo = { p: it[k], k }; it.splice(k, 1); fk = Math.min(k, it.length - 1);
-      msg.classList.remove('err'); msg.textContent = 'Se quitó ' + stLabel(stUndo.p.v, stUndo.p.x) + '.';
+      g.ps.splice(j, 1); if (!g.ps.length) G.splice(gi, 1);
+      focus = g.ps[Math.min(j, g.ps.length - 1)] || (G[Math.min(gi, G.length - 1)] || { ps: [] }).ps[0];
+    } else if (a === 'gup' || a === 'gdn' || g.ps.length === 1) {   /* el título con sus citas (o la cita sola) */
+      const t = gi + (a === 'up' || a === 'gup' ? -1 : 1); if (t < 0 || t >= G.length) return;
+      [G[gi], G[t]] = [G[t], G[gi]];
+    } else {                                             /* entre las citas del mismo título; desde la orilla, queda aparte */
+      const t = j + (a === 'up' ? -1 : 1);
+      if (t >= 0 && t < g.ps.length) [g.ps[j], g.ps[t]] = [g.ps[t], g.ps[j]];
+      else { g.ps.splice(j, 1); G.splice(a === 'up' ? gi : gi + 1, 0, { q: '', ps: [p] }); sep = true; }
+    }
+    stCur.it = stFlat(G);
+    msg.classList.remove('err'); msg.textContent = ''; stUndo = null;
+    if (a === 'rm' || sep) {
+      stUndo = { its: before, rm: a === 'rm' };
+      msg.textContent = a === 'rm' ? 'Se quitó ' + lab + '.' : lab + ' quedó aparte, sin título.';
       const u = el('button', 'std-undo', 'Deshacer'); u.type = 'button'; u.id = 'stUndo'; msg.append(u);
-    } else {
-      const j = a === 'up' ? k - 1 : k + 1; if (j < 0 || j >= it.length) return;
-      [it[k], it[j]] = [it[j], it[k]]; fk = j;
     }
     stTouch(stCur); stRenderEdit();
-    const nb = $('stEdOl').querySelector('.std-ib[data-a="' + a + '"][data-k="' + fk + '"]:not(:disabled)') || $('stEdOl').querySelector('.std-ib[data-k="' + fk + '"]:not(:disabled)');
+    const fk = focus ? stCur.it.indexOf(focus) : -1;
+    const nb = fk < 0 ? null : $('stEdOl').querySelector('.std-ib[data-a="' + a + '"][data-k="' + fk + '"]:not(:disabled)') || $('stEdOl').querySelector('.std-ib[data-k="' + fk + '"]:not(:disabled)');
     if (nb) nb.focus(); else $('stAddIn').focus();
   });
   $('stAddMsg').addEventListener('click', (e) => {
     if (!e.target.closest || !e.target.closest('#stUndo') || !stUndo || !stCur) return;
-    stCur.it.splice(Math.min(stUndo.k, stCur.it.length), 0, stUndo.p); stUndo = null;
-    stTouch(stCur); stRenderEdit(); $('stAddMsg').textContent = 'Se volvió a poner.';
+    const rm = stUndo.rm;
+    stCur.it = stUndo.its.map(([o, old]) => { const n = o.n; Object.assign(o, old); o.n = n; if (!old.g) delete o.g; return o; }); stUndo = null;
+    stTouch(stCur); stRenderEdit(); $('stAddMsg').textContent = rm ? 'Se volvió a poner.' : 'Volvió a su título.';
   });
   bkField($('stAddIn'), { chap: true });
   $('stAddF').addEventListener('submit', (e) => {
@@ -4638,7 +4786,41 @@ function wireToTop() {
    las esconde. Se ven arriba del todo, al final de la página, con un menú o el buscador abiertos y con el foco del teclado
    en ellas. */
 const BH = { y: 0, d: 0, q: false, inp: -1e9 };
-function barsShow(on) { document.body.classList.toggle('bars-hid', !on); }
+function barsShow(on) { document.body.classList.toggle('bars-hid', !on); fsWant('bib', !on); }   /* barras escondidas: pantalla completa */
+/* ---------- pantalla completa total: sin la barra de arriba del teléfono (la hora, la batería) ----------
+   Mientras alguien la pide: la ventana de Memorizar (abierta) o Biblia (con las barras escondidas). Donde el navegador no la
+   permite (iPhone, o la página dentro de otra), no pasa nada. El navegador solo la da después de un toque o una tecla: si se
+   pidió sin eso (al desplazar la página), se pide otra vez en el toque siguiente. Si la persona sale (con el gesto o Esc),
+   no se vuelve a pedir hasta la próxima vez. */
+const FS = { want: new Set(), mine: false, pend: false };
+const fsCan = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+function fsWant(who, on) {
+  const had = FS.want.has(who); if (had === !!on) return;
+  if (on) FS.want.add(who); else FS.want.delete(who);
+  fsApply();
+}
+function fsApply() {
+  if (!fsCan()) return;
+  const root = document.documentElement, cur = document.fullscreenElement;
+  if (FS.want.size) {
+    if (cur) { FS.pend = false; return; }
+    FS.pend = false;
+    let p; try { p = root.requestFullscreen({ navigationUI: 'hide' }); } catch (_) { FS.pend = true; return; }
+    if (p && p.then) p.then(() => { FS.mine = true; if (!FS.want.size) fsApply(); }, () => { if (FS.want.size) FS.pend = true; });
+  } else {
+    FS.pend = false;
+    if (cur === root && FS.mine) document.exitFullscreen().catch(() => { /* ya había salido */ });
+  }
+}
+function wireFs() {
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement) return;
+    if (FS.mine && FS.want.size) FS.want.clear();         /* salió la persona: se respeta (hasta que se pida otra vez) */
+    FS.mine = false; FS.pend = false;
+  });
+  document.addEventListener('click', () => { if (FS.pend && FS.want.size) fsApply(); }, true);   /* el toque siguiente */
+  document.addEventListener('keydown', (e) => { if (FS.pend && FS.want.size && e.key !== 'Escape') fsApply(); }, true);
+}
 function barsKeep() {
   if (document.querySelector('dialog[open]') || qOn()) return true;
   if (MENUS.some(([id]) => { const m = document.getElementById(id); return m && !m.hidden; })) return true;
@@ -6392,7 +6574,7 @@ function mzOpen(it, o = {}) {                            /* o.keep: lo tocado (�
   mzMeta(o.msg);
   mzEdClose(); $('mzOpts').hidden = true; mz.cite = mzCiteGet(); $('mzDelQ').hidden = true; $('mzDel').parentNode.hidden = false;
   stDlgShow(d); if (!kp) { d.scrollTop = 0; $('mzBox').scrollTop = 0; }
-  if (fresh) { mz.manual = false; mzFocus(true); if (o.msg) mzToast(o.msg); }   /* al empezar a memorizar: sin distracciones (el aviso, arriba) */
+  if (fresh) { mz.manual = false; mzFocus(true); fsWant('mz', true); if (o.msg) mzToast(o.msg); }   /* al empezar a memorizar: sin distracciones (el aviso, arriba) */
   if (!o.msg && it.nt && mzFocusOn()) mzToast(it.nt);   /* su nota («Jóvenes»), unos segundos arriba */
   const go = () => {
     if (!d.open || mz.it !== it) return;
@@ -6887,7 +7069,7 @@ function wireMz() {
   $('mzX').addEventListener('click', () => { mzFocus(false); stDlgHide(d); });
   $('mzShare').addEventListener('click', () => mzShare(mz.it));
   for (const g of [d, li]) g.addEventListener('click', (e) => { if (e.target === g) stDlgHide(g); });   /* clic en el fondo */
-  d.addEventListener('close', () => { mz.manual = false; clearTimeout(mz.calmT); mzRateMenu(false); mzFocus(false); mzHush(); $('mzIn').blur(); mz.queue = []; if (li.open) mzListRender(); tabSync(); });
+  d.addEventListener('close', () => { fsWant('mz', false); mz.manual = false; clearTimeout(mz.calmT); mzRateMenu(false); mzFocus(false); mzHush(); $('mzIn').blur(); mz.queue = []; if (li.open) mzListRender(); tabSync(); });
   $('mzFull').addEventListener('click', () => {
     mzFocus(!mzFocusOn());
     if (mz.p === 'memoria' && !mz.done) try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }   /* de memoria: seguir escribiendo */
@@ -8633,10 +8815,10 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 100, fecha: '9 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 101, fecha: '9 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Agregar pasaje(s):', ' en Memorizar, los que agregas se ven en «Agregados», cada uno con su nota y un cesto para quitarlo; «Listo», abajo, para salir.'],
-    ['Guardar o cerrar:', ' si hay cambios por guardar, junto a la × aparece una palomita que guarda y cierra; la × pregunta antes de descartarlos. Donde todo se guarda solo, verás «Guardado».'],
+    ['Varias citas con un título:', ' en «Editar el estudio», toca «Otra cita con este título» para poner más pasajes bajo el mismo título, cada uno con su nota.'],
+    ['Pantalla completa:', ' al practicar en Memorizar y al leer en Biblia con las barras escondidas, se oculta también la barra del teléfono (la hora y la batería), donde el navegador lo permite.'],
     ['En voz alta, al final:', ' en Memorizar, después de «De memoria» (escribir la primera letra de cada palabra) viene una etapa aparte para decirlo con el micrófono.']
   ]
 };
@@ -9230,7 +9412,7 @@ function wireCfg() {
 const sr = $('sr');
 /* ---------- controles ---------- */
 function buildStaticUi() {
-  wireMode(); wireLista(); wireSources(); wireReport(); wireMk(); wireSt(); wireToTop(); wireBars(); wireKeyboard(); wireCfg(); wireRecent(); wireTts(); wireAdd(); showNews();
+  wireMode(); wireLista(); wireSources(); wireReport(); wireMk(); wireSt(); wireToTop(); wireBars(); wireFs(); wireKeyboard(); wireCfg(); wireRecent(); wireTts(); wireAdd(); showNews();
   $('toolbar').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!ready) { pending = $('jump').value; $('jumpMsg').classList.remove('err'); $('jumpMsg').textContent = 'Cargando…'; return; }
