@@ -1,7 +1,7 @@
 """v102: aviso «Deshacer» en el lugar, selector sin «Usar», × y lupa dentro del cuadro, sin cesto en cuadros de texto."""
 import sys
 from playwright.sync_api import sync_playwright
-BASE = 'http://127.0.0.1:8796/'
+BASE = 'http://127.0.0.1:8797/'
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp'
 errs = []
 def check(name, ok, extra=''):
@@ -30,8 +30,8 @@ with sync_playwright() as p:
         # ---- 1. aviso en el lugar ----
         pg.evaluate("document.getElementById('stDlg').scrollTop = 500"); pg.wait_for_timeout(200)
         top0 = ev(pg, "document.getElementById('stDlg').scrollTop")
-        btn = pg.locator('#stEdOl .std-ib[data-a="rm"]').nth(3)
-        yb = btn.bounding_box()['y']; btn.click(); pg.wait_for_timeout(300)
+        btn = pg.locator('#stEdOl .std-mb').nth(3)
+        btn.click(); pg.wait_for_timeout(200); pg.locator('#rowMenu button', has_text='Quitar').click(); pg.wait_for_timeout(300)
         g = ev(pg, "(() => { const g = document.getElementById('stGone'); if (!g) return null; const r = g.getBoundingClientRect(); return { txt: g.textContent, y: r.top, inOl: !!g.closest('#stEdOl'), sc: document.getElementById('stDlg').scrollTop, vis: r.top >= 0 && r.bottom <= innerHeight }; })()")
         check(f'{n} el aviso sale dentro de la lista, en el lugar', bool(g) and g['inOl'] and 'Se quitó Santiago 4:17.' in g['txt'], g)
         check(f'{n} el desplazamiento no cambia al quitar', g and g['sc'] == top0, (top0, g and g['sc']))
@@ -43,7 +43,7 @@ with sync_playwright() as p:
         check(f'{n} Deshacer vuelve a poner la cita y quita el aviso', ev(pg, "!document.getElementById('stGone') && __t.stGet('abcd1234').it.length === 10"))
         check(f'{n} al deshacer, el desplazamiento sigue igual', ev(pg, "document.getElementById('stDlg').scrollTop") == top0)
         # quitar otra y luego una acción cualquiera (tocar una nota): el aviso se va sin mover lo tocado
-        pg.locator('#stEdOl .std-ib[data-a="rm"]').nth(3).click(); pg.wait_for_timeout(300)
+        pg.locator('#stEdOl .std-mb').nth(3).click(); pg.wait_for_timeout(200); pg.locator('#rowMenu button', has_text='Quitar').click(); pg.wait_for_timeout(300)
         ta = pg.locator('#stEdOl .std-nin').nth(7)
         ta.scroll_into_view_if_needed(); pg.wait_for_timeout(150)
         y1 = ta.bounding_box()['y']
