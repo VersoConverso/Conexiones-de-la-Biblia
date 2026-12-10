@@ -46,7 +46,7 @@ with sync_playwright() as p:
         check(f'{n} tocarlo otra vez: ver menos', not ev(pg, "!!document.querySelector('#stOl .std-c.std-open')") and vc.text_content() == 'Ver completo')
         short = pg.locator('#stOl .std-c:has(.std-vc[hidden]) .std-tx').first; short.click(); pg.wait_for_timeout(300)
         check(f'{n} un texto corto no cambia al tocarlo', not ev(pg, "!!document.querySelector('#stOl .std-c.std-open')") and ev(pg, "document.getElementById('stDlg').open"))
-        pg.locator('#stOl .std-th').nth(1).click(); pg.wait_for_timeout(600)
+        pg.locator('#stOl .std-th').nth(1).scroll_into_view_if_needed(); pg.wait_for_timeout(300); bb = pg.locator('#stOl .std-th').nth(1).bounding_box(); pg.mouse.move(bb['x'] + 30, bb['y'] + bb['height'] / 2); pg.mouse.down(); pg.wait_for_timeout(800); pg.mouse.up(); pg.wait_for_timeout(600)   # v110: pulsación larga
         fq = ev(pg, "(() => { const a = document.activeElement; return a && a.classList.contains('std-qin') ? a.value : null; })()")
         check(f'{n} tocar el título: editar, en ese título', fq == 'Otro título', fq)
         pg.screenshot(path=f'{OUT}/v109_titulo_editar_{w}_{theme}.png')
