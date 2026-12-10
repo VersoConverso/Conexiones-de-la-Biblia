@@ -1220,21 +1220,17 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .og-g { unicode-bidi: isolate; max-width: 14em; font: 400 calc(12.5px * var(--fsr))/1.25 var(--font-body); color: var(--ink); overflow-wrap: break-word; }
 .og-vn { align-self: center; padding: 0 2px; font: 600 11px/1 var(--font-body); color: var(--ink-2); }
 .og-hint { margin: 8px 0 0; max-width: 70ch; color: var(--ink-2); font-size: calc(12.5px * var(--fsr)); line-height: 1.4; }
-/* ---------- los textos de ayuda: un recuadro redondeado con título y × para cerrarlo (se recuerda en el dispositivo) ---------- */
-.tip { position: relative; margin: 4px 0 14px; padding: 12px 46px 13px 15px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--ink) 4%, var(--surface)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
-.tip[hidden] { display: none; }
-.tip p.tip-t, .src-body .tip p.tip-t { margin: 0 0 3px; color: var(--ink); font-size: 15.5px; font-weight: 700; line-height: 1.3; }
-.tip p.tip-d, .src-body .tip p.tip-d, .cfgd .src-body .tip p.tip-d { max-width: none; margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
-.tip-x { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; }
-.tip-x .xi { width: 17px; height: 17px; }
-.tip-x:hover { background: var(--grid); }
-.tip-x:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.og .tip, .tip.og-tip { margin: 12px 0 2px; }
-.cfgd .src-body .tip { margin: 12px 0 0; }
-.cfg-tips { display: inline-flex; align-items: center; min-height: 40px; margin: 8px 0 0; padding: 0 2px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.cfg-tips[hidden] { display: none; }
-body.tips-keep .tip-x { display: none; }             /* «Mantener los mensajes de ayuda»: sin × */
-body.tips-keep .tip { padding-right: 15px; }
+/* ---------- las pistas: una burbuja de un renglón junto al gesto; se va sola (no se toca: los toques pasan) ---------- */
+.hint-b { position: fixed; z-index: 95; max-width: min(340px, calc(100vw - 16px)); padding: 8px 13px; border-radius: 12px; background: var(--ink); color: var(--surface); font: 500 13.5px/1.3 var(--font-body); text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); pointer-events: none; animation: hintIn 0.25s ease; }
+.hint-b::after { content: ""; position: absolute; left: var(--ax, 50%); width: 10px; height: 10px; border-radius: 2px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.hint-b.up::after { bottom: -4px; }
+.hint-b.dn::after { top: -4px; }
+@keyframes hintIn { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .hint-b { animation: none; } }
+/* Perfil: «Volver a ver las pistas» (un renglón como los interruptores) */
+.cfg-rb { width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+.cfg-rb svg { flex: none; width: 22px; height: 22px; margin-right: 12px; fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cfg-rb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 .og-wait { margin: 2px 0; color: var(--ink-2); font-size: 13px; }
 .ls-lemma { font-family: var(--font-heb); font-weight: 400; }
 .ls-lemma:lang(grc) { font-family: var(--font-grc); }
@@ -1383,6 +1379,23 @@ body.bars-hid { --tabv: 0px; }
 .rd-run, #tabbar { transition: transform 0.22s ease; }
 body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 @media (min-width: 900px) { body.bars-hid #tabbar { transform: translate(-50%, calc(100% + 2px)); } }
+/* ---------- v111: 4 pestañas de una palabra (Biblia, Lo mío, Memorizar y Perfil); en Perfil, la foto o la inicial de la
+   cuenta ocupa el ícono (sin sesión, la silueta) ---------- */
+.tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 374px) { .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tab-cfg .cfg-ic { width: 24px; height: 24px; margin-top: 0; }   /* del tamaño de los otros íconos: los nombres, a la misma altura */
+.tab.tab-cfg .cfg-ic > svg { width: 24px; height: 24px; }
+.tab-cfg .tab-ac { top: 1px; right: auto; left: 1px; width: 22px; height: 22px; }
+.tab-cfg .tab-ac:not(.in) { display: none; }
+.tab-cfg .tab-ac:not(.sync):not(.err) { box-shadow: none; }
+.tab-cfg[aria-current="page"] .tab-ac.in:not(.sync):not(.err) { box-shadow: 0 0 0 1px var(--tab-bg), 0 0 0 2.5px var(--ink); }
+.tab-cfg .tab-ac .ac-ini { font-size: 11.5px; }
+/* Lo mío: Estudios y Notas, dos pestañas debajo del título (la de la ventana abierta, subrayada) */
+.src-head:has(.lm-seg) { flex-wrap: wrap; row-gap: 4px; padding-bottom: 0; }
+.lm-seg { order: 9; flex: 1 0 100%; display: flex; }
+.lm-seg button { flex: 1 1 0; padding: 9px 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); font: 600 15px/1.2 var(--font-body); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lm-seg button[aria-selected="true"] { border-bottom-color: var(--ink); color: var(--ink); }
+.lm-seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 /* ---------- la configuración: tu cuenta, el texto (tamaño de letra, versión y palabras en rojo) y la apariencia ---------- */
 .cfgd .src-body { padding-top: 2px; }
 /* ---------- el grupo nuevo de Memorizar: su propia hoja, con un cuadro para la cita y otro para la nota de cada pasaje ---------- */
@@ -1761,7 +1774,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 
   <footer class="credit">Hecho por <a id="authorMail" href="mailto:isperval@gmail.com" title="Escribirle un correo">Ismael Pérez Valdez</a></footer>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Notas y marcadores</span></button><button type="button" class="tab" data-tab="st"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18v-8a1.5 1.5 0 0 0-1.5-1.5h-7.2L10.4 6h-5.9A1.5 1.5 0 0 0 3 7.5z"/><path d="M3 11h18"/></svg><span>Mis estudios</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Configuración" title="Configuración"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.24 5.12L10.47 2.52A9.6 9.6 0 0 1 13.53 2.52L13.76 5.12A7.1 7.1 0 0 1 15.62 5.89L17.62 4.22A9.6 9.6 0 0 1 19.78 6.38L18.11 8.38A7.1 7.1 0 0 1 18.88 10.24L21.48 10.47A9.6 9.6 0 0 1 21.48 13.53L18.88 13.76A7.1 7.1 0 0 1 18.11 15.62L19.78 17.62A9.6 9.6 0 0 1 17.62 19.78L15.62 18.11A7.1 7.1 0 0 1 13.76 18.88L13.53 21.48A9.6 9.6 0 0 1 10.47 21.48L10.24 18.88A7.1 7.1 0 0 1 8.38 18.11L6.38 19.78A9.6 9.6 0 0 1 4.22 17.62L5.89 15.62A7.1 7.1 0 0 1 5.12 13.76L2.52 13.53A9.6 9.6 0 0 1 2.52 10.47L5.12 10.24A7.1 7.1 0 0 1 5.89 8.38L4.22 6.38A9.6 9.6 0 0 1 6.38 4.22L8.38 5.89A7.1 7.1 0 0 1 10.24 5.12z"/><circle cx="12" cy="12" r="2.9"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span><span>Mis ajustes</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Biblia</span></button><button type="button" class="tab" data-tab="mio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Lo mío</span></button><button type="button" class="tab" data-tab="mz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 20.5v-2.8c-2.6-.7-4.5-3-4.5-5.8 0-3.5 2.9-6.4 6.5-6.4 3.4 0 6.2 2.6 6.4 5.9l1.6 2.6h-1.6v2.3c0 1.2-1 2.1-2.1 2.1h-1.3v2.1"/><circle class="f" fill="currentColor" stroke="none" cx="11.4" cy="11.3" r="1.25"/><path stroke-width="1.3" d="M13.8 11.3h1.2M13.1 13l.63.63M11.4 13.7v1.2M9.7 13l-.63.63M9 11.3H7.8M9.7 9.6l-.63-.63M11.4 8.9V7.7M13.1 9.6l.63-.63"/></svg><span>Memorizar</span><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Perfil"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="3.3"/><path d="M6.1 18.7c1.3-2.3 3.5-3.6 5.9-3.6s4.6 1.3 5.9 3.6"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span><span>Perfil</span></button></nav>
 <dialog class="src pkd" id="pkDlg" aria-labelledby="pkTitle">
   <div class="pk-head">
     <button class="pk-ic" type="button" id="pkBack" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -1775,12 +1788,12 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 </dialog>
 <dialog class="src stl" id="stList" aria-labelledby="stLTitle">
   <div class="src-head">
-    <h2 id="stLTitle">Mis estudios</h2>
+    <h2 id="stLTitle">Lo mío</h2>
+    <div class="lm-seg" role="tablist" aria-label="Lo mío"><button type="button" role="tab" data-lm="st" aria-selected="true">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="false">Notas</button></div>
     <div class="mz-plus" id="stLPlusW" hidden><button class="src-x mz-plusb" type="button" id="stLPlus" aria-label="Nuevo estudio" title="Nuevo estudio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <button class="src-x" type="button" id="stLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
-    <div class="tip" data-tip="st"><p class="tip-t">Qué es un estudio</p><p class="tip-d">Un estudio reúne pasajes en orden, con un título y tus notas, para una clase, un sermón o un estudio bíblico. Se comparte con un enlace.</p><button type="button" class="tip-x" aria-label="Cerrar esta ayuda" title="Cerrar esta ayuda"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
     <button class="btn pri stl-new" type="button" id="stLNew"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo estudio</span></button>
     <p class="std-st" id="stLSt" role="status"></p>
     <ul class="stl-list" id="stUl"></ul>
@@ -1848,7 +1861,8 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 </dialog>
 <dialog class="src mkl" id="mkList" aria-labelledby="mkTitle">
   <div class="src-head">
-    <h2 id="mkTitle">Mis notas y marcadores</h2>
+    <h2 id="mkTitle">Lo mío</h2>
+    <div class="lm-seg" role="tablist" aria-label="Lo mío"><button type="button" role="tab" data-lm="st" aria-selected="false">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="true">Notas</button></div>
     <button class="src-x" type="button" id="mkX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
@@ -1874,7 +1888,6 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <button class="src-x" type="button" id="mzLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
-    <div class="tip" data-tip="mz"><p class="tip-t">Cómo se memoriza</p><p class="tip-d">Apréndelos poco a poco: léelos, ve ocultando palabras y dilos de memoria. Cada vez que te salen bien, el repaso siguiente se aleja: al día siguiente, a los 2 días, a los 4, a la semana… hasta varios meses.</p><button type="button" class="tip-x" aria-label="Cerrar esta ayuda" title="Cerrar esta ayuda"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
     <div class="mz-new" id="mzNewW" hidden><button class="btn pri stl-new" type="button" id="mzNew" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo pasaje a memorizar</span></button></div>
     <button class="btn pri stl-new" type="button" id="mzGo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg><span>Repasar los de hoy</span></button>
     <p class="std-msg" id="mzMsg" role="status"></p>
@@ -2049,7 +2062,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 </dialog>
 <dialog class="src rep ac cfgd" id="acctDlg" aria-labelledby="acTitle">
   <div class="src-head">
-    <h2 id="acTitle" tabindex="-1">Mis ajustes</h2>
+    <h2 id="acTitle" tabindex="-1">Perfil</h2>
     <button class="src-x" type="button" id="acX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
@@ -2084,9 +2097,8 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
         <label><input type="radio" name="cfgTheme" value="claro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.35 5.35L7 7M17 17l1.65 1.65M5.35 18.65L7 17M17 7l1.65-1.65"/></svg><span>Claro</span></label>
         <label><input type="radio" name="cfgTheme" value="oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg><span>Oscuro</span></label>
       </div>
-      <div class="tip" data-tip="tema"><p class="tip-t">Qué hace «Sistema»</p><p class="tip-d">Sistema: claro u oscuro, según tu teléfono o tu computadora. Cada dispositivo recuerda el suyo, como el tamaño de letra.</p><button type="button" class="tip-x" aria-label="Cerrar esta ayuda" title="Cerrar esta ayuda"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
-      <label class="cfg-sw"><span><b>Mantener los mensajes de ayuda</b><small>Siempre se ven, sin la × para cerrarlos</small></span><input type="checkbox" role="switch" id="cfgTipsKeep"></label>
       <label class="cfg-sw" id="cfgFsRow" hidden><span><b>Pantalla completa</b><small>Al memorizar y al proyectar</small></span><input type="checkbox" role="switch" id="cfgFs"></label>
+      <button type="button" class="cfg-sw cfg-rb" id="cfgHints"><span><b>Volver a ver las pistas</b></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg></button>
     </section>
   </div>
 </dialog>
@@ -2148,7 +2160,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
     <p><b>Lo que la clasificación no dice.</b> No mide la importancia teológica de una conexión ni la intención del autor. Una cita real puede quedar como «Eco verbal» o «Temática» cuando la RV1909 tradujo con palabras distintas el pasaje del AT y su cita en el NT (el NT suele citar la Septuaginta); por ejemplo, Mateo 4:7 y Deuteronomio 6:16. Para que puedas juzgar por ti mismo, la lista con textos y la ventana de cada cita resaltan las palabras poco comunes que comparten los dos textos.</p>
 
     <h3>Texto de las citas</h3>
-    <p>En la configuración (el engrane, abajo a la derecha) se elige la versión del texto: la Reina-Valera 1909, la Biblia en Español Sencillo o las dos. Con «Las dos», el versículo que estudias se ve en ambas versiones y lo demás en la RV1909. La búsqueda por palabras, el resaltado de las palabras en común, copiar y compartir usan la versión que se ve; la clasificación de las conexiones se calculó siempre con la RV1909.</p>
+    <p>En la configuración (Perfil, abajo a la derecha) se elige la versión del texto: la Reina-Valera 1909, la Biblia en Español Sencillo o las dos. Con «Las dos», el versículo que estudias se ve en ambas versiones y lo demás en la RV1909. La búsqueda por palabras, el resaltado de las palabras en común, copiar y compartir usan la versión que se ve; la clasificación de las conexiones se calculó siempre con la RV1909.</p>
     <p>La Reina-Valera 1909, de dominio público, tomada del repositorio <a href="https://github.com/seven1m/open-bibles" target="_blank" rel="noopener noreferrer">open-bibles</a>, que la lista como dominio público, y cotejada con la edición de <a href="https://github.com/scrollmapper/bible_databases" target="_blank" rel="noopener noreferrer">scrollmapper</a>. Conserva la ortografía de 1909 y se quitaron las notas finales de las epístolas. La RV1909 numera distinto de la King James en unos pocos pasajes (Números 13 y 30, 1 Samuel 24, 1 Reyes 22, 1 Crónicas 21, 2 Crónicas 33, Job 38–40, Oseas 12, Jonás 2 y 2 Corintios 13): el texto se realineó con la numeración de la página, y si la RV1909 junta varios versículos en uno, se muestra el rango que abarca. En algunos finales de capítulo (ciertos salmos y epístolas) el corte entre dos versículos podría no coincidir del todo. Los enlaces abren la RVR1960 en BibleGateway; esa versión tiene derechos de autor, por eso solo se enlaza.</p>
     <p><b>Lectura de corrido.</b> En el modo Lectura, los versículos seguidos forman párrafos y la poesía (Salmos, Job, Proverbios, Cantares y Eclesiastés 3) va en renglones, como la marca la Biblia en Español Sencillo; la misma forma se usa para la RV1909. El título de cada salmo va aparte: en la BES viene marcado y en la RV1909 llega hasta el final de su primera oración. En las búsquedas, los versículos se ven en el orden de la Biblia, y los que van seguidos, juntos.</p>
     <p><b>Escuchar.</b> La lectura en voz alta usa las voces que ya trae tu teléfono o computadora (la síntesis de voz del navegador); por eso la voz y el acento dependen del dispositivo, y en algunas apps que muestran páginas por dentro no está disponible (ahí no aparece el botón). Antes de cada pasaje se dice su cita, y se lee el mismo texto que se ve: con «Las dos», el versículo que estudias en ambas versiones. La velocidad normal (1×) es un poco más pausada que la de la voz sin ajustar (0.8 de la del navegador), y se puede elegir de 0.5× a 1.5×. Algunas voces de computadora funcionan por internet; las del teléfono suelen funcionar sin conexión.</p>
@@ -3762,7 +3774,7 @@ function onListClick(e) {
   if (si) { const x = stGet(si.dataset.id); if (x) { stOpen(x, false); if (si.classList.contains('lv-stn')) stEditFocus(+si.dataset.k); } return; }
   const ob = t.closest('.og-btn');
   if (ob) { ogToggle(ob); const g = ob.closest('.ls-grp'); if (g && ob.getAttribute('aria-expanded') === 'true') lvSee(g, g.querySelector(':scope > .og')); return; }
-  const ow = t.closest('.og-w'); if (ow) { ogShow(+ow.dataset.v, +ow.dataset.i); return; }
+  const ow = t.closest('.og-w'); if (ow) { hintDone('og'); ogShow(+ow.dataset.v, +ow.dataset.i); return; }
   const hv = t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-head .lv-hr');   /* el versículo que se estudia: su texto o su cita */
   if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { mkSheetOpen(+g.dataset.v, false); return; } }
   const go = t.closest('a.lv-go, a.ls-go');
@@ -4266,7 +4278,18 @@ function stRowDel(x) {                                 /* borrarlo desde la list
   });
   try { u.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
 }
-function stListOpen() { $('stLSt').textContent = ''; stListRender(); stDlgShow($('stList')); }
+function stListOpen() {
+  $('stLSt').textContent = ''; stListRender(); stDlgShow($('stList'));
+  setTimeout(() => {                                    /* la pista: para qué es un estudio */
+    const n = $('stLNew'), p = $('stLPlus'), sg = $('stList').querySelector('.lm-seg');
+    if (!$('stList').open) return;
+    if (n.getClientRects().length) hintShow('st', n, 'Reúne pasajes con tus notas y compártelo');
+    else if (p.getClientRects().length && sg) {        /* el + de arriba: la burbuja, debajo de Estudios y Notas (sin taparlas) */
+      const r = p.getBoundingClientRect(), y = sg.getBoundingClientRect().bottom;
+      hintShow('st', p, 'Reúne pasajes con tus notas y compártelo', { left: r.left, right: r.right, top: y, bottom: y, dn: true });
+    }
+  }, 500);
+}
 function stListRender() {
   const ul = $('stUl'), list = stLoad().slice().sort((a, b) => b.t - a.t);
   $('stLNew').hidden = !!list.length; $('stLPlusW').hidden = !list.length;   /* vacío: el botón grande; con estudios: el + de arriba */
@@ -4299,6 +4322,12 @@ function stOpen(x, edit, msg) {
   stRender();
   if (acct && x.it.length) linkShort('e', stHash(x).slice(9), 0);   /* su enlace corto, listo para compartir */
   const d = $('stDlg'); stDlgShow(d); d.scrollTop = 0;
+  if (!edit) setTimeout(() => {                         /* la pista: mantener presionado para editar */
+    if (!d.open || stCur !== x || stEditing) return;
+    const de = $('stDe'), vis = (e) => { const r = e.getBoundingClientRect(); return r.width && r.top > 60 && r.bottom < innerHeight - 40; };
+    const a = [...d.querySelectorAll('#stOl .std-th, #stOl .std-nt')].find(vis) || (de && de.textContent.trim() && vis(de) ? de : null);
+    if (a) hintShow('stedit', a, 'Mantén presionado para editar');
+  }, 800);
   if (edit && !x.ti.trim()) setTimeout(() => { try { $('stTi').focus(); } catch (_) { /* sin foco */ } }, 60);
   if (vstate !== 'ready') loadVerseText().then(() => { if (d.open && stCur === x && !stEditing) stRenderView(); });
 }
@@ -4603,6 +4632,7 @@ function stAddItems(x, items) {                         /* sin repetir; devuelve
   return n;
 }
 function stNew(items) {
+  hintDone('st');
   const x = { id: stNewId(), t: Date.now(), ti: '', de: '', it: [] };
   for (const q of items || []) if (!x.it.some((p) => p.v === q.v && p.x === q.x)) x.it.push({ v: q.v, x: q.x, n: '', q: '' });
   stLoad().unshift(x); stStore();
@@ -5435,6 +5465,7 @@ function resumeGo(x) {
 }
 function renderLista() {
   if (!ready) return;
+  hintBibSoon();
   ls.waitRefs = 0;
   if (pas.text) lastQ();
   pkSync();
@@ -5855,6 +5886,7 @@ function rdSheetClose() { mkNoteFlush(); const d = $('rdSheet'); if (d.open) { i
    o 'in' (una conexión tocada en la misma hoja, o una nota de «Mis notas y marcadores»). o.tts: desde dónde leería la
    voz; o.meta: una línea bajo la cita; o.keep: no olvidar las hojas anteriores (para «‹»). */
 function rdSheetOpen(v, e, span, note, o) {
+  hintDone('vtap');
   o = o || {};
   const d = $('rdSheet'), ctx = o.ctx || 'rd', x = e - v;
   if (!o.keep) rdsStack = [];
@@ -6728,7 +6760,14 @@ function mzFit() {
    configuración (la ventana con el versículo, cuántos versículos, la cita y el texto propio). La x, «atrás» o Esc
    cierran la práctica. Al pasar al siguiente de «Repasar los de hoy», sigue así. */
 const MZ_CALM_MS = 12000, MZ_CALM_MS2 = 30000;
-function mzCalm(on) { $('mzDlg').classList.toggle('mz-calm', !!on); }
+function mzCalm(on) { $('mzDlg').classList.toggle('mz-calm', !!on); if (on) mzSwipeHint(); }
+function mzSwipeHint() {                                /* en el teléfono: deslizar desde abajo trae los controles */
+  if (!matchMedia('(pointer: coarse)').matches || !mzFocusOn()) return;
+  setTimeout(() => {
+    const d = $('mzDlg'), y = innerHeight - 30;
+    if (d.open && d.classList.contains('mz-calm')) hintShow('mzswipe', d, 'Desliza hacia arriba para ver los controles', { left: innerWidth / 2, right: innerWidth / 2, top: y, bottom: y });
+  }, 500);
+}
 function mzShowByHand() { mz.manual = true; mzWake(); }   /* mostrados a mano: desde ahora se esconden a los 30 s (hasta cerrar la pantalla) */
 function mzTapKind(t) {                                 /* un toque sin distracciones: 'ctl' (un control), 'act' (responder) o 'tog' */
   if (!t || !t.closest) return 'ctl';
@@ -6912,6 +6951,7 @@ function mzSay(parts, from) {                           /* decir parts desde fro
 }
 /* abrir un versículo para practicar. o.queue: los que siguen en el repaso; o.msg: un aviso arriba */
 function mzOpen(it, o = {}) {                            /* o.keep: lo tocado (− o +), que se queda en su lugar */
+  hintDone('mz');
   const kp = o.keep || null;
   mzHush(); mzRateMenu(false);
   mz.it = it; mz.queue = o.queue || []; mz.lv = 1; mz.ws = []; mz.last = null; mz.done = false; mz.pend = null;
@@ -6992,9 +7032,10 @@ function mzFrom(v, x) {
   mzOpen(it, { msg: isNew ? 'Se agregó a «Mis versículos de memoria».' : '' });
 }
 /* ---- la lista ---- */
-/* ---------- abajo: las secciones (Biblia, Notas y marcadores, Mis estudios y Memorizar) y, a la derecha, el engrane ----------
-   Notas y marcadores, Mis estudios, Memorizar y la configuración abren su ventana (en el teléfono, a toda la pantalla, con
-   la misma barra abajo); Biblia la cierra. En Memorizar, cuántos hay para repasar hoy; en el engrane, la cuenta. */
+/* ---------- abajo: Biblia, Lo mío, Memorizar y Perfil ----------
+   Lo mío (Estudios y Notas: dos ventanas con dos pestañas arriba para pasar de una a otra), Memorizar y Perfil (los
+   ajustes) abren su ventana (en el teléfono, a toda la pantalla, con la misma barra abajo); Biblia la cierra. En
+   Memorizar, cuántos hay para repasar hoy; en Perfil, la foto de la cuenta. */
 const TABS = { mk: ['mkList', 'mkX', () => mkListOpen()], st: ['stList', 'stLX', () => stListOpen()], mz: ['mzList', 'mzLX', () => mzListOpen()],
   cfg: ['acctDlg', 'acX', () => acctOpen()] };
 function tabSync() {
@@ -7003,7 +7044,18 @@ function tabSync() {
   for (const n of document.querySelectorAll('.tab-n')) { n.textContent = due > 99 ? '99+' : String(due); n.hidden = !due; }
   for (const b of document.querySelectorAll('.tab[data-tab="mz"]')) b.setAttribute('aria-label', 'Memorizar' + (due ? ': ' + plural(due, 'para repasar hoy', 'para repasar hoy') : ''));
 }
+const LM_KEY = 'conexiones-biblia-lo-mio';            /* 'st' (Estudios, si no) o 'mk' (Notas): la última que se vio */
+const tabOf = (k) => (k === 'mk' || k === 'st' ? 'mio' : k);
+function lmLast() { try { return localStorage.getItem(LM_KEY) === 'mk' ? 'mk' : 'st'; } catch (_) { return 'st'; } }
+function lmGo(k) {
+  try { localStorage.setItem(LM_KEY, k); } catch (_) { /* sin almacenamiento */ }
+  const o = k === 'mk' ? 'st' : 'mk';
+  if (!$(TABS[k][0]).open) TABS[k][2]();
+  if ($(TABS[o][0]).open) $(TABS[o][1]).click();       /* la otra se cierra (como su ×), ya debajo de la nueva */
+  const f = $(TABS[k][0]).querySelector('.lm-seg [aria-selected="true"]'); if (f) try { f.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
+}
 function tabGo(k) {
+  if (k === 'mio') { if ($('stList').open || $('mkList').open) return; k = lmLast(); }   /* ya en Lo mío: nada */
   const was = Object.values(TABS).some(([id]) => $(id).open);
   for (const [kk, [id, x]] of Object.entries(TABS)) if (kk !== k && $(id).open) $(x).click();   /* cierra la otra (como su ×) */
   if (TABS[k] && !$(TABS[k][0]).open) TABS[k][2]();
@@ -7011,7 +7063,7 @@ function tabGo(k) {
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function tabCur() {                                   /* la de abajo marca la ventana abierta (o «Biblia») */
-  const k = Object.keys(TABS).find((kk) => $(TABS[kk][0]).open && !$(TABS[kk][0]).classList.contains('ask')) || 'biblia';   /* (el pedido de la sesión al abrir, no) */
+  const k = tabOf(Object.keys(TABS).find((kk) => $(TABS[kk][0]).open && !$(TABS[kk][0]).classList.contains('ask')) || 'biblia');   /* (el pedido de la sesión al abrir, no) */
   for (const b of $('tabbar').querySelectorAll('.tab')) { if (b.dataset.tab === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
 }
 /* ---------- pulsación larga: en un botón de compartir, copia solo el enlace (sin texto); en Biblia, cambia Estudio y Lectura ----------
@@ -7092,7 +7144,7 @@ function rowAsk(li, q, yes, focusBack) {
   try { ok.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
   box.scrollIntoView({ block: 'nearest' });
 }
-const holdLink = (fn) => async () => { const u = await fn(); const ok = await copyText(u); toast(ok ? 'Enlace copiado: pégalo donde quieras.' : 'No se pudo copiar el enlace.'); };
+const holdLink = (fn) => async () => { hintDone('share'); const u = await fn(); const ok = await copyText(u); toast(ok ? 'Enlace copiado: pégalo donde quieras.' : 'No se pudo copiar el enlace.'); };
 async function stLinkOf(x) {                          /* el enlace de un estudio (corto, si hay sesión) */
   if (!x || !x.it || !x.it.length) return SITE;
   const id = await linkShort('e', stHash(x).slice(9), 1500);
@@ -7106,9 +7158,9 @@ async function mzLinkOf(it) {                         /* el enlace de un versíc
 function holdInit() {
   const hit = (t) => {
     const tab = t.closest && t.closest('.tab[data-tab="biblia"]');
-    if (tab) return { fn: () => { const to = rd.on ? 'Estudio' : 'Lectura'; const b = document.querySelector('#modeSeg button[data-mode="' + (rd.on ? 'estudio' : 'lectura') + '"]'); if (b) b.click(); toast('Ahora en ' + to + '.'); } };
+    if (tab) return { fn: () => { hintDone('bibtab'); const to = rd.on ? 'Estudio' : 'Lectura'; const b = document.querySelector('#modeSeg button[data-mode="' + (rd.on ? 'estudio' : 'lectura') + '"]'); if (b) b.click(); toast('Ahora en ' + to + '.'); } };
     const se = t.closest && t.closest('#stOl .std-nt, #stOl .std-th, #stDe');   /* en el estudio: título, nota o descripción */
-    if (se && stCur && !stEditing) return { fn: () => stEditFocus(se.id === 'stDe' ? -1 : +se.dataset.k, se.classList.contains('std-th')) };
+    if (se && stCur && !stEditing) return { fn: () => { hintDone('stedit'); stEditFocus(se.id === 'stDe' ? -1 : +se.dataset.k, se.classList.contains('std-th')); } };
     const b = t.closest && t.closest('button');
     return b && b.hold ? { fn: b.hold } : null;
   };
@@ -7129,6 +7181,11 @@ function holdInit() {
   }, true);
   document.addEventListener('pointerup', stop, true);
   document.addEventListener('pointercancel', stop, true);
+  document.addEventListener('click', (e) => {            /* un toque en Compartir: la pista de la pulsación larga */
+    if (holdDone) return;
+    const b = e.target.closest && e.target.closest('button'); if (!b || !b.hold) return;
+    setTimeout(() => hintShow('share', b, 'Mantén presionado para copiar solo el enlace'), 1200);
+  }, true);
   document.addEventListener('click', (e) => { if (holdDone) { holdDone = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('touchend', (e) => { if (holdDone && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });   /* al soltar, nada debajo del dedo se toca (ni toma el foco) */
   document.addEventListener('contextmenu', (e) => { if (holdHit || holdDone) e.preventDefault(); }, true);   /* (el menú del toque largo, fuera) */
@@ -7143,15 +7200,17 @@ function wireTabs() {
   for (const [id] of Object.values(TABS)) mo.observe($(id), { attributes: true, attributeFilter: ['open'] });
   for (const [k, [id]] of Object.entries(TABS)) {            /* la misma barra, dentro de cada ventana */
     const c = bar.cloneNode(true); c.removeAttribute('id'); c.classList.add('in-dlg');
-    for (const b of c.querySelectorAll('.tab')) { if (b.dataset.tab === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+    for (const b of c.querySelectorAll('.tab')) { if (b.dataset.tab === tabOf(k)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
     $(id).append(c);
   }
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.tab[data-tab]'); if (b) tabGo(b.dataset.tab); });
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.lm-seg [data-lm]'); if (b && b.getAttribute('aria-selected') !== 'true') lmGo(b.dataset.lm); });
 }
 function mzListOpen() {
   const d = $('mzList'), m = $('mzMsg');
   m.textContent = ''; m.classList.remove('err'); mz.undo = null;
   mzListRender(); stDlgShow(d); d.scrollTop = 0;
+  setTimeout(() => { const a = d.querySelector('.mzl-it'); if (a && d.open) hintShow('mz', a, 'Toca uno para practicarlo'); }, 500);
   const miss = mzLoad().filter((it) => !mzHas(it));
   if (miss.length) Promise.all(miss.map((it) => loadBooks(it.k, booksOf(it.v, it.v + it.x), true).catch(() => null))).then(() => { if (d.open) mzListRender(); });   /* el texto de cada uno: sus libros */
 }
@@ -7451,7 +7510,7 @@ function wireMz() {
     if (e.cancelable) e.preventDefault();               /* el texto no se mueve con el dedo */
     if (!sw.on) return;
     const p = e.touches[0], dy = sw.y - p.clientY, dx = Math.abs(p.clientX - sw.x);
-    if (dy >= 24 && dy > dx) { sw.on = false; sw.t = Date.now(); if (d.classList.contains('mz-calm')) mzShowByHand(); }
+    if (dy >= 24 && dy > dx) { sw.on = false; sw.t = Date.now(); hintDone('mzswipe'); if (d.classList.contains('mz-calm')) mzShowByHand(); }
   }, { passive: false });
   for (const k of ['touchend', 'touchcancel']) d.addEventListener(k, () => { sw.on = sw.g = false; }, { passive: true });
   $('mzExit').addEventListener('click', () => stDlgHide(d));   /* la x de arriba: cierra la práctica */
@@ -8300,6 +8359,10 @@ function wireMode() {
     const b = e.target.closest && e.target.closest('button[data-mode]'); if (!b) return;
     const on = b.dataset.mode === 'lectura'; if (on === rd.on) return;
     qClose(); setMode(on, true); renderLista();
+    setTimeout(() => {                                  /* el atajo: mantener presionado «Biblia» */
+      const t = document.querySelector('#tabbar .tab[data-tab="biblia"]');
+      if (t && !document.body.classList.contains('bars-hid')) hintShow('bibtab', t, 'Mantén presionado Biblia para cambiar de modo');
+    }, 900);
     sr.textContent = on ? 'Modo Lectura: el texto de corrido.' : 'Modo Estudio: cada versículo con sus conexiones.';
   });
   $('listBody').addEventListener('click', (e) => {     /* Lectura: tocar un versículo (su número o su texto) abre su hoja; su ✎ muestra u oculta su nota */
@@ -8579,8 +8642,8 @@ function ogFill(box, v) {
     for (const w of ogWords(k)) ws.append(ogCard(w, k, t));
   }
   box.textContent = '';
-  box.append(ws, tipBox('og', 'Cómo leer el interlineal', (t === 'H' ? 'Debajo de cada palabra va su significado básico, no la traducción del versículo.'
-    : 'Debajo de cada palabra va una traducción literal.') + ' Toca una palabra para ver su forma, su significado y dónde más aparece.', 'og-tip'));
+  box.append(ws);
+  setTimeout(() => { const a = ws.querySelector('.og-w'); if (a) hintShow('og', a, 'Toca una palabra para ver su significado'); }, 600);
 }
 function ogCard(w, k, t) {
   const b = el('button', 'og-w'), o = el('span', 'og-o'), parts = w.o.split('/');
@@ -8930,8 +8993,8 @@ function renderSearch() {
       if (n) body.append(el('p', 'sr-tier', 'Otros con algunas de las palabras'));
       const ul = el('ul', 'sr-list'); for (const it of r.part.slice(0, n ? SR_MORE : SR_MAX)) ul.append(searchRow(it.i, r.words, true)); body.append(ul);
     }
-    const note = !n ? 'Se busca en la ' + verName() + (mainVer() === 'rv' ? ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes elegir la Biblia en Español Sencillo en la configuración (el engrane, abajo a la derecha).'
-      : ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes buscar en la Reina-Valera 1909 (en la configuración: el engrane, abajo a la derecha).')
+    const note = !n ? 'Se busca en la ' + verName() + (mainVer() === 'rv' ? ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes elegir la Biblia en Español Sencillo en la configuración (Perfil, abajo a la derecha).'
+      : ', que a veces dice las cosas con otras palabras: prueba con menos palabras o con otras. También puedes buscar en la Reina-Valera 1909 (en Perfil, abajo a la derecha).')
       : !m && n > SR_MAX ? 'Hay ' + fmt(n - SR_MAX) + ' más; agrega otra palabra para precisar.' : '';
     if (note) body.append(el('p', 'sr-note', note));
     sr.textContent = '«' + q + '»: ' + (n ? plural(n, 'versículo', 'versículos') + ' con esas palabras' : m ? plural(m, 'versículo', 'versículos') + ' con algunas' : 'ningún versículo') + '.';
@@ -9013,6 +9076,7 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, msg.length > 42 ? 4000 : 2000);
 }
 function copyPassage(a) {
+  hintDone('vhold');
   const v = +a.dataset.v, x = a.classList.contains('lv-go') || a.classList.contains('cite') ? (+a.dataset.x || 0) : 0, ref = refText(v, x);
   if (vstate !== 'ready') { toast('Espera: el texto aún se está cargando.'); return; }
   copyText(ref + ' — ' + passageText(v, x) + ' (' + verShort() + ')').then((ok) => {
@@ -9194,10 +9258,12 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 110, fecha: '10 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 111, fecha: '10 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
+    ['Abajo, 4 pestañas:', ' Biblia, Lo mío (tus estudios y tus notas, con dos pestañas arriba para pasar de uno a otro), Memorizar y Perfil, con tu foto; dentro de Perfil están los ajustes.'],
+    ['Pistas:', ' en lugar de los recuadros de ayuda, una burbuja pequeña junto a cada gesto; se va sola y ya no sale cuando lo usas. Para verlas otra vez, en Perfil toca «Volver a ver las pistas».'],
     ['Memorizar, deslizar:', ' con los controles escondidos, desliza hacia arriba desde abajo de la pantalla y aparecen: los de abajo suben y la × baja desde arriba.'],
-    ['Pantalla completa:', ' ahora solo al memorizar y al proyectar; al leer, la página se queda como siempre. Si tampoco la quieres ahí, apágala en Mis ajustes.'],
+    ['Pantalla completa:', ' ahora solo al memorizar y al proyectar; al leer, la página se queda como siempre. Si tampoco la quieres ahí, apágala en Perfil.'],
     ['Estudio:', ' mantén presionado un título o una nota para editarlo; un toque ya no lo abre por error.'],
     ['Ícono nuevo:', ' la Biblia ahora tiene una franja dorada por debajo, como un libro con pasta. Si instalaste la app, el ícono se actualiza solo (puede tardar unos días en algunos teléfonos).'],
     ['En el teléfono:', ' la Biblia va de orilla a orilla, sin recuadro, y un estudio abierto ocupa toda la pantalla. En tablet y computadora, todo sigue igual.'],
@@ -9718,42 +9784,61 @@ function applyTheme(t, save) {
   if (save) { try { if (t === 'sistema') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ } }
   document.querySelectorAll('#cfgTheme input').forEach((i) => { i.checked = i.value === t; });
 }
-/* ---------- los textos de ayuda ----------
-   Cada recuadro tiene su clave (data-tip). Al tocar su ×, se cierra y ya no sale en ese dispositivo (como el tamaño de letra).
-   En Mis ajustes, «Mantener los mensajes de ayuda» (también por dispositivo): encendido, se ven todos y sin ×; al encenderlo
-   se olvidan los que se habían cerrado, así que al apagarlo siguen a la vista hasta que se cierren otra vez. */
-const TIP_KEY = 'conexiones-biblia-ayudas-cerradas', TIP_KEEP = 'conexiones-biblia-ayudas-fijas';
-function tipsKeep() { try { return localStorage.getItem(TIP_KEEP) === '1'; } catch (_) { return false; } }
-function tipsClosed() { try { const a = JSON.parse(localStorage.getItem(TIP_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
-function tipsSave(a) { try { if (a.length) localStorage.setItem(TIP_KEY, JSON.stringify(a)); else localStorage.removeItem(TIP_KEY); } catch (_) { /* sin almacenamiento: solo por ahora */ } }
-function tipsApply() {
-  const c = tipsKeep() ? [] : tipsClosed();
-  document.body.classList.toggle('tips-keep', tipsKeep());
-  for (const d of document.querySelectorAll('.tip[data-tip]')) d.hidden = c.includes(d.dataset.tip);
-  const k = document.getElementById('cfgTipsKeep'); if (k) k.checked = tipsKeep();
+/* ---------- las pistas ----------
+   Una burbuja de un renglón junto al lugar del gesto, que se va sola (a los 6 s, o al tocar o desplazar). Sale hasta 3
+   veces (una por visita) y ya no vuelve en cuanto se usa ese gesto (hintDone). Por dispositivo. En Perfil, «Volver a ver
+   las pistas» las trae todas otra vez. Si encima hay otra ventana, espera a la siguiente ocasión. */
+const HINT_KEY = 'conexiones-biblia-pistas', HINT_MAX = 3;
+const hint = { el: null, k: '', t: 0, at: 0, seen: new Set() };
+function hintsGet() { try { const o = JSON.parse(localStorage.getItem(HINT_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (_) { return {}; } }
+function hintsPut(o) { try { if (Object.keys(o).length) localStorage.setItem(HINT_KEY, JSON.stringify(o)); else localStorage.removeItem(HINT_KEY); } catch (_) { /* sin almacenamiento: solo por ahora */ } }
+function hintHide() { clearTimeout(hint.t); if (hint.el) hint.el.remove(); hint.el = null; hint.k = ''; }
+function hintDone(k) {                                  /* se usó el gesto: esa pista ya no sale */
+  if (hint.k === k) hintHide();
+  const o = hintsGet(); if (o[k] === -1) return;
+  o[k] = -1; hintsPut(o);
 }
-function tipBox(k, title, text, cls) {
-  const d = el('div', 'tip' + (cls ? ' ' + cls : '')), x = el('button', 'tip-x');
-  d.dataset.tip = k; d.hidden = !tipsKeep() && tipsClosed().includes(k);
-  x.type = 'button'; x.setAttribute('aria-label', 'Cerrar esta ayuda'); x.title = 'Cerrar esta ayuda';
-  x.innerHTML = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  d.append(el('p', 'tip-t', title), el('p', 'tip-d', text), x);
-  return d;
+function hintShow(k, a, text, r0) {                     /* a: junto a qué; r0: el lugar exacto (si no, el de a; con dn, debajo) */
+  if (hint.el || hint.seen.has(k) || !a || !a.isConnected) return false;
+  const o = hintsGet(), n = +o[k] || 0; if (n < 0 || n >= HINT_MAX) return false;
+  const dl = [...document.querySelectorAll('dialog[open]')], top = dl[dl.length - 1];
+  if (top && !top.contains(a)) return false;            /* encima hay otra ventana */
+  const r = r0 || a.getBoundingClientRect();
+  if (!r0 && (!r.width || r.bottom < 0 || r.top > innerHeight)) return false;
+  hint.seen.add(k); o[k] = n + 1; hintsPut(o);
+  const b = el('div', 'hint-b', text); b.setAttribute('role', 'status');
+  (a.closest('dialog') || document.body).append(b);     /* dentro de la ventana, para quedar encima de ella */
+  const w = b.offsetWidth, h = b.offsetHeight, cx = (r.left + r.right) / 2;
+  const up = !r.dn && r.top - 10 - h >= 8, y = up ? r.top - 10 - h : Math.min(innerHeight - 8 - h, r.bottom + 10);
+  const x = Math.max(8, Math.min(innerWidth - 8 - w, cx - w / 2));
+  b.classList.add(up ? 'up' : 'dn');
+  b.style.left = Math.round(x) + 'px'; b.style.top = Math.round(y) + 'px';
+  b.style.setProperty('--ax', Math.round(Math.max(14, Math.min(w - 14, cx - x))) + 'px');   /* el piquito, hacia el lugar */
+  hint.el = b; hint.k = k; hint.at = performance.now(); hint.t = setTimeout(hintHide, 6000);
+  return true;
+}
+function hintsReset() { hintHide(); hint.seen.clear(); try { localStorage.removeItem(HINT_KEY); } catch (_) { /* sin almacenamiento */ } }
+let hintBibT = 0;
+function hintBibSoon() {                                /* en la Biblia, un rato después de mostrar un pasaje: mantener presionado un versículo */
+  clearTimeout(hintBibT);
+  hintBibT = setTimeout(() => {                         /* en Lectura, tocarlo abre sus opciones; en Estudio, mantenerlo presionado lo copia */
+    const [k, sel, tx] = rd.on ? ['vtap', '#listBody .rd-v[data-v]', 'Toca un versículo para ver sus opciones']
+      : ['vhold', '#listBody a.lv-go, #listBody a.ls-go, #listBody .lv-vt', 'Mantén presionado un versículo para copiarlo'];
+    const lim = innerHeight - ($('tabbar').offsetHeight || 0) - 8;   /* (encima de la barra de abajo) */
+    for (const a of document.querySelectorAll(sel)) {
+      const r = a.getClientRects()[0];
+      if (r && r.width && r.top > 120 && r.top + 28 < lim) { hintShow(k, a, tx, { left: r.left, right: Math.min(r.right, r.left + 200), top: r.top, bottom: r.top + 28 }); return; }
+    }
+  }, 2500);
 }
 function wireTips() {
-  document.addEventListener('click', (e) => {
-    const x = e.target.closest && e.target.closest('.tip-x'); if (!x) return;
-    const d = x.closest('.tip'), k = d && d.dataset.tip; if (!k) return;
-    const c = tipsClosed(); if (!c.includes(k)) c.push(k);
-    tipsSave(c); tipsApply();
-  });
-  const k = document.getElementById('cfgTipsKeep');
-  if (k) k.addEventListener('change', () => {
-    try { if (k.checked) localStorage.setItem(TIP_KEEP, '1'); else localStorage.removeItem(TIP_KEEP); } catch (_) { /* sin almacenamiento: solo por ahora */ }
-    if (k.checked) tipsSave([]);                        /* vuelven todos */
-    tipsApply();
-  });
-  tipsApply();
+  try { localStorage.removeItem('conexiones-biblia-ayudas-cerradas'); localStorage.removeItem('conexiones-biblia-ayudas-fijas'); } catch (_) { /* los recuadros de antes */ }
+  document.addEventListener('pointerdown', () => { if (hint.el) hintHide(); }, true);
+  document.addEventListener('scroll', () => { if (hint.el && performance.now() - hint.at > 600) hintHide(); }, true);
+  document.addEventListener('close', (e) => { if (hint.el && e.target.contains && e.target.contains(hint.el)) hintHide(); }, true);
+  window.addEventListener('resize', () => { if (hint.el && performance.now() - hint.at > 600) hintHide(); });
+  const b = document.getElementById('cfgHints');
+  if (b) b.addEventListener('click', () => { hintsReset(); toast('Las pistas volverán a salir.'); });
 }
 function wireCfg() {
   wireTips();
@@ -10266,7 +10351,7 @@ function acctBadge(t) {                                 /* el engrane: encima, l
     const ini = b.querySelector('.ac-ini');
     if (on) { acctFace(ini, false); const im = ini.querySelector('img'); if (im) b.append(im); } else ini.textContent = '';
   }
-  t.setAttribute('aria-label', 'Mis ajustes' + (!FB_ON ? '' : !on ? ' (sin iniciar sesión)'
+  t.setAttribute('aria-label', 'Perfil' + (!FB_ON ? '' : !on ? ' (sin iniciar sesión)'
     : ' (' + (acct.email || acct.name) + (syBusy ? ', sincronizando' : syState.err ? ', no se pudo sincronizar' : '') + ')'));
 }
 function acctUi() {
@@ -10275,7 +10360,7 @@ function acctUi() {
   $('cfgAcct').hidden = !FB_ON;                         /* (sin cuentas, la configuración es solo el texto y la apariencia) */
   if (!FB_ON || !d.open) return;
   const ask = d.classList.contains('ask') && !acct;     /* al abrir la app: «Inicia sesión», con «Ahora no» */
-  $('acTitle').textContent = ask ? 'Inicia sesión' : 'Mis ajustes'; $('acLater').hidden = !ask;
+  $('acTitle').textContent = ask ? 'Inicia sesión' : 'Perfil'; $('acLater').hidden = !ask;
   $('acOut').hidden = !!acct; $('acIn').hidden = !acct;
   if (!acct) return;
   acctFace($('acAv'), true);
@@ -10306,7 +10391,7 @@ function acctInit() {
   $('acX').addEventListener('click', acctClose);
   $('acLater').addEventListener('click', acctClose);
   d.addEventListener('click', (e) => { if (e.target === d) acctClose(); });     /* clic en el fondo */
-  d.addEventListener('close', () => { d.classList.remove('ask'); $('acTitle').textContent = 'Mis ajustes'; $('acLater').hidden = true; });
+  d.addEventListener('close', () => { d.classList.remove('ask'); $('acTitle').textContent = 'Perfil'; $('acLater').hidden = true; });
   acctUi();
   if (!FB_ON) return;
   $('acSync').addEventListener('click', () => syncRun());
