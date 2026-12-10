@@ -388,7 +388,9 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mkl-h { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
 .mkl-c { color: var(--ink-2); font-size: 12.5px; }
 .mkl-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font: 400 15px/1.42 var(--font-display); }
-.mkl-nt, .std .std-nt, .std #stDe { cursor: pointer; }
+.mkl-nt { cursor: pointer; }
+/* en la vista del estudio, el título, la nota y la descripción se editan con pulsación larga: sin seleccionar el texto */
+.std .std-nt, .std #stDe, .src-body .std-th { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .mkl-nt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; padding-left: 8px; border-left: 3px solid var(--mkc, var(--axis)); font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .src-body .mkl-list > .mkl-empty { margin: 14px 0; color: var(--ink-2); font-size: 14px; list-style: none; border: 0 !important; }
 .mk-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 12px; }   /* la nota, el estudio y memorizar: parejos a lo ancho, como los de arriba */
@@ -459,8 +461,11 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mzd.mz-meas .src-body { flex: none !important; }
 .mzd.mz-meas .mz-txw { margin-bottom: 0 !important; }
 /* a los pocos segundos se esconde todo menos el texto; la rayita de abajo lo trae otra vez */
-.mzd.mz-focus :is(#mzTop, #mzFoot) { transition: opacity 0.4s ease; }
+.mzd.mz-focus :is(#mzTop, #mzFoot) { transition: opacity 0.4s ease, transform 0.35s ease; }
 .mzd.mz-focus.mz-calm :is(#mzTop, #mzFoot) { opacity: 0; pointer-events: none; }
+/* al esconderse, la fila de arriba (con la ×) sale hacia arriba y la barra de abajo hacia abajo; al volver, entran desde ahí */
+.mzd.mz-focus.mz-calm #mzTop { transform: translateY(calc(-100% - 12px - env(safe-area-inset-top, 0px))); }
+.mzd.mz-focus.mz-calm #mzFoot { transform: translateY(100%); }
 .mz-wake { display: none; }
 .mzd.mz-focus.mz-calm .mz-wake { display: grid; place-items: center; position: fixed; z-index: 3; left: 50%; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); width: 120px; height: 40px; margin-left: -60px; padding: 0; border: 0; border-radius: 20px; background: none; cursor: pointer; }
 .mz-wake::before { content: ""; width: 48px; height: 5px; border-radius: 3px; background: var(--axis); }
@@ -631,7 +636,7 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .src-body .std-c.std-open .std-tx { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .std-vc { display: block; margin: 2px 0 0 36px; padding: 4px 0; border: 0; background: none; color: var(--ink-2); font: 600 13.5px/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .std-vc[hidden] { display: none; }
-.std-c:has(.std-vc:not([hidden])) > .std-tx, .src-body .std-th { cursor: pointer; }   /* el texto se abre o se cierra al tocarlo; el título se edita */
+.std-c:has(.std-vc:not([hidden])) > .std-tx { cursor: pointer; }   /* el texto se abre o se cierra al tocarlo */
 .std-vc:hover { color: var(--ink); }
 .std-vc:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .std-vn { margin-right: 2px; color: var(--ink-2); font: 600 0.68em/1 var(--font-body); vertical-align: 0.42em; }
@@ -2081,7 +2086,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
       </div>
       <div class="tip" data-tip="tema"><p class="tip-t">Qué hace «Sistema»</p><p class="tip-d">Sistema: claro u oscuro, según tu teléfono o tu computadora. Cada dispositivo recuerda el suyo, como el tamaño de letra.</p><button type="button" class="tip-x" aria-label="Cerrar esta ayuda" title="Cerrar esta ayuda"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
       <label class="cfg-sw"><span><b>Mantener los mensajes de ayuda</b><small>Siempre se ven, sin la × para cerrarlos</small></span><input type="checkbox" role="switch" id="cfgTipsKeep"></label>
-      <label class="cfg-sw" id="cfgFsRow" hidden><span><b>Pantalla completa</b><small>Desde que abres la página, con el primer toque</small></span><input type="checkbox" role="switch" id="cfgFs"></label>
+      <label class="cfg-sw" id="cfgFsRow" hidden><span><b>Pantalla completa</b><small>Al memorizar y al proyectar</small></span><input type="checkbox" role="switch" id="cfgFs"></label>
     </section>
   </div>
 </dialog>
@@ -4312,7 +4317,7 @@ function stRenderView() {
   if (!x.it.length) ol.append(el('li', 'std-empty', 'Este estudio todavía no tiene pasajes. Toca «Editar» para agregarlos.'));
   stGroups(x.it).forEach(([k0, k1], gi) => {            /* cada título con su número, arriba de sus citas (cada una con su texto y su nota) */
     const li = el('li', 'std-it' + (k1 - k0 > 1 ? ' std-grp' : '')), q = (x.it[k0].q || '').trim();
-    if (q) { const th = el('div', 'std-th'); th.dataset.k = String(k0); th.title = 'Toca para editarlo'; th.append(el('span', 'std-n', String(gi + 1)), el('p', 'std-q', q)); li.append(th); }
+    if (q) { const th = el('div', 'std-th'); th.dataset.k = String(k0); th.title = 'Mantén presionado para editarlo'; th.append(el('span', 'std-n', String(gi + 1)), el('p', 'std-q', q)); li.append(th); }
     for (let k = k0; k < k1; k++) {
       const p = x.it[k], c = el('div', 'std-c'), a = el('a', 'std-ref'), lab = stLabel(p.v, p.x), num = !q && k === k0;   /* sin título: el número, en su primera cita */
       a.href = hashFor(p.v, p.x); a.dataset.k = String(k);
@@ -4324,7 +4329,7 @@ function stRenderView() {
         const t = el('p', 'std-tx'); t.append(stTextNodes(p.v, p.x, 12));
         if (t.textContent) { const vc = el('button', 'std-vc', 'Ver completo'); vc.type = 'button'; vc.dataset.k = String(k); vc.hidden = true; vc.setAttribute('aria-expanded', 'false'); c.append(t, vc); }
       }
-      if (p.n.trim()) { const nt = el('p', 'std-nt', p.n.trim()); nt.dataset.k = String(k); nt.title = 'Toca para editarla'; c.append(nt); }
+      if (p.n.trim()) { const nt = el('p', 'std-nt', p.n.trim()); nt.dataset.k = String(k); nt.title = 'Mantén presionado para editarla'; c.append(nt); }
       li.append(c);
     }
     ol.append(li);
@@ -4760,10 +4765,7 @@ function wireSt() {
   $('stOl').addEventListener('click', (e) => {
     const vc = e.target.closest && e.target.closest('.std-vc');
     if (vc) { stVcToggle(vc); return; }
-    const nt = e.target.closest && e.target.closest('.std-nt');
-    if (nt && stCur) { stEditFocus(+nt.dataset.k); return; }   /* tocar una nota la edita */
-    const th = e.target.closest && e.target.closest('.std-th');
-    if (th && stCur) { stEditFocus(+th.dataset.k, true); return; }   /* tocar un título: editar, en ese título */
+    if (e.target.closest && e.target.closest('.std-nt, .std-th')) return;   /* título y nota: con pulsación larga (holdInit) */
     const tx = e.target.closest && e.target.closest('.std-tx');
     if (tx) {                                            /* tocar el texto: como «Ver completo» o «Ver menos» (si no se está seleccionando) */
       const b = tx.parentNode.querySelector('.std-vc'), sel = String(window.getSelection ? getSelection() : '');
@@ -4781,7 +4783,6 @@ function wireSt() {
   MENUS.push(['stMenu', () => stMenu(false)]);
   dl.addEventListener('cancel', (e) => { if (!sm.hidden) { e.preventDefault(); stMenu(false); smb.focus({ preventScroll: true }); } else if (stBack && stEditing) { e.preventDefault(); stGoBack(); } });
   dl.addEventListener('close', () => { stMenu(false); stDlgHide($('stTx')); });
-  $('stDe').addEventListener('click', () => { if (stCur) stEditFocus(-1); });   /* la descripción, también */
   $('stCopy').addEventListener('click', stCopy);
   $('stRead').addEventListener('click', () => stReadAll(stCur));
   $('stEdit').addEventListener('click', () => { if (!stEditing) stBack = { top: dl.scrollTop }; stEditing = true; stUndo = null; stEditCit = null; $('stAddMsg').textContent = ''; stRender(); dl.scrollTop = 0; });
@@ -5072,20 +5073,20 @@ function wireToTop() {
    las esconde. Se ven arriba del todo, al final de la página, con un menú o el buscador abiertos y con el foco del teclado
    en ellas. */
 const BH = { y: 0, d: 0, q: false, inp: -1e9 };
-function barsShow(on) { document.body.classList.toggle('bars-hid', !on); fsWant('bib', !on); }   /* barras escondidas: pantalla completa */
+function barsShow(on) { document.body.classList.toggle('bars-hid', !on); }
 /* ---------- pantalla completa total: sin la barra de arriba del teléfono (la hora, la batería) ----------
-   Mientras alguien la pide: la ventana de Memorizar (abierta) o Biblia (con las barras escondidas). Donde el navegador no la
+   Solo mientras alguien la pide: la ventana de Memorizar o Proyectar (abiertas). Donde el navegador no la
    permite (iPhone, o la página dentro de otra), no pasa nada. El navegador solo la da después de un toque o una tecla: si se
    pidió sin eso (al desplazar la página), se pide otra vez en el toque siguiente. Si la persona sale (con el gesto o Esc),
    no se vuelve a pedir hasta la próxima vez.
-   Desde el inicio (Mis ajustes, «Pantalla completa», encendido si no se apaga; por dispositivo): la pide 'app' toda la
-   visita, con el primer toque o tecla (el navegador no la da sin eso). Instalada como app ya abre así (el manifiesto). Si
-   la persona sale, vale hasta que vuelva a abrir la página. */
+   Mis ajustes, «Pantalla completa» (encendido si no se apaga; por dispositivo): apagado, ni Memorizar ni Proyectar la
+   piden. */
 const FS = { want: new Set(), mine: false, pend: false }, FS_KEY = 'conexiones-biblia-pantalla-completa';
 function fsAppOn() { try { return localStorage.getItem(FS_KEY) !== '0'; } catch (_) { return true; } }
 function fsInApp() { try { return matchMedia('(display-mode: fullscreen)').matches; } catch (_) { return false; } }
 const fsCan = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
 function fsWant(who, on) {
+  if (on && !fsAppOn()) return;                         /* apagada en Mis ajustes */
   const had = FS.want.has(who); if (had === !!on) return;
   if (on) FS.want.add(who); else FS.want.delete(who);
   fsApply();
@@ -5111,13 +5112,12 @@ function wireFs() {
   });
   document.addEventListener('click', () => { if (FS.pend && FS.want.size) fsApply(); }, true);   /* el toque siguiente */
   document.addEventListener('keydown', (e) => { if (FS.pend && FS.want.size && e.key !== 'Escape') fsApply(); }, true);
-  if (fsCan() && fsAppOn() && !fsInApp() && !document.fullscreenElement) { FS.want.add('app'); FS.pend = true; }   /* al primer toque */
   const sw = document.getElementById('cfgFs'), row = document.getElementById('cfgFsRow');
   if (!sw || !row || !fsCan()) return;                  /* iPhone, o dentro de otra página: no se puede */
   row.hidden = false; sw.checked = fsAppOn();
   sw.addEventListener('change', () => {
     try { if (sw.checked) localStorage.removeItem(FS_KEY); else localStorage.setItem(FS_KEY, '0'); } catch (_) { /* solo por ahora */ }
-    fsWant('app', sw.checked);                          /* el toque del interruptor la pone o la quita ya */
+    if (!sw.checked && FS.want.size) { FS.want.clear(); fsApply(); }   /* apagada: si estaba puesta, se quita ya */
   });
 }
 function barsKeep() {
@@ -6107,7 +6107,8 @@ function pjOpen(make, start) {
   if (!d.open) d.showModal();
   $('pjStage').focus({ preventScroll: true });
   $('pjFs').hidden = !document.fullscreenEnabled || !matchMedia('(hover: hover) and (pointer: fine)').matches;   /* solo en la computadora, si se pide */
-  pjThSync(); pjWake(true); pjCtl(true);                /* ocupa la ventana: la del navegador siempre muestra un aviso para salir */
+  pjThSync(); pjWake(true); pjCtl(true);                /* ocupa la ventana */
+  if (!document.fullscreenElement) fsWant('pj', true);  /* y pide la pantalla completa (si ya estaba, la usa tal cual) */
   const go = () => {
     if (!d.open) return;
     if (!rd.poem) rdInit();
@@ -6162,7 +6163,7 @@ function wireProject() {
     if (e.clientX < w * 0.3) pjGo(pj.i - 1); else if (e.clientX > w * 0.7) pjGo(pj.i + 1); else pjCtl(!d.classList.contains('ctl'));
   });
   d.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && e.buttons === 0) pjCtl(true); });
-  d.addEventListener('close', () => { clearTimeout(pj.hideT); pjWake(false); if (pj.fs) { pj.fs = false; if (pjFsOn()) document.exitFullscreen().catch(() => { /* ya había salido */ }); } d.classList.remove('ctl', 'negro'); });
+  d.addEventListener('close', () => { fsWant('pj', false); clearTimeout(pj.hideT); pjWake(false); if (pj.fs) { pj.fs = false; if (pjFsOn()) document.exitFullscreen().catch(() => { /* ya había salido */ }); } d.classList.remove('ctl', 'negro'); });
   document.addEventListener('fullscreenchange', () => { if (!pjFsOn()) pj.fs = false; });
   window.addEventListener('resize', () => { if (d.open && !pj.fitQ) { pj.fitQ = true; requestAnimationFrame(() => { pj.fitQ = false; pjFit(); }); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && d.open) pjWake(true); });
@@ -7106,6 +7107,8 @@ function holdInit() {
   const hit = (t) => {
     const tab = t.closest && t.closest('.tab[data-tab="biblia"]');
     if (tab) return { fn: () => { const to = rd.on ? 'Estudio' : 'Lectura'; const b = document.querySelector('#modeSeg button[data-mode="' + (rd.on ? 'estudio' : 'lectura') + '"]'); if (b) b.click(); toast('Ahora en ' + to + '.'); } };
+    const se = t.closest && t.closest('#stOl .std-nt, #stOl .std-th, #stDe');   /* en el estudio: título, nota o descripción */
+    if (se && stCur && !stEditing) return { fn: () => stEditFocus(se.id === 'stDe' ? -1 : +se.dataset.k, se.classList.contains('std-th')) };
     const b = t.closest && t.closest('button');
     return b && b.hold ? { fn: b.hold } : null;
   };
@@ -7127,6 +7130,7 @@ function holdInit() {
   document.addEventListener('pointerup', stop, true);
   document.addEventListener('pointercancel', stop, true);
   document.addEventListener('click', (e) => { if (holdDone) { holdDone = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('touchend', (e) => { if (holdDone && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });   /* al soltar, nada debajo del dedo se toca (ni toma el foco) */
   document.addEventListener('contextmenu', (e) => { if (holdHit || holdDone) e.preventDefault(); }, true);   /* (el menú del toque largo, fuera) */
 }
 function wireTabs() {
@@ -7431,6 +7435,25 @@ function wireMz() {
     if (mz.p === 'memoria' && !mz.done) try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }   /* de memoria: seguir escribiendo */
   });
   $('mzWake').addEventListener('click', mzShowByHand);   /* la rayita de abajo */
+  /* deslizar hacia arriba desde abajo (la línea de gestos del teléfono), con los controles escondidos: aparecen.
+     Vale empezar en la franja de abajo (no solo en la orilla), porque el sistema a veces se queda con la orilla. */
+  const sw = { on: false, g: false, x: 0, y: 0, t: 0 };   /* g: el gesto sigue (hasta soltar), on: aún sin traerlos */
+  const swZone = () => Math.max(56, innerHeight * 0.18);
+  d.addEventListener('touchstart', (e) => {
+    sw.on = sw.g = false;
+    if (e.touches.length !== 1 || !mzFocusOn() || !d.classList.contains('mz-calm')) return;
+    const p = e.touches[0];
+    if (p.clientY < innerHeight - swZone()) return;
+    sw.on = sw.g = true; sw.x = p.clientX; sw.y = p.clientY;
+  }, { passive: true });
+  d.addEventListener('touchmove', (e) => {
+    if (!sw.g || e.touches.length !== 1) return;
+    if (e.cancelable) e.preventDefault();               /* el texto no se mueve con el dedo */
+    if (!sw.on) return;
+    const p = e.touches[0], dy = sw.y - p.clientY, dx = Math.abs(p.clientX - sw.x);
+    if (dy >= 24 && dy > dx) { sw.on = false; sw.t = Date.now(); if (d.classList.contains('mz-calm')) mzShowByHand(); }
+  }, { passive: false });
+  for (const k of ['touchend', 'touchcancel']) d.addEventListener(k, () => { sw.on = sw.g = false; }, { passive: true });
   $('mzExit').addEventListener('click', () => stDlgHide(d));   /* la x de arriba: cierra la práctica */
   $('mzTitle').addEventListener('click', () => {         /* otro versículo (editando el texto sin cambios, se deja de editar; con cambios, antes pregunta) */
     if (!mz.it) return;
@@ -7447,7 +7470,7 @@ function wireMz() {
   d.addEventListener('click', (e) => { mz.tap = mzFocusOn() ? mzTapKind(e.target) : ''; }, true);   /* antes de que responda la palabra o el texto */
   d.addEventListener('click', () => {                   /* tocar cualquier parte: muestra u oculta los controles */
     const k = mz.tap; mz.tap = '';
-    if (k !== 'tog' || !mzFocusOn()) return;
+    if (k !== 'tog' || !mzFocusOn() || Date.now() - sw.t < 600) return;   /* (recién deslizado: no se esconden otra vez) */
     if (d.classList.contains('mz-calm')) mzShowByHand(); else { clearTimeout(mz.calmT); mzCalm(true); }
   });
   d.addEventListener('keydown', (e) => { if (e.key === 'Tab' && mzFocusOn()) { if (d.classList.contains('mz-calm')) mzShowByHand(); else mzWake(); } });
@@ -9171,12 +9194,14 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 109, fecha: '10 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 110, fecha: '10 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
-    ['Pantalla completa:', ' la página pasa a pantalla completa con tu primer toque (donde el navegador lo permite). Si no la quieres, apágala en Mis ajustes, en «Pantalla completa».'],
+    ['Memorizar, deslizar:', ' con los controles escondidos, desliza hacia arriba desde abajo de la pantalla y aparecen: los de abajo suben y la × baja desde arriba.'],
+    ['Pantalla completa:', ' ahora solo al memorizar y al proyectar; al leer, la página se queda como siempre. Si tampoco la quieres ahí, apágala en Mis ajustes.'],
+    ['Estudio:', ' mantén presionado un título o una nota para editarlo; un toque ya no lo abre por error.'],
     ['Ícono nuevo:', ' la Biblia ahora tiene una franja dorada por debajo, como un libro con pasta. Si instalaste la app, el ícono se actualiza solo (puede tardar unos días en algunos teléfonos).'],
     ['En el teléfono:', ' la Biblia va de orilla a orilla, sin recuadro, y un estudio abierto ocupa toda la pantalla. En tablet y computadora, todo sigue igual.'],
-    ['Estudio:', ' toca el texto de un pasaje largo para verlo completo, y otra vez para ver menos; toca un título para editarlo. «Contexto» empieza con un versículo antes y uno después, y «Ver más» suma tres.'],
+    ['Estudio:', ' toca el texto de un pasaje largo para verlo completo, y otra vez para ver menos. «Contexto» empieza con un versículo antes y uno después, y «Ver más» suma tres.'],
     ['Memorizar:', ' la nota sale centrada arriba, sin tapar la ×. Los controles se esconden a los 12 segundos; si los vuelves a mostrar, a los 30.'],
     ['Repasos de la semana:', ' lo que agregas a Memorizar se repasa cada día hasta el sábado de esa semana (el viernes ya puede quedar «Memorizado»); desde el domingo siguiente sigue con los repasos cada vez más espaciados.'],
     ['Proyectar:', ' si ya estás en pantalla completa, la proyección la usa tal cual: no la pide otra vez ni la quita al salir.'],

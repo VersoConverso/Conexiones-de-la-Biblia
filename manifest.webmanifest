@@ -8,7 +8,6 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["fullscreen", "standalone"],
   "background_color": "#191919",
   "theme_color": "#191919",
   "categories": ["books", "education"],
