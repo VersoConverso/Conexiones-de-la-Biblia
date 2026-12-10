@@ -6461,14 +6461,26 @@ function mzApply(it, ok) {
   it.d = t; mzStore();
   return 'Practícalo otra vez: sigue en tus repasos de hoy.';
 }
+/* el repaso cuenta en cada nivel que se califica, pero el aviso de cierre (el repaso siguiente) solo sale en el último;
+   antes, cómo seguir (mz.pend guarda el aviso para el último, que si no diría «Ya lo repasaste hoy») */
+const mzFin = () => MZ_STEPS.indexOf(mz.p) === MZ_STEPS.length - 1;
+function mzNextHint(ok) {
+  const nx = '«' + MZ_NAME[MZ_STEPS[MZ_STEPS.indexOf(mz.p) + 1]][0] + '»';
+  return ok ? 'Sigue con el siguiente nivel: ' + nx + '.' : 'Toca «Otra vez» o sigue con ' + nx + '.';
+}
+function mzRnText(it, ok) {
+  const r = mzApply(it, ok), again = /^Ya lo repasaste hoy/.test(r);
+  if (!mzFin()) { if (ok && !again) mz.pend = r; return mzNextHint(ok); }
+  return again && mz.pend ? mz.pend : r;
+}
 function mzFinish(vz) {                                /* vz: lo dicho en voz alta { n, bad, pct } */                                   /* terminó: el resultado y el repaso siguiente */
   mz.done = true;
   const it = mzFind(mz.it.v, mz.it.x, mz.it.k) || mz.it, n = vz ? vz.n : mz.ws.length, bad = vz ? vz.bad : mz.err + mz.hint, ok = bad <= Math.floor(n / 20), mine = mzLoad().includes(it);
   mz.it = it; mz.last = ok;
   const of = ' en ' + plural(n, 'palabra', 'palabras') + '.';
   if (vz) $('mzRt').textContent = 'Precisión: ' + vz.pct + ' %. ' + (!bad ? '¡Perfecto! Lo dijiste completo.' : (ok ? '¡Muy bien! ' : 'Sigue practicando: ') + plural(bad, 'palabra', 'palabras') + ' sin acertar' + of);
-  else $('mzRt').textContent = !bad ? '¡Perfecto! Lo dijiste completo.' : ok ? '¡Muy bien! ' + mzBad() + of : 'Sigue practicando: ' + mzBad() + of;
-  $('mzRn').textContent = mine ? mzApply(it, ok) : 'No está en tus versículos de memoria: agrégalo para repasarlo en los días que siguen.';
+  else $('mzRt').textContent = !bad ? (mzFin() ? '¡Perfecto! Lo dijiste completo.' : '¡Perfecto! Sin errores.') : ok ? '¡Muy bien! ' + mzBad() + of : 'Sigue practicando: ' + mzBad() + of;
+  $('mzRn').textContent = mine ? mzRnText(it, ok) : mzFin() ? 'No está en tus versículos de memoria: agrégalo para repasarlo en los días que siguen.' : mzNextHint(ok);
   $('mzAddR').hidden = mine;
   mzOkSync();
   $('mzIn').blur(); $('mzType').hidden = true; $('mzRes').hidden = false;
@@ -6495,7 +6507,7 @@ function mzAddCur() {                                   /* agregar el que se est
   const [got] = mzAdd(it.v, it.x, it.k, it.g);
   if (!got) { mzMeta('Ya tienes ' + MZ_MAXN + ' versículos de memoria; quita alguno para agregar otro.'); return; }
   mz.it = got;
-  if (mz.done && mzMemo() && mz.last != null) { $('mzRn').textContent = mzApply(got, mz.last); $('mzAddR').hidden = true; }
+  if (mz.done && mzMemo() && mz.last != null) { $('mzRn').textContent = mzRnText(got, mz.last); $('mzAddR').hidden = true; }
   mzMeta('Se agregó a «Mis versículos de memoria».');
 }
 /* el versículo de al lado (d = 1, el siguiente; d = -1, el anterior), en la misma versión: su fila (la RV1909 a veces
@@ -6860,7 +6872,7 @@ function mzSay(parts, from) {                           /* decir parts desde fro
 function mzOpen(it, o = {}) {                            /* o.keep: lo tocado (− o +), que se queda en su lugar */
   const kp = o.keep || null;
   mzHush(); mzRateMenu(false);
-  mz.it = it; mz.queue = o.queue || []; mz.lv = 1; mz.ws = []; mz.last = null; mz.done = false;
+  mz.it = it; mz.queue = o.queue || []; mz.lv = 1; mz.ws = []; mz.last = null; mz.done = false; mz.pend = null;
   if (acct) linkShort('m', mzHash(it).slice(11), 0);   /* su enlace corto, listo para compartir */
   const d = $('mzDlg'), fresh = !d.open;
   $('mzTitle').textContent = mzLabel(it);
@@ -7126,6 +7138,12 @@ function mzPlusShow(n) {
   (n ? w : nw).append(pm);                              /* el menú va junto al botón que se ve */
 }
 const mzTrig = () => ($('mzPlusW').hidden ? $('mzNew') : $('mzPlus'));   /* adonde vuelve el foco */
+/* cuándo se repasó por última vez (0: nunca se calificó): el día del último intento (bien o mal) y, dentro del día, la hora */
+function mzPr(it) {
+  if (!(it.r >= 0 || it.f >= 0 || it.n > 0)) return 0;
+  const d = Math.max(mzDayMs(it.r), mzDayMs(it.f));
+  return Math.max(d, Math.min(it.u || 0, d + 864e5 - 1)) || 1;
+}
 function mzListRender() {
   const L = mzLoad(), t = mzToday(), ul = $('mzUl'), due = L.filter((it) => mzDue(it, t)).length, go = $('mzGo');
   go.hidden = !due; go.querySelector('span').textContent = 'Repasar los de hoy (' + fmt(due) + ')';
@@ -7134,15 +7152,16 @@ function mzListRender() {
   ul.textContent = '';
   mzPlusShow(L.length);
   if (!L.length) { ul.append(el('li', 'stl-empty', 'Todavía no tienes versículos de memoria. Toca «Nuevo pasaje a memorizar», o toca un versículo y elige «Memorizar».')); return; }
-  const shut = mzShutGet(), rows = [];   /* los grupos y los que no tienen grupo, juntos: lo último que se repasó, agregó o cambió, arriba */
-  for (const G of mzGroups(L)) rows.push({ a: G.a, G, n: G.g });
-  for (const it of L) if (!it.g) rows.push({ a: mzAct(it), it, n: mzLabel(it) });
-  rows.sort((p, q) => q.a - p.a || (p.it ? 1 : 0) - (q.it ? 1 : 0) || (p.it && q.it ? p.it.v - q.it.v || p.it.x - q.it.x : 0) || p.n.localeCompare(q.n, 'es'));   /* (empatados: los grupos primero) */
+  const shut = mzShutGet(), rows = [];   /* los grupos y los que no tienen grupo, juntos: primero los que ya tienen algún repaso (el más
+                                           reciente arriba; un grupo, por el suyo); después, lo último que se agregó o cambió */
+  for (const G of mzGroups(L)) rows.push({ p: Math.max(0, ...G.items.map(mzPr)), a: G.a, G, n: G.g });
+  for (const it of L) if (!it.g) rows.push({ p: mzPr(it), a: mzAct(it), it, n: mzLabel(it) });
+  rows.sort((p, q) => q.p - p.p || q.a - p.a || (p.it ? 1 : 0) - (q.it ? 1 : 0) || (p.it && q.it ? p.it.v - q.it.v || p.it.x - q.it.x : 0) || p.n.localeCompare(q.n, 'es'));   /* (empatados: los grupos primero) */
   for (const r of rows) {
     if (r.it) { ul.append(mzItemLi(r.it, t)); continue; }
     const G = r.G, sh = shut.has(G.g);
     ul.append(mzGHead(G, sh, t));
-    if (!sh) for (const it of G.items) { const li = mzItemLi(it, t); li.classList.add('mzl-ing'); ul.append(li); }
+    if (!sh) for (const it of G.items.slice().sort((a, b) => mzPr(b) - mzPr(a))) { const li = mzItemLi(it, t); li.classList.add('mzl-ing'); ul.append(li); }
   }
   if (keep) {
     const li = [...ul.querySelectorAll('li.mzg')].find((x) => x.dataset.g === keep.g), i = li && li.querySelector('input.' + keep.c.split(' ')[0]);
@@ -9111,13 +9130,13 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 107, fecha: '10 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 108, fecha: '10 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
+    ['Repasados, arriba:', ' en «Mis versículos de memoria», los que ya repasaste van arriba, el más reciente primero; en un grupo, arriba dentro del grupo, y ese grupo sube arriba de los demás.'],
+    ['Al final, el repaso:', ' al practicar, el aviso de cuándo es el repaso siguiente sale al terminar el último nivel; en los anteriores, «Siguiente nivel» te lleva al que sigue.'],
     ['Ver completo:', ' al abrir un estudio, el texto de un pasaje largo se ve en 4 renglones; toca «Ver completo» debajo para leerlo todo y «Ver menos» para volver.'],
     ['Grupo compartido:', ' al abrir el enlace de un grupo de versículos de memoria, la lista muestra solo cada cita («Mateo 8:13»), sin la versión.'],
     ['Búsquedas recientes:', ' en la lista que aparece al tocar el cuadro de búsqueda vacío, cada búsqueda se quita ahora con una × en vez del cesto.'],
-    ['Eliminar estudio:', ' el botón de confirmar («¿Eliminarlo? Toca otra vez») ahora es rojo con letra clara, como los demás botones de borrar, y no aparece en un estudio nuevo mientras no tenga título ni pasajes.'],
-    ['Contexto de una cita:', ' en «Nuevo estudio» y «Editar el estudio», toca la ⌄ de la cita para ver su texto y, arriba a la derecha, «Contexto»: salen versículos de antes y de después, más claros, cada uno con su casilla. Marca los que quieras y toca «Listo»: la cita los incluye y vuelve a verse solo su texto.'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
