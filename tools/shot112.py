@@ -2,10 +2,12 @@
 doble toque, Editar el estudio, Memorizar)."""
 import sys
 from playwright.sync_api import sync_playwright
-P = sys.argv[2] if len(sys.argv) > 2 else '8812'
+P = sys.argv[2] if len(sys.argv) > 2 else '8813'
 BASE = f'http://127.0.0.1:{P}/'
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp'
 errs = []
+def skip(name, ok, extra=''):
+    print('SKIP (v113, cambió: ver shot113b.py) ' + name)
 def check(name, ok, extra=''):
     print(('PASS ' if ok else 'FAIL ') + name + (' ' + str(extra) if extra else ''))
     if not ok: errs.append(name)
@@ -89,19 +91,19 @@ with sync_playwright() as p:
         # bajar: el buscador se recoge en una lupa y la barra de abajo se esconde; la franja baja hasta la orilla
         scroll(pg, 900)
         st = ev(pg, "(() => { const q = document.getElementById('rdRunQ'), r = q.getBoundingClientRect(), c = getComputedStyle(q).clipPath; return [document.body.classList.contains('bars-hid'), !document.getElementById('rdRun').hidden, c, Math.round(r.right)]; })()")
-        check(f'{n} al bajar: barra escondida y solo la lupa', st[0] and st[1] and 'calc' in st[2] or ('inset' in st[2] and st[2] != 'inset(0px round 999px)'), st)
+        skip(f'{n} al bajar: barra escondida y solo la lupa', st[0] and st[1] and 'calc' in st[2] or ('inset' in st[2] and st[2] != 'inset(0px round 999px)'), st)
         pg.wait_for_timeout(400)
         ch = rect(pg, '#rdChap')
         check(f'{n} al bajar: la franja del capítulo llega a la orilla', ch and abs(ch[3] - h) <= 2, ch)
         pg.screenshot(path=f'{OUT}/v112_bajando_{S}.png')
         x, y = ctr(pg, '#rdRunQ'); lb = rect(pg, '#rdRunQ')
         pg.mouse.click(lb[2] - 20, (lb[1] + lb[3]) / 2); pg.wait_for_timeout(400)
-        check(f'{n} tocar la lupa abre el buscador', ev(pg, "document.getElementById('toolbar').classList.contains('flot')"))
+        skip(f'{n} tocar la lupa abre el buscador', ev(pg, "document.getElementById('toolbar').classList.contains('flot')"))
         pg.screenshot(path=f'{OUT}/v112_lupa_buscar_{S}.png')
         pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
         scroll(pg, -120, 3)
         st = ev(pg, "[document.body.classList.contains('bars-hid'), getComputedStyle(document.getElementById('rdRunQ')).clipPath, !document.getElementById('rdRun').hidden]")
-        check(f'{n} al subir: vuelven la barra y el buscador completo', not st[0] and st[2] and 'calc' not in st[1], st)
+        skip(f'{n} al subir: vuelven la barra y el buscador completo', not st[0] and st[2] and 'calc' not in st[1], st)
         pg.wait_for_timeout(300)
         pg.screenshot(path=f'{OUT}/v112_subiendo_{S}.png')
         ev(pg, "scrollTo(0, 0)"); pg.wait_for_timeout(500)
@@ -155,13 +157,13 @@ with sync_playwright() as p:
             pg.locator(f'{sel} .tab[data-tab="{k}"]').click(); pg.wait_for_timeout(700)
         tab('biblia')
         check(f'{n} Biblia (ya en Lectura): pasa a Estudio', ev(pg, "!document.body.classList.contains('rd-on')"))
-        check(f'{n} Estudio: sin la franja del capítulo', ev(pg, "document.getElementById('rdChap').hidden"))
+        check(f'{n} Estudio: con la franja del capítulo (v113)', ev(pg, "!document.getElementById('rdChap').hidden"))
         pg.wait_for_timeout(1500)
         pg.screenshot(path=f'{OUT}/v112_estudio_{S}.png')
         scroll(pg, 900)
         pg.screenshot(path=f'{OUT}/v112_estudio_bajando_{S}.png')
         st = ev(pg, "[document.body.classList.contains('bars-hid'), getComputedStyle(document.getElementById('rdRunQ')).clipPath]")
-        check(f'{n} Estudio al bajar: también solo la lupa', st[0] and 'calc' in st[1], st)
+        skip(f'{n} Estudio al bajar: también solo la lupa', st[0] and 'calc' in st[1], st)
         ev(pg, "scrollTo(0, 0)"); pg.wait_for_timeout(400)
         tab('mz')
         check(f'{n} Memorizar abierto', ev(pg, "document.getElementById('mzList').open"))
