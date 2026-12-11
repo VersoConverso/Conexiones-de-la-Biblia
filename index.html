@@ -17,7 +17,7 @@ try { var tm = localStorage.getItem('conexiones-biblia-tema'); if (tm === 'claro
 <title>Conexiones de la Biblia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
 <style>
 /* Plan: papel y tinta neutros; el color lo ponen solo los datos (tres tipos de conexión = casillas 1-3 de la paleta validada).
    Una sola vista: el buscador arriba y la lista de conexiones a todo el ancho. */
@@ -203,8 +203,8 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .rd-tit { margin: 0.2em 0 0.45em; font-style: italic; font-size: 0.9em; color: var(--ink-2); }
 .rd-book { margin: 1.1em 0 0.35em; font: 600 1.12em/1.25 var(--font-display); }
 .rd-ch { margin: 1em 0 0.3em; font: 600 0.8em/1.3 var(--font-body); color: var(--ink-2); }
-.rd-sub { margin: 1.15em 0 0.35em; font: 600 0.84em/1.3 var(--font-body); color: var(--ink); letter-spacing: 0.005em; }   /* subtítulo de sección */
-.rd-sub.s2 { margin-top: 0.9em; font-weight: 500; color: var(--ink-2); }
+.rd-sub { margin: 1.15em 0 0.35em; font: italic 600 1.06em/1.3 var(--font-display); color: var(--ink); letter-spacing: 0.005em; }   /* subtítulo de sección */
+.rd-sub.s2 { margin-top: 0.9em; font-weight: 400; font-size: 0.94em; color: var(--ink-2); }
 .rd-col > .rd-sub:first-child, .rd-lab + .rd-sub { margin-top: 0.2em; }
 .rd-n { padding: 8px 3px 8px 1px; border-radius: 4px; color: var(--ink-2); font: 600 0.58em/1 var(--font-body); vertical-align: 0.55em; font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08); }
 .rd-n:hover, .rd-cn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -1170,7 +1170,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .rc-go { flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: 14.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .rc-x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); font-size: 18px; line-height: 1; cursor: pointer; }
 .rc-go:hover, .rc-go:focus-visible, .rc-x:hover, .rc-x:focus-visible { background: var(--grid); color: var(--ink); outline: none; }
-/* tres consejos la primera vez que se abre una versión nueva */
+/* lo nuevo, la primera vez que se abre una versión nueva (máximo 5 puntos) */
 /* «Continuar donde te quedaste», al abrir la página sin un pasaje */
 /* reportar un error */
 .rep { width: min(440px, calc(100vw - 20px)); }
@@ -9696,39 +9696,13 @@ function wireRecent() {
   });
 }
 
-/* ---------- versión nueva: tres consejos la primera vez que se abre ----------
+/* ---------- versión nueva: lo nuevo (máximo 5 puntos) la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 114, fecha: '11 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
-  consejos: [
-    ['La hoja del versículo:', ' los colores van debajo del texto y los íconos (Nota, Estudio, Memorizar, Compartir y Más) en una sola fila. «Conexiones» es un renglón con su cantidad; el griego o el hebreo, en una línea que se desliza.'],
-    ['Lectura y Estudio:', ' cambia de uno a otro con el ícono junto al capítulo, abajo, o tocando otra vez Biblia. Te quedas en el mismo versículo.'],
-    ['Pellizcar:', ' separa los dedos sobre el texto para agrandar la letra y júntalos para achicarla. Se guarda en Perfil, en el tamaño de letra.'],
-    ['Subtítulos:', ' en Lectura, cada sección tiene su título, como «La creación» o «El buen samaritano».'],
-    ['Libros:', ' ahora en cuadrícula, con abreviaturas y un color por sección. Arriba escribe un libro o un pasaje; el reloj, a la derecha, abre las búsquedas recientes.'],
-    ['Medalla:', ' los botones de Memorizar llevan la medalla de la barra de abajo.'],
-    ['Abajo, solo íconos:', ' más grandes y sin texto; Memorizar ahora es una medalla. Si ya estás en la Biblia, toca Biblia para cambiar entre Lectura y Estudio; desde otra sección, te regresa adonde estabas.'],
-    ['Arriba, solo el buscador:', ' con el libro para elegir libro, capítulo y versículo, como siempre. Al bajar se recoge a la derecha y queda solo la lupa; al subir, vuelve.'],
-    ['Lectura:', ' el capítulo va abajo, encima de la barra (tócalo para ir a otro), y el ⋮ arriba a la derecha, con «Escuchar». Desliza a un lado para pasar al capítulo siguiente o al anterior.'],
-    ['Doble toque:', ' toca dos veces un versículo en Lectura para marcarlo en amarillo; otra vez, para quitarle el color.'],
-    ['Editar el estudio:', ' toca una cita para ver su texto y mantenla presionada para cambiarla. Sin etiquetas ni cuadros con borde; el cesto rojo elimina el estudio.'],
-    ['Memorizar:', ' un punto de color dice la etapa de cada pasaje; desliza uno a la izquierda para quitarlo, y «Repasar» flota abajo a la derecha.'],
-    ['Abajo, 4 pestañas:', ' Biblia, Lo mío (tus estudios y tus notas, con dos pestañas arriba para pasar de uno a otro), Memorizar y Perfil, con tu foto; dentro de Perfil están los ajustes.'],
-    ['Pistas:', ' en lugar de los recuadros de ayuda, una burbuja pequeña junto a cada gesto; se va sola y ya no sale cuando lo usas. Para verlas otra vez, en Perfil toca «Volver a ver las pistas».'],
-    ['Memorizar, deslizar:', ' con los controles escondidos, desliza hacia arriba desde abajo de la pantalla y aparecen: los de abajo suben y la × baja desde arriba.'],
-    ['Pantalla completa:', ' ahora solo al memorizar y al proyectar; al leer, la página se queda como siempre. Si tampoco la quieres ahí, apágala en Perfil.'],
-    ['Estudio:', ' mantén presionado un título o una nota para editarlo; un toque ya no lo abre por error.'],
-    ['Ícono nuevo:', ' la Biblia ahora tiene una franja dorada por debajo, como un libro con pasta. Si instalaste la app, el ícono se actualiza solo (puede tardar unos días en algunos teléfonos).'],
-    ['En el teléfono:', ' la Biblia va de orilla a orilla, sin recuadro, y un estudio abierto ocupa toda la pantalla. En tablet y computadora, todo sigue igual.'],
-    ['Estudio:', ' toca el texto de un pasaje largo para verlo completo, y otra vez para ver menos. «Contexto» empieza con un versículo antes y uno después, y «Ver más» suma tres.'],
-    ['Memorizar:', ' la nota sale centrada arriba, sin tapar la ×. Los controles se esconden a los 12 segundos; si los vuelves a mostrar, a los 30.'],
-    ['Repasos de la semana:', ' lo que agregas a Memorizar se repasa cada día hasta el sábado de esa semana (el viernes ya puede quedar «Memorizado»); desde el domingo siguiente sigue con los repasos cada vez más espaciados.'],
-    ['Proyectar:', ' si ya estás en pantalla completa, la proyección la usa tal cual: no la pide otra vez ni la quita al salir.'],
-    ['Repasados, arriba:', ' en «Memorizar», los que ya repasaste van arriba, el más reciente primero; en un grupo, arriba dentro del grupo, y ese grupo sube arriba de los demás.'],
-    ['Al final, el repaso:', ' al practicar, el aviso de cuándo es el repaso siguiente sale al terminar el último nivel; en los anteriores, «Siguiente nivel» te lleva al que sigue.'],
-    ['Ver completo:', ' al abrir un estudio, el texto de un pasaje largo se ve en 4 renglones; toca «Ver completo» debajo para leerlo todo y «Ver menos» para volver.'],
-    ['Grupo compartido:', ' al abrir el enlace de un grupo de versículos de memoria, la lista muestra solo cada cita («Mateo 8:13»), sin la versión.'],
-    ['Búsquedas recientes:', ' en la lista que aparece al tocar el cuadro de búsqueda vacío, cada búsqueda se quita ahora con una × en vez del cesto.'],
+  version: 115, fecha: '11 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  consejos: [   /* solo lo nuevo de esta versión; como máximo 5 puntos (quita los de la anterior) */
+    ['Subtítulos:', ' en Lectura, son más grandes y van en cursiva, con la misma letra serif del texto.'],
+    ['Versión nueva:', ' esta ventana trae solo lo que cambió en cada versión, en cinco puntos como máximo.'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -9738,10 +9712,10 @@ function showNews() {
   const sv = /^\d+$/.test(seen || '') ? +seen : 0;     /* hasta la 67 se guardaba una fecha («2026-12-02.1»): cuenta como anterior */
   try { if (sv < NOVEDADES.version) localStorage.setItem(SEEN_KEY, String(NOVEDADES.version)); } catch (_) { /* ídem */ }
   if (seen && sv >= NOVEDADES.version) return;          /* ya se vio esta versión (o una más nueva) */
-  $('newsDate').textContent = 'Versión ' + NOVEDADES.version + ' · ' + NOVEDADES.fecha + ' · tres consejos:';
+  $('newsDate').textContent = 'Versión ' + NOVEDADES.version + ' · ' + NOVEDADES.fecha + ' · lo nuevo:';
   const ol = $('newsTips');
   ol.textContent = '';
-  for (const [b, t, alt] of NOVEDADES.consejos) { const li = el('li'); li.append(el('b', null, b), alt && !TTS_OK ? alt : t); ol.append(li); }   /* alt: donde no hay voces */
+  for (const [b, t, alt] of NOVEDADES.consejos.slice(0, 5)) { const li = el('li'); li.append(el('b', null, b), alt && !TTS_OK ? alt : t); ol.append(li); }   /* alt: donde no hay voces; nunca más de cinco puntos */
   const close = () => { $('news').hidden = true; };
   $('newsOk').addEventListener('click', close);
   $('newsX').addEventListener('click', close);
