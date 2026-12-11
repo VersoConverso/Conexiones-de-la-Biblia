@@ -248,7 +248,7 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .rds-top { position: sticky; top: -6px; z-index: 2; margin: -6px -16px 0; padding: 6px 16px 6px; background: var(--surface); touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab; }
 .rds-top:active { cursor: grabbing; }
 .rds.scrolled .rds-top { box-shadow: 0 1px 0 var(--grid); }
-.rds.mk-only :is(#rdsMeta, #rdsStudy, .rds-acts, .rds-sec) { display: none; }   /* el «+»: el texto, los colores, la nota y el estudio */
+.rds.mk-only :is(#rdsMeta, #rdsStudy, #rdsShare, #rdsMoreBtn, .rds-more, .rds-sec) { display: none; }   /* el «+»: el texto, los colores, la nota y el estudio */
 .rds-txt .rds-tx { transition: background-color 0.15s, box-shadow 0.15s; }
 .rds-txt[data-mk] .rds-tx { background: var(--mkt); box-shadow: 0 0 0 4px var(--mkt); border-radius: 6px; }   /* el color elegido, como se verá en la página */
 @media (min-width: 700px) { .rds { margin: auto; border-radius: 14px; padding-top: 14px; } .rds-grab { display: none; } }
@@ -262,10 +262,14 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .rds-tx { margin: 0; font: 400 calc(16.5px * var(--fsr)) / 1.5 var(--font-display); overflow-wrap: anywhere; }
 .rds-tx + .rds-tx { margin-top: 8px; }
 .rds-tl { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid var(--axis); border-radius: 4px; color: var(--ink-2); font: 600 11px/1.5 var(--font-body); vertical-align: 0.15em; }
-.btn.rds-main { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 46px; margin-top: 12px; border-color: var(--ink); border-radius: 10px; background: var(--ink); color: var(--surface); font-weight: 600; }
-.btn.rds-main:hover { background: var(--ink); opacity: 0.88; }
-.btn.rds-main[hidden] { display: none; }
-.rds-i { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; min-height: 60px; padding: 9px 2px 6px; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 12.5px/1.2 var(--font-body); cursor: pointer; }
+.rds-row { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 40px; margin: 0; padding: 18px 0 6px; border: 0; border-bottom: 1px solid var(--grid); border-radius: 0; background: none; color: var(--ink-2); font: 600 12px/1.3 var(--font-body); letter-spacing: 0.03em; text-transform: uppercase; text-align: left; cursor: pointer; }   /* como la etiqueta «Pasajes» de Grupo de pasajes */
+.rds-row[hidden] { display: none; }
+.rds-row:hover { color: var(--ink); }
+.rds-rl { flex: none; }
+.rds-rn { flex: 1 1 auto; font-weight: 500; }
+.rds-rn:empty { display: none; }
+.rds-chev { flex: none; align-self: flex-end; margin-left: auto; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rds-i { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; min-height: 56px; padding: 8px 2px 4px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: 600 12.5px/1.2 var(--font-body); cursor: pointer; }
 .rds-i:hover { background: var(--grid); }
 .rds-i[hidden] { display: none; }
 .rds-i svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
@@ -273,7 +277,18 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .rds-i span { max-width: 100%; margin-block: auto; text-align: center; overflow-wrap: break-word; }   /* los iconos, todos a la misma altura; el nombre, centrado debajo */   /* si no cabe, en dos renglones («Leer / capítulo») */
 /* con cinco botones en un teléfono angosto, el nombre se achica un poco para que quepa su palabra más larga («Compartir», 4.9 veces el tamaño de la letra) */
 .rds-i { container-type: inline-size; }
-.rds-i span { font-size: clamp(9.5px, 19.5cqi, 12.5px); }
+.rds-i span { font-size: clamp(9.5px, 16.5cqi, 12.5px); color: var(--ink-2); font-weight: 500; }
+.rds-i svg { width: 24px; height: 24px; }
+.rds-sec.no-lab .rds-lab { display: none; }
+.rds-sec.no-lab .rds-refs li:first-child { border-top: 0; }
+.rds-more { margin: 2px 0 0; border-top: 1px solid var(--grid); }
+.rds-more[hidden] { display: none; }
+.rds-mi { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--grid); background: none; color: var(--ink); font: 500 15px/1.2 var(--font-body); text-align: left; cursor: pointer; }
+.rds-mi:hover { background: var(--grid); }
+.rds-mi[hidden] { display: none; }
+.rds-mi svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.rds-mi svg .f { fill: currentColor; stroke: none; }
+.rds-i svg .f { fill: currentColor; stroke: none; }
 .rds-st { margin: 6px 2px 0; color: var(--ink-2); font-size: 13px; }
 .rds-st:empty { display: none; }
 .rds-head h2 { margin: 0; font: 600 23px/1.15 var(--font-display); }
@@ -282,10 +297,10 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .tri { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }   /* el cesto de borrar */
 .rc-x .xi { width: 16px; height: 16px; }
 .news-x .xi, .vtip .vx .xi { width: 16px; height: 16px; }
-.rds-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 10px 0 0; }
 .rds-sec { margin-top: 12px; }
 .rds-lab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
-.rds-lab h3 { margin: 0; font: 600 12px/1.3 var(--font-body); color: var(--ink-2); }
+.rds-lab { padding-bottom: 6px; border-bottom: 1px solid var(--grid); margin-bottom: 0; }
+.rds-lab h3 { margin: 0; font: 600 12px/1.3 var(--font-body); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2); }   /* mayúsculas, como «Pasajes» */
 .rds-lab .linkbtn { font-size: 13px; }
 .rds-refs { margin: 0; padding: 0; list-style: none; }
 .rds-refs li { border-top: 1px solid var(--grid); }
@@ -295,7 +310,10 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .rds-rh span { color: var(--ink-2); white-space: nowrap; }
 .rds-rt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font: 400 15px/1.42 var(--font-display); }
 .rds-none, .rds-wait { margin: 6px 0; font-size: 13px; color: var(--ink-2); list-style: none; }
-.rds-ws { display: flex; flex-wrap: wrap; gap: 6px; }
+.rds-ws { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px; }   /* en una sola línea: se desliza a un lado */
+.rds-ws::-webkit-scrollbar { display: none; }
+.rds-ws .rds-w { flex: none; white-space: nowrap; }
+.rds-ws .rds-wait { margin: 0; }
 .rds-w { display: inline-flex; align-items: baseline; gap: 6px; min-height: 38px; padding: 0 11px; border: 1px solid var(--axis); border-radius: 19px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .rds-w:hover { background: var(--grid); }
 .rds-wo { font: 400 18px/1.2 var(--font-grc); }
@@ -359,10 +377,10 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .rd-npx .xi { width: 16px; height: 16px; }
 @media (hover: hover) { .rd-npx:hover { color: var(--ink); background: rgba(127, 127, 127, 0.14); } }
 .rds-mk { margin: 12px 0 2px; }
-.mk-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }   /* los colores, también a todo el ancho */
-.mk-b { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid var(--axis); border-radius: 50%; background: var(--surface); cursor: pointer; }
+.mk-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; gap: 2px; }   /* cada color sobre un ícono de la fila de abajo */   /* los colores, también a todo el ancho */
+.mk-b { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; }
 .mk-b:hover { background: var(--grid); }
-.mk-b[aria-pressed="true"] { border: 2px solid var(--ink); }
+.mk-b[aria-pressed="true"] { border-color: var(--ink); }
 .mk-b svg { width: 20px; height: 20px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
 .mk-b:disabled { opacity: 0.4; cursor: default; }
 .mk-b:disabled:hover { background: var(--surface); }
@@ -396,7 +414,7 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .std .std-nt, .std #stDe, .src-body .std-th { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .mkl-nt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; padding-left: 8px; border-left: 3px solid var(--mkc, var(--axis)); font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .src-body .mkl-list > .mkl-empty { margin: 14px 0; color: var(--ink-2); font-size: 14px; list-style: none; border: 0 !important; }
-.mk-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 12px; }   /* la nota, el estudio y memorizar: parejos a lo ancho, como los de arriba */
+.mk-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; margin-top: 8px; }   /* la nota, el estudio y memorizar: parejos a lo ancho, como los de arriba */
 .mk-in { margin: 10px 2px 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .mk-in button { padding: 0; border: 0; background: none; color: var(--ink); font: 600 14px/1.45 var(--font-body); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 /* ---------- memorizar ---------- */
@@ -2331,22 +2349,16 @@ body:not(.zoomed) #listBody { touch-action: pan-y; }   /* deslizar a un lado es 
   </div>
   <p class="rds-meta" id="rdsMeta" hidden></p>
   <div class="rds-txt" id="rdsTxt" hidden></div>
-  <button class="btn rds-main" type="button" id="rdsStudy"><span id="rdsStudyT">Conexiones</span><span aria-hidden="true">→</span></button>
-  <div class="rds-acts" role="group" aria-label="Acciones con el versículo">
-    <button class="rds-i" type="button" id="rdsChap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Leer capítulo</span></button>
-    <button class="rds-i" type="button" id="rdsListen" aria-label="Escuchar desde aquí"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg><span>Escuchar</span></button>
-    <button class="rds-i" type="button" id="rdsCopy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar</span></button>
-    <button class="rds-i" type="button" id="rdsShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button>
-    <button class="rds-i" type="button" id="rdsProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button>
-  </div>
-  <p class="rds-st" id="rdsSt" role="status"></p>
   <section class="rds-mk" aria-label="Marcador, nota y estudio">
-    <div class="mk-row" id="rdsMk" role="group" aria-label="Color del marcador"><button type="button" class="mk-b" data-mk="" id="rdsMkNone" aria-label="Quitar el color" title="Quitar el color"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2l10.4-10.4"/></svg></button><button type="button" class="mk-b" data-mk="amarillo" aria-pressed="false" aria-label="Amarillo" title="Amarillo"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="verde" aria-pressed="false" aria-label="Verde" title="Verde"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="azul" aria-pressed="false" aria-label="Azul" title="Azul"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="rosa" aria-pressed="false" aria-label="Rosa" title="Rosa"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="morado" aria-pressed="false" aria-label="Morado" title="Morado"><span class="mk-dot"></span></button></div>
-    <div class="mk-acts" role="group" aria-label="Nota, estudio y memorizar"><button class="rds-i" type="button" id="rdsNoteBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h14v9.5l-5.5 5.5H5z"/><path d="M13.5 19.5V14H19"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg><span>Escribir una nota</span></button><button class="rds-i" type="button" id="rdsStAdd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 19.5h-8A1.5 1.5 0 0 1 3 18V7.5A1.5 1.5 0 0 1 4.5 6h5.9l1.9 2.5h7.2A1.5 1.5 0 0 1 21 10v2.5"/><path d="M18 14.5v6M15 17.5h6"/></svg><span>Agregar a un estudio</span></button><button class="rds-i" type="button" id="rdsMz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4a1.4 1.4 0 0 1 1.4-1.4h11.2A1.4 1.4 0 0 1 19 4v2.9l-5.9 4.6a1.8 1.8 0 0 1-2.2 0L5 6.9z"/><path d="M9.5 2.6v7M14.5 2.6v7"/><path d="M12 11.7l1.53 3.29 3.6.43-2.66 2.47.7 3.56L12 19.69l-3.17 1.76.7-3.56-2.66-2.47 3.6-.43z"/></svg><span>Memorizar</span></button></div>
+    <div class="mk-row" id="rdsMk" role="group" aria-label="Color del marcador"><button type="button" class="mk-b" data-mk="amarillo" aria-pressed="false" aria-label="Amarillo" title="Amarillo"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="verde" aria-pressed="false" aria-label="Verde" title="Verde"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="azul" aria-pressed="false" aria-label="Azul" title="Azul"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="rosa" aria-pressed="false" aria-label="Rosa" title="Rosa"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="morado" aria-pressed="false" aria-label="Morado" title="Morado"><span class="mk-dot"></span></button></div>
+    <div class="mk-acts" role="group" aria-label="Acciones con el versículo"><button class="rds-i" type="button" id="rdsNoteBtn" aria-label="Escribir una nota" title="Escribir una nota"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h14v9.5l-5.5 5.5H5z"/><path d="M13.5 19.5V14H19"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg><span>Nota</span></button><button class="rds-i" type="button" id="rdsStAdd" aria-label="Agregar a un estudio" title="Agregar a un estudio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 19.5h-8A1.5 1.5 0 0 1 3 18V7.5A1.5 1.5 0 0 1 4.5 6h5.9l1.9 2.5h7.2A1.5 1.5 0 0 1 21 10v2.5"/><path d="M18 14.5v6M15 17.5h6"/></svg><span>Estudio</span></button><button class="rds-i" type="button" id="rdsMz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4a1.4 1.4 0 0 1 1.4-1.4h11.2A1.4 1.4 0 0 1 19 4v2.9l-5.9 4.6a1.8 1.8 0 0 1-2.2 0L5 6.9z"/><path d="M9.5 2.6v7M14.5 2.6v7"/><path d="M12 11.7l1.53 3.29 3.6.43-2.66 2.47.7 3.56L12 19.69l-3.17 1.76.7-3.56-2.66-2.47 3.6-.43z"/></svg><span>Memorizar</span></button><button class="rds-i" type="button" id="rdsShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button><button class="rds-i" type="button" id="rdsMoreBtn" aria-expanded="false" aria-controls="rdsMoreBox" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="f" cx="5.5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18.5" cy="12" r="1.7"/></svg><span>Más</span></button></div>
+    <p class="rds-st" id="rdsSt" role="status"></p>
+    <div class="rds-more" id="rdsMoreBox" role="group" aria-label="Más con el versículo" hidden><button class="rds-mi" type="button" id="rdsChap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Leer capítulo</span></button><button class="rds-mi" type="button" id="rdsListen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg><span>Escuchar</span></button><button class="rds-mi" type="button" id="rdsCopy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar</span></button><button class="rds-mi" type="button" id="rdsProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button></div>
     <p class="mk-in" id="rdsIn" hidden></p>
     <textarea class="mk-note" id="rdsNote" rows="3" placeholder="Tu nota sobre este versículo" aria-label="Tu nota" hidden></textarea>
     <p class="mk-st" id="rdsNoteSt" role="status"></p>
   </section>
+  <button class="rds-row" type="button" id="rdsStudy"><span class="rds-rl" id="rdsStudyT">Conexiones</span><span class="rds-rn" id="rdsStudyN"></span><svg class="rds-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button>
   <section class="rds-sec" id="rdsRefsSec" aria-labelledby="rdsRefsH">
     <div class="rds-lab"><h3 id="rdsRefsH">Conexiones más votadas</h3><button class="linkbtn" type="button" id="rdsAll" hidden></button></div>
     <ul class="rds-refs" id="rdsRefs"></ul>
@@ -4142,7 +4154,6 @@ function mkPaintAll() {
 function mkSwatchSync(v) {
   const x = mkGet(v), c = x ? x.c || '' : '';
   for (const b of $('rdsMk').querySelectorAll('[data-mk]:not([data-mk=""])')) b.setAttribute('aria-pressed', String(b.dataset.mk === c));
-  $('rdsMkNone').disabled = !c;
   const tx = $('rdsTxt'); if (c) tx.dataset.mk = c; else delete tx.dataset.mk;   /* el texto de la hoja, teñido de ese color */
 }
 function mkSheetSync(v) {
@@ -4169,7 +4180,7 @@ function mkSheetOpen(v, note, mk) {                    /* el versículo que se e
   const g = $('listBody').querySelector('.ls-grp[data-v="' + v + '"]');
   rdSheetOpen(v, v, null, note, { ctx: 'head', tts: g ? g.querySelector('.ls-vt[data-v]') : null, mk: !!mk });
 }
-function mkNoteLabel(n) { const b = $('rdsNoteBtn'); b.hidden = false; b.querySelector('span').textContent = n.trim() ? 'Editar la nota' : 'Escribir una nota'; }
+function mkNoteLabel(n) { const b = $('rdsNoteBtn'); b.hidden = false; b.title = b.ariaLabel = n.trim() ? 'Editar la nota' : 'Escribir una nota'; }   /* el rótulo es siempre «Nota» */
 function mkNoteEdit() {                                 /* el cuadro de la nota, listo para escribir (el botón se queda: la fila no cambia) */
   const ta = $('rdsNote'); ta.hidden = false;
   try { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (_) { ta.focus(); }
@@ -6129,6 +6140,9 @@ function rdMkQuick(sp, e) {
 /* ---------- la hoja de un versículo ---------- */
 let rdsCur = null, rdsStack = [];
 const RDS_POS = /^(sustantivo|verbo|adjetivo|nombre|título|gentilicio)/;
+function rdsMore(on) {
+  const bx = $('rdsMoreBox'), bt = $('rdsMoreBtn'); bx.hidden = !on; bt.setAttribute('aria-expanded', String(!!on));
+}
 function rdSheetClose() { mkNoteFlush(); const d = $('rdSheet'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } rdsCur = null; rdsStack = []; }
 /* La hoja de un versículo: la misma en Estudio y en Lectura. o.ctx dice de dónde se abrió: 'rd' (un versículo de la
    Lectura), 'head' (el versículo que se estudia), 'row' (una cita de la lista: conexión, resultado de búsqueda o ficha)
@@ -6150,19 +6164,21 @@ function rdSheetOpen(v, e, span, note, o) {
   const bl = pas.blocks, plain = pas.search == null && !pas.word && bl.length === 1, c = verseChap[v];
   const hg = ctx === 'head' && !rd.on ? $('listBody').querySelector('.ls-grp[data-v="' + v + '"]') : null;   /* el versículo que se estudia, en la página */
   $('rdsStudy').hidden = false;                          /* en Lectura, «Conexiones» (Estudio en este versículo); en Estudio, «Ver en el capítulo» (Lectura ahí) */
-  $('rdsStudyT').textContent = rd.on ? 'Conexiones' : 'Ver en el capítulo';
+  $('rdsStudyT').textContent = rd.on ? 'Conexiones' : 'Ver en el capítulo'; $('rdsStudyN').textContent = '';
+  rdsMore(false);
   $('rdsWordsSec').hidden = !!hg && !!hg.querySelector(':scope > .og');   /* sus palabras originales ya están abiertas en la página */
   if (hg && !o.mk && !note) {                            /* lo que ya se ve debajo del versículo no se repite en la hoja: */
-    if (hg.querySelector(':scope > .lv-ntp')) { $('rdsNote').hidden = true; const nb = $('rdsNoteBtn'); nb.hidden = false; nb.querySelector('span').textContent = 'Editar la nota'; }   /* su nota: solo «Editar la nota» */
+    if (hg.querySelector(':scope > .lv-ntp')) { $('rdsNote').hidden = true; mkNoteLabel('x'); }   /* su nota: solo «Editar la nota» */
     if (hg.querySelector(':scope > .lv-stp')) $('rdsIn').hidden = true;   /* ni en qué estudios está */
   }
   if (ctx === 'rd' && rd.on && !o.mk && !note && $('listBody').querySelector('.rd-ntp[data-v="' + v + '"]')) {   /* en Lectura, su nota ya se ve debajo */
-    $('rdsNote').hidden = true; const nb = $('rdsNoteBtn'); nb.hidden = false; nb.querySelector('span').textContent = 'Editar la nota';
+    $('rdsNote').hidden = true; mkNoteLabel('x');
   }
   $('rdsChap').hidden = !rd.on || (plain && bl[0].v0 === chapStart[c] && bl[0].v1 === chapStart[c] + chapVerses[c] - 1);   /* ya se lee el capítulo (en Estudio lo hace el botón de arriba) */
   const tt = rdsCur.tts;
   $('rdsListen').hidden = !TTS_OK || !tt || !tt.isConnected || !ttsItems().some((it) => it.e === tt);
-  $('rdsRefsSec').hidden = ctx === 'head' && !rd.on;    /* en Estudio, sus conexiones ya están abajo */
+  $('rdsRefsSec').hidden = ctx === 'head' && !rd.on;   /* en Estudio, sus conexiones ya están abajo */
+  $('rdsRefsSec').classList.toggle('no-lab', rd.on);   /* en Lectura, el renglón «Conexiones» ya es su título */
   rdsFillRefs(v, e);
   const t = ogTest(v), wb = $('rdsWords'), wa = $('rdsWordsAll'), la = ogLangAttr(v);
   $('rdsWordsH').textContent = ogLang(v);
@@ -6200,7 +6216,7 @@ function rdsFillRefs(v, e) {
   const ul = $('rdsRefs'), here = () => !!rdsCur && rdsCur.v === v && rdsCur.e === e && $('rdSheet').open;
   ul.textContent = '';
   if (refsState !== 'ready') {
-    $('rdsAll').hidden = true;
+    $('rdsAll').hidden = true; $('rdsStudyN').textContent = '';
     const bad = rdsCur.refsBad;
     ul.append(el('li', 'rds-none', bad ? 'No se pudieron cargar las conexiones. Revisa la conexión.' : 'Cargando las conexiones…'));
     if (!bad) loadRefs(true).then(() => { if (here()) rdsFillRefs(v, e); }, () => { if (here()) { rdsCur.refsBad = true; rdsFillRefs(v, e); } });
@@ -6224,7 +6240,8 @@ function rdsFillRefs(v, e) {
     li.append(a); ul.append(li);
   }
   if (!top.length) ul.append(el('li', 'rds-none', 'No tiene conexiones con ' + plural(minVotes(), 'voto', 'votos') + ' o más.'));
-  const all = $('rdsAll'); all.hidden = !items.length || (items.length <= top.length && (rd.on || rdsCur.ctx === 'head')); all.textContent = 'Ver las ' + fmt(items.length);   /* las mismas que en Estudio */
+  const all = $('rdsAll'); all.hidden = rd.on || !items.length || (items.length <= top.length && rdsCur.ctx === 'head'); all.textContent = 'Ver las ' + fmt(items.length);
+  if (rd.on) $('rdsStudyN').textContent = items.length ? fmt(items.length) : '';   /* las mismas que en Estudio */
   if (vstate !== 'ready' && top.length) loadVerseText().then(() => { if (here() && vstate === 'ready') rdsFillRefs(v, e); });
 }
 /* el texto del versículo o del pasaje (con «Las dos», también el de la BES) */
@@ -8778,6 +8795,7 @@ function wireMode() {
   wireSheetDrag();
   $('rdsStudy').addEventListener('click', () => { if (rd.on) rdStudy(false); else rdsReadChapter(); });
   $('rdsAll').addEventListener('click', () => rdStudy(false));
+  $('rdsMoreBtn').addEventListener('click', () => rdsMore($('rdsMoreBox').hidden));
   $('rdsWordsAll').addEventListener('click', () => rdStudy(true));
   $('rdsListen').addEventListener('click', rdListenHere);
   $('rdsChap').addEventListener('click', rdsReadChapter);
@@ -9681,8 +9699,9 @@ function wireRecent() {
 /* ---------- versión nueva: tres consejos la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 113, fecha: '11 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 114, fecha: '11 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [
+    ['La hoja del versículo:', ' los colores van debajo del texto y los íconos (Nota, Estudio, Memorizar, Compartir y Más) en una sola fila. «Conexiones» es un renglón con su cantidad; el griego o el hebreo, en una línea que se desliza.'],
     ['Lectura y Estudio:', ' cambia de uno a otro con el ícono junto al capítulo, abajo, o tocando otra vez Biblia. Te quedas en el mismo versículo.'],
     ['Pellizcar:', ' separa los dedos sobre el texto para agrandar la letra y júntalos para achicarla. Se guarda en Perfil, en el tamaño de letra.'],
     ['Subtítulos:', ' en Lectura, cada sección tiene su título, como «La creación» o «El buen samaritano».'],
