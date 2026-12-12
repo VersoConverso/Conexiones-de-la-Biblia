@@ -1809,7 +1809,9 @@ body:not(.rd-on) .rd-run-q { flex: 1 1 auto; min-width: 0; }
 body.st-one .lv-hr { display: none; }
 body.st-mir .lv-h1 { display: none; }
 body.st-one #chNav, body.st-one #lsListen { display: none; }   /* tampoco en el título: se desliza, y la bocina está en el ⋮ */
-body.st-mir .lv-head { padding-top: 8px; }
+body.st-mir .lv-head, body.st-multi .lv-head { padding-top: 8px; }
+body.st-multi .lv-h1 { display: none; }               /* un capítulo completo: sin renglón por versículo; el número va pegado al texto y los botones suben a la barra */
+body.st-multi .lv-vt[data-n]::before, body.st-multi .lv-pt[data-n]::before { content: attr(data-n); margin-right: 6px; font: 700 0.72em/1 var(--font-body); color: var(--ink-2); font-variant-numeric: lining-nums; vertical-align: 0.2em; }
 .rdm { flex: none; display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 4px; border: 0; border-radius: 18px; background: none; color: var(--ink-2); font: 600 21px/1 var(--font-body); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rdm svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
 .rdm-og { display: inline-flex; align-items: center; justify-content: center; }
@@ -1825,6 +1827,7 @@ body.st-mir .lv-head { padding-top: 8px; }
 .rdc-t { display: inline-flex; align-items: center; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 24px/1 var(--font-body); }
 .rdc-p { display: inline-flex; align-items: center; gap: 4px; min-width: 0; height: 48px; padding: 0 7px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rdc-p[hidden] { display: none; }
+body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* v117: en Lectura, letra más chica */
 .rdc-p:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .lv-go { grid-template-columns: calc(62px * var(--fsr)) minmax(0, 1fr); column-gap: 10px; }
 .lv-rv { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
@@ -2179,7 +2182,6 @@ body.st-mir .lv-head { padding-top: 8px; }
       </div>
       <h3 class="std-h">Texto</h3>
       <label class="mz-chk"><input type="checkbox" id="mzCite"><span>Memorizar también la cita</span></label>
-      <div class="mz-row"><button class="btn" type="button" id="mzEdit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Editar el texto del pasaje</span></button><button class="linkbtn" type="button" id="mzOrig" hidden></button></div>
       <h3 class="std-h">Grupo y nota</h3>
       <div class="mz-gn" id="mzGN">
         <label class="std-lb" for="mzG">Grupo</label>
@@ -2280,7 +2282,7 @@ body.st-mir .lv-head { padding-top: 8px; }
         <label><input type="radio" name="cfgTheme" value="oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg><span>Oscuro</span></label>
       </div>
       <label class="cfg-sw" id="cfgFsRow" hidden><span><b>Pantalla completa</b><small>Al memorizar y al proyectar</small></span><input type="checkbox" role="switch" id="cfgFs"></label>
-      <button type="button" class="cfg-sw cfg-rb" id="cfgHints"><span><b>Volver a ver las pistas</b></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg></button>
+      <button type="button" class="cfg-sw cfg-rb" id="cfgHints"><span><b>Volver a ver las pistas de ayuda</b></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.2v3.6h-3.6"/><path d="M6.5 20.8v-3.6h3.6"/></svg></button>
     </section>
   </div>
 </dialog>
@@ -3719,7 +3721,7 @@ function txtGroup(v, arr, full = true) {           /* full: con la cita completa
   else { const r = refText(v, 0), n = String(verseNo(v)); hr.append(el('span', 'sr', r.slice(0, r.length - n.length)), n); hr.title = r; }
   hl.append(hr, ob);
   h1.append(hl, ic, groupToggle(arr.length, boxId));
-  const vt = el('p', 'ls-vt lv-vt'); vt.dataset.v = String(v);
+  const vt = el('p', 'ls-vt lv-vt'); vt.dataset.v = String(v); vt.dataset.n = String(verseNo(v));
   head.append(h1, vt);
   const box = el('div', 'ls-box'); box.id = boxId;
   if (!arr.length) box.append(el('p', 'ls-none', 'Sin conexiones con estos filtros.'));
@@ -3866,7 +3868,7 @@ function checkSticky(root) {
       for (const b of c.querySelectorAll('button')) b.tabIndex = -1;
       pin.append(c);
     }
-    const copy = (src, cls) => { const q = el('p', cls); if (src) q.append(...[...src.childNodes].map((n) => n.cloneNode(true))); pin.append(q); return q; };
+    const copy = (src, cls) => { const q = el('p', cls); if (src && src.dataset.n) q.dataset.n = src.dataset.n; if (src) q.append(...[...src.childNodes].map((n) => n.cloneNode(true))); pin.append(q); return q; };
     const pt = copy(vt, 'lv-pt'), pt2 = v2 ? copy(v2, 'lv-pt lv-pt2') : null;   /* con «Las dos», también la BES */
     pin.style.height = '';
     const lh = parseFloat(getComputedStyle(pt).lineHeight) || 24, lh2 = pt2 ? parseFloat(getComputedStyle(pt2).lineHeight) || lh : lh;
@@ -6130,8 +6132,9 @@ function rdChapSync() {
   const s = $('rdChap'); if (!s) return;
   rdMirSync();
   $('tbMenuBox').hidden = $('lsMenuBtn').hidden || $('resCard').hidden;
-  const res = !$('resCard').hidden, on = res && pkHas() && !!$('listBody').querySelector(rd.on ? '.rd-v' : '.ls-grp[data-v]');
+  const res = !$('resCard').hidden; let on = res && pkHas() && !!$('listBody').querySelector(rd.on ? '.rd-v' : '.ls-grp[data-v]');
   document.body.classList.toggle('ord-on', res && !rd.on && !!$('listBody').querySelector('.ls-grp, .sr-row'));
+  on = on && rd.on;                                    /* v117: la franja solo en Lectura (a Lectura: Biblia abajo o «Ver en el capítulo») */
   if (s.hidden === on) s.hidden = !on;
   document.body.classList.toggle('rdc-on', on);
   if (!on) return;
@@ -6649,18 +6652,23 @@ function mzStSync(note) {
   $('mzPause').checked = !!it.pa;
   h.textContent = (note ? note + ' ' : '') + (it.pa ? 'En pausa: no sale en «Repasar los de hoy». ' : '') + MZ_STH[s] + (it.pa ? '' : (mzWeek(it) ? ' Esta semana se repasa cada día, hasta el sábado (desde el viernes ya puede quedar memorizado).' : '') + ' ' + (mzDue(it) ? 'Le toca hoy.' : 'Próximo repaso: ' + mzWhen(mzDay(it)) + '.'));
 }
+const MZ_OWN = '*propio';                               /* en el combo de Versión: el texto que escribió */
 function mzVerSync() {
   const it = mz.it, sel = $('mzVerSel'); if (!it) return;
   if (!sel.options.length) for (const k of Object.keys(VERS)) { const o = el('option', '', VERS[k].name + ' (' + VERS[k].short + ')'); o.value = k; sel.append(o); }   /* las que haya */
-  sel.value = it.k;
+  if (!sel.querySelector('option[value="' + MZ_OWN + '"]')) { const o = el('option', '', 'Texto propio'); o.value = MZ_OWN; sel.append(o); }
+  sel.value = it.c ? MZ_OWN : it.k;
 }
-function mzVerSet(k, from) {                            /* memorizarlo en otra versión (se queda con lo que lleva, su grupo y su nota) */
-  const it = mz.it; if (!it || it.k === k || !VERS[k]) return;
+function mzVerSet(k, from) {                            /* memorizarlo en otra versión (se queda con lo que lleva, su grupo y su nota); «Texto propio» abre el editor */
+  const it = mz.it; if (!it) return;
+  if (k === MZ_OWN) { if (!it.c) mzEdOpen(); return; }
+  if (!VERS[k]) return;
+  if (it.k === k) { if (it.c) mzOrigBack(); return; }
   const o = { step: 'leer', queue: mz.queue, keep: mzKeepFrom(from) }, had = mzFind(it.v, it.x, k);
   if (had) { o.msg = 'Ya tenías ' + mzLabel(had) + ' en la ' + VERS[k].short + ': este es.'; mzOpen(had, o); mzFocus(false); return; }
   const mine = mzLoad().includes(it);
-  it.k = k; if (mine) mzStore();
-  o.msg = 'Ahora se memoriza en la ' + VERS[k].name + '.' + (it.c ? ' Sigue con el texto que escribiste.' : '');
+  it.k = k; delete it.c; delete it.cv; if (mine) mzStore();
+  o.msg = 'Ahora se memoriza en la ' + VERS[k].name + '.';
   mzOpen(it, o); mzFocus(false);
   if (mine && $('mzList').open) mzListRender();
 }
@@ -6732,7 +6740,7 @@ function mzBuild() {
   if (mz.cite && nt) { const ct = el('span', 'mz-ct'); tx.append(ct); put(ct, mzLabel(it), 0, null); }   /* la cita, al final: también se memoriza */
   mz.ws = ws; mz.plain = plain.join(' ');
   mz.perm = mzPerm(ws.length, it.v * 31 + it.x * 7 + (k === 'bes' ? 3 : 0));
-  if (!nt) tx.append(el('p', 'mz-msg', 'La ' + VERS[k].short + ' no tiene texto propio para ' + (it.x ? 'este pasaje' : 'este versículo') + '. Puedes escribirlo con «Editar el texto del pasaje».'));
+  if (!nt) tx.append(el('p', 'mz-msg', 'La ' + VERS[k].short + ' no tiene texto propio para ' + (it.x ? 'este pasaje' : 'este versículo') + '. Puedes escribirlo eligiendo «Texto propio» en Versión.'));
   return nt > 0;
 }
 const MZ_TIPS = {
@@ -6921,8 +6929,8 @@ function mzPick(v) {                                    /* el versículo elegido
    Cuántos versículos: − y + quitan o agregan uno al final (en el mismo libro, hasta MZ_MAXV). Si el pasaje está en la lista
    y nunca se ha practicado ni tiene texto propio, cambia ahí mismo; si no, se abre el otro pasaje (con «Agregar»), sin
    tocar el que ya llevaba su avance. «Memorizar también la cita» la pone al final del texto (vale para todos).
-   «Editar el texto del pasaje»: el suyo (por ejemplo, de otra versión), que se guarda con el versículo; «Volver al texto
-   de…» lo quita. */
+   «Texto propio» (una opción de Versión): el suyo (por ejemplo, de otra versión), que se guarda con el versículo; elegir una
+   versión otra vez lo quita. */
 function mzOptsSync() {
   const it = mz.it; if (!it) return;
   const rows = mzHas(it) ? mzRows(it.k, it.v, it.x) : [], nx = mzSide(1);
@@ -6930,7 +6938,6 @@ function mzOptsSync() {
   $('mzFewer').disabled = rows.length < 2;
   $('mzMoreV').disabled = !nx || nx.e - it.v >= MZ_MAXV || chapBook[verseChap[nx.e]] !== chapBook[verseChap[it.v]];
   $('mzCite').checked = mz.cite;
-  const o = $('mzOrig'); o.hidden = !it.c; o.textContent = 'Volver al texto de la ' + VERS[it.k].short;
   const gi = $('mzG'), ni = $('mzNt'), dl = $('mzGl');    /* su grupo y su nota (si no está en la lista, al ponerlos se agrega) */
   if (document.activeElement !== gi) gi.value = it.g || '';
   if (document.activeElement !== ni) ni.value = it.nt || '';
@@ -6980,7 +6987,7 @@ function mzEdOpen() {
   const ta = $('mzEdTx'); ta.scrollTop = 0;
   try { ta.focus({ preventScroll: true }); ta.setSelectionRange(0, 0); } catch (_) { /* sin foco */ }
 }
-function mzEdClose() { $('mzDlg').classList.remove('mz-editing'); $('mzEd').hidden = true; }
+function mzEdClose() { $('mzDlg').classList.remove('mz-editing'); $('mzEd').hidden = true; mzVerSync(); }   /* el combo vuelve a decir lo que de verdad se memoriza */
 function mzKeep(it) {                                   /* que esté en la lista (para guardarle su texto); null si ya no caben */
   if (mzLoad().includes(it)) return it;
   const [got] = mzAdd(it.v, it.x, it.k, it.g); if (!got) return null;   /* (con su grupo, si lo traía) */
@@ -8021,9 +8028,7 @@ function wireMz() {
     try { localStorage.setItem(MZ_CITE, mz.cite ? '1' : '0'); } catch (_) { /* sin memoria */ }
     if (mz.it) { const k = mzKeepFrom($('mzCite').closest('label')); mzRebuild(); mzKeepTo(k); }
   });
-  $('mzEdit').addEventListener('click', mzEdOpen);
-  $('mzOrig').addEventListener('click', mzOrigBack);
-  $('mzEdNo').addEventListener('click', () => { mzEdClose(); try { $('mzEdit').focus({ preventScroll: true }); } catch (_) { /* sin foco */ } });
+  $('mzEdNo').addEventListener('click', () => { mzEdClose(); try { $('mzVerSel').focus({ preventScroll: true }); } catch (_) { /* sin foco */ } });
   $('mzEdOk').addEventListener('click', mzEdSave);
   d.addEventListener('cancel', (e) => {                /* Esc o «atrás»: primero cierra un menú o el texto que se edita; si no, la ventana (como la x) */
     if (!$('mzRates').hidden) { e.preventDefault(); mzRateMenu(false); }
@@ -8043,6 +8048,7 @@ function wireMz() {
   for (const b of [plus, $('mzNew')]) b.addEventListener('click', (e) => { e.stopPropagation(); const on = pm.hidden; pm.hidden = !on; b.setAttribute('aria-expanded', String(on)); if (on) pm.querySelector('button').focus(); });
   document.addEventListener('click', (e) => { if (!pm.hidden && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#mzPlus, #mzNew'))) pmShut(); });
   pm.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); pmShut(); mzTrig().focus(); } });
+  MENUS.push(['mzPM', pmShut]);                          /* tocar fuera lo cierra (y ese toque no hace nada más) */
   pm.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('button[data-k]'); if (!b) return;
     pmShut();
@@ -8999,13 +9005,17 @@ function rdNavScroll() {                               /* Estudio de un versícu
 /* Estudio de un solo versículo: sus botones (idioma, «+», estudios, nota, contador) suben a la fila del buscador; los de abajo quedan ocultos y se pulsan desde aquí */
 function rdMirSync() {
   const box = $('rdMir'); if (!box) return;
-  const hs = rd.on ? [] : $('listBody').querySelectorAll('.lv-head'), h1 = hs.length === 1 ? hs[0].querySelector('.lv-h1') : null;
-  document.body.classList.toggle('st-one', !!h1);                       /* un solo versículo en Estudio: su cita ya está arriba, no se repite */
+  const hs = rd.on ? [] : [...$('listBody').querySelectorAll('.ls-grp[data-v] > .lv-head')];
+  const one = hs.length === 1, multi = hs.length > 1 && hs.every((h) => verseChap[+h.parentElement.dataset.v] === verseChap[+hs[0].parentElement.dataset.v]);
+  document.body.classList.toggle('st-one', one);                        /* un solo versículo en Estudio: su cita ya está arriba, no se repite */
+  document.body.classList.toggle('st-multi', multi);                    /* un capítulo: sin renglón por versículo, los botones del que va arriba suben a la barra */
+  const cur = one || multi ? rdRunCur() : null, g = cur && cur.matches && cur.matches('.ls-grp[data-v]') ? cur : (one ? hs[0].parentElement : null);
+  const h1 = g ? g.querySelector(':scope > .lv-head .lv-h1') : null;
   const on = !!h1 && !$('rdRun').hidden;                                /* con el buscador fijo a la vista; si no, quedan sus botones en su renglón */
   document.body.classList.toggle('st-mir', on);
   if (!on) { box.textContent = ''; box.dataset.k = ''; return; }
   const parts = [['og', '.og-btn'], ['mk', '.lv-mk'], ['sb', '.lv-sb'], ['nb', '.lv-nb'], ['tog', '.ls-tog']].map(([c, q]) => [c, h1.querySelector(q)]).filter(([, r]) => r && !r.hidden);
-  const k = parts.map(([c, r]) => [c, r.getAttribute('aria-expanded'), r.textContent, r.getAttribute('aria-label')].join('~')).join('|');
+  const k = g.dataset.v + '#' + parts.map(([c, r]) => [c, r.getAttribute('aria-expanded'), r.textContent, r.getAttribute('aria-label')].join('~')).join('|');
   if (box.dataset.k === k) return;
   const fc = box.contains(document.activeElement) ? document.activeElement.dataset.c : '';
   box.dataset.k = k; box.textContent = '';
@@ -9626,6 +9636,10 @@ function openWholeChapter() {
   });
 }
 /* qué opciones del menú ⋮ aplican: en la búsqueda de palabras, solo «Compartir» */
+function mnCite() {                                    /* la cita a la que se refieren las acciones del ⋮ (todo el pasaje; en mayúsculas, por CSS) */
+  const t = $('lsTitle').textContent.trim();
+  return pas.blocks.length && t ? t : 'Este pasaje';
+}
 function syncMenuItems() {
   const words = pas.search != null || !!pas.word, c = wholeChapterOf();
   for (const id of ['lsClose', 'lsOpen', 'lsCopy', 'lsView']) $(id).hidden = words;
@@ -9639,7 +9653,7 @@ function syncMenuItems() {
   { const mi = $('lsListenMi'); mi.hidden = $('lsListen').hidden; mi.querySelector('span').textContent = TTS.state !== 'off' ? 'Detener la voz' : 'Escuchar'; }
   $('lsProj').hidden = words || !pas.blocks.length;
   $('lsMz').hidden = words || pas.blocks.length !== 1 || pas.blocks[0].v1 - pas.blocks[0].v0 >= MZ_MAXV;   /* un versículo o un pasaje corto */
-  $('mnPas').textContent = words ? 'Esta búsqueda' : 'Este pasaje';
+  $('mnPas').textContent = words ? 'Esta búsqueda' : mnCite();
   if (!words && !rd.on) {                                /* contraer o expandir: solo lo que cambia algo */
     const gs = [...$('listBody').querySelectorAll('.ls-grp')], closed = gs.filter((g) => g.classList.contains('closed')).length;
     $('lsClose').hidden = gs.length < 2 || closed === gs.length;
@@ -9779,13 +9793,13 @@ function wireRecent() {
 /* ---------- versión nueva: lo nuevo (máximo 5 puntos) la primera vez que se abre ----------
    Al publicar una versión con novedades, cambia id (fecha) y, si hace falta, los consejos. */
 const NOVEDADES = {
-  version: 116, fecha: '12 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
+  version: 117, fecha: '12 de diciembre de 2026',         /* sube de uno en uno con cada versión publicada */
   consejos: [   /* solo lo nuevo de esta versión; como máximo 5 puntos (quita los de la anterior) */
-    ['Estudio en una fila:', ' con un solo versículo, el buscador, el idioma, el + y el contador de conexiones van juntos arriba. Desliza a un lado para cambiar de versículo; la bocina está en el ⋮.'],
-    ['Idioma como símbolo:', ' Ω para el griego, א para el hebreo y א con AR para el arameo, sin contorno.'],
-    ['Referencias más angostas:', ' la cita en un renglón, una barrita para los votos y un punto para la clase (tócalo y dice cuál es).'],
-    ['Franja de abajo:', ' más alta, con letra grande y centrada. Toca el libro para elegir otro libro y el capítulo para ir a los capítulos.'],
-    ['Sin gris al tocar:', ' los botones ya no se ponen grises al presionarlos, y el reloj de recientes pasó a la izquierda del ⋮ en Libros.'],
+    ['Estudio de un capítulo:', ' cada versículo ya no tiene su renglón de botones. El número va al principio del texto, y los botones del que va arriba suben a la barra.'],
+    ['Texto propio en Versión:', ' en Memorizar, «Texto propio» es una opción de la lista de Versión; elegir una versión lo quita.'],
+    ['Franja de abajo:', ' en Lectura, con letra más chica. En Estudio ya no aparece: para leer de corrido, toca Biblia abajo.'],
+    ['Menús:', ' tocar fuera solo los cierra, también el + de Memorizar. El ⋮ dice la cita a la que se refiere (MATEO 16:1).'],
+    ['Perfil:', ' el botón dice «Volver a ver las pistas de ayuda».'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
