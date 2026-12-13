@@ -1938,14 +1938,14 @@ body.st-multi .ls-grp.act .og-o { font-size: calc(24px * var(--fs)); }
 body.st-multi .ls-grp.act .og-ws[lang="grc"] .og-o { font-size: calc(24px * var(--fs)); }
 body.st-multi .ls-grp.act .og-g { font-size: calc(14px * var(--fsr)); color: var(--ink-2); }
 body.st-multi .ls-grp.act .og { padding: 14px 0 12px; border-bottom: 0; }
-body.st-multi .ls-grp.lv:not(.act) > :not(.lv-head):not(.lv-pin) { display: none; }   /* solo el versículo activo lleva pestañas y contenido; los demás, texto corrido */
+body.st-multi:not(.st-all) .ls-grp.lv:not(.act) > :not(.lv-head):not(.lv-pin) { display: none; }   /* solo el versículo activo lleva pestañas y contenido; los demás, texto corrido */
 body.st-multi .ls-grp.act > .lv-tabs { position: sticky; top: calc(50px + var(--hh, 0px)); z-index: 4; margin: 0 -16px; padding: 0 18px; }   /* las pestañas se quedan pegadas bajo el versículo fijo */
 body.st-multi .ls-grp.act > .lv-head { border-bottom: 0; }
 body.st-multi .ls-grp.act[data-tab="off"] > :not(.lv-head):not(.lv-tabs):not(.lv-pin) { display: none; }   /* con la pestaña cerrada: solo el versículo y sus pestañas */
 body.st-multi .lv-head .lv-vt { cursor: pointer; }
-body.st-multi .ls-grp.lv { padding-bottom: 0; }
-body.st-multi .ls-grp.lv + .ls-grp.lv { margin-top: 0; }
-body.st-multi .ls-grp.lv:not(.act) > .lv-head { padding-top: 6px; padding-bottom: 6px; border-bottom: 0; }   /* los demás versículos, como texto corrido */
+body.st-multi:not(.st-all) .ls-grp.lv { padding-bottom: 0; }
+body.st-multi:not(.st-all) .ls-grp.lv + .ls-grp.lv { margin-top: 0; }
+body.st-multi:not(.st-all) .ls-grp.lv:not(.act) > .lv-head { padding-top: 6px; padding-bottom: 6px; border-bottom: 0; }   /* los demás versículos, como texto corrido */
 body.st-multi .ls-grp.act { margin: 10px 0; }
 @media (max-width: 640px) { body.st-multi .ls-grp.act > .lv-tabs { margin: 0 -12px; padding: 0 14px; } }
 @media (pointer: coarse) { body.rd-on .rd-v, body.st-multi .lv-vt, body.st-one .lv-vt, .lv-pt { -webkit-touch-callout: none; user-select: none; } }   /* la pulsación larga abre la hoja: sin selección de texto */
@@ -2078,6 +2078,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
                   <button type="button" role="menuitem" id="lsClose"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg><span>Ver solo los versículos</span></button>
                   <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Ver todas las conexiones</span></button>
                   <button type="button" role="menuitem" id="lsView" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver compacto</span></button>
+                  <button type="button" role="menuitem" id="lsStView" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Ver todo a la vista</span></button>
                   <button type="button" role="menuitem" id="lsFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver textos completos</span></button>
                   <button type="button" role="menuitem" id="lsRep" data-rep><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8l9.2 16H2.8z"/><path d="M12 10v4.6"/><path d="M12 17.4v.2"/></svg><span>Reportar un error</span></button>
                 </div>
@@ -4218,7 +4219,7 @@ function onListClick(e) {
   if (ob) { ogToggle(ob); const g = ob.closest('.ls-grp'); if (g && ob.getAttribute('aria-expanded') === 'true') lvSee(g, g.querySelector(':scope > .og')); return; }
   const ow = t.closest('.og-w'); if (ow) { hintDone('og'); ogShow(+ow.dataset.v, +ow.dataset.i); return; }
   const hv = t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-head .lv-hr');   /* el versículo que se estudia: su texto o su cita */
-  if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { if (stMulti()) stActSet(+g.dataset.v === stAct ? -1 : +g.dataset.v); return; } }   /* la hoja: pulsación larga */
+  if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { if (stAll()) { mkSheetOpen(+g.dataset.v, false); return; } if (stMulti()) stActSet(+g.dataset.v === stAct ? -1 : +g.dataset.v); return; } }   /* con pestañas, la hoja es la pulsación larga */
   const kk = t.closest('.lv-meta .ls-k'); if (kk) { e.preventDefault(); toast(kk.title); return; }   /* el punto de «paralelo» o «eco»: dice qué es */
   const go = t.closest('a.lv-go, a.ls-go');
   if (go) {                                             /* una cita: su hoja («Ver sus conexiones» lleva a ella) */
@@ -4409,12 +4410,18 @@ let stAct = -1, lvTabG = 'con';
 try { const s = localStorage.getItem(LVT_KEY); if (s === 'con' || s === 'gr' || s === 'no' || s === 'off') lvTabG = s; } catch (_) { /* sin memoria */ }
 const lvTabGSave = () => { try { localStorage.setItem(LVT_KEY, lvTabG); } catch (_) { /* sin memoria */ } };
 const stMulti = () => document.body.classList.contains('st-multi');
+/* un capítulo en Estudio, de dos maneras: 'tab' (un versículo activo con pestañas) o 'all' (todo a la vista, como antes: la hoja con el toque
+   y los botones del versículo de arriba en la barra). Se cambia en el ⋮ y se recuerda. */
+const STV_KEY = 'conexiones-biblia-vista-capitulo';
+let stView = 'tab';
+try { if (localStorage.getItem(STV_KEY) === 'all') stView = 'all'; } catch (_) { /* sin memoria */ }
+const stAll = () => stView === 'all' && stMulti();
 function stActPos() {                                  /* el alto del versículo fijo: las pestañas se pegan debajo (también con un solo versículo) */
   const lb = $('listBody'), g = lb.querySelector('.ls-grp.act') || (document.body.classList.contains('st-one') && lb.querySelector('.ls-grp.lv[data-v]')); if (g) g.style.setProperty('--hh', lvCover(g) + 'px');
 }
 function stActSet(v, how) {                            /* activa el versículo v (o ninguno, con -1); 'go': lo deja arriba */
   const lb = $('listBody'), old = lb.querySelector('.ls-grp.act'), g = v >= 0 ? lb.querySelector('.ls-grp.lv[data-v="' + v + '"]') : null;
-  if (v >= 0 && !g) return;
+  if (v >= 0 && (!g || stAll())) return;
   const hd = g && g.querySelector(':scope > .lv-head'), y0 = hd ? hd.getBoundingClientRect().top : 0;
   if (old && old !== g) {                              /* el anterior vuelve a ser texto corrido */
     old.classList.remove('act'); old.style.minHeight = '';
@@ -4428,6 +4435,22 @@ function stActSet(v, how) {                            /* activa el versículo v
   if (!g) return;
   if (how === 'go') window.scrollTo({ top: Math.max(0, grpTop(g) - RUNH), behavior: 'auto' });
   else if (how !== 'keep') { const dy = hd.getBoundingClientRect().top - y0; if (Math.abs(dy) > 0.5) window.scrollBy(0, dy); }   /* el versículo tocado se queda donde estaba */
+}
+function stViewItemSync() {                            /* el renglón del ⋮: solo en un capítulo en Estudio */
+  const b = $('lsStView'); if (!b) return;
+  const show = !rd.on && stMulti() && pas.search == null && !pas.word;
+  b.hidden = !show;
+  if (show) { b.querySelector('span').textContent = stAll() ? 'Ver con pestañas' : 'Ver todo a la vista'; $('mnView').hidden = false; }
+}
+function stViewSet(v) {
+  if (v === stView) return;
+  stView = v;
+  try { localStorage.setItem(STV_KEY, v); } catch (_) { /* sin memoria */ }
+  keepPlace(placeRef(null), () => {                    /* lo que se ve se queda en su lugar */
+    if (v === 'all') stActSet(-1);
+    rdMirSync(); rd.runKey = null; rdRunLabel(); checkSticky($('listBody'));
+  });
+  stViewItemSync();
 }
 function stActStep(d) {                                /* deslizar de lado sobre el activo: el versículo siguiente (1) o el anterior (-1) */
   let n = $('listBody').querySelector('.ls-grp.act'); if (!n) return;
@@ -9537,10 +9560,12 @@ function rdMirSync() {
   const hs = rd.on ? [] : [...$('listBody').querySelectorAll('.ls-grp[data-v] > .lv-head')];
   const one = hs.length === 1, multi = hs.length > 1 && hs.every((h) => verseChap[+h.parentElement.dataset.v] === verseChap[+hs[0].parentElement.dataset.v]);
   document.body.classList.toggle('st-one', one);                        /* un solo versículo en Estudio: su cita ya está arriba, no se repite */
-  document.body.classList.toggle('st-multi', multi);                    /* un capítulo: sin renglón por versículo, los botones del que va arriba suben a la barra */
+  document.body.classList.toggle('st-multi', multi);
+  document.body.classList.toggle('st-all', multi && stView === 'all');                    /* un capítulo: sin renglón por versículo, los botones del que va arriba suben a la barra */
   const cur = one || multi ? rdRunCur() : null, g = cur && cur.matches && cur.matches('.ls-grp[data-v]') ? cur : (one ? hs[0].parentElement : null);
   if (stAct >= 0 && hs.length && !hs.some((h) => +h.parentElement.dataset.v === stAct)) { stAct = -1; rd.runKey = null; }   /* otro pasaje: ya no hay activo */
-  const h1 = null;                                                      /* un versículo o un capítulo usan pestañas, no botones en la barra */
+  const h1 = g && !one && (!multi || stView === 'all') ? g.querySelector(':scope > .lv-head .lv-h1') : null;   /* con pestañas (un versículo o un capítulo) no hay botones en la barra; con todo a la vista, los del versículo de arriba */
+  stViewItemSync();
   const on = !!h1 && !$('rdRun').hidden;                                /* con el buscador fijo a la vista; si no, quedan sus botones en su renglón */
   document.body.classList.toggle('st-mir', on);
   if (!on) { box.textContent = ''; box.dataset.k = ''; return; }
@@ -10192,7 +10217,8 @@ function syncMenuItems() {
     $('lsClose').hidden = gs.length < 2 || closed === gs.length;
     $('lsOpen').hidden = gs.length < 2 || closed === 0;
   }
-  $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull'].every((id) => $(id).hidden);
+  stViewItemSync();
+  $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull', 'lsStView'].every((id) => $(id).hidden);
 }
 
 /* ---------- compartir: el pasaje, su texto, las conexiones más votadas y el enlace ----------
@@ -10333,6 +10359,7 @@ const NOVEDADES = {
     ['Estudio de un capítulo:', ' toca un versículo para ver sus Conexiones, su Griego y Mis notas; las pestañas se quedan con él al desplazar.'],
     ['Otro versículo:', ' toca otro, o desliza de lado sobre el activo. Tocar la pestaña abierta la cierra, y se recuerda cuál usaste.'],
     ['Las opciones del versículo:', ' mantén presionado un versículo (en Lectura y en Estudio) para abrir su hoja.'],
+    ['Dos vistas del capítulo:', ' en el ⋮ elige «Ver todo a la vista» o «Ver con pestañas»; se recuerda.'],
     ['En voz alta:', ' la cita también se dicta, se escribe y se califica como el resto del versículo.'],
   ]
 };
@@ -10824,6 +10851,7 @@ function wireLista() {
   $('lsCopy').addEventListener('click', onCopy);
   try { localStorage.removeItem('conexiones-biblia-textos'); } catch (_) { /* sin memoria */ }   /* la elección de textos completos ya no se guarda */
   $('lsFull').addEventListener('click', () => keepPlace(placeRef(null), () => setFull(!ls.full)));
+  $('lsStView').addEventListener('click', () => stViewSet(stAll() ? 'tab' : 'all'));
   $('lsView').addEventListener('click', () => {
     if (!ls.cur) return;
     ls.view = ls.mode = ls.cur.view === 'txt' ? 'chips' : 'txt';   /* se queda para las búsquedas siguientes */
@@ -10912,8 +10940,8 @@ let hintBibT = 0;
 function hintBibSoon() {                                /* en la Biblia, un rato después de mostrar un pasaje: mantener presionado un versículo */
   clearTimeout(hintBibT);
   hintBibT = setTimeout(() => {                         /* en Lectura, tocarlo abre sus opciones; en Estudio, mantenerlo presionado lo copia */
-    const V = '#listBody .rd-v[data-v]', H = '#listBody .lv-head .lv-vt', C = rd.on ? [['vlong', V, 'Mantén presionado un versículo para ver sus opciones'], ['dtap', V, 'Toca dos veces un versículo para marcarlo']]
-      : [...(stMulti() ? [['stact', H, 'Toca un versículo para ver sus conexiones'], ['vlong', H, 'Mantén presionado un versículo para ver sus opciones']] : []),
+    const V = '#listBody .rd-v[data-v]', H = '#listBody .lv-head .lv-vt', tabs = stMulti() && !stAll(), C = rd.on ? [['vlong', V, 'Mantén presionado un versículo para ver sus opciones'], ['dtap', V, 'Toca dos veces un versículo para marcarlo']]
+      : [...(tabs ? [['stact', H, 'Toca un versículo para ver sus conexiones'], ['vlong', H, 'Mantén presionado un versículo para ver sus opciones']] : []),
         ['vhold', '#listBody a.lv-go, #listBody a.ls-go', 'Mantén presionada una conexión para copiarla']];
     const lim = innerHeight - ($('tabbar').offsetHeight || 0) - 8;   /* (encima de la barra de abajo) */
     for (const [k, sel, tx] of C) {
