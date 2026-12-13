@@ -380,6 +380,11 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .rd-nt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }  @media (hover: hover) { .rd-nt:hover { color: var(--ink); background: var(--grid); } }
 /* Lectura: la nota, ahí mismo debajo del versículo (el ✎ la muestra u oculta; tocarla la cambia) */
 .rd-ntp { display: block; margin: 6px 0 10px; text-indent: 0; }
+.rd-st { margin-left: 4px; padding: 4px 2px; border-radius: 4px; color: var(--ink-2); font: 600 0.8em/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.rd-st svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-st[aria-expanded="true"] { color: var(--ink); background: var(--grid); }  @media (hover: hover) { .rd-st:hover { color: var(--ink); background: var(--grid); } }
+.rd-stp { display: block; margin: 6px 0 10px; text-indent: 0; font-size: calc(16px * var(--fsr, 1)); }
+html.ico-nt-off .rd-nt, html.ico-nt-off .lv-vnt, html.ico-st-off .rd-st, html.ico-st-off .lv-vst { display: none; }   /* Mis ajustes: sin el ícono de la nota o del estudio */
 .rd-nbx { display: flex; align-items: flex-start; max-width: 860px; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); }
 .rd-note { flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; margin: 0; padding: 6px 10px; border: 0; border-radius: 0; background: none; color: var(--ink); font: 400 calc(14px * var(--fsr)) / 1.45 var(--font-body); text-align: left; cursor: pointer; }
 .rd-note .lv-nt { display: block; overflow: visible; }
@@ -2554,6 +2559,8 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
       <p class="cfg-l" id="cfgVerL">Versión de la Biblia</p>
       <div class="cfg-list" id="cfgVer" role="radiogroup" aria-labelledby="cfgVerL"></div>
       <label class="cfg-sw"><span><b>Palabras de Dios en rojo</b><small>Dios, el Ángel de Jehová y Jesús</small></span><input type="checkbox" role="switch" id="cfgWj"></label>
+      <label class="cfg-sw"><span><b>Ícono de nota</b><small>Al final de los versículos que tienen nota</small></span><input type="checkbox" role="switch" id="cfgIcoNt"></label>
+      <label class="cfg-sw"><span><b>Ícono de estudio</b><small>Al final de los versículos que están en un estudio</small></span><input type="checkbox" role="switch" id="cfgIcoSt"></label>
     </section>
     <section class="cfg-sec cfg-more" aria-labelledby="cfgLookH">
       <h3 class="cfg-h" id="cfgLookH">Apariencia</h3>
@@ -3209,6 +3216,15 @@ function applyWj(on, save) {
   const c = document.getElementById('cfgWj'); if (c) c.checked = on;
 }
 applyWj(wjOn, false);
+const ICO_KEYS = { nt: 'conexiones-biblia-ico-nota', st: 'conexiones-biblia-ico-estudio' };
+function icoOn(k) { try { return localStorage.getItem(ICO_KEYS[k]) !== '0'; } catch (_) { return true; } }
+function applyIco(k, on, save) {                        /* mostrar u ocultar el ícono de la nota (nt) o del estudio (st), en Lectura y Estudio */
+  document.documentElement.classList.toggle('ico-' + k + '-off', !on);
+  if (save) { try { localStorage.setItem(ICO_KEYS[k], on ? '1' : '0'); } catch (_) { /* sin memoria */ } }
+  const c = document.getElementById(k === 'nt' ? 'cfgIcoNt' : 'cfgIcoSt'); if (c) c.checked = on;
+  if (save && typeof rd !== 'undefined' && !rd.on && $('listBody')) { for (const p of $('listBody').querySelectorAll('.lv-pin')) delete p.dataset.k; checkSticky($('listBody')); }   /* la copia fija recortada se vuelve a medir */
+}
+applyIco('nt', icoOn('nt'), false); applyIco('st', icoOn('st'), false);
 /* Con un menú abierto (⋮, la velocidad o la voz de la lectura en voz alta), tocar fuera de él solo
    lo cierra: ese toque no hace nada más (no abre un versículo, no sigue un enlace, no copia ni pone el cursor).
    Se atiende antes que todo lo demás (en la ventana, al capturar) y se ignora el resto de ese mismo toque.
@@ -4266,7 +4282,7 @@ function checkSticky(root) {
       pin.append(c);
     }
     const copy = (src, cls) => { const q = el('p', cls); if (src && src.dataset.n) q.dataset.n = src.dataset.n; if (src) q.append(...[...src.childNodes].filter((n) => !(n.nodeType === 3 && n.data === '\u00a0') && !(n.classList && (n.classList.contains('lv-vnt') || n.classList.contains('lv-vst')))).map((n) => n.cloneNode(true))); pin.append(q); return q; };
-    const icons = vt ? [...vt.querySelectorAll(':scope > .lv-vnt, :scope > .lv-vst')].map((n) => n.cloneNode(true)) : [];
+    const icons = vt ? [...vt.querySelectorAll(':scope > .lv-vnt, :scope > .lv-vst')].filter((x) => x.offsetWidth).map((n) => n.cloneNode(true)) : [];
     const pt = copy(vt, 'lv-pt'), pt2 = v2 ? copy(v2, 'lv-pt lv-pt2') : null;   /* con «Las dos», también la BES */
     pin.style.height = '';
     const lh = parseFloat(getComputedStyle(pt).lineHeight) || 24, lh2 = pt2 ? parseFloat(getComputedStyle(pt2).lineHeight) || lh : lh;
@@ -4304,7 +4320,7 @@ function pinSync() {
     const hd = p.nextElementSibling, ht = hd ? hd.getBoundingClientRect().top : 1e9;
     p.classList.toggle('on', bar && ht < RUNH - 1 && p.getBoundingClientRect().bottom > RUNH + 1);
     p.classList.toggle('tts-cur', !!hd && hd.classList.contains('tts-cur'));
-    const ri = hd ? hd.querySelectorAll(':scope > .lv-vt > .lv-vnt, :scope > .lv-vt > .lv-vst') : [], pb = p.getBoundingClientRect().bottom;
+    const ri = hd ? [...hd.querySelectorAll(':scope > .lv-vt > .lv-vnt, :scope > .lv-vt > .lv-vst')].filter((x) => x.offsetWidth) : [], pb = p.getBoundingClientRect().bottom;
     p.classList.toggle('ico', ri.length > 0 && ri[ri.length - 1].getBoundingClientRect().top < pb - 1);   /* el último ícono de verdad ya empieza a quedar bajo la copia */   /* si la voz lee este versículo, también se marca */
   }
 }
@@ -4408,6 +4424,7 @@ function onListClick(e) {
   const px = t.closest('.lv-px');
   if (px) {                                             /* la × de la nota o de «En tu estudio»: la oculta (como su botón de arriba) */
     const v = +px.dataset.v, st = !!px.closest('.lv-stp');
+    if (px.closest('.rd-stp')) { rdStOpen.delete(v); mkPaintV(v); const a = $('listBody').querySelector('.rd-v[data-v="' + v + '"] .rd-st'); if (a) a.focus({ preventScroll: true }); return; }
     (st ? lvStOpen : lvNtOpen).delete(v); mkPaintV(v);
     const hb = $('listBody').querySelector('.ls-grp[data-v="' + v + '"] > .lv-head ' + (st ? '.lv-sb' : '.lv-nb')); if (hb) hb.focus({ preventScroll: true });
     return;
@@ -4455,6 +4472,7 @@ const LV_ST_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false
 const NOTE_SVG = LV_NT_ICON;                             /* la nota: el mismo ícono en Lectura y en Estudio (antes, «✎») */
 const lvNi = () => { const s = el('span', 'lv-ni'); s.innerHTML = NOTE_SVG; return s; };
 const lvStOpen = new Set(), lvNtOpen = new Set();       /* versículos con sus estudios o su nota a la vista (se conservan al redibujar) */
+const rdStOpen = new Set();                             /* en Lectura: versículos con sus estudios a la vista */
 const rdNtOpen = new Set();                             /* en Lectura: versículos con su nota a la vista */
 /* botones con cesto: el primer toque pregunta en el mismo botón («¿Quitar?»); el segundo hace la acción.
    Se deshace solo a los 4 s o al tocar en otro lado. trashSure(b, palabra) devuelve true en el segundo toque. */
@@ -4590,15 +4608,28 @@ function mkPaintEl(e, x, v) {
   } else if (e.classList.contains('rd-v')) {
     let w = e.querySelector(':scope > .rd-ntw');
     const first = e.dataset.ver === (rdTwo() ? 'rv' : mainVer()), ref = refText(+e.dataset.v, +e.dataset.e - +e.dataset.v);
+    const inSt = first && stCovers(v);
     if (!n) rdNtOpen.delete(v);
-    if (n && first) {                                   /* el ✎, solo en la primera columna */
-      if (!w) {
-        w = el('span', 'rd-ntw'); const a = el('a', 'rd-nt'); a.innerHTML = NOTE_SVG;
-        a.href = '#'; a.setAttribute('role', 'button'); a.dataset.v = e.dataset.v; a.dataset.e = e.dataset.e;
-        a.setAttribute('aria-label', 'Tu nota en ' + ref);
-        w.append('\u00a0', a); e.append(w);
-      }
-      w.querySelector('.rd-nt').setAttribute('aria-expanded', String(rdNtOpen.has(v)));
+    if (!inSt) rdStOpen.delete(v);
+    if ((n || inSt) && first) {                         /* la nota y el estudio, al final del versículo, solo en la primera columna */
+      if (!w) { w = el('span', 'rd-ntw'); w.append('\u00a0'); e.append(w); }
+      let a = w.querySelector('.rd-nt'), sa = w.querySelector('.rd-st');
+      if (n) {
+        if (!a) {
+          a = el('a', 'rd-nt'); a.innerHTML = NOTE_SVG;
+          a.href = '#'; a.setAttribute('role', 'button'); a.dataset.v = e.dataset.v; a.dataset.e = e.dataset.e;
+          a.setAttribute('aria-label', 'Tu nota en ' + ref); w.insertBefore(a, sa);
+        }
+        a.setAttribute('aria-expanded', String(rdNtOpen.has(v)));
+      } else if (a) a.remove();
+      if (inSt) {
+        if (!sa) {
+          sa = el('a', 'rd-st'); sa.innerHTML = LV_ST_ICON;
+          sa.href = '#'; sa.setAttribute('role', 'button'); sa.dataset.v = e.dataset.v; sa.dataset.e = e.dataset.e;
+          sa.setAttribute('aria-label', 'En qué estudios está ' + ref); w.append(sa);
+        }
+        sa.setAttribute('aria-expanded', String(rdStOpen.has(v)));
+      } else if (sa) sa.remove();
     } else if (w) w.remove();
     let np = e.nextElementSibling;                      /* su nota, debajo del versículo, si se pidió verla */
     if (np && !np.classList.contains('rd-ntp')) np = null;
@@ -4608,6 +4639,10 @@ function mkPaintEl(e, x, v) {
       const nt = np.querySelector('.lv-nt'); if (nt.textContent !== n) nt.textContent = n;
       np.querySelector('.rd-note').setAttribute('aria-label', 'Tu nota en ' + ref + ': ' + n + ' (toca para cambiarla)');
     } else if (np) np.remove();
+    const an = e.nextElementSibling && e.nextElementSibling.classList.contains('rd-ntp') ? e.nextElementSibling : e;   /* sus estudios, debajo (después de la nota) */
+    let sp = an.nextElementSibling; if (sp && !sp.classList.contains('rd-stp')) sp = null;
+    if (inSt && rdStOpen.has(v)) { const q = rdStudyPanel(v); if (sp) sp.replaceWith(q); else an.after(q); }
+    else if (sp) sp.remove();
   }
 }
 /* un solo versículo en Estudio = pestañas de texto bajo el versículo: Conexiones · Griego · Mis notas (solo se ve la elegida) */
@@ -4777,6 +4812,10 @@ function rdNotePanel(v, e) {                            /* Lectura: la nota deba
   bx.append(b, x); p.append(bx);
   return p;
 }
+function rdStudyPanel(v) {                              /* Lectura: en qué estudios está, debajo del versículo (como en Estudio) */
+  const p = el('span', 'rd-stp'); p.dataset.v = String(v); p.append(lvStudyPanel(v));
+  return p;
+}
 function lvNotePanel(v) {
   const p = el('div', 'lv-ntp'), bx = el('div', 'lv-nbox'), b = el('button', 'lv-note'); b.type = 'button'; b.dataset.v = String(v);
   b.append(lvNi(), el('span', 'lv-nt'));
@@ -4827,7 +4866,7 @@ function mkPaintAll() {
     const v = +h.parentElement.dataset.v;
     if (m[v] || h.classList.contains('mk-on') || h.classList.contains('mk-has') || (anySt && stCovers(v))) mkPaintEl(h, m[v] || null, v);
   }
-  for (const e of b.querySelectorAll('.rd-v[data-v], a.lv-go[data-v]')) { const v = +e.dataset.v; if (m[v] || e.classList.contains('mk-on')) mkPaintEl(e, m[v] || null, v); }
+  for (const e of b.querySelectorAll('.rd-v[data-v], a.lv-go[data-v]')) { const v = +e.dataset.v; if (m[v] || e.classList.contains('mk-on') || (e.classList.contains('rd-v') && ((anySt && stCovers(v)) || e.querySelector(':scope > .rd-ntw')))) mkPaintEl(e, m[v] || null, v); }   /* en Lectura, también los que están en un estudio */
 }
 /* la hoja: en Lectura es la del versículo; en Estudio, solo el marcador y la nota */
 function mkSwatchSync(v) {
@@ -8335,7 +8374,7 @@ function holdInit() {
     const hv = t.closest && t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-pin .lv-pt, .lv-pin .lv-pt2');   /* Estudio: el texto del versículo */
     if (hv) { const g = hv.closest('.ls-grp[data-v]'); if (g) return { verse: true, fn: () => { hintDone('vlong'); mkSheetOpen(+g.dataset.v, false); } }; }
     const rv = t.closest && t.closest('.rd-v[data-v]');                      /* Lectura: el texto (su número, su nota y sus botones se tocan) */
-    if (rv && !t.closest('.rd-n, .rd-cn, .rd-nt, .rd-ntp')) return { verse: true, fn: () => { hintDone('vlong'); rdSheetOpen(+rv.dataset.v, +rv.dataset.e, rv, false, { ctx: 'rd', mk: false }); } };
+    if (rv && !t.closest('.rd-n, .rd-cn, .rd-nt, .rd-st, .rd-ntp')) return { verse: true, fn: () => { hintDone('vlong'); rdSheetOpen(+rv.dataset.v, +rv.dataset.e, rv, false, { ctx: 'rd', mk: false }); } };
     const b = t.closest && t.closest('button');
     return b && b.hold ? { fn: b.hold } : null;
   };
@@ -9629,6 +9668,8 @@ function wireMode() {
       } else rdSheetOpen(v, +q.dataset.e, $('listBody').querySelector('.rd-v[data-v="' + v + '"]'), true, { ctx: 'rd', mk: true });
       return;
     }
+    const sb = t.closest('.rd-st');
+    if (sb) { e.preventDefault(); const v = +sb.dataset.v; if (rdStOpen.has(v)) rdStOpen.delete(v); else rdStOpen.add(v); mkPaintV(v); return; }   /* el estudio: en qué estudios está, ahí mismo */
     const b = t.closest('.rd-n, .rd-cn, .rd-nt'), sp = b ? b.closest('.rd-v[data-v]') : t.closest('.rd-v[data-v]');
     if (!sp || e.defaultPrevented) return;
     const nt = !!b && b.classList.contains('rd-nt');
@@ -11302,6 +11343,7 @@ function wireCfg() {
   cv.addEventListener('change', (e) => { if (e.target.name === 'cfgVer') applyVer(e.target.value, true); });
   const wj = $('cfgWj'); wj.checked = wjOn;
   wj.addEventListener('change', () => applyWj(wj.checked, true));
+  for (const [id, k] of [['cfgIcoNt', 'nt'], ['cfgIcoSt', 'st']]) { const c = $(id); c.checked = icoOn(k); c.addEventListener('change', () => applyIco(k, c.checked, true)); }
   $('cfgTheme').addEventListener('change', (e) => { if (e.target.name === 'cfgTheme') applyTheme(e.target.value, true); });
   $('acctDlg').addEventListener('change', (e) => { if (e.target.closest && e.target.closest('.cfg-more')) savedFlash($('acctDlg')); });   /* se guarda solo */
   applyTheme(savedTheme(), false);
