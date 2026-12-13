@@ -1887,6 +1887,7 @@ body.st-one .lv-tab[aria-selected="true"] { color: var(--ink); font-weight: 700;
 body.st-one .lv-tab small { font: 500 13px/1 var(--font-body); opacity: 0.7; }
 body.st-one .lv-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 340px) { body.st-one .lv-tabs { gap: 14px; } body.st-one .lv-tab { font-size: 14px; } }
+body.st-one .ls-grp.lv > .lv-tabs { position: sticky; top: calc(50px + var(--hh, 0px)); z-index: 4; }   /* con un solo versículo, las pestañas también se quedan arriba */
 body.st-one .ls-grp[data-tab="con"] > .og, body.st-one .ls-grp[data-tab="con"] > .lv-ntp, body.st-one .ls-grp[data-tab="con"] > .lv-stp { display: none; }
 body.st-one .ls-grp[data-tab="gr"] > :not(.lv-head):not(.lv-tabs):not(.og):not(.lv-pin) { display: none; }
 body.st-one .ls-grp[data-tab="no"] > .og, body.st-one .ls-grp[data-tab="no"] > .ls-box, body.st-one .ls-grp[data-tab="no"] > .lv-clab { display: none; }
@@ -4174,7 +4175,31 @@ function onListClick(e) {
   if (tb) {
     const g = tb.closest('.ls-grp'); let tt = tb.dataset.t;
     if (stMulti()) { if (g.dataset.tab === tt) tt = 'off'; lvTabG = tt; lvTabGSave(); }   /* en un capítulo, tocar la pestaña abierta la cierra */
-    lvTabSet(g, tt); stActPos(); return;
+    const y0 = grpTop(g) - RUNH, past = window.scrollY - y0, from = g.dataset.tab, ty = g._tabY || (g._tabY = {});
+    if (from && from !== 'off' && from !== tt) ty[from] = Math.max(0, past);   /* cada pestaña recuerda hasta dónde se bajó en ella */
+    const go = tt !== 'off' && from !== tt && past > 0;   /* (sin haber bajado al contenido, nada se mueve) */
+    if (go) g.style.minHeight = g.offsetHeight + 'px';  /* que la página no se encoja mientras cambia */
+    lvTabSet(g, tt); stActPos();
+    if (!go) { g.style.minHeight = ''; return; }
+    const T = y0 + (ty[tt] || 0); let n = 10, last = -1;   /* la otra: donde se quedó, o desde su principio (justo debajo de las pestañas) */
+    const put = () => {                                 /* (el griego llega después: se intenta un momento, hasta que la persona mueve la página) */
+      if (!g.isConnected) return;
+      const gt = g.getBoundingClientRect().top; let nat = 0;   /* lo que mide de verdad (sin soltar el alto de antes: la página no salta) */
+      for (const c of g.children) { const r = c.getBoundingClientRect(); if (r.height) nat = Math.max(nat, r.bottom - gt); }
+      nat += parseFloat(getComputedStyle(g).paddingBottom) || 0;
+      const doc = () => document.documentElement.scrollHeight - (rd.tail || 0);   /* (sin el relleno del final, que se ajusta solo) */
+      const need = Math.max(nat, T + window.innerHeight - (doc() - g.offsetHeight));
+      g.style.minHeight = need > nat + 1 ? need + 'px' : '';   /* una pestaña corta: espacio abajo para que su principio quede arriba */
+      const max = doc() - window.innerHeight;
+      if (max < T) g.style.minHeight = (g.offsetHeight + T - max + 1) + 'px';
+      window.scrollTo(0, T); last = window.scrollY;
+      if (--n > 0) setTimeout(() => {                   /* (si la página se movió sola por ser corta, se sigue; si la movió la persona, ya no) */
+        const y = window.scrollY;
+        if (y === last || (y < T && y >= document.documentElement.scrollHeight - window.innerHeight - 1)) put();
+      }, 120);
+    };
+    put();
+    return;
   }
   const ar = t.closest('.lv-addrow'); if (ar) { mkSheetOpen(+ar.dataset.v, false, true); return; }
   const mk = t.closest('.lv-mk, .lv-note'); if (mk) { mkSheetOpen(+mk.dataset.v, mk.classList.contains('lv-note'), true); return; }   /* el «+» y la nota: solo lo tuyo */
@@ -4384,21 +4409,21 @@ let stAct = -1, lvTabG = 'con';
 try { const s = localStorage.getItem(LVT_KEY); if (s === 'con' || s === 'gr' || s === 'no' || s === 'off') lvTabG = s; } catch (_) { /* sin memoria */ }
 const lvTabGSave = () => { try { localStorage.setItem(LVT_KEY, lvTabG); } catch (_) { /* sin memoria */ } };
 const stMulti = () => document.body.classList.contains('st-multi');
-function stActPos() {                                  /* el alto del versículo fijo: las pestañas se pegan debajo */
-  const g = $('listBody').querySelector('.ls-grp.act'); if (g) g.style.setProperty('--hh', lvCover(g) + 'px');
+function stActPos() {                                  /* el alto del versículo fijo: las pestañas se pegan debajo (también con un solo versículo) */
+  const lb = $('listBody'), g = lb.querySelector('.ls-grp.act') || (document.body.classList.contains('st-one') && lb.querySelector('.ls-grp.lv[data-v]')); if (g) g.style.setProperty('--hh', lvCover(g) + 'px');
 }
 function stActSet(v, how) {                            /* activa el versículo v (o ninguno, con -1); 'go': lo deja arriba */
   const lb = $('listBody'), old = lb.querySelector('.ls-grp.act'), g = v >= 0 ? lb.querySelector('.ls-grp.lv[data-v="' + v + '"]') : null;
   if (v >= 0 && !g) return;
   const hd = g && g.querySelector(':scope > .lv-head'), y0 = hd ? hd.getBoundingClientRect().top : 0;
   if (old && old !== g) {                              /* el anterior vuelve a ser texto corrido */
-    old.classList.remove('act');
+    old.classList.remove('act'); old.style.minHeight = '';
     const ov = +old.dataset.v, ob = old.querySelector(':scope > .lv-head .og-btn');
     if (ob && old.querySelector(':scope > .og')) ogToggle(ob);
     lvNtOpen.delete(ov); lvStOpen.delete(ov); mkPaintV(ov);
   }
   stAct = g ? v : -1;
-  if (g) { g.classList.add('act'); lvTabSet(g, lvTabG); hintDone('stact'); }
+  if (g) { g.classList.add('act'); g._tabY = {}; lvTabSet(g, lvTabG); hintDone('stact'); }
   stActPos(); rd.runKey = null; rdRunLabel();
   if (!g) return;
   if (how === 'go') window.scrollTo({ top: Math.max(0, grpTop(g) - RUNH), behavior: 'auto' });
