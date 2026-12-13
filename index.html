@@ -1947,6 +1947,8 @@ body.st-multi:not(.st-all) .ls-grp.lv { padding-bottom: 0; }
 body.st-multi:not(.st-all) .ls-grp.lv + .ls-grp.lv { margin-top: 0; }
 body.st-multi:not(.st-all) .ls-grp.lv:not(.act) > .lv-head { padding-top: 6px; padding-bottom: 6px; border-bottom: 0; }   /* los demás versículos, como texto corrido */
 body.st-multi .ls-grp.act { margin: 10px 0; }
+body.st-all .ls-grp.lv.closed { padding-bottom: 0; }   /* todo a la vista: los versículos con sus conexiones cerradas van juntos, sin hueco entre ellos */
+body.st-all .ls-grp.lv.closed + .ls-grp.lv { margin-top: 0; }
 @media (max-width: 640px) { body.st-multi .ls-grp.act > .lv-tabs { margin: 0 -12px; padding: 0 14px; } }
 @media (pointer: coarse) { body.rd-on .rd-v, body.st-multi .lv-vt, body.st-one .lv-vt, .lv-pt { -webkit-touch-callout: none; user-select: none; } }   /* la pulsación larga abre la hoja: sin selección de texto */
 body.st-multi .lv-vt[data-n]::before, body.st-multi .lv-pt[data-n]::before { content: attr(data-n); margin-right: 6px; font: 700 0.72em/1 var(--font-body); color: var(--ink-2); font-variant-numeric: lining-nums; vertical-align: 0.2em; }
@@ -4425,12 +4427,17 @@ function stActSet(v, how) {                            /* activa el versículo v
   const hd = g && g.querySelector(':scope > .lv-head'), y0 = hd ? hd.getBoundingClientRect().top : 0;
   if (old && old !== g) {                              /* el anterior vuelve a ser texto corrido */
     old.classList.remove('act'); old.style.minHeight = '';
+    if (old._shut) { setGroup(old, false); old._shut = false; }   /* si lo abrió el activar, vuelve a quedar cerrado */
     const ov = +old.dataset.v, ob = old.querySelector(':scope > .lv-head .og-btn');
     if (ob && old.querySelector(':scope > .og')) ogToggle(ob);
     lvNtOpen.delete(ov); lvStOpen.delete(ov); mkPaintV(ov);
   }
   stAct = g ? v : -1;
-  if (g) { g.classList.add('act'); g._tabY = {}; lvTabSet(g, lvTabG); hintDone('stact'); }
+  if (g) {
+    g.classList.add('act'); g._tabY = {};
+    if (g.classList.contains('closed')) { setGroup(g, true); g._shut = true; requestAnimationFrame(() => measureRows(g)); }   /* con las conexiones cerradas, el versículo activo las abre */
+    lvTabSet(g, lvTabG); hintDone('stact');
+  }
   stActPos(); rd.runKey = null; rdRunLabel();
   if (!g) return;
   if (how === 'go') window.scrollTo({ top: Math.max(0, grpTop(g) - RUNH), behavior: 'auto' });
