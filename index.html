@@ -7859,6 +7859,7 @@ function mzVozLive(v) {                                 /* mientras se dicta: ca
     else w.e.classList.remove('v', 'ok', 'mal');
   });
   const lw = last >= 0 && mz.ws[last]; if (lw) mzSee(lw.e);
+  if (!v.auto && last === mz.ws.length - 1 && sc.ok.has(last)) { v.auto = true; setTimeout(() => mzVozEnd(v), 700); }   /* dijo la última palabra: se pausa solo y pasa a revisar */
 }
 function mzVozAbort() {                                 /* se calla el micrófono (y se quita lo marcado) */
   const v = mz.voz; if (!v) return;
@@ -7881,6 +7882,12 @@ function mzVozReview(err) {
   if (!text) return fail('No se escuchó nada. Revisa el micrófono e inténtalo otra vez.');
   const sc = mzScore(text); v.state = 'review'; v.n = sc.n; v.ok = sc.ok; v.extra = sc.extra;
   mzVozUi(); mzVozShow();
+}
+function mzVozEnd(v) {                                  /* terminar de escuchar y revisar lo dicho (si el navegador no termina solo, se termina igual) */
+  if (mz.voz !== v || v.state !== 'on') return;
+  v.stop = true;
+  try { v.rec.stop(); } catch (_) { mzVozReview(); return; }
+  setTimeout(() => { if (mz.voz === v && v.state === 'on') { try { v.rec.abort(); } catch (_) { /* nada */ } mzVozReview(); } }, 1500);
 }
 function mzVozStart() {
   if (!MZ_SR || mz.p !== 'voz' || mz.done) return;
@@ -8736,7 +8743,7 @@ function wireMz() {
   $('mzAgain').addEventListener('click', () => { if (mz.ws.length) mzStep(mzMemo() ? mz.p : 'memoria'); });   /* la misma etapa, otra vez */
   $('mzVoz').hidden = !MZ_SR;                           /* sin reconocimiento de voz (Firefox), no se ofrece */
   $('mzSeg').querySelector('[data-p="voz"]').hidden = !MZ_SR; $('mzSeg').classList.toggle('mz-5', !!MZ_SR);
-  $('mzMic').addEventListener('click', () => { const v = mz.voz; if (v && v.state === 'on') { v.stop = true; try { v.rec.stop(); } catch (_) { mzVozReview(); return; } setTimeout(() => { if (mz.voz === v && v.state === 'on') { try { v.rec.abort(); } catch (_) { /* nada */ } mzVozReview(); } }, 1500); } else mzVozStart(); });   /* si el navegador no termina solo, se termina igual */
+  $('mzMic').addEventListener('click', () => { const v = mz.voz; if (v && v.state === 'on') mzVozEnd(v); else mzVozStart(); });
   $('mzVozAg').addEventListener('click', () => { if (mz.ws.length) mzStep('voz'); });
   $('mzVozOk').addEventListener('click', mzVozGrade);
   $('mzAddR').addEventListener('click', mzAddCur);
@@ -10562,7 +10569,7 @@ const NOVEDADES = {
     ['Ocultar:', ' un deslizador te deja ocultar más o menos palabras.'],
     ['De memoria:', ' sin cuadro: escribes la primera letra y la palabra aparece en su lugar. La Pista queda arriba del teclado.'],
     ['El resultado:', ' una tarjeta dice cómo te fue; elige «Otra vez» o sigue con el paso que viene.'],
-    ['En voz alta:', ' solo el micrófono, grande; lo que dices se escribe en el versículo.'],
+    ['En voz alta:', ' solo el micrófono, grande; lo que dices se escribe en el versículo, y al decir la última palabra se pausa solo.'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
