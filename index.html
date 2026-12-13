@@ -147,7 +147,7 @@ h1 { font: 600 clamp(32px, 4.8vw, 48px)/1.02 var(--font-display); letter-spacing
   .src.stl, .src.mkl, .src.mzl, .src.std, .src.stp, .src.cfgd:not(.ask) { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; }
   .src.stl[open], .src.mkl[open], .src.mzl[open], .src.std[open], .src.stp[open], .src.cfgd:not(.ask)[open] { display: flex; flex-direction: column; }
   :is(.src.stl, .src.mkl, .src.mzl, .src.std, .src.stp, .src.cfgd:not(.ask)) > .src-body { flex: 1 0 auto; }
-  :is(.src.stl, .src.mkl, .src.mzl, .src.std, .src.stp, .src.cfgd:not(.ask)) > .src-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  :is(.src.stl, .src.mkl, .src.mzl, .src.std, .src.stp, .src.cfgd:not(.ask)) > .src-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-right: 16px; }
 }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 
@@ -366,6 +366,10 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-ni svg { display: block; width: 1.05em; height: 1.05em; margin-top: 0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rd-nt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lv-nt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lv-vnt { display: inline-block; margin-left: 4px; padding: 3px 3px; border-radius: 4px; color: var(--ink-2); font-size: 0.8em; line-height: 1; vertical-align: baseline; text-decoration: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.lv-vnt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lv-vnt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
+@media (hover: hover) { .lv-vnt:hover { color: var(--ink); background: var(--grid); } }
 .rd-nt { padding: 4px 2px; border-radius: 4px; color: var(--ink-2); font: 600 0.8em/1 var(--font-body); text-decoration: none; cursor: pointer; }
 .rd-nt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }  @media (hover: hover) { .rd-nt:hover { color: var(--ink); background: var(--grid); } }
 /* Lectura: la nota, ahí mismo debajo del versículo (el ✎ la muestra u oculta; tocarla la cambia) */
@@ -571,8 +575,9 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .mz-voz { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--grid); }
 .mz-voz[hidden], #mzVozB[hidden], .mz-mic[hidden] { display: none; }
 .mzd.mz-focus { touch-action: pan-y; overscroll-behavior: none; }   /* de lado cambia de nivel; el navegador no lo usa para ir atrás */
-.mz-mic { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0 auto; padding: 0; border-radius: 50%; }   /* solo el micrófono */
-.mz-mic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.mz-mic { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto; padding: 0; border-radius: 50%; }   /* solo el micrófono (.btn, más abajo, le ponía 34 px de alto: salía un óvalo) */
+#mzMicI { display: grid; place-items: center; width: 44px; height: 44px; line-height: 0; }
+.mz-mic svg { display: block; width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mz-mic.on { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
 .mz-mic.on svg { fill: currentColor; animation: mzpulse 1.1s ease-in-out infinite; }
 @keyframes mzpulse { 50% { opacity: 0.35; } }
@@ -828,6 +833,7 @@ body.bars-hid .tts { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)
 .totop.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 0.18s, transform 0.18s; }   /* a un tercio de la pantalla desde abajo, a la derecha; al menos 12 px arriba de la barra de abajo */
 /* con el teclado abierto, hasta abajo: sobre la barra de las secciones (o el teclado, si la barra no se ve o el teclado la tapa) */
 body.kb-open .totop { top: calc(100% - var(--tabv) - 36px); }
+body.kb-open .mzd.mz-focus[open] { top: var(--vvt, 0px); bottom: auto; height: var(--vvh, 100%); max-height: var(--vvh, 100%); }   /* la práctica, arriba del teclado: el consejo y los controles (pegados abajo) no se tapan */
 body.kb-open.kb-over .totop { top: calc(100% - var(--kbb, 0px) - 36px); }   /* donde el teclado tapa la página en lugar de achicarla (iPhone) */
 .totop svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .totop:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -1141,7 +1147,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 @media (hover: hover) { .pk-rc:hover { background: var(--grid); } }
 .pk-empty { margin: 16px 20px; color: var(--ink-2); }
 @media (max-width: 640px) { .src.pkd { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; } .pk-head { padding-top: calc(10px + env(safe-area-inset-top, 0px)); } }
-.src-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+.src-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
 .src-head h2 { margin: 0; font: 600 28px/1.1 var(--font-display); letter-spacing: -0.01em; }
 .src-x { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); font-size: 22px; line-height: 1; }
 @media (hover: hover) { .src-x:hover { background: var(--grid); } }
@@ -1292,7 +1298,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .wd-more { margin: 12px 0 4px; }
 .wd { width: min(460px, calc(100vw - 20px)); max-height: calc(100vh - 20px); max-height: calc(100% - 20px); padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); overscroll-behavior: contain; }
 .wd::backdrop { background: rgba(0, 0, 0, 0.45); }
-.wd-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+.wd-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 13px 15px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
 .wd-word { display: block; font: 400 34px/1.35 var(--font-heb); text-align: left; }
 .wd-word:lang(grc) { font: 400 30px/1.35 var(--font-grc); }
 .wd-tr { display: block; color: var(--ink-2); font-size: 14px; }
@@ -1765,6 +1771,10 @@ body.rd-fix:not(.rd-on) #lsMenuBtn { visibility: hidden; }   /* el ⋮ ya está 
 body:not(.ord-on) #rdFlt, body.rd-on #rdFlt { display: none; }
 .rd-run-b #rdFlt { position: relative; }
 #rdFlt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.rd-run.flt-in .rd-run-t { margin-right: 36px; }                      /* el embudo dentro del buscador: a la izquierda de la lupa */
+.rd-run.flt-in .rd-run-b #rdFlt { position: absolute; top: 7px; left: var(--fltl, 0); z-index: 1; width: 36px; height: 36px; background: none; }
+.rd-run.flt-in .rd-run-b #rdFlt svg { width: 20px; height: 20px; }
+@media (hover: hover) { .rd-run.flt-in .rd-run-b #rdFlt:hover { background: rgba(127, 127, 127, 0.16); border-radius: 50%; } }
 .rd-fltn { position: absolute; top: 1px; right: -1px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: var(--ink); color: var(--surface); font: 700 11px/17px var(--font-body); text-align: center; }
 .rd-fltn[hidden], .flt-chips[hidden] { display: none; }
 body:not(.ord-on) .flt-chips, body.rd-on .flt-chips { display: none; }
@@ -1886,6 +1896,7 @@ body.st-one .lv-tab[aria-selected="true"] { color: var(--ink); font-weight: 700;
 body.st-one .lv-tab small { font: 500 13px/1 var(--font-body); opacity: 0.7; }
 body.st-one .lv-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 340px) { body.st-one .lv-tabs { gap: 14px; } body.st-one .lv-tab { font-size: 14px; } }
+body.st-one .ls-grp.lv > .lv-tabs { position: sticky; top: calc(50px + var(--hh, 0px)); z-index: 4; }   /* con un solo versículo, las pestañas también se quedan arriba */
 body.st-one .ls-grp[data-tab="con"] > .og, body.st-one .ls-grp[data-tab="con"] > .lv-ntp, body.st-one .ls-grp[data-tab="con"] > .lv-stp { display: none; }
 body.st-one .ls-grp[data-tab="gr"] > :not(.lv-head):not(.lv-tabs):not(.og):not(.lv-pin) { display: none; }
 body.st-one .ls-grp[data-tab="no"] > .og, body.st-one .ls-grp[data-tab="no"] > .ls-box, body.st-one .ls-grp[data-tab="no"] > .lv-clab { display: none; }
@@ -1908,6 +1919,47 @@ body.st-one .og-o { font-size: calc(24px * var(--fs)); }
 body.st-one .og-ws[lang="grc"] .og-o { font-size: calc(24px * var(--fs)); }
 body.st-one .og-g { font-size: calc(14px * var(--fsr)); color: var(--ink-2); }
 body.st-one .og { padding: 14px 0 12px; border-bottom: 0; }               /* un capítulo completo: sin renglón por versículo; el número va pegado al texto y los botones suben a la barra */
+body.st-multi .ls-grp.act .lv-tabs { display: flex; gap: 22px; padding: 0 2px; border-bottom: 1px solid var(--grid); background: var(--surface); }
+body.st-multi .ls-grp.act .lv-tab { position: relative; flex: none; margin: 0 0 -1px; padding: 12px 0 10px; border: 0; border-bottom: 2.5px solid transparent; background: none; color: var(--ink-2); font: 500 15px/1.2 var(--font-body); cursor: pointer; }
+body.st-multi .ls-grp.act .lv-tab[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+body.st-multi .ls-grp.act .lv-tab small { font: 500 13px/1 var(--font-body); opacity: 0.7; }
+body.st-multi .ls-grp.act .lv-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 340px) { body.st-multi .ls-grp.act .lv-tabs { gap: 14px; } body.st-multi .ls-grp.act .lv-tab { font-size: 14px; } }
+body.st-multi .ls-grp.act[data-tab="con"] > .og, body.st-multi .ls-grp.act[data-tab="con"] > .lv-ntp, body.st-multi .ls-grp.act[data-tab="con"] > .lv-stp { display: none; }
+body.st-multi .ls-grp.act[data-tab="gr"] > :not(.lv-head):not(.lv-tabs):not(.og):not(.lv-pin) { display: none; }
+body.st-multi .ls-grp.act[data-tab="no"] > .og, body.st-multi .ls-grp.act[data-tab="no"] > .ls-box, body.st-multi .ls-grp.act[data-tab="no"] > .lv-clab { display: none; }
+body.st-multi .ls-grp.act .lv-clab { display: none; }
+body.st-multi .ls-grp.act[data-tab="no"] > .lv-addrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 2px; border: 0; background: none; color: var(--ink); font: 600 15px/1 var(--font-body); text-align: left; cursor: pointer; }
+.lv-addrow i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--grid); font-style: normal; font-size: 18px; font-weight: 500; }
+body.st-multi .ls-grp.act[data-tab="no"] > .lv-gone { display: block; margin: 10px 2px 0; color: var(--ink-2); font-size: 14px; }
+body.st-multi .ls-grp.act .lv-px, body.st-multi .ls-grp.act .lv-phd, body.st-multi .ls-grp.act .lv-stn { display: none; }
+body.st-multi .ls-grp.act .lv-ntp, body.st-multi .ls-grp.act .lv-stp { border-bottom: 0; padding: 12px 0 4px; }
+body.st-multi .ls-grp.act .lv-ntp { position: relative; overflow: hidden; }
+body.st-multi .ls-grp.act .lv-ntp::after { content: 'Borrar'; position: absolute; top: 12px; bottom: 4px; right: 0; width: 96px; display: grid; place-items: center; background: #c0392b; color: #fff; font: 600 14px var(--font-body); border-radius: 0 6px 6px 0; }
+body.st-multi .ls-grp.act .lv-nbox { position: relative; z-index: 1; transition: transform 0.18s ease; touch-action: pan-y; }
+body.st-multi .ls-grp.act .lv-sti { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--grid); border-radius: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+body.st-multi .ls-grp.act .lv-sti b { text-decoration: underline; }
+body.st-multi .ls-grp.act .lv-sti span { color: var(--ink-2); font-size: 14px; }
+body.st-multi .ls-grp.act .og-ws { gap: 14px 16px; }
+body.st-multi .ls-grp.act .og-w { min-width: 0; padding: 2px 0; border: 0; background: none; align-items: flex-start; -webkit-touch-callout: none; user-select: none; }
+body.st-multi .ls-grp.act .og-tr { display: none; }
+body.st-multi .ls-grp.act .og-o { font-size: calc(24px * var(--fs)); }
+body.st-multi .ls-grp.act .og-ws[lang="grc"] .og-o { font-size: calc(24px * var(--fs)); }
+body.st-multi .ls-grp.act .og-g { font-size: calc(14px * var(--fsr)); color: var(--ink-2); }
+body.st-multi .ls-grp.act .og { padding: 14px 0 12px; border-bottom: 0; }
+body.st-multi:not(.st-all) .ls-grp.lv:not(.act) > :not(.lv-head):not(.lv-pin) { display: none; }   /* solo el versículo activo lleva pestañas y contenido; los demás, texto corrido */
+body.st-multi .ls-grp.act > .lv-tabs { position: sticky; top: calc(50px + var(--hh, 0px)); z-index: 4; margin: 0 -16px; padding: 0 18px; }   /* las pestañas se quedan pegadas bajo el versículo fijo */
+body.st-multi .ls-grp.act > .lv-head { border-bottom: 0; }
+body.st-multi .ls-grp.act[data-tab="off"] > :not(.lv-head):not(.lv-tabs):not(.lv-pin) { display: none; }   /* con la pestaña cerrada: solo el versículo y sus pestañas */
+body.st-multi .lv-head .lv-vt { cursor: pointer; }
+body.st-multi:not(.st-all) .ls-grp.lv { padding-bottom: 0; }
+body.st-multi:not(.st-all) .ls-grp.lv + .ls-grp.lv { margin-top: 0; }
+body.st-multi:not(.st-all) .ls-grp.lv:not(.act) > .lv-head { padding-top: 6px; padding-bottom: 6px; border-bottom: 0; }   /* los demás versículos, como texto corrido */
+body.st-multi .ls-grp.act { margin: 10px 0; }
+body.st-all .ls-grp.lv.closed { padding-bottom: 0; }   /* todo a la vista: los versículos con sus conexiones cerradas van juntos, sin hueco entre ellos */
+body.st-all .ls-grp.lv.closed + .ls-grp.lv { margin-top: 0; }
+@media (max-width: 640px) { body.st-multi .ls-grp.act > .lv-tabs { margin: 0 -12px; padding: 0 14px; } }
+@media (pointer: coarse) { body.rd-on .rd-v, body.st-multi .lv-vt, body.st-one .lv-vt, .lv-pt { -webkit-touch-callout: none; user-select: none; } }   /* la pulsación larga abre la hoja: sin selección de texto */
 body.st-multi .lv-vt[data-n]::before, body.st-multi .lv-pt[data-n]::before { content: attr(data-n); margin-right: 6px; font: 700 0.72em/1 var(--font-body); color: var(--ink-2); font-variant-numeric: lining-nums; vertical-align: 0.2em; }
 .rdm { flex: none; display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 4px; border: 0; border-radius: 18px; background: none; color: var(--ink-2); font: 600 21px/1 var(--font-body); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rdm svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
@@ -1933,6 +1985,98 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 .lv-vb { flex: none; display: inline-block; height: 4px; border-radius: 2px; background: var(--ink-2); opacity: 0.55; }
 .lv-meta .ls-k { flex: none; width: 10px; height: 10px; min-width: 0; padding: 0; border-width: 1.5px; font-size: 0; line-height: 0; overflow: hidden; }
 .rdc-t svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+/* ---- el × de cerrar una ventana, igual en todas: 38 px, sin marco ni relleno, el mismo trazo ---- */
+.src-x:not(.src-ok):not(.mz-plusb), .btn.rds-x, .news-x, .mz-xb { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 38px; height: 38px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.news-x { margin: 0 0 -8px 0; }
+.src-x:not(.src-ok):not(.mz-plusb) .xi, .rds-x .xi, .news-x .xi, .mz-xb svg { width: 18px; height: 18px; stroke-width: 2.2; }
+@media (hover: hover) { .src-x:not(.src-ok):not(.mz-plusb):hover, .btn.rds-x:hover, .news-x:hover, .mz-xb:hover { background: var(--grid); color: var(--ink); } }
+.src-x:not(.src-ok):not(.mz-plusb):focus-visible, .btn.rds-x:focus-visible, .news-x:focus-visible, .mz-xb:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; background: none; }
+
+/* ---------- 1.2.0-beta: el repaso, más simple ----------
+   Arriba: la × a la izquierda, los pasos (puntos y su nombre) al centro y el ⋮ a la derecha (velocidad de la voz, compartir,
+   configuración). Abajo: la bocina y un solo botón grande. Ocultar, con un deslizador; De memoria, sin cuadro (se ve la palabra
+   donde va); el resultado, en una tarjeta; En voz alta, solo el micrófono. */
+.mzd.mz-focus .mz-top { float: none; display: flex; align-items: center; gap: 4px; margin: 0 -8px 2px; min-height: 52px; }
+.mzd.mz-focus .mz-top .mz-xb { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; }
+.mzd.mz-focus .mz-top .mz-xb svg { width: 22px; height: 22px; }
+.mz-mb svg { fill: currentColor; stroke: none; }
+.mz-stp { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.mz-dots { display: flex; align-items: center; }
+.mz-dt { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; transition: width 0.2s ease; }
+.mz-dt::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--ink-2); opacity: 0.35; transition: width 0.2s ease, opacity 0.2s ease; }
+.mz-dt.done::before { background: var(--go); opacity: 0.6; }
+.mz-dt[aria-current="step"] { width: 40px; }
+.mz-dt[aria-current="step"]::before { width: 26px; background: var(--go); opacity: 1; }
+.mz-dt:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 8px; }
+.mz-stn { font: 600 11.5px/1.2 var(--font-body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.mz-top .mz-rbox { flex: none; }
+.mz-top #mzRates { top: calc(100% + 4px); bottom: auto; right: 0; left: auto; min-width: 230px; }
+.mz-top #mzRates .mn-h { padding: 8px 12px 2px; font: 600 11.5px/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.mz-top #mzRates .mn-sep { height: 1px; margin: 6px 4px; background: var(--grid); }
+.mz-top #mzRates button[data-act] svg { fill: none; }
+/* abajo */
+.mzd.mz-focus .mz-ctl { grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.mzd.mz-focus .mz-ctl.mz-novoz { grid-template-columns: minmax(0, 1fr); }
+.mzd.mz-focus .mz-ctl.mz-novoz .mz-aud { display: none; }
+.mzd.mz-focus :is(.mz-fwd, #mzBack) { display: none; }
+.mzd.mz-focus .mz-aud .mz-t { width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--grid); }
+.mzd.mz-focus .mz-mid { display: flex; }
+.mzd.mz-focus .mz-mid > :is(#mzOn, #mzOk) { flex: 1 1 auto; height: 54px; border-radius: 27px; flex-direction: row; gap: 8px; padding: 0 12px; }
+.mzd.mz-focus .mz-mid > :is(#mzOn, #mzOk) > span { font-size: 17px; letter-spacing: 0; white-space: nowrap; overflow: visible; }
+.mzd.mz-focus .mz-foot { border-top: 0; padding-top: 6px; }
+.mzd.mz-focus .mz-foot:is(.mz-mt, .mz-vo, .mz-rs) #mzCtl { display: none; }
+.mzd.mz-focus .mz-foot.mz-mt { border-top: 1px solid var(--grid); }
+.src-body .mz-foot .mz-tip:empty { margin: 0; }
+/* Ocultar: el deslizador */
+.mz-slr { flex-wrap: nowrap; gap: 12px; margin: 0 0 10px; align-items: center; color: var(--ink-2); }
+.mz-slr svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#mzSl { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
+#mzSl::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--go) var(--p), var(--grid) var(--p)); }
+#mzSl::-moz-range-track { height: 6px; border-radius: 3px; background: var(--grid); }
+#mzSl::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--go); }
+#mzSl::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); }
+#mzSl::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); }
+#mzSl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+/* De memoria: sin cuadro; «Pista» arriba del teclado. El campo sigue ahí (invisible) para que salga el teclado */
+.mz-typ { position: relative; margin-top: 0; min-height: 44px; }
+.mz-typ .mz-in { position: absolute; left: 0; top: 0; width: 1px; height: 1px; min-width: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.mz-pista { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 8px; border: 0; border-radius: 22px; background: none; color: var(--ink-2); font: 600 15px/1 var(--font-body); cursor: pointer; }
+.mz-pista svg { width: 22px; height: 22px; fill: none; stroke: var(--mkc-amarillo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mz-pista:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (hover: hover) { .mz-pista:hover { background: var(--grid); } }
+/* el resultado, en una tarjeta */
+.src-body .mz-res { margin: 0 0 4px; padding: 14px 14px 14px; border: 1px solid var(--grid); border-radius: 22px; background: var(--surface); }
+.mz-meas #mzRes { min-height: 196px; }
+.mz-rh { display: flex; align-items: center; gap: 14px; }
+.mz-ring { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--go); color: var(--go-ink); }
+.mz-ring svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mz-res.mz-bad .mz-ring { background: var(--mkc-amarillo); color: #3a2c00; }
+.mz-rtx { min-width: 0; }
+.src-body .mz-res .mz-rt { margin: 0; font: 650 20px/1.25 var(--font-body); color: var(--ink); }
+.src-body .mz-res .mz-rs { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.src-body .mz-res .mz-rn { margin: 10px 2px 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.4; }
+.src-body .mz-res .mz-rn:empty, .src-body .mz-res .mz-rs:empty { display: none; }
+.mz-res .mz-row { flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.mz-res .mz-row .btn { flex: 1 1 0; min-width: 0; height: 50px; border-radius: 25px; font-size: 16px; }
+.mz-res .mz-row .btn svg { width: 20px; height: 20px; }
+.mz-nx { background: var(--go); border-color: var(--go); color: var(--go-ink); }
+.mz-nx .i-ok, .mz-nx.last .i-nx { display: none; }
+.mz-nx.last .i-ok { display: block; }
+.mz-res.mz-bad #mzAgain { background: var(--go); border-color: var(--go); color: var(--go-ink); }
+.mz-res.mz-bad .mz-nx { background: var(--surface); border-color: var(--axis); color: var(--ink); }
+.mz-res #mzAddR { order: 3; flex: 1 1 100%; height: 44px; }
+/* En voz alta: el micrófono grande, redondo y verde */
+.mzd.mz-focus .btn.mz-mic { width: 88px; height: 88px; border: 0; background: var(--go); color: var(--go-ink); }
+.mzd.mz-focus #mzMicI { width: 40px; height: 40px; }
+.mzd.mz-focus .mz-mic svg { width: 40px; height: 40px; }
+.mzd.mz-focus .mz-mic.on { background: var(--go); color: var(--go-ink); box-shadow: 0 0 0 12px color-mix(in srgb, var(--go) 22%, transparent), 0 0 0 26px color-mix(in srgb, var(--go) 10%, transparent); }
+.mzd.mz-focus .mz-voz { padding-top: 0; }
+.mz-mem.mz-ov .mz-voz { padding: 30px 0 22px; }
+.mz-voz-t { text-align: center; }
+#mzVozB .btn { flex: 1 1 0; height: 50px; border-radius: 25px; font-size: 16px; }
+.mz-res .mz-row .btn > span { white-space: nowrap; }
+@media (max-width: 340px) { .mz-res .mz-row { gap: 8px; } .mz-res .mz-row .btn { font-size: 14.5px; gap: 5px; padding: 0 8px; } .mz-res .mz-row .btn svg { width: 17px; height: 17px; } }
+@media (max-width: 340px) { .mz-dt { width: 22px; } .mz-dt[aria-current="step"] { width: 34px; } .mz-dt[aria-current="step"]::before { width: 22px; } }
 </style>
 </head>
 <body>
@@ -2037,6 +2181,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
                   <button type="button" role="menuitem" id="lsClose"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg><span>Ver solo los versículos</span></button>
                   <button type="button" role="menuitem" id="lsOpen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg><span>Ver todas las conexiones</span></button>
                   <button type="button" role="menuitem" id="lsView" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver compacto</span></button>
+                  <button type="button" role="menuitem" id="lsStView" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Ver todo a la vista</span></button>
                   <button type="button" role="menuitem" id="lsFull" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>Ver textos completos</span></button>
                   <button type="button" role="menuitem" id="lsRep" data-rep><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8l9.2 16H2.8z"/><path d="M12 10v4.6"/><path d="M12 17.4v.2"/></svg><span>Reportar un error</span></button>
                 </div>
@@ -2256,6 +2401,9 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
         <button type="button" data-p="voz" aria-pressed="false" aria-label="En voz alta"><span class="mz-l">En voz alta</span><span class="mz-s" aria-hidden="true">Voz</span></button>
       </div>
       <button class="mz-xb" type="button" id="mzExit" aria-label="Salir de la práctica" title="Salir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      <div class="mz-stp" id="mzStp"><div class="mz-dots" id="mzDots" role="group" aria-label="Pasos de la práctica"></div><div class="mz-stn" id="mzStn" aria-hidden="true"></div></div>
+      <div class="mz-rbox"><button class="mz-xb mz-mb" type="button" id="mzRate" aria-haspopup="menu" aria-expanded="false" aria-controls="mzRates" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
+        <div class="menu-pop" id="mzRates" role="menu" aria-label="Más opciones" hidden></div></div>
     </div>
     <div class="mz-tx" id="mzTx"></div>
     </div>
@@ -2301,14 +2449,14 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
     </div>
     <div class="mz-foot" id="mzFoot" hidden>
       <p class="mz-tip" id="mzTip"></p>
-      <div class="mz-row mz-lvr" id="mzOcultar" hidden>
-        <button class="btn mz-pm" type="button" id="mzLess" aria-label="Ocultar menos palabras" title="Ocultar menos">−</button>
-        <span class="mz-lv" id="mzLv" aria-live="polite"></span>
-        <button class="btn mz-pm" type="button" id="mzMore" aria-label="Ocultar más palabras" title="Ocultar más">+</button>
+      <div class="mz-row mz-slr" id="mzOcultar" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <input type="range" id="mzSl" min="1" max="4" step="1" value="1" aria-label="Cuántas palabras ocultar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>
       </div>
       <div class="mz-mem" id="mzMem" hidden>
         <div id="mzType">
-          <div class="mz-row mz-typ"><button class="btn" type="button" id="mzHint">Pista</button><input class="mz-in" id="mzIn" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Primeras letras" aria-label="Escribe la primera letra de cada palabra, en orden"></div>
+          <div class="mz-row mz-typ"><button class="mz-pista" type="button" id="mzHint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Pista</span></button><input class="mz-in" id="mzIn" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Escribe la primera letra de cada palabra, en orden"></div>
           <div class="mz-voz" id="mzVoz" hidden>
             <button class="btn mz-mic" type="button" id="mzMic" aria-label="Decirlo en voz alta" title="Decirlo en voz alta"><span id="mzMicI"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span></button>
             <p class="mz-voz-t" id="mzVozT" aria-live="polite"></p>
@@ -2316,20 +2464,18 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
           </div>
         </div>
         <div class="mz-res" id="mzRes" hidden>
-          <p class="mz-rt" id="mzRt" role="status"></p>
+          <div class="mz-rh"><span class="mz-ring" id="mzRing" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="mz-rtx"><p class="mz-rt" id="mzRt" role="status"></p><p class="mz-rs" id="mzRs"></p></div></div>
           <p class="mz-rn" id="mzRn"></p>
-          <div class="mz-row"><button class="btn" type="button" id="mzAgain">Otra vez</button><button class="btn pri" type="button" id="mzAddR" hidden>Agregar a mis versículos</button></div>
+          <div class="mz-row"><button class="btn" type="button" id="mzAgain"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Otra vez</span></button><button class="btn mz-nx" type="button" id="mzNx"><span>Siguiente</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="i-nx"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="i-ok"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="btn pri" type="button" id="mzAddR" hidden>Agregar a mis versículos</button></div>
         </div>
       </div>
       <div class="mz-ctl" id="mzCtl">
         <div class="mz-c mz-aud">
           <button class="mz-t" type="button" id="mzListen" aria-pressed="false" aria-label="Escuchar" title="Escuchar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button>
-          <div class="mz-rbox"><button class="mz-t mz-rate" type="button" id="mzRate" aria-haspopup="menu" aria-expanded="false" aria-controls="mzRates" aria-label="Velocidad de la voz: 1×, normal" title="Velocidad de la voz: 1×"><b>1×</b></button>
-            <div class="menu-pop" id="mzRates" role="menu" aria-label="Velocidad de la voz" hidden></div></div>
         </div>
         <div class="mz-c mz-mid"><button class="mz-t go" type="button" id="mzFull" aria-label="Iniciar: practicar a pantalla completa" title="Iniciar: practicar a pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M8.5 5.7c0-.8.9-1.3 1.6-.9l9.1 5.8c.6.4.6 1.4 0 1.8l-9.1 5.8c-.7.4-1.6-.1-1.6-.9z"/></svg><span>Iniciar</span></button>
           <button class="mz-t" type="button" id="mzBack" aria-label="Regresar a «Leer»" title="Regresar a «Leer»" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button class="mz-t go" type="button" id="mzOn" aria-label="Siguiente nivel: Ocultar palabras" title="Siguiente nivel: Ocultar palabras"><span>Siguiente nivel</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="mz-t go" type="button" id="mzOn" aria-label="Siguiente nivel: Ocultar palabras" title="Siguiente nivel: Ocultar palabras"><span>Siguiente</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <button class="mz-t go" type="button" id="mzOk" aria-label="Listo" title="Listo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Listo</span></button>
         </div>
         <div class="mz-c mz-fwd">
@@ -3308,7 +3454,7 @@ function wireCiteList(list) {
    - Mantener pulsado medio segundo copia el pasaje con su texto. Se copia al soltar, porque los navegadores solo dejan
      escribir en el portapapeles durante un gesto (soltar el dedo cuenta como gesto; el temporizador no). */
 let press = null, suppressUntil = 0, suppressEl = null;
-const pressAt = (t) => { const a = t && t.closest ? t.closest('a.lv-go, a.ls-go, .lv-vt, a.cite') : null; return a && a.closest('#listBody') ? a : null; };
+const pressAt = (t) => { const a = t && t.closest ? t.closest('a.lv-go, a.ls-go, a.cite') : null; return a && a.closest('#listBody') ? a : null; };
 const isChip = (a) => a.classList.contains('cite');
 function pressCancel() { if (press) { clearTimeout(press.timer); press.a.classList.remove('pressed'); press = null; } }
 function pressTake() { const p = press; if (p) { clearTimeout(p.timer); p.a.classList.remove('pressed'); press = null; } return p; }
@@ -3429,6 +3575,7 @@ function wireCites() {
   document.addEventListener('click', (e) => { if (vFor && !(e.target.closest && e.target.closest('a.cite')) && !vtip.contains(e.target)) hideVtip(); });
   window.addEventListener('scroll', (e) => { if (vFor && performance.now() - vShownAt > 300 && !(e.target instanceof Node && vtip.contains(e.target))) hideVtip(); }, true);
   window.addEventListener('resize', hideVtip);
+  window.addEventListener('resize', () => requestAnimationFrame(rdFltFit));
 }
 
 /* ---------- lista de conexiones del capítulo, agrupada por versículo ---------- */
@@ -3652,6 +3799,16 @@ function fillOwn(span) {
     }
     span.after(p);
   }
+  if (span.classList.contains('lv-vt')) { const x = mkGet(v); vtNote(span, v, !!(x && x.n && x.n.trim()), false); }
+}
+function vtNote(vt, v, has, on) {                     /* el ícono de la nota al final del texto del versículo (en Estudio) */
+  let a = vt.querySelector(':scope > .lv-vnt');
+  if (!has || vt.classList.contains('wait')) { if (a) a.remove(); return; }
+  if (!a) {
+    a = el('a', 'lv-vnt'); a.innerHTML = NOTE_SVG; a.href = '#'; a.setAttribute('role', 'button'); a.dataset.v = String(v);
+    a.setAttribute('aria-label', 'Tu nota en ' + refText(v, 0)); vt.append('\u00a0', a);
+  } else if (a !== vt.lastElementChild) vt.append(a);
+  a.setAttribute('aria-expanded', String(!!on));
 }
 const fillOwnAll = () => document.querySelectorAll('#listBody .ls-vt').forEach(fillOwn);
 function listRef(it) {
@@ -3924,7 +4081,8 @@ function txtGroup(v, arr, full = true) {           /* full: con la cita completa
     }
   }
   sec.append(head);
-  sec.dataset.tab = lvTab.get(v) || 'con';
+  sec.dataset.tab = stAct === v ? lvTabG : (lvTab.get(v) || 'con');
+  if (stAct === v) sec.classList.add('act');
   sec.append(lvTabsEl(v, arr.length), lvAddRow(v));
   if (ogOpen.has(v)) sec.append(ogPanel(v));
   sec.append(box);
@@ -4070,7 +4228,7 @@ function checkSticky(root) {
     const h = pin.offsetHeight; pin.style.height = h + 'px';
     x.style.marginTop = -h + 'px';                      /* el encabezado sube debajo de ella; así, al llegar el siguiente, ella sale igual que cualquier encabezado */
   });
-  pinSync();
+  pinSync(); stActPos();
 }
 /* la copia se ve desde que el encabezado empieza a pasar debajo de la barra, hasta que llega el versículo siguiente */
 function pinSync() {
@@ -4129,7 +4287,52 @@ function toggleShowAll(v) {
 }
 function onListClick(e) {
   const t = e.target; if (!t || !t.closest || t.closest('.lv-pin')) return;   /* la copia fija del encabezado tiene su propio manejo */
-  const tb = t.closest('.lv-tab'); if (tb) { lvTabSet(tb.closest('.ls-grp'), tb.dataset.t); return; }
+  const tb = t.closest('.lv-tab');
+  if (tb) {
+    const g = tb.closest('.ls-grp'); let tt = tb.dataset.t;
+    if (stMulti()) { if (g.dataset.tab === tt) tt = 'off'; lvTabG = tt; lvTabGSave(); }   /* en un capítulo, tocar la pestaña abierta la cierra */
+    const y0 = grpTop(g) - RUNH, past = window.scrollY - y0, from = g.dataset.tab, ty = g._tabY || (g._tabY = {});
+    const hd0 = g.querySelector(':scope > .lv-head'), hid = !!hd0 && hd0.getBoundingClientRect().top < RUNH - 1;   /* el versículo, ¿ya se empezó a tapar? */
+    if (from && from !== 'off' && from !== tt) ty[from] = Math.max(0, past);   /* cada pestaña recuerda hasta dónde se bajó en ella */
+    const go = tt !== 'off' && from !== tt && past > 0;   /* (sin haber bajado al contenido, nada se mueve) */
+    if (go) g.style.minHeight = g.offsetHeight + 'px';  /* que la página no se encoja mientras cambia */
+    lvTabSet(g, tt); stActPos();
+    if (tt === 'off' && past > 0) {
+      g.style.minHeight = '';
+      const max = document.documentElement.scrollHeight - (rd.tail || 0) - window.innerHeight;
+      if (max < y0) g.style.minHeight = (g.offsetHeight + y0 - max + 1) + 'px';   /* al final del pasaje: un poco de espacio abajo para que el versículo llegue arriba */
+      window.scrollTo(0, Math.max(0, y0)); return;
+    }   /* al cerrar, la página se encoge: el versículo activo se queda arriba, con sus pestañas */
+    if (!go) { g.style.minHeight = ''; return; }
+    const want = y0 + (ty[tt] || 0);                     /* la otra: donde se quedó, o desde su principio (justo debajo de las pestañas) */
+    const tabsH = (g.querySelector(':scope > .lv-tabs') || {}).offsetHeight || 0;
+    const calc = () => {                                /* a dónde ir; también deja espacio abajo si la pestaña es corta */
+      const gt = g.getBoundingClientRect().top; let nat = 0;   /* lo que mide de verdad (sin soltar el alto de antes: la página no salta) */
+      for (const c of g.children) { const r = c.getBoundingClientRect(); if (r.height) nat = Math.max(nat, r.bottom - gt); }
+      nat += parseFloat(getComputedStyle(g).paddingBottom) || 0;
+      const hh = parseFloat(g.style.getPropertyValue('--hh')) || 0;
+      const wait = !!g.querySelector(':scope > .og > .og-wait');   /* el griego aún no llega: no se sabe su alto */
+      const T = wait ? want : Math.min(want, Math.max(y0, gt + window.scrollY + nat - 80 - (RUNH + hh + tabsH)));   /* donde se quedó; solo si ahí ya no había contenido, sube lo justo para ver unos 80 px */
+      const doc = () => document.documentElement.scrollHeight - (rd.tail || 0);   /* (sin el relleno del final, que se ajusta solo) */
+      const need = Math.max(nat, T + window.innerHeight - (doc() - g.offsetHeight));
+      g.style.minHeight = need > nat + 1 ? need + 'px' : '';   /* una pestaña corta: espacio abajo para que su principio quede arriba */
+      const max = doc() - window.innerHeight;
+      if (max < T) g.style.minHeight = (g.offsetHeight + T - max + 1) + 'px';
+      return T;
+    };
+    const T = calc(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let moved = false; const stop = () => { moved = true; };
+    for (const ev of ['wheel', 'touchstart', 'keydown']) window.addEventListener(ev, stop, { once: true, passive: true });
+    window.scrollTo({ top: T, behavior: calm || !hid || T > y0 + 8 || Math.abs(T - window.scrollY) < 8 ? 'auto' : 'smooth' });   /* solo se desliza el versículo que estaba tapado; el contenido aparece donde queda */
+    let at = T;                                         /* dónde se dejó la página (si cambió, la persona la movió) */
+    const fix = (last) => {                             /* (el griego que se carga por primera vez llega después: se ajusta, si la persona no movió la página) */
+      if (last) for (const ev of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(ev, stop);
+      if (moved || !g.isConnected || g.dataset.tab !== tt || Math.abs(window.scrollY - at) > 3) return;
+      const T2 = calc(); if (Math.abs(window.scrollY - T2) > 3) { window.scrollTo(0, T2); at = window.scrollY; }
+    };
+    setTimeout(() => fix(false), 700); setTimeout(() => fix(true), 1500);
+    return;
+  }
   const ar = t.closest('.lv-addrow'); if (ar) { mkSheetOpen(+ar.dataset.v, false, true); return; }
   const mk = t.closest('.lv-mk, .lv-note'); if (mk) { mkSheetOpen(+mk.dataset.v, mk.classList.contains('lv-note'), true); return; }   /* el «+» y la nota: solo lo tuyo */
   const lt = t.closest('.lv-sb, .lv-nb');
@@ -4146,8 +4349,17 @@ function onListClick(e) {
   const ob = t.closest('.og-btn');
   if (ob) { ogToggle(ob); const g = ob.closest('.ls-grp'); if (g && ob.getAttribute('aria-expanded') === 'true') lvSee(g, g.querySelector(':scope > .og')); return; }
   const ow = t.closest('.og-w'); if (ow) { hintDone('og'); ogShow(+ow.dataset.v, +ow.dataset.i); return; }
+  const vn = t.closest('.lv-vnt');                      /* el ícono de la nota al final del versículo: muestra u oculta su nota */
+  if (vn) {
+    e.preventDefault(); const g = vn.closest('.ls-grp[data-v]'), v = g ? +g.dataset.v : -1; if (!g) return;
+    if (stAll() || !stMulti() && !document.body.classList.contains('st-one')) { lvToggle({ dataset: { v: String(v) }, classList: { contains: () => false } }); return; }
+    const was = stAct === v; if (stMulti() && !was) stActSet(v, 'keep');
+    const tb = g.querySelector(':scope > .lv-tabs .lv-tab[data-t="no"]');
+    if (tb && !(stMulti() && !was && g.dataset.tab === 'no')) tb.click();   /* (si al activarlo ya quedó en Mis notas, no se cierra) */
+    return;
+  }
   const hv = t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-head .lv-hr');   /* el versículo que se estudia: su texto o su cita */
-  if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { mkSheetOpen(+g.dataset.v, false); return; } }
+  if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { if (stAll()) { mkSheetOpen(+g.dataset.v, false); return; } if (stMulti()) stActSet(+g.dataset.v === stAct ? -1 : +g.dataset.v); return; } }   /* con pestañas, la hoja es la pulsación larga */
   const kk = t.closest('.lv-meta .ls-k'); if (kk) { e.preventDefault(); toast(kk.title); return; }   /* el punto de «paralelo» o «eco»: dice qué es */
   const go = t.closest('a.lv-go, a.ls-go');
   if (go) {                                             /* una cita: su hoja («Ver sus conexiones» lleva a ella) */
@@ -4286,6 +4498,7 @@ function mkPaintEl(e, x, v) {
     if (mb) mb.setAttribute('aria-label', 'Agregar color, nota o estudio a ' + refText(v, 0) + (x && x.c ? ' (marcado en ' + mkName(x.c).toLowerCase() + ')' : ''));
     lvTabsSync(g, v, !!n, inSt);
     const stOn = inSt && lvStOpen.has(v), ntOn = !!n && lvNtOpen.has(v);
+    const vtn = e.querySelector(':scope > .lv-vt'); if (vtn) vtNote(vtn, v, !!n, ntOn);
     for (const [cls, show, on] of [['lv-sb', inSt, stOn], ['lv-nb', !!n, ntOn]]) {   /* también en la copia fija del encabezado */
       for (const b of [e.querySelector('.' + cls), pin ? pin.querySelector('.' + cls) : null]) {
         if (!b) continue;
@@ -4331,9 +4544,68 @@ function mkPaintEl(e, x, v) {
 }
 /* un solo versículo en Estudio = pestañas de texto bajo el versículo: Conexiones · Griego · Mis notas (solo se ve la elegida) */
 const lvTab = new Map();                               /* la pestaña que cada versículo tenía (se conserva al redibujar) */
+/* Estudio de un capítulo: un solo versículo activo (stAct), con pestañas y contenido; los demás, texto corrido.
+   La pestaña elegida (o 'off', cerrada) es una para todo el capítulo y se recuerda. */
+const LVT_KEY = 'conexiones-biblia-pestana';
+let stAct = -1, lvTabG = 'con';
+try { const s = localStorage.getItem(LVT_KEY); if (s === 'con' || s === 'gr' || s === 'no' || s === 'off') lvTabG = s; } catch (_) { /* sin memoria */ }
+const lvTabGSave = () => { try { localStorage.setItem(LVT_KEY, lvTabG); } catch (_) { /* sin memoria */ } };
+const stMulti = () => document.body.classList.contains('st-multi');
+/* un capítulo en Estudio, de dos maneras: 'tab' (un versículo activo con pestañas) o 'all' (todo a la vista, como antes: la hoja con el toque
+   y los botones del versículo de arriba en la barra). Se cambia en el ⋮ y se recuerda. */
+const STV_KEY = 'conexiones-biblia-vista-capitulo';
+let stView = 'tab';
+try { if (localStorage.getItem(STV_KEY) === 'all') stView = 'all'; } catch (_) { /* sin memoria */ }
+const stAll = () => stView === 'all' && stMulti();
+function stActPos() {                                  /* el alto del versículo fijo: las pestañas se pegan debajo (también con un solo versículo) */
+  const lb = $('listBody'), g = lb.querySelector('.ls-grp.act') || (document.body.classList.contains('st-one') && lb.querySelector('.ls-grp.lv[data-v]')); if (g) g.style.setProperty('--hh', lvCover(g) + 'px');
+}
+function stActSet(v, how) {                            /* activa el versículo v (o ninguno, con -1); 'go': lo deja arriba */
+  const lb = $('listBody'), old = lb.querySelector('.ls-grp.act'), g = v >= 0 ? lb.querySelector('.ls-grp.lv[data-v="' + v + '"]') : null;
+  if (v >= 0 && (!g || stAll())) return;
+  const hd = g && g.querySelector(':scope > .lv-head'), y0 = hd ? hd.getBoundingClientRect().top : 0;
+  if (old && old !== g) {                              /* el anterior vuelve a ser texto corrido */
+    old.classList.remove('act'); old.style.minHeight = '';
+    if (old._shut) { setGroup(old, false); old._shut = false; }   /* si lo abrió el activar, vuelve a quedar cerrado */
+    const ov = +old.dataset.v, ob = old.querySelector(':scope > .lv-head .og-btn');
+    if (ob && old.querySelector(':scope > .og')) ogToggle(ob, true);
+    lvNtOpen.delete(ov); lvStOpen.delete(ov); mkPaintV(ov);
+  }
+  stAct = g ? v : -1;
+  if (g) {
+    g.classList.add('act'); g._tabY = {};
+    if (g.classList.contains('closed')) { setGroup(g, true); g._shut = true; requestAnimationFrame(() => measureRows(g)); }   /* con las conexiones cerradas, el versículo activo las abre */
+    lvTabSet(g, lvTabG); hintDone('stact');
+  }
+  stActPos(); rd.runKey = null; rdRunLabel();
+  if (!g) return;
+  if (how === 'go') window.scrollTo({ top: Math.max(0, grpTop(g) - RUNH), behavior: 'auto' });
+  else if (how !== 'keep') { const dy = hd.getBoundingClientRect().top - y0; if (Math.abs(dy) > 0.5) window.scrollBy(0, dy); }   /* el versículo tocado se queda donde estaba */
+}
+function stViewItemSync() {                            /* el renglón del ⋮: solo en un capítulo en Estudio */
+  const b = $('lsStView'); if (!b) return;
+  const show = !rd.on && stMulti() && pas.search == null && !pas.word;
+  b.hidden = !show;
+  if (show) { b.querySelector('span').textContent = stAll() ? 'Ver con pestañas' : 'Ver todo a la vista'; $('mnView').hidden = false; }
+}
+function stViewSet(v) {
+  if (v === stView) return;
+  stView = v;
+  try { localStorage.setItem(STV_KEY, v); } catch (_) { /* sin memoria */ }
+  keepPlace(placeRef(null), () => {                    /* lo que se ve se queda en su lugar */
+    if (v === 'all') stActSet(-1);
+    rdMirSync(); rd.runKey = null; rdRunLabel(); checkSticky($('listBody'));
+  });
+  stViewItemSync();
+}
+function stActStep(d) {                                /* deslizar de lado sobre el activo: el versículo siguiente (1) o el anterior (-1) */
+  let n = $('listBody').querySelector('.ls-grp.act'); if (!n) return;
+  do { n = d > 0 ? n.nextElementSibling : n.previousElementSibling; } while (n && !n.matches('.ls-grp.lv[data-v]'));
+  if (n) stActSet(+n.dataset.v, 'go');
+}
 function lvTabsEl(v, n) {
   const d = el('div', 'lv-tabs'); d.setAttribute('role', 'tablist');
-  const cur = lvTab.get(v) || 'con';
+  const cur = stAct === v ? lvTabG : (lvTab.get(v) || 'con');
   for (const [t, name] of [['con', 'Conexiones'], ['gr', 'Griego'], ['no', 'Mis notas']]) {
     const b = el('button', 'lv-tab'); b.type = 'button'; b.dataset.t = t; b.dataset.v = String(v);
     b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(t === cur));
@@ -4354,9 +4626,10 @@ function lvTabsSync(g, v, hasNote, inSt) {
 }
 function lvTabSet(g, t) {
   if (!g) return;
-  const v = +g.dataset.v; lvTab.set(v, t); g.dataset.tab = t;
+  const v = +g.dataset.v; if (t !== 'off') lvTab.set(v, t); g.dataset.tab = t;
   for (const b of g.querySelectorAll(':scope > .lv-tabs .lv-tab')) b.setAttribute('aria-selected', String(b.dataset.t === t));
   const gone = g.querySelector(':scope > .lv-gone'); if (gone) gone.remove();
+  if (t === 'off') return;
   if (t === 'gr') { const ob = g.querySelector(':scope > .lv-head .og-btn'); if (ob && !g.querySelector(':scope > .og')) ogToggle(ob); }
   else if (t === 'no') { lvNtOpen.add(v); lvStOpen.add(v); mkPaintV(v); }
 }
@@ -4375,7 +4648,7 @@ function lvNoteGone(v, g) {
 function wireNoteSwipe() {
   const lb = $('listBody'); let box = null, sx = 0, sy = 0, dx = 0, mode = 0;
   lb.addEventListener('touchstart', (e) => {
-    box = document.body.classList.contains('st-one') && e.touches.length === 1 && e.target.closest ? e.target.closest('.lv-ntp .lv-nbox') : null;
+    box = (document.body.classList.contains('st-one') || stMulti()) && e.touches.length === 1 && e.target.closest ? e.target.closest('.lv-ntp .lv-nbox') : null;
     if (!box) return;
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; mode = 0;
   }, { passive: true });
@@ -4406,7 +4679,7 @@ function wireOgHold() {
   const lb = $('listBody');
   lb.addEventListener('pointerdown', (e) => {
     const w = e.target.closest && e.target.closest('.og-w'); fired = false; clearTimeout(tm);
-    if (!w || !document.body.classList.contains('st-one') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (!w || !(document.body.classList.contains('st-one') || stMulti()) || (e.pointerType === 'mouse' && e.button !== 0)) return;
     tm = setTimeout(() => { fired = ogGo(+w.dataset.v, +w.dataset.i); }, 550);
   });
   for (const t of ['pointerup', 'pointercancel', 'pointerleave', 'scroll']) lb.addEventListener(t, () => clearTimeout(tm), true);
@@ -5558,6 +5831,8 @@ function kbCheck() {
   document.body.classList.toggle('kb-open', open);
   document.body.classList.toggle('kb-over', open && kbb > 40);
   document.documentElement.style.setProperty('--kbb', kbb + 'px');
+  if (vv) { document.documentElement.style.setProperty('--vvh', Math.round(vv.height) + 'px'); document.documentElement.style.setProperty('--vvt', Math.round(vv.offsetTop) + 'px'); }
+  if (open && $('mzDlg').open && mz.p === 'memoria' && mz.ws && mz.ws[mz.pos]) requestAnimationFrame(() => { const w = mz.ws[mz.pos]; if (w) mzSee(w.e); });   /* la palabra que sigue, a la vista */
 }
 function wireKbArrow() {
   const later = () => { clearTimeout(KB.t); KB.t = setTimeout(kbCheck, 60); };
@@ -6455,6 +6730,7 @@ function rdChapSync() {
   $('tbMenuBox').hidden = $('lsMenuBtn').hidden || $('resCard').hidden;
   const res = !$('resCard').hidden; let on = res && pkHas() && !!$('listBody').querySelector(rd.on ? '.rd-v' : '.ls-grp[data-v]');
   document.body.classList.toggle('ord-on', res && !rd.on && !!$('listBody').querySelector('.ls-grp, .sr-row'));
+  rdFltFit();
   on = on && rd.on;                                    /* la franja solo en Lectura (a Lectura: Biblia abajo o «Ver en el capítulo») */
   if (s.hidden === on) s.hidden = !on;
   document.body.classList.toggle('rdc-on', on);
@@ -6481,7 +6757,9 @@ const RDC_BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 function rdRunLabel() {                                 /* «Ester 9:2»; si no cabe, «Est 9:2» */
   const cur = rdRunCur();
   let vs;
-  if (!cur) vs = [$('lsTitle').textContent];
+  const av = !rd.on && stAct >= 0 && document.body.classList.contains('st-multi') ? stAct : -1;   /* en un capítulo, la cita del versículo activo */
+  if (av >= 0) vs = refVariants(av, 0);
+  else if (!cur) vs = [$('lsTitle').textContent];
   else if (rd.on) vs = refVariants(+cur.dataset.v, +cur.dataset.e - +cur.dataset.v);
   else if (cur.classList.contains('sr-row')) { const a = cur.querySelector('a.lv-go[data-v]'); vs = a ? refVariants(+a.dataset.v, +a.dataset.x || 0) : [$('lsTitle').textContent]; }
   else { const v = +cur.dataset.v, r = rowAt(v); vs = refVariants(v, r.text && r.e > v ? r.e - v : 0); }
@@ -6514,7 +6792,7 @@ function rdSheetClose() { mkNoteFlush(); const d = $('rdSheet'); if (d.open) { i
    o 'in' (una conexión tocada en la misma hoja, o una nota de «Mis notas y marcadores»). o.tts: desde dónde leería la
    voz; o.meta: una línea bajo la cita; o.keep: no olvidar las hojas anteriores (para «‹»). */
 function rdSheetOpen(v, e, span, note, o) {
-  hintDone('vtap');
+  hintDone('vtap'); hintDone('vlong');
   o = o || {};
   const d = $('rdSheet'), ctx = o.ctx || 'rd', x = e - v;
   if (!o.keep) rdsStack = [];
@@ -7076,12 +7354,15 @@ const MZ_TIPS = {
 const MZ_STEPS = ['leer', 'ocultar', 'letras', 'memoria'].concat(window.SpeechRecognition || window.webkitSpeechRecognition ? ['voz'] : []);
 const MZ_NAME = { leer: ['Leer', 'Leer'], ocultar: ['Ocultar', 'Ocultar palabras'], letras: ['Iniciales', 'Solo las iniciales'], memoria: ['De memoria', 'Decirlo de memoria'], voz: ['En voz alta', 'Decirlo en voz alta'] };
 const mzMemo = (p = mz.p) => p === 'memoria' || p === 'voz';   /* las dos de memoria: el texto oculto y, al final, el resultado */
+function mzTipSet(p, ok) {                              /* el consejo de un paso: la primera vez (hasta pasar al que sigue), solo en la práctica */
+  $('mzTip').textContent = ok && mzFocusOn() && hintsGet()['mzt-' + p] !== -1 ? MZ_TIPS[p] : '';
+}
 function mzStep(p) {
-  if (p !== mz.p) mzHush();                             /* otro paso: la voz se calla */
+  if (p !== mz.p) { mzHush(); if (mz.p && mzFocusOn()) hintDone('mzt-' + mz.p); }   /* otro paso: la voz se calla; el consejo del anterior ya se vio */
   mz.p = p;
   for (const b of $('mzSeg').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.p === p));
   const ok = mz.ws.length > 0;
-  $('mzTip').textContent = ok ? MZ_TIPS[p] : '';
+  mzTipSet(p, ok);
   $('mzFoot').hidden = !ok;
   $('mzOcultar').hidden = p !== 'ocultar'; $('mzMem').hidden = !mzMemo(p); $('mzMem').classList.toggle('mz-ov', p === 'voz');
   $('mzOpts').hidden = p !== 'leer';                   /* cuántos versículos, la cita y el texto: al leerlo */
@@ -7089,8 +7370,13 @@ function mzStep(p) {
   for (const w of mz.ws) w.e.className = 'mz-w' + (w.wj ? ' wj' : '');
   if (p === 'ocultar') mzLevel(mz.lv);
   if (mzMemo(p) && ok) mzRound(); else $('mzIn').blur();
-  mzFwdSync(); mzTipSync();
+  mzFwdSync(); mzTipSync(); mzDotsSync();
   if (mzFocusOn()) mzWake();
+}
+function mzDotsSync() {                                 /* los puntos de arriba y el nombre del paso */
+  const i = MZ_STEPS.indexOf(mz.p);
+  [...$('mzDots').children].forEach((b, j) => { b.classList.toggle('done', j < i); if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  $('mzStn').textContent = MZ_NAME[mz.p] ? MZ_NAME[mz.p][0] : '';
 }
 /* «Siguiente nivel», al centro de abajo; desde el segundo, con «Regresar» (al anterior) a su izquierda; en el último, «Regresar» y «Listo» */
 function mzFwdSync() {
@@ -7098,11 +7384,15 @@ function mzFwdSync() {
   on.hidden = last; $('mzOk').hidden = !last; bk.hidden = i < 1;
   if (!last) { const t = 'Siguiente nivel: ' + MZ_NAME[MZ_STEPS[i + 1]][1]; on.setAttribute('aria-label', t); on.title = t; }
   if (i > 0) { const t = 'Regresar a «' + MZ_NAME[MZ_STEPS[i - 1]][0] + '»'; bk.setAttribute('aria-label', t); bk.title = t; }
+  const nx = $('mzNx');
+  nx.classList.toggle('last', last); nx.querySelector('span').textContent = last ? 'Listo' : MZ_NAME[MZ_STEPS[i + 1]][0];
+  { const t = last ? 'Listo' : 'Siguiente nivel: ' + MZ_NAME[MZ_STEPS[i + 1]][1]; nx.setAttribute('aria-label', t); nx.title = t; }
   mzOkSync(); mzCtlFit();
 }
 function mzOkSync() {                                   /* «Listo» cierra; en «Repasar los de hoy», abre el que sigue */
   const nx = mz.queue && mz.queue[0], b = $('mzOk'), t = nx ? 'Listo; sigue ' + mzLabel(nx) : 'Listo';
   b.setAttribute('aria-label', t); b.title = t;
+  if (MZ_STEPS.indexOf(mz.p) === MZ_STEPS.length - 1) { $('mzNx').setAttribute('aria-label', t); $('mzNx').title = t; }
 }
 function mzCtlFit() {                                   /* si algún nombre no cabe en su botón, solo los iconos */
   const r = $('mzCtl'); if (!$('mzDlg').open || !r.getClientRects().length) return;
@@ -7113,8 +7403,8 @@ function mzLevel(lv) {                                  /* ocultar una, dos, tre
   mz.lv = Math.min(4, Math.max(1, lv));
   const n = mz.ws.length, h = Math.ceil(n * mz.lv / 4), hide = new Set(mz.perm.slice(0, h));
   mz.ws.forEach((w, i) => { w.e.classList.toggle('h', hide.has(i)); w.e.classList.remove('v'); });
-  $('mzLv').textContent = 'Ocultas: ' + fmt(h) + ' de ' + fmt(n);
-  $('mzLess').disabled = mz.lv <= 1; $('mzMore').disabled = mz.lv >= 4;
+  const sl = $('mzSl'); sl.value = String(mz.lv); sl.style.setProperty('--p', ((mz.lv - 1) / 3 * 100) + '%');
+  sl.setAttribute('aria-valuetext', 'Ocultas: ' + fmt(h) + ' de ' + fmt(n));
 }
 function mzRound() {                                    /* De memoria: otra vez desde la primera palabra */
   mzVozAbort();
@@ -7130,7 +7420,12 @@ function mzRound() {                                    /* De memoria: otra vez 
 }
 function mzProg() { /* sin «Palabra 1 de 30»; los errores y las pistas salen en el resultado */ }
 /* con el resultado a la vista (o lo dicho en voz alta por calificar), sin la instrucción de arriba; «Otra vez» la trae de nuevo */
-function mzTipSync() { $('mzFoot').classList.toggle('mz-rs', !!(mzMemo() && (mz.done || (mz.voz && mz.voz.state === 'review')))); }
+function mzTipSync() {
+  const f = $('mzFoot');
+  f.classList.toggle('mz-rs', !!(mzMemo() && (mz.done || (mz.voz && mz.voz.state === 'review'))));
+  f.classList.toggle('mz-mt', mz.p === 'memoria' && !mz.done);   /* escribiendo: solo «Pista», arriba del teclado */
+  f.classList.toggle('mz-vo', mz.p === 'voz' && !mz.done);       /* en voz alta: solo el micrófono */
+}
 function mzSee(e) {                                     /* que se vea la palabra que sigue, arriba de lo fijo de abajo (el consejo, lo de escribir y los
                                                            botones, aunque estén escondidos: al mostrarlos, nada se encima) */
   const dl = $('mzDlg'), r = e.getBoundingClientRect(), d = dl.getBoundingClientRect(), f = $('mzFoot').getBoundingClientRect();
@@ -7151,7 +7446,7 @@ function mzKey(ch) {
   const w = mz.ws[mz.pos]; if (!w) return;
   if (c === w.c) mzReveal('ok'); else { mz.err++; mzReveal('mal'); }
 }
-const mzBad = () => [mz.err ? plural(mz.err, 'error', 'errores') : '', mz.hint ? plural(mz.hint, 'pista', 'pistas') : ''].filter(Boolean).join(' y ');
+const mzBad = () => [mz.err ? plural(mz.err, 'error', 'errores') : '', mz.hint ? plural(mz.hint, 'pista', 'pistas') : ''].filter(Boolean).join(' · ');
 /* el repaso siguiente, según cómo le fue (ok); devuelve el aviso */
 function mzApply(it, ok) {
   const t = mzToday();
@@ -7174,8 +7469,7 @@ function mzApply(it, ok) {
    antes, cómo seguir (mz.pend guarda el aviso para el último, que si no diría «Ya lo repasaste hoy») */
 const mzFin = () => MZ_STEPS.indexOf(mz.p) === MZ_STEPS.length - 1;
 function mzNextHint(ok) {
-  const nx = '«' + MZ_NAME[MZ_STEPS[MZ_STEPS.indexOf(mz.p) + 1]][0] + '»';
-  return ok ? 'Sigue con el siguiente nivel: ' + nx + '.' : '';
+  return '';                                            /* el botón «Siguiente» ya dice a dónde sigue */
 }
 function mzRnText(it, ok) {
   const r = mzApply(it, ok), again = /^Ya lo repasaste hoy/.test(r);
@@ -7186,10 +7480,12 @@ function mzFinish(vz) {                                /* vz: lo dicho en voz al
   mz.done = true;
   const it = mzFind(mz.it.v, mz.it.x, mz.it.k) || mz.it, n = vz ? vz.n : mz.ws.length, bad = vz ? vz.bad : mz.err + mz.hint, ok = bad <= Math.floor(n / 20), mine = mzLoad().includes(it);
   mz.it = it; mz.last = ok;
-  const of = ' en ' + plural(n, 'palabra', 'palabras') + '.';
-  if (vz) $('mzRt').textContent = 'Precisión: ' + vz.pct + ' %. ' + (!bad ? '¡Perfecto! Lo dijiste completo.' : (ok ? '¡Muy bien! ' : 'Sigue practicando: ') + plural(bad, 'palabra', 'palabras') + ' sin acertar' + of);
-  else $('mzRt').textContent = !bad ? (mzFin() ? '¡Perfecto! Lo dijiste completo.' : '¡Perfecto! Sin errores.') : ok ? '¡Muy bien! ' + mzBad() + of : 'Sigue practicando: ' + mzBad() + of;
-  $('mzRn').textContent = mine ? mzRnText(it, ok) : mzFin() ? 'No está en tus versículos de memoria: agrégalo para repasarlo en los días que siguen.' : mzNextHint(ok);
+  $('mzRt').textContent = !bad ? '¡Perfecto!' : ok ? '¡Muy bien!' : 'Sigue practicando';
+  $('mzRs').textContent = vz ? vz.pct + ' %' + (bad ? ' · ' + plural(bad, 'palabra', 'palabras') + ' sin acertar' : ' · completo') : bad ? mzBad() : 'Sin errores';
+  $('mzRes').classList.toggle('mz-bad', !ok);
+  $('mzRing').firstChild.innerHTML = ok ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>';
+  hintDone('mzt-' + mz.p);
+  $('mzRn').textContent = mine ? mzRnText(it, ok) : mzFin() ? 'No está en tus versículos de memoria: agrégalo para repasarlo en los días que siguen.' : '';
   $('mzAddR').hidden = mine;
   mzOkSync();
   $('mzIn').blur(); $('mzType').hidden = true; $('mzRes').hidden = false;
@@ -7359,15 +7655,19 @@ function mzFit() {
     const tip = $('mzTip'), t0 = tip.textContent;      /* el consejo: el lugar del más largo de todos (el texto no se mueve) */
     tip.style.minHeight = '';
     let th = 0;
-    for (const k of MZ_STEPS) { tip.textContent = MZ_TIPS[k]; th = Math.max(th, tip.offsetHeight); }
+    const hs = hintsGet();
+    for (const k of MZ_STEPS) if (!focus || hs['mzt-' + k] !== -1) { tip.textContent = MZ_TIPS[k]; th = Math.max(th, tip.offsetHeight); }   /* (solo de los consejos que aún faltan) */
     tip.textContent = t0; tip.style.minHeight = th + 'px';
     const org = sc.getBoundingClientRect().top + sc.clientTop - sc.scrollTop;
     const above = tx.getBoundingClientRect().top - org;
     let below = 0;
     const mem = $('mzMem'), ov = mem.classList.contains('mz-ov');
-    for (const id of focus ? [...ids, 'voz'] : [null]) {   /* lo más alto de abajo, en cualquiera de los pasos (en la configuración no hay pasos) */
-      for (const k of ids) $(k).hidden = k !== (id === 'voz' ? 'mzMem' : id);
-      mem.classList.toggle('mz-ov', id === 'voz' || (id !== 'mzMem' && ov));
+    const F = $('mzFoot');
+    for (const [id, fc] of focus ? [['mzOcultar', ''], ['mzMem', 'mz-mt'], ['voz', 'mz-vo'], ['res', 'mz-rs']] : [[null, '']]) {   /* lo más alto de abajo, en cualquiera de los pasos (en la configuración no hay pasos) */
+      for (const k of ids) $(k).hidden = k !== (id === 'voz' || id === 'res' ? 'mzMem' : id);
+      mem.classList.toggle('mz-ov', id === 'voz' || (id !== 'mzMem' && id !== 'res' && ov));
+      F.classList.remove('mz-mt', 'mz-vo', 'mz-rs'); if (fc) F.classList.add(fc);
+      $('mzType').hidden = id === 'res'; $('mzRes').hidden = id !== 'res';
       below = Math.max(below, $('mzBody').getBoundingClientRect().bottom - tx.getBoundingClientRect().bottom);
     }
     mem.classList.toggle('mz-ov', ov);
@@ -7439,7 +7739,7 @@ function mzFocus(on) {                                  /* on: la práctica (pan
   if (!on && $('mzToast')) $('mzToast').hidden = true;  /* el aviso ya se ve arriba, en su lugar */
   if (!on && mz.p !== 'leer' && mz.ws.length) mzStep('leer');   /* la configuración muestra el texto completo; «Iniciar» empieza en «Leer» */
   mzCtlFit();
-  if (on) mzWake(); else { clearTimeout(mz.calmT); mzCalm(false); }
+  if (on) { mzTipSet(mz.p, mz.ws.length > 0); mzWake(); } else { clearTimeout(mz.calmT); mzCalm(false); }
   requestAnimationFrame(() => mzFit());
 }
 /* escuchar el pasaje con la voz y la velocidad de «Escuchar» (la bocina de la página) */
@@ -7451,7 +7751,7 @@ function mzListenUi() {                                 /* la bocina; mientras l
 }
 function mzRateUi() {                                   /* a su lado, la velocidad de ahora */
   const b = $('mzRate'), r = TTS.rate + '×';
-  b.firstChild.textContent = r; b.setAttribute('aria-label', 'Velocidad de la voz: ' + r + ', ' + ttsSpeedName(TTS.rate)); b.title = 'Velocidad de la voz: ' + r;
+  b.setAttribute('aria-label', 'Más opciones'); b.title = 'Más opciones';   /* (la velocidad de ahora se marca dentro del menú: ' + r + ') */
 }
 function mzRateMenu(open) {                             /* al tocarla: las cinco, en un menú hacia arriba */
   const m = $('mzRates'), b = $('mzRate');
@@ -7460,14 +7760,20 @@ function mzRateMenu(open) {                             /* al tocarla: las cinco
   if (!open) { if (mzFocusOn()) mzWake(); return; }
   clearTimeout(mz.calmT);                               /* sin distracciones: con el menú abierto no se esconde */
   m.textContent = '';
-  for (const [r, name] of TTS_SPEEDS) {
+  if (TTS_OK) m.append(el('div', 'mn-h', 'Velocidad de la voz'));
+  for (const [r, name] of TTS_OK ? TTS_SPEEDS : []) {
     const it = el('button'); it.type = 'button'; it.dataset.rate = String(r);
     it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(r === TTS.rate));
     const chk = chkEl('mn-chk'), nm = el('span', 'sz-name', r + '×');
     chk.setAttribute('aria-hidden', 'true'); nm.append(el('small', null, name));
     it.append(chk, nm); m.append(it);
   }
-  const f = m.querySelector('[aria-checked="true"]');
+  if (TTS_OK) m.append(el('div', 'mn-sep'));
+  for (const [act, nm, src] of [['share', 'Compartir', 'mzShare'], ['cfg', 'Configuración', 'mzCfg']]) {
+    const it = el('button'); it.type = 'button'; it.dataset.act = act; it.setAttribute('role', 'menuitem');
+    it.innerHTML = $(src).innerHTML; it.append(el('span', null, nm)); m.append(it);
+  }
+  const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button');
   if (f && document.activeElement !== $('mzIn')) f.focus({ preventScroll: true });   /* escribiendo de memoria, el teclado sigue */
 }
 /* ---- decirlo en voz alta: el reconocimiento de voz del navegador escucha, y lo dicho se compara con el texto (sin la cita,
@@ -7480,15 +7786,58 @@ function mzNear(a, b) {
   let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
   return a.length === b.length ? a.slice(i + 1) === b.slice(i + 1) : a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
 }
-function mzScore(spoken) {                              /* las palabras del texto que sí se dijeron, en orden */
-  const E = [], S = mzFold(spoken).match(/[a-z0-9]+/g) || [];
-  mz.ws.forEach((w, i) => { if (!w.e.closest('.mz-ct')) E.push({ i, t: mzFold(w.e.textContent) }); });
-  const n = E.length, m = S.length, d = [];
+const MZ_NW = { cero: 0, uno: 1, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiuno: 21, veintiun: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100, ciento: 100, doscientos: 200, trescientos: 300, cuatrocientos: 400, quinientos: 500, seiscientos: 600, setecientos: 700, ochocientos: 800, novecientos: 900 };
+const MZ_ORD = { primera: 1, primero: 1, segunda: 2, segundo: 2, tercera: 3, tercero: 3 };
+function mzNums(T) {                                    /* «tres», «treinta y siete», «ciento cinco» → 3, 37, 105 (solo para leer la cita dicha) */
+  const out = []; let cur = null;
+  const flush = () => { if (cur) { out.push(String(cur.v)); cur = null; } };
+  for (let k = 0; k < T.length; k++) {
+    const w = T[k], n = MZ_NW[w];
+    if (/^\d+$/.test(w)) { flush(); out.push(w); continue; }
+    if (MZ_ORD[w]) { flush(); out.push(String(MZ_ORD[w])); continue; }
+    if (w === 'y' && cur && cur.t && !cur.u && MZ_NW[T[k + 1]] > 0 && MZ_NW[T[k + 1]] < 10) continue;
+    if (n === undefined) { flush(); out.push(w); continue; }
+    const kind = n >= 100 ? 'h' : (n >= 20 && n % 10 === 0) ? 't' : 'u';
+    let can = !cur;
+    if (cur) {
+      if (kind === 'h') can = !cur.h && !cur.t && !cur.u;
+      else if (kind === 't') can = !cur.t && !cur.u;
+      else can = !cur.u && n > 0 && (!cur.t || n < 10);
+    }
+    if (!can) flush();
+    if (!cur) cur = { v: 0, h: 0, t: 0, u: 0 };
+    cur.v += n; cur[kind] = 1;
+  }
+  flush();
+  return out;
+}
+function mzLcs(A, B) {                                  /* las palabras de A que están en B, en orden, y hasta dónde llegó B */
+  const n = A.length, m = B.length, d = [];
   for (let i = 0; i <= n; i++) d.push(new Array(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = mzNear(E[i].t, S[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
-  const ok = new Set(); let i = 0, j = 0;
-  while (i < n && j < m) { if (mzNear(E[i].t, S[j])) { ok.add(E[i].i); i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
-  return { n, ok, extra: Math.max(0, m - ok.size) };
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = mzNear(A[i], B[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const ok = new Set(); let i = 0, j = 0, end = 0;
+  while (i < n && j < m) { if (mzNear(A[i], B[j])) { ok.add(i); i++; j++; end = j; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
+  return { ok, end };
+}
+function mzScore(spoken) {                              /* las palabras del texto que sí se dijeron, en orden */
+  const S = mzFold(spoken).match(/[a-z0-9]+/g) || [], body = [], cite = [];
+  mz.ws.forEach((w, i) => (w.e.closest('.mz-ct') ? cite : body).push({ i, t: mzFold(w.e.textContent) }));
+  const b = mzLcs(body.map((x) => x.t), S), ok = new Set();
+  for (const k of b.ok) ok.add(body[k].i);
+  let extra = Math.max(0, b.end - b.ok.size);
+  if (!cite.length) extra += S.length - b.end;
+  else {                                                /* la cita, al final: «tres siete», «37» y «3:7» valen lo mismo; los números se comparan cifra por cifra */
+    const T0 = S.slice(b.end), T = [];
+    T0.forEach((w, k) => { if (/^(capitulos?|versiculos?|puntos?)$/.test(w) || (w === 'dos' && T0[k + 1] === 'puntos')) return; T.push(w); });
+    const Q = []; for (const w of mzNums(T)) { if (/^\d+$/.test(w)) Q.push(...w.split('')); else Q.push(w); }
+    const P = [], own = [];
+    for (const c of cite) for (const p of (c.t.match(/[a-z0-9]+/g) || [])) { if (/^\d+$/.test(p)) for (const ch of p) { P.push(ch); own.push(c.i); } else { P.push(p); own.push(c.i); } }
+    const c = mzLcs(P, Q), need = {}, got = {};
+    own.forEach((i, k) => { need[i] = (need[i] || 0) + 1; if (c.ok.has(k)) got[i] = (got[i] || 0) + 1; });
+    for (const i in need) if (got[i] === need[i]) ok.add(+i);
+    extra += Q.length - c.ok.size;
+  }
+  return { n: mz.ws.length, ok, extra };
 }
 function mzVozUi() {
   const v = mz.voz, st = v ? v.state : 'idle', mic = $('mzMic');
@@ -7505,7 +7854,6 @@ function mzVozLive(v) {                                 /* mientras se dicta: ca
   const text = (v.fin + ' ' + v.live).trim(); if (!text) return;
   const sc = mzScore(text); let last = -1; for (const i of sc.ok) if (i > last) last = i;
   mz.ws.forEach((w, i) => {
-    if (w.e.closest('.mz-ct')) return;
     w.e.classList.remove('cur', 'pista');
     if (i <= last) { w.e.classList.add('v'); w.e.classList.toggle('ok', sc.ok.has(i)); w.e.classList.toggle('mal', !sc.ok.has(i)); }
     else w.e.classList.remove('v', 'ok', 'mal');
@@ -7522,7 +7870,7 @@ function mzVozAbort() {                                 /* se calla el micrófon
 function mzVozShow() {                                  /* la precisión, con lo marcado */
   const v = mz.voz; if (!v) return;
   const pct = v.n ? Math.round(v.ok.size / v.n * 100) : 0, bad = v.n - v.ok.size;
-  mz.ws.forEach((w, i) => { if (w.e.closest('.mz-ct')) { w.e.classList.add('v'); return; } w.e.classList.remove('cur', 'pista'); w.e.classList.add('v'); w.e.classList.toggle('ok', v.ok.has(i)); w.e.classList.toggle('mal', !v.ok.has(i)); });
+  mz.ws.forEach((w, i) => { w.e.classList.remove('cur', 'pista'); w.e.classList.add('v'); w.e.classList.toggle('ok', v.ok.has(i)); w.e.classList.toggle('mal', !v.ok.has(i)); });
   $('mzVozT').textContent = 'Precisión: ' + pct + ' %' + (bad ? ' · ' + plural(bad, 'palabra', 'palabras') + ' sin acertar' : ' · ¡completo!') + (v.extra ? ' · ' + plural(v.extra, 'palabra', 'palabras') + ' de más' : '') + '.' + (bad ? ' Si dijiste una en rosa y no la entendió, tócala.' : '');
 }
 function mzVozReview(err) {
@@ -7550,6 +7898,12 @@ function mzVozStart() {
     if (mz.voz === v) mzVozLive(v);
   };
   r.onerror = (e) => { v.err = e.error; };
+  r.onstart = r.onaudiostart = () => { v.live0 = true; };
+  setTimeout(() => {                                    /* el micrófono no arrancó (permiso bloqueado o la página dentro de otra): se avisa */
+    if (mz.voz !== v || v.state !== 'on' || v.live0) return;
+    try { r.abort(); } catch (_) { /* nada */ }
+    v.state = 'idle'; v.msg = 'El micrófono no respondió. Revisa su permiso o abre la app en su propia página.'; mzVozClear(); mzVozUi(); $('mzVozT').textContent = v.msg;
+  }, 6000);
   r.onend = () => {                                     /* el navegador corta tras un silencio: se sigue escuchando hasta «Terminar» */
     if (mz.voz !== v || v.state !== 'on') return;
     const said = (v.fin + ' ' + v.live).trim();
@@ -7741,6 +8095,7 @@ function modeSeek(v, open) {                          /* lleva la página al ver
     else for (const g of body.querySelectorAll('.ls-grp[data-v]')) { if (+g.dataset.v <= v) t = g; else break; }
     if (!t) { if (++n < 90) requestAnimationFrame(seek); return; }
     if (!rd.on && open && t.classList.contains('closed')) setGroup(t, true);
+    if (!rd.on && open && t.classList.contains('lv') && !document.body.classList.contains('st-one')) stActSet(+t.dataset.v, 'keep');
     window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.scrollY - RUNH - 12));
     if (open) { t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1900); }
   };
@@ -7882,6 +8237,10 @@ function holdInit() {
   const hit = (t) => {
     const se = t.closest && t.closest('#stOl .std-nt, #stOl .std-th, #stDe');   /* en el estudio: título, nota o descripción */
     if (se && stCur && !stEditing) return { fn: () => { hintDone('stedit'); stEditFocus(se.id === 'stDe' ? -1 : +se.dataset.k, se.classList.contains('std-th')); } };
+    const hv = t.closest && t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-pin .lv-pt, .lv-pin .lv-pt2');   /* Estudio: el texto del versículo */
+    if (hv) { const g = hv.closest('.ls-grp[data-v]'); if (g) return { verse: true, fn: () => { hintDone('vlong'); mkSheetOpen(+g.dataset.v, false); } }; }
+    const rv = t.closest && t.closest('.rd-v[data-v]');                      /* Lectura: el texto (su número, su nota y sus botones se tocan) */
+    if (rv && !t.closest('.rd-n, .rd-cn, .rd-nt, .rd-ntp')) return { verse: true, fn: () => { hintDone('vlong'); rdSheetOpen(+rv.dataset.v, +rv.dataset.e, rv, false, { ctx: 'rd', mk: false }); } };
     const b = t.closest && t.closest('button');
     return b && b.hold ? { fn: b.hold } : null;
   };
@@ -7910,7 +8269,10 @@ function holdInit() {
   }, true);
   document.addEventListener('click', (e) => { if (holdDone) { holdDone = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('touchend', (e) => { if (holdDone && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });   /* al soltar, nada debajo del dedo se toca (ni toma el foco) */
-  document.addEventListener('contextmenu', (e) => { if (holdHit || holdDone) e.preventDefault(); }, true);   /* (el menú del toque largo, fuera) */
+  document.addEventListener('contextmenu', (e) => {
+    if (!holdT && !holdDone) { const h = hit(e.target); if (h && h.verse) { e.preventDefault(); h.fn(); return; } }   /* clic derecho: la hoja */
+    if (holdHit || holdDone) e.preventDefault();
+  }, true);   /* (el menú del toque largo, fuera) */
 }
 function wireTabs() {
   holdInit();
@@ -8268,7 +8630,7 @@ function wireMz() {
     sw.g = false; sw.m = '';
     if (e.touches.length !== 1 || !mzFocusOn()) return;
     const t = e.target, p = e.touches[0];
-    if (t.closest && t.closest('#mzRates, #mzEd, #mzDelR, select')) return;
+    if (t.closest && t.closest('#mzRates, #mzEd, #mzDelR, select, #mzSl')) return;
     sw.g = true; sw.x = p.clientX; sw.y = p.clientY;
     sw.z = p.clientY >= innerHeight - swZone() || !!(t.closest && t.closest('#mzFoot, #mzTop'));
   }, { passive: true });
@@ -8314,6 +8676,8 @@ function wireMz() {
   const rm = $('mzRates'), rb = $('mzRate');
   rb.addEventListener('click', () => mzRateMenu(rm.hidden));
   rm.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-act]');
+    if (a) { mzRateMenu(false); $(a.dataset.act === 'share' ? 'mzShare' : 'mzCfg').click(); return; }
     const b = e.target.closest && e.target.closest('[data-rate]'); if (!b) return;
     TTS.rate = +b.dataset.rate;
     try { localStorage.setItem(TTS_RATE_KEY, String(TTS.rate)); } catch (_) { /* sin memoria: vale mientras la página esté abierta */ }
@@ -8328,22 +8692,27 @@ function wireMz() {
     if (document.activeElement === inp && e.target.closest && e.target.closest('#mzListen, #mzRate, #mzRates, #mzFull')) e.preventDefault();
   });
   $('mzCtl').classList.toggle('mz-novoz', !TTS_OK);
+  $('mzTop').addEventListener('mousedown', (e) => {     /* escribiendo de memoria, el ⋮ no cierra el teclado */
+    if (document.activeElement === inp && e.target.closest && e.target.closest('#mzRate, #mzRates')) e.preventDefault();
+  });
   window.addEventListener('resize', () => {             /* otro ancho (girar el teléfono) o más alto: otra vez; el teclado, no */
     if (!d.open) return;
     const w = mzVW, h = mzVH; mzScreenH();
     if (mzVW !== w || mzVH !== h) requestAnimationFrame(mzFit);
     requestAnimationFrame(mzCtlFit);                     /* otro ancho: ¿caben los nombres de los botones? */
   });
+  for (const p of MZ_STEPS) { const b = el('button', 'mz-dt'); b.type = 'button'; b.dataset.p = p; b.setAttribute('aria-label', MZ_NAME[p][1]); b.title = MZ_NAME[p][0]; $('mzDots').append(b); }
+  $('mzDots').addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button[data-p]'); if (b && mz.ws.length) mzStep(b.dataset.p); });
+  $('mzNx').addEventListener('click', () => $(mzFin() ? 'mzOk' : 'mzOn').click());
   $('mzSeg').addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button[data-p]'); if (b && mz.ws.length) mzStep(b.dataset.p); });
   $('mzOn').addEventListener('click', () => { const i = MZ_STEPS.indexOf(mz.p); if (mz.ws.length && i >= 0 && i < MZ_STEPS.length - 1) mzStep(MZ_STEPS[i + 1]); });
   $('mzBack').addEventListener('click', () => { const i = MZ_STEPS.indexOf(mz.p); if (mz.ws.length && i > 0) mzStep(MZ_STEPS[i - 1]); });
   $('mzListen').addEventListener('click', mzSpeak);
-  $('mzLess').addEventListener('click', () => mzLevel(mz.lv - 1));
-  $('mzMore').addEventListener('click', () => mzLevel(mz.lv + 1));
+  $('mzSl').addEventListener('input', () => mzLevel(+$('mzSl').value));
   $('mzTx').addEventListener('click', (e) => {
     if (mz.p === 'voz') {                                /* en lo dicho en voz alta, una palabra en rosa se da por dicha (y al revés) */
       if (!mz.voz) return;
-      const w = e.target.closest && e.target.closest('.mz-w'), v = mz.voz; if (!w || v.state !== 'review' || w.closest('.mz-ct')) return;
+      const w = e.target.closest && e.target.closest('.mz-w'), v = mz.voz; if (!w || v.state !== 'review') return;
       const i = mz.ws.findIndex((x) => x.e === w); if (v.ok.has(i)) v.ok.delete(i); else v.ok.add(i);
       mzVozShow(); return;
     }
@@ -8367,7 +8736,7 @@ function wireMz() {
   $('mzAgain').addEventListener('click', () => { if (mz.ws.length) mzStep(mzMemo() ? mz.p : 'memoria'); });   /* la misma etapa, otra vez */
   $('mzVoz').hidden = !MZ_SR;                           /* sin reconocimiento de voz (Firefox), no se ofrece */
   $('mzSeg').querySelector('[data-p="voz"]').hidden = !MZ_SR; $('mzSeg').classList.toggle('mz-5', !!MZ_SR);
-  $('mzMic').addEventListener('click', () => { const v = mz.voz; if (v && v.state === 'on') { v.stop = true; try { v.rec.stop(); } catch (_) { mzVozReview(); } } else mzVozStart(); });
+  $('mzMic').addEventListener('click', () => { const v = mz.voz; if (v && v.state === 'on') { v.stop = true; try { v.rec.stop(); } catch (_) { mzVozReview(); return; } setTimeout(() => { if (mz.voz === v && v.state === 'on') { try { v.rec.abort(); } catch (_) { /* nada */ } mzVozReview(); } }, 1500); } else mzVozStart(); });   /* si el navegador no termina solo, se termina igual */
   $('mzVozAg').addEventListener('click', () => { if (mz.ws.length) mzStep('voz'); });
   $('mzVozOk').addEventListener('click', mzVozGrade);
   $('mzAddR').addEventListener('click', mzAddCur);
@@ -9182,6 +9551,7 @@ function wireMode() {
     if (!b) { let sel = ''; try { sel = String(window.getSelection() || ''); } catch (_) { sel = ''; } if (sel.trim()) return; }   /* si se está seleccionando texto, no */
     e.preventDefault();
     clearTimeout(DT.t); DT.v = +sp.dataset.v; DT.at = performance.now();
+    if (!b) { DT.t = setTimeout(() => { DT.t = 0; }, 350); return; }   /* el texto: el toque solo espera un segundo toque (el marcador); la hoja, con pulsación larga */
     if (e.detail === 0) { DT.t = 0; rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, false, { ctx: 'rd', mk: false }); return; }   /* con el teclado: ya */
     DT.t = setTimeout(() => { DT.t = 0; if (sp.isConnected) rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, false, { ctx: 'rd', mk: false }); }, 300);   /* por si es un doble toque */
   });
@@ -9367,20 +9737,36 @@ function rdNavScroll() {                               /* Estudio de un versícu
   if (hs.length === 1) modeSeek(+hs[0].parentElement.dataset.v, false); else scrollToResults();
 }
 /* Estudio de un solo versículo: sus botones (idioma, «+», estudios, nota, contador) suben a la fila del buscador; los de abajo quedan ocultos y se pulsan desde aquí */
+function rdFltFit() {                                  /* el embudo, dentro del buscador solo si la cita se ve igual de completa */
+  const run = $('rdRun'), t = $('rdRunT'); if (!run || !t) return;
+  const can = !run.hidden && document.body.classList.contains('ord-on') && !rd.on;
+  const was = run.classList.contains('flt-in');
+  const refit = () => { rd.runKey = null; rdRunLabel(); };
+  if (was) { run.classList.remove('flt-in'); refit(); }
+  if (!can) { if (was) run.style.removeProperty('--fltl'); return; }
+  const full = t.textContent;                         /* la cita como se ve con el embudo afuera */
+  run.classList.add('flt-in'); refit();
+  const q = $('rdRunQ').getBoundingClientRect(), r = run.getBoundingClientRect();
+  if (t.textContent !== full || t.scrollWidth > t.clientWidth + 0.5 || q.width < 60) { run.classList.remove('flt-in'); refit(); return; }
+  run.style.setProperty('--fltl', Math.round(q.right - r.left - 10 - 20 - 36 - 2) + 'px');
+}
 function rdMirSync() {
   const box = $('rdMir'); if (!box) return;
   const hs = rd.on ? [] : [...$('listBody').querySelectorAll('.ls-grp[data-v] > .lv-head')];
   const one = hs.length === 1, multi = hs.length > 1 && hs.every((h) => verseChap[+h.parentElement.dataset.v] === verseChap[+hs[0].parentElement.dataset.v]);
   document.body.classList.toggle('st-one', one);                        /* un solo versículo en Estudio: su cita ya está arriba, no se repite */
-  document.body.classList.toggle('st-multi', multi);                    /* un capítulo: sin renglón por versículo, los botones del que va arriba suben a la barra */
+  document.body.classList.toggle('st-multi', multi);
+  document.body.classList.toggle('st-all', multi && stView === 'all');                    /* un capítulo: sin renglón por versículo, los botones del que va arriba suben a la barra */
   const cur = one || multi ? rdRunCur() : null, g = cur && cur.matches && cur.matches('.ls-grp[data-v]') ? cur : (one ? hs[0].parentElement : null);
-  const h1 = g && !one ? g.querySelector(':scope > .lv-head .lv-h1') : null;      /* un solo versículo usa pestañas, no botones en la barra */
+  if (stAct >= 0 && hs.length && !hs.some((h) => +h.parentElement.dataset.v === stAct)) { stAct = -1; rd.runKey = null; }   /* otro pasaje: ya no hay activo */
+  const h1 = g && !one && (!multi || stView === 'all') ? g.querySelector(':scope > .lv-head .lv-h1') : null;   /* con pestañas (un versículo o un capítulo) no hay botones en la barra; con todo a la vista, los del versículo de arriba */
+  stViewItemSync();
   const on = !!h1 && !$('rdRun').hidden;                                /* con el buscador fijo a la vista; si no, quedan sus botones en su renglón */
   document.body.classList.toggle('st-mir', on);
-  if (!on) { box.textContent = ''; box.dataset.k = ''; return; }
-  const parts = [['og', '.og-btn'], ['mk', '.lv-mk'], ['sb', '.lv-sb'], ['nb', '.lv-nb'], ['tog', '.ls-tog']].map(([c, q]) => [c, h1.querySelector(q)]).filter(([, r]) => r && !r.hidden);
+  if (!on) { box.textContent = ''; box.dataset.k = ''; rdFltFit(); return; }
+  const parts = [['og', '.og-btn'], ['mk', '.lv-mk'], ['sb', '.lv-sb'], ['tog', '.ls-tog']].map(([c, q]) => [c, h1.querySelector(q)]).filter(([, r]) => r && !r.hidden);
   const k = g.dataset.v + '#' + parts.map(([c, r]) => [c, r.getAttribute('aria-expanded'), r.textContent, r.getAttribute('aria-label')].join('~')).join('|');
-  if (box.dataset.k === k) return;
+  if (box.dataset.k === k) { rdFltFit(); return; }
   const fc = box.contains(document.activeElement) ? document.activeElement.dataset.c : '';
   box.dataset.k = k; box.textContent = '';
   for (const [c, r] of parts) {
@@ -9390,6 +9776,7 @@ function rdMirSync() {
     if (fc === c) b.focus({ preventScroll: true });
   }
   rd.runKey = null; rdRunLabel();                      /* el cuadro quedó más angosto: «Mateo 16:1» o, si no cabe, «Mt 16:1» */
+  rdFltFit();
 }
 function wireMir() {
   const box = $('rdMir'); let t = 0;
@@ -9412,11 +9799,12 @@ function wireSwipe() {
   const reset = () => { body.style.transition = 'transform 0.18s ease, opacity 0.18s ease'; body.style.transform = ''; body.style.opacity = ''; setTimeout(() => { body.style.transition = ''; }, 200); };
   body.addEventListener('touchstart', (e) => {
     SW.s = null;
-    if (e.touches.length !== 1 || $('chNav').hidden) return;
+    const ag = stMulti() && e.target.closest && e.target.closest('.ls-grp.act');   /* de lado sobre el versículo activo: el siguiente o el anterior */
+    if (e.touches.length !== 1 || ($('chNav').hidden && !ag)) return;
     if (window.visualViewport && visualViewport.scale > 1.01) return;   /* con la página acercada, el dedo la mueve */
     const t = e.touches[0]; if (t.clientX < 24 || t.clientX > innerWidth - 24) return;
-    if (document.body.classList.contains('st-one') && e.target.closest && e.target.closest('.lv-ntp')) return;   /* la nota se desliza sola (para borrarla) */
-    SW.s = { x: t.clientX, y: t.clientY, h: false, dx: 0, dy: 0 };
+    if ((document.body.classList.contains('st-one') || stMulti()) && e.target.closest && e.target.closest('.lv-ntp')) return;   /* la nota se desliza sola (para borrarla) */
+    SW.s = { x: t.clientX, y: t.clientY, h: false, dx: 0, dy: 0, act: !!ag };
   }, { passive: true });
   body.addEventListener('touchmove', (e) => {
     const S = SW.s; if (!S) return;
@@ -9433,6 +9821,7 @@ function wireSwipe() {
     const S = SW.s; SW.s = null; if (!S || !S.h) return;
     reset();
     if (!ok || Math.abs(S.dx) < Math.max(80, innerWidth * 0.22) || Math.abs(S.dy) * 2 > Math.abs(S.dx)) return;
+    if (S.act) { stActStep(S.dx < 0 ? 1 : -1); return; }
     if (rdSwipeGo(S.dx < 0 ? 1 : -1)) hintDone('swipe');
   };
   body.addEventListener('touchend', () => end(true), { passive: true });
@@ -9511,8 +9900,9 @@ function ogMeaning(g) {
 function ogPanel(v) {
   const t = ogTest(v), box = el('div', 'og');
   box.dataset.v = String(v);
-  box.append(el('p', 'og-wait', 'Cargando las palabras en ' + ogLang(v).toLowerCase() + '…'));
   if (t === 'H') ogHebFont();
+  if (OG.lex[t] && OG.book[chapBook[verseChap[v]]]) { ogFill(box, v); return box; }   /* ya cargado: sale al momento (sin «Cargando…» ni saltos) */
+  box.append(el('p', 'og-wait', 'Cargando las palabras en ' + ogLang(v).toLowerCase() + '…'));
   Promise.all([ogLex(t), ogBook(chapBook[verseChap[v]])]).then(() => ogFill(box, v), () => {
     box.textContent = '';
     box.append(el('p', 'og-wait', 'No se pudieron cargar las palabras originales. Revisa la conexión y vuelve a intentarlo.'));
@@ -9542,11 +9932,16 @@ function ogCard(w, k, t) {
   b.setAttribute('aria-label', parts.join('') + ', ' + w.tr + ': ' + w.g);
   return b;
 }
-function ogToggle(btn) {
+function ogToggle(btn, still) {
   const sec = btn.closest('.ls-grp'), v = +btn.dataset.v;
   if (!sec) return;
   const cur = sec.querySelector(':scope > .og');
-  if (cur) { cur.remove(); ogOpen.delete(v); btn.setAttribute('aria-expanded', 'false'); return; }
+  if (cur) {
+    const top0 = sec.getBoundingClientRect().top;
+    cur.remove(); ogOpen.delete(v); btn.setAttribute('aria-expanded', 'false');
+    if (!still && top0 < RUNH) window.scrollTo({ top: Math.max(0, grpTop(sec) - RUNH), behavior: 'auto' });   /* al cerrarlo estando abajo, la página se encoge: el versículo se queda arriba */
+    return;
+  }
   ogOpen.add(v); btn.setAttribute('aria-expanded', 'true');
   (sec.querySelector(':scope > .lv-stp') || sec.querySelector(':scope > .lv-ntp') || sec.querySelector(':scope > .lv-tabs') || sec.querySelector(':scope > .lv-head')).after(ogPanel(v));   /* después de la nota y los estudios */
 }
@@ -10024,7 +10419,8 @@ function syncMenuItems() {
     $('lsClose').hidden = gs.length < 2 || closed === gs.length;
     $('lsOpen').hidden = gs.length < 2 || closed === 0;
   }
-  $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull'].every((id) => $(id).hidden);
+  stViewItemSync();
+  $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull', 'lsStView'].every((id) => $(id).hidden);
 }
 
 /* ---------- compartir: el pasaje, su texto, las conexiones más votadas y el enlace ----------
@@ -10160,13 +10556,13 @@ function wireRecent() {
    MENOR, una función nueva (el PARCHE vuelve a 0); PARCHE, un arreglo o un cambio de texto.
    Al publicar una versión, sube version, pon la fecha y cambia los consejos. */
 const NOVEDADES = {
-  version: '1.0.0-beta', fecha: '12 de diciembre de 2026',
+  version: '1.2.0-beta', fecha: '13 de diciembre de 2026',
   consejos: [   /* solo lo nuevo de esta versión; como máximo 5 puntos (quita los de la anterior) */
-    ['Memorizar:', ' desliza de lado para cambiar de nivel (a la izquierda, el siguiente) y hacia abajo para esconder los controles.'],
-    ['De memoria y En voz alta, más limpios:', ' el cuadro va junto a «Pista» y, al hablar, ves las palabras escritas en verde o en rosa.'],
-    ['Compartir:', ' el mensaje ya no lleva la versión (RV1909, BES) ni en el título ni en el texto.'],
-    ['Libros en una pantalla:', ' 6 columnas que llenan el alto. En el ⋮, «Ver como lista».'],
-    ['Lectura:', ' toca el número del capítulo para ver los capítulos del libro; la flecha ← regresa a Lectura.'],
+    ['El repaso, más simple:', ' arriba, la ×, los pasos (toca uno para ir a él) y el ⋮ con la velocidad de la voz, compartir y la configuración; abajo, un solo botón.'],
+    ['Ocultar:', ' un deslizador te deja ocultar más o menos palabras.'],
+    ['De memoria:', ' sin cuadro: escribes la primera letra y la palabra aparece en su lugar. La Pista queda arriba del teclado.'],
+    ['El resultado:', ' una tarjeta dice cómo te fue; elige «Otra vez» o sigue con el paso que viene.'],
+    ['En voz alta:', ' solo el micrófono, grande; lo que dices se escribe en el versículo.'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -10657,6 +11053,7 @@ function wireLista() {
   $('lsCopy').addEventListener('click', onCopy);
   try { localStorage.removeItem('conexiones-biblia-textos'); } catch (_) { /* sin memoria */ }   /* la elección de textos completos ya no se guarda */
   $('lsFull').addEventListener('click', () => keepPlace(placeRef(null), () => setFull(!ls.full)));
+  $('lsStView').addEventListener('click', () => stViewSet(stAll() ? 'tab' : 'all'));
   $('lsView').addEventListener('click', () => {
     if (!ls.cur) return;
     ls.view = ls.mode = ls.cur.view === 'txt' ? 'chips' : 'txt';   /* se queda para las búsquedas siguientes */
@@ -10745,8 +11142,9 @@ let hintBibT = 0;
 function hintBibSoon() {                                /* en la Biblia, un rato después de mostrar un pasaje: mantener presionado un versículo */
   clearTimeout(hintBibT);
   hintBibT = setTimeout(() => {                         /* en Lectura, tocarlo abre sus opciones; en Estudio, mantenerlo presionado lo copia */
-    const V = '#listBody .rd-v[data-v]', C = rd.on ? [['vtap', V, 'Toca un versículo para ver sus opciones'], ['dtap', V, 'Toca dos veces un versículo para marcarlo']]
-      : [['vhold', '#listBody a.lv-go, #listBody a.ls-go, #listBody .lv-vt', 'Mantén presionado un versículo para copiarlo']];
+    const V = '#listBody .rd-v[data-v]', H = '#listBody .lv-head .lv-vt', tabs = stMulti() && !stAll(), C = rd.on ? [['vlong', V, 'Mantén presionado un versículo para ver sus opciones'], ['dtap', V, 'Toca dos veces un versículo para marcarlo']]
+      : [...(tabs ? [['stact', H, 'Toca un versículo para ver sus conexiones'], ['vlong', H, 'Mantén presionado un versículo para ver sus opciones']] : []),
+        ['vhold', '#listBody a.lv-go, #listBody a.ls-go', 'Mantén presionada una conexión para copiarla']];
     const lim = innerHeight - ($('tabbar').offsetHeight || 0) - 8;   /* (encima de la barra de abajo) */
     for (const [k, sel, tx] of C) {
       for (const a of document.querySelectorAll(sel)) {
