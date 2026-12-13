@@ -1770,6 +1770,10 @@ body.rd-fix:not(.rd-on) #lsMenuBtn { visibility: hidden; }   /* el ⋮ ya está 
 body:not(.ord-on) #rdFlt, body.rd-on #rdFlt { display: none; }
 .rd-run-b #rdFlt { position: relative; }
 #rdFlt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.rd-run.flt-in .rd-run-t { margin-right: 36px; }                      /* el embudo dentro del buscador: a la izquierda de la lupa */
+.rd-run.flt-in .rd-run-b #rdFlt { position: absolute; top: 7px; left: var(--fltl, 0); z-index: 1; width: 36px; height: 36px; background: none; }
+.rd-run.flt-in .rd-run-b #rdFlt svg { width: 20px; height: 20px; }
+@media (hover: hover) { .rd-run.flt-in .rd-run-b #rdFlt:hover { background: rgba(127, 127, 127, 0.16); border-radius: 50%; } }
 .rd-fltn { position: absolute; top: 1px; right: -1px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: var(--ink); color: var(--surface); font: 700 11px/17px var(--font-body); text-align: center; }
 .rd-fltn[hidden], .flt-chips[hidden] { display: none; }
 body:not(.ord-on) .flt-chips, body.rd-on .flt-chips { display: none; }
@@ -3477,6 +3481,7 @@ function wireCites() {
   document.addEventListener('click', (e) => { if (vFor && !(e.target.closest && e.target.closest('a.cite')) && !vtip.contains(e.target)) hideVtip(); });
   window.addEventListener('scroll', (e) => { if (vFor && performance.now() - vShownAt > 300 && !(e.target instanceof Node && vtip.contains(e.target))) hideVtip(); }, true);
   window.addEventListener('resize', hideVtip);
+  window.addEventListener('resize', () => requestAnimationFrame(rdFltFit));
 }
 
 /* ---------- lista de conexiones del capítulo, agrupada por versículo ---------- */
@@ -6631,6 +6636,7 @@ function rdChapSync() {
   $('tbMenuBox').hidden = $('lsMenuBtn').hidden || $('resCard').hidden;
   const res = !$('resCard').hidden; let on = res && pkHas() && !!$('listBody').querySelector(rd.on ? '.rd-v' : '.ls-grp[data-v]');
   document.body.classList.toggle('ord-on', res && !rd.on && !!$('listBody').querySelector('.ls-grp, .sr-row'));
+  rdFltFit();
   on = on && rd.on;                                    /* la franja solo en Lectura (a Lectura: Biblia abajo o «Ver en el capítulo») */
   if (s.hidden === on) s.hidden = !on;
   document.body.classList.toggle('rdc-on', on);
@@ -9602,6 +9608,19 @@ function rdNavScroll() {                               /* Estudio de un versícu
   if (hs.length === 1) modeSeek(+hs[0].parentElement.dataset.v, false); else scrollToResults();
 }
 /* Estudio de un solo versículo: sus botones (idioma, «+», estudios, nota, contador) suben a la fila del buscador; los de abajo quedan ocultos y se pulsan desde aquí */
+function rdFltFit() {                                  /* el embudo, dentro del buscador solo si la cita se ve igual de completa */
+  const run = $('rdRun'), t = $('rdRunT'); if (!run || !t) return;
+  const can = !run.hidden && document.body.classList.contains('ord-on') && !rd.on;
+  const was = run.classList.contains('flt-in');
+  const refit = () => { rd.runKey = null; rdRunLabel(); };
+  if (was) { run.classList.remove('flt-in'); refit(); }
+  if (!can) { if (was) run.style.removeProperty('--fltl'); return; }
+  const full = t.textContent;                         /* la cita como se ve con el embudo afuera */
+  run.classList.add('flt-in'); refit();
+  const q = $('rdRunQ').getBoundingClientRect(), r = run.getBoundingClientRect();
+  if (t.textContent !== full || t.scrollWidth > t.clientWidth + 0.5 || q.width < 60) { run.classList.remove('flt-in'); refit(); return; }
+  run.style.setProperty('--fltl', Math.round(q.right - r.left - 10 - 20 - 36 - 2) + 'px');
+}
 function rdMirSync() {
   const box = $('rdMir'); if (!box) return;
   const hs = rd.on ? [] : [...$('listBody').querySelectorAll('.ls-grp[data-v] > .lv-head')];
@@ -9615,10 +9634,10 @@ function rdMirSync() {
   stViewItemSync();
   const on = !!h1 && !$('rdRun').hidden;                                /* con el buscador fijo a la vista; si no, quedan sus botones en su renglón */
   document.body.classList.toggle('st-mir', on);
-  if (!on) { box.textContent = ''; box.dataset.k = ''; return; }
-  const parts = [['og', '.og-btn'], ['mk', '.lv-mk'], ['sb', '.lv-sb'], ['nb', '.lv-nb'], ['tog', '.ls-tog']].map(([c, q]) => [c, h1.querySelector(q)]).filter(([, r]) => r && !r.hidden);
+  if (!on) { box.textContent = ''; box.dataset.k = ''; rdFltFit(); return; }
+  const parts = [['og', '.og-btn'], ['mk', '.lv-mk'], ['sb', '.lv-sb'], ['tog', '.ls-tog']].map(([c, q]) => [c, h1.querySelector(q)]).filter(([, r]) => r && !r.hidden);
   const k = g.dataset.v + '#' + parts.map(([c, r]) => [c, r.getAttribute('aria-expanded'), r.textContent, r.getAttribute('aria-label')].join('~')).join('|');
-  if (box.dataset.k === k) return;
+  if (box.dataset.k === k) { rdFltFit(); return; }
   const fc = box.contains(document.activeElement) ? document.activeElement.dataset.c : '';
   box.dataset.k = k; box.textContent = '';
   for (const [c, r] of parts) {
@@ -9628,6 +9647,7 @@ function rdMirSync() {
     if (fc === c) b.focus({ preventScroll: true });
   }
   rd.runKey = null; rdRunLabel();                      /* el cuadro quedó más angosto: «Mateo 16:1» o, si no cabe, «Mt 16:1» */
+  rdFltFit();
 }
 function wireMir() {
   const box = $('rdMir'); let t = 0;
