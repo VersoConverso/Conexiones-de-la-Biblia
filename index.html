@@ -4179,6 +4179,7 @@ function onListClick(e) {
     const g = tb.closest('.ls-grp'); let tt = tb.dataset.t;
     if (stMulti()) { if (g.dataset.tab === tt) tt = 'off'; lvTabG = tt; lvTabGSave(); }   /* en un capítulo, tocar la pestaña abierta la cierra */
     const y0 = grpTop(g) - RUNH, past = window.scrollY - y0, from = g.dataset.tab, ty = g._tabY || (g._tabY = {});
+    const hd0 = g.querySelector(':scope > .lv-head'), hid = !!hd0 && hd0.getBoundingClientRect().top < RUNH - 1;   /* el versículo, ¿ya se empezó a tapar? */
     if (from && from !== 'off' && from !== tt) ty[from] = Math.max(0, past);   /* cada pestaña recuerda hasta dónde se bajó en ella */
     const go = tt !== 'off' && from !== tt && past > 0;   /* (sin haber bajado al contenido, nada se mueve) */
     if (go) g.style.minHeight = g.offsetHeight + 'px';  /* que la página no se encoja mientras cambia */
@@ -4197,7 +4198,8 @@ function onListClick(e) {
       for (const c of g.children) { const r = c.getBoundingClientRect(); if (r.height) nat = Math.max(nat, r.bottom - gt); }
       nat += parseFloat(getComputedStyle(g).paddingBottom) || 0;
       const hh = parseFloat(g.style.getPropertyValue('--hh')) || 0;
-      const T = Math.min(want, Math.max(y0, gt + window.scrollY + nat - 220 - (RUNH + hh + tabsH)));   /* sin pasarse del contenido: siempre se ven unos 220 px de él */
+      const wait = !!g.querySelector(':scope > .og > .og-wait');   /* el griego aún no llega: no se sabe su alto */
+      const T = wait ? want : Math.min(want, Math.max(y0, gt + window.scrollY + nat - 80 - (RUNH + hh + tabsH)));   /* donde se quedó; solo si ahí ya no había contenido, sube lo justo para ver unos 80 px */
       const doc = () => document.documentElement.scrollHeight - (rd.tail || 0);   /* (sin el relleno del final, que se ajusta solo) */
       const need = Math.max(nat, T + window.innerHeight - (doc() - g.offsetHeight));
       g.style.minHeight = need > nat + 1 ? need + 'px' : '';   /* una pestaña corta: espacio abajo para que su principio quede arriba */
@@ -4208,12 +4210,14 @@ function onListClick(e) {
     const T = calc(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let moved = false; const stop = () => { moved = true; };
     for (const ev of ['wheel', 'touchstart', 'keydown']) window.addEventListener(ev, stop, { once: true, passive: true });
-    window.scrollTo({ top: T, behavior: calm || T > y0 + 8 || Math.abs(T - window.scrollY) < 8 ? 'auto' : 'smooth' });   /* solo el versículo se desliza; si la pestaña trae contenido, aparece donde queda */
-    setTimeout(() => {                                  /* (el griego llega después: al terminar se ajusta, si la persona no movió la página) */
-      for (const ev of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(ev, stop);
-      if (moved || !g.isConnected) return;
-      const T2 = calc(); if (Math.abs(window.scrollY - T2) > 3) window.scrollTo(0, T2);
-    }, 700);
+    window.scrollTo({ top: T, behavior: calm || !hid || T > y0 + 8 || Math.abs(T - window.scrollY) < 8 ? 'auto' : 'smooth' });   /* solo se desliza el versículo que estaba tapado; el contenido aparece donde queda */
+    let at = T;                                         /* dónde se dejó la página (si cambió, la persona la movió) */
+    const fix = (last) => {                             /* (el griego que se carga por primera vez llega después: se ajusta, si la persona no movió la página) */
+      if (last) for (const ev of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(ev, stop);
+      if (moved || !g.isConnected || g.dataset.tab !== tt || Math.abs(window.scrollY - at) > 3) return;
+      const T2 = calc(); if (Math.abs(window.scrollY - T2) > 3) { window.scrollTo(0, T2); at = window.scrollY; }
+    };
+    setTimeout(() => fix(false), 700); setTimeout(() => fix(true), 1500);
     return;
   }
   const ar = t.closest('.lv-addrow'); if (ar) { mkSheetOpen(+ar.dataset.v, false, true); return; }
@@ -9723,8 +9727,9 @@ function ogMeaning(g) {
 function ogPanel(v) {
   const t = ogTest(v), box = el('div', 'og');
   box.dataset.v = String(v);
-  box.append(el('p', 'og-wait', 'Cargando las palabras en ' + ogLang(v).toLowerCase() + '…'));
   if (t === 'H') ogHebFont();
+  if (OG.lex[t] && OG.book[chapBook[verseChap[v]]]) { ogFill(box, v); return box; }   /* ya cargado: sale al momento (sin «Cargando…» ni saltos) */
+  box.append(el('p', 'og-wait', 'Cargando las palabras en ' + ogLang(v).toLowerCase() + '…'));
   Promise.all([ogLex(t), ogBook(chapBook[verseChap[v]])]).then(() => ogFill(box, v), () => {
     box.textContent = '';
     box.append(el('p', 'og-wait', 'No se pudieron cargar las palabras originales. Revisa la conexión y vuelve a intentarlo.'));
