@@ -7609,17 +7609,31 @@ const MZ_PRAISE = [                                     /* el título del result
   [100, ['¡Perfecto!', '¡Excelente!', '¡Impecable!', '¡Palabra por palabra!', '¡Lo tienes grabado!']],
   [95, ['¡Muy bien!', '¡Casi perfecto!', '¡Gran trabajo!', '¡Vas muy bien!']],
   [70, ['¡Bien hecho!', 'Ya casi lo tienes', 'Vas por buen camino', '¡Buen avance!']],
-  [40, ['Sigue así', 'Cada repaso cuenta', 'Poco a poco se queda', 'Vas mejorando']],
+  [40, ['Sigue así', 'Cada repaso cuenta', 'Poco a poco se queda', 'Un paso más']],
   [0, ['Sigue practicando', 'No te rindas', 'Inténtalo otra vez', 'La práctica hace al maestro']]];
+const MZ_BETTER = ['¡Mejoraste!', '¡Subiste!', 'Vas mejorando', '¡Mejor que la vez anterior!', '¡Así se avanza!'];   /* subió respecto al intento anterior */
+const MZ_BETTER_TOP = ['¡Ahora sí, perfecto!', '¡Lo lograste!', '¡Esta vez sin errores!'];            /* subió hasta el 100 % */
+const MZ_SAME_TOP = ['¡Otra vez perfecto!', '¡Constante!', '¡Firme como roca!'];                      /* 100 % otra vez */
+const MZ_SAME = ['Igual que la vez anterior', 'Te mantienes', 'Mismo resultado'];
+const MZ_WORSE = ['Esta vez costó más', 'Un tropiezo, inténtalo otra vez', 'Respira y vuelve a intentarlo', 'Fue más difícil que la anterior'];   /* bajó: nada de «mejoras» */
+const MZ_PREV = new Map();                              /* último resultado por versículo y etapa (mientras la página esté abierta, hasta 30 min) */
 function mzPraise(pct) {
-  const L = MZ_PRAISE.find(([m]) => pct >= m)[1], o = L.filter((t) => t !== mz.praise), t = (o.length ? o : L)[Math.floor(Math.random() * (o.length || L.length))];
+  const k = mz.it ? mz.it.v + ':' + mz.it.x + ':' + (mz.it.k || 0) + ':' + mz.p : '', pv = k ? MZ_PREV.get(k) : null, now = Date.now();
+  let L;
+  if (pv && now - pv.t < 30 * 60000) {
+    if (pct > pv.pct) L = pct >= 100 ? MZ_BETTER_TOP : MZ_BETTER;
+    else if (pct === pv.pct) L = pct >= 100 ? MZ_SAME_TOP : MZ_SAME;
+    else L = MZ_WORSE;
+  } else L = MZ_PRAISE.find(([m]) => pct >= m)[1];
+  if (k) MZ_PREV.set(k, { pct, t: now });
+  const o = L.filter((t) => t !== mz.praise), t = (o.length ? o : L)[Math.floor(Math.random() * (o.length || L.length))];
   mz.praise = t; return t;
 }
 function mzFinish(vz) {                                /* vz: lo dicho en voz alta { n, bad, pct } */                                   /* terminó: el resultado y el repaso siguiente */
   mz.done = true;
   const it = mzFind(mz.it.v, mz.it.x, mz.it.k) || mz.it, n = vz ? vz.n : mz.ws.length, bad = vz ? vz.bad : mz.err + mz.hint, ok = bad <= Math.floor(n / 20), mine = mzLoad().includes(it);
   mz.it = it; mz.last = ok;
-  $('mzRt').textContent = mzPraise(!bad ? 100 : ok ? Math.max(95, vz ? vz.pct : 0) : Math.min(94, vz ? vz.pct : Math.round((n - bad) / Math.max(1, n) * 100)));
+  $('mzRt').textContent = mzPraise(!bad ? 100 : Math.min(99, vz ? vz.pct : Math.round((n - bad) / Math.max(1, n) * 100)));
   $('mzRs').textContent = vz ? vz.pct + ' %' + (bad ? ' · ' + plural(bad, 'palabra', 'palabras') + ' sin acertar' : ' · completo') : bad ? mzBad() : 'Sin errores';
   $('mzRes').classList.toggle('mz-bad', !ok);
   $('mzRing').firstChild.innerHTML = ok ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>';
@@ -8033,7 +8047,7 @@ function mzVozShow() {                                  /* la precisión, con lo
   if (v.mode === 'mark') {                              /* Ocultar e Iniciales: en la tarjeta, como De memoria */
     const ok = bad <= Math.floor(v.n / 20), i = MZ_STEPS.indexOf(mz.p), nx = $('mzVrNx'), nn = MZ_STEPS[i + 1];
     $('mzVozT').textContent = '';
-    $('mzVrT').textContent = mzPraise(!bad ? 100 : ok ? Math.max(95, pct) : Math.min(94, pct));
+    $('mzVrT').textContent = mzPraise(!bad ? 100 : Math.min(99, pct));
     $('mzVrS').textContent = pct + ' %' + (bad ? ' · ' + plural(bad, 'palabra', 'palabras') + ' sin acertar' : ' · completo') + (v.extra ? ' · ' + plural(v.extra, 'palabra', 'palabras') + ' de más' : '');
     $('mzVr').classList.toggle('mz-bad', !ok);
     $('mzVrRing').firstChild.innerHTML = ok ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>';
