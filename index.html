@@ -2122,7 +2122,9 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 .mz-foot[data-p="memoria"]:not(.mz-mt) .mz-typ { height: 0; min-height: 0; margin: 0; overflow: hidden; }   /* (sin teclado: la fila no se ve, pero el campo sigue ahí para que salga el teclado) */
 .mz-foot[data-p="memoria"]:not(.mz-mt) #mzHint { visibility: hidden; }
 .mz-foot:is(.mz-dl, .mz-dr) #mzOcultar { display: none; }
-.mz-foot.mz-dl .mz-kb { display: none; }   /* dictando, solo el micrófono (para terminar) */
+.mz-foot.mz-dl .mz-kb { display: none; }
+.mz-foot[data-p="memoria"].mz-dl #mzType.mz-vz > .mz-typ { display: flex; justify-content: center; height: auto; min-height: 44px; margin: 16px 0 4px; overflow: visible; }   /* dictando de memoria: «Pista» sigue a la mano */
+.mz-foot[data-p="memoria"].mz-dl #mzHint { visibility: visible; }   /* dictando, solo el micrófono (para terminar) */
 .mzd.mz-focus .mz-foot.mz-dl #mzCtl { display: none; }
 .mz-foot > .mz-voz { margin: 0; padding: 0; border: 0; }
 .mz-foot > .mz-voz .mz-voz-t { margin: 6px 2px 0; }
@@ -8004,10 +8006,19 @@ function mzVozLive(v) {                                 /* mientras se dicta: ca
     if (i <= last) { w.e.classList.add('v'); w.e.classList.toggle('ok', sc.ok.has(i)); w.e.classList.toggle('mal', !sc.ok.has(i)); }
     else w.e.classList.remove('v', 'ok', 'mal');
   });
+  mzVozHintPaint(v);                                    /* (las pistas pedidas siguen a la vista) */
   const lw = last >= 0 && mz.ws[last]; if (lw) mzSee(lw.e);
   if (!v.auto && last === mz.ws.length - 1 && sc.ok.has(last)) { v.auto = true; setTimeout(() => mzVozEnd(v), 700); }   /* dijo la última palabra: se pausa solo y pasa a revisar */
   else if (!v.auto && v.fin && mzScore(v.fin).citeBad) { v.auto = true; setTimeout(() => mzVozEnd(v), 300); }   /* la cita con otro número (solo con lo ya confirmado por el navegador): termina, y la cita queda en rosa */
 }
+function mzVozHint() {                                  /* dictando de memoria: la palabra que sigue, en amarillo; el micrófono sigue escuchando */
+  const v = mz.voz; if (!v || v.state !== 'on') return;
+  const text = (v.fin + ' ' + v.live).trim(), ok = text ? mzScore(text).ok : new Set();
+  v.hints = v.hints || new Set();
+  const i = mz.ws.findIndex((w, k) => !ok.has(k) && !v.hints.has(k)); if (i < 0) return;
+  v.hints.add(i); mzVozHintPaint(v); mzSee(mz.ws[i].e);
+}
+function mzVozHintPaint(v) { if (v.hints) for (const i of v.hints) { const e = mz.ws[i].e; e.classList.remove('ok', 'mal'); e.classList.add('v', 'pista'); } }
 function mzVozAbort() {                                 /* se calla el micrófono (y se quita lo marcado) */
   const v = mz.voz; if (!v) return;
   mz.voz = null;
@@ -8018,7 +8029,7 @@ function mzVozAbort() {                                 /* se calla el micrófon
 function mzVozShow() {                                  /* la precisión, con lo marcado */
   const v = mz.voz; if (!v) return;
   const pct = v.n ? Math.round(v.ok.size / v.n * 100) : 0, bad = v.n - v.ok.size;
-  mz.ws.forEach((w, i) => { w.e.classList.remove('cur', 'pista'); w.e.classList.add('v'); w.e.classList.toggle('ok', v.ok.has(i)); w.e.classList.toggle('mal', !v.ok.has(i)); });
+  mz.ws.forEach((w, i) => { const h = !!v.hints && v.hints.has(i); w.e.classList.remove('cur'); w.e.classList.toggle('pista', h); w.e.classList.add('v'); w.e.classList.toggle('ok', v.ok.has(i)); w.e.classList.toggle('mal', !v.ok.has(i) && !h); });
   if (v.mode === 'mark') {                              /* Ocultar e Iniciales: en la tarjeta, como De memoria */
     const ok = bad <= Math.floor(v.n / 20), i = MZ_STEPS.indexOf(mz.p), nx = $('mzVrNx'), nn = MZ_STEPS[i + 1];
     $('mzVozT').textContent = '';
@@ -8040,6 +8051,7 @@ function mzVozReview(err) {
   if (err === 'network') return fail('No se pudo reconocer la voz: revisa la conexión a internet.');
   if (!text) return fail('No se escuchó nada. Revisa el micrófono e inténtalo otra vez.');
   const sc = mzScore(text); v.state = 'review'; v.n = sc.n; v.ok = sc.ok; v.extra = sc.extra;
+  if (v.hints) for (const i of v.hints) v.ok.delete(i);  /* lo que se pidió como pista no cuenta como acertado */
   mzVozUi(); mzVozShow();
 }
 function mzVozEnd(v) {                                  /* terminar de escuchar y revisar lo dicho (si el navegador no termina solo, se termina igual) */
@@ -8088,7 +8100,8 @@ function mzVozStart() {
 function mzVozGrade() {
   const v = mz.voz; if (!v || v.state !== 'review' || mz.done) return;
   const n = v.n, bad = n - v.ok.size, pct = n ? Math.round(v.ok.size / n * 100) : 0;
-  mz.pos = mz.ws.length; mz.err = bad; mz.hint = 0;
+  const nh = v.hints ? v.hints.size : 0;
+  mz.pos = mz.ws.length; mz.err = bad - nh; mz.hint = nh;
   mz.voz = null; mzVozUi();
   mzFinish({ n, bad, pct });
 }
@@ -8899,7 +8912,7 @@ function wireMz() {
   inp.addEventListener('compositionend', () => setTimeout(() => { inp.value = ''; mz.val = ''; }, 0));
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
   $('mzHint').addEventListener('mousedown', (e) => e.preventDefault());   /* el cuadro no pierde el foco (ni el teclado se cierra) */
-  $('mzHint').addEventListener('click', () => { if (mz.p !== 'memoria' || mz.done) return; mz.hint++; mzReveal('pista'); if (!mz.done) inp.focus(); });
+  $('mzHint').addEventListener('click', () => { if (mz.p !== 'memoria' || mz.done) return; if (mz.voz) { mzVozHint(); return; } mz.hint++; mzReveal('pista'); if (!mz.done) inp.focus(); });
   $('mzAgain').addEventListener('click', () => { if (mz.ws.length) mzStep(mzMemo() ? mz.p : 'memoria'); });   /* la misma etapa, otra vez */
   $('mzVoz').hidden = !MZ_SR; $('mzMic').hidden = !MZ_SR;   /* sin reconocimiento de voz (Firefox), no se ofrece */
   $('mzKb').addEventListener('click', () => { if (mz.p !== 'memoria' || mz.done) return; if (mz.voz) mzVozAbort(); try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ } });
