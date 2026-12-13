@@ -993,6 +993,7 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .ls-grp > summary:hover .ls-vc { color: var(--ink); }
 .ls-chev { width: 7px; height: 7px; margin: 0 2px 2px 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.12s; }
 .ls-grp[open] .ls-chev { transform: rotate(45deg); }
+.ls-grp.lv .ls-refs { margin-left: 0; }
 .ls-refs { list-style: none; margin: 9px 0 0 40px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .ls-refs li { display: inline-flex; align-items: center; gap: 6px; }
 .ls-own { color: var(--ink-2); font-size: calc(11.5px * var(--fsr)); font-variant-numeric: tabular-nums; }
@@ -3990,7 +3991,7 @@ const VIEW_ICONS = {
   chips: '<rect x="3.5" y="5" width="7" height="5" rx="1.5"/><rect x="13.5" y="5" width="7" height="5" rx="1.5"/><rect x="3.5" y="14" width="7" height="5" rx="1.5"/><rect x="13.5" y="14" width="7" height="5" rx="1.5"/>'
 };
 function syncViewItem() {
-  const b = $('lsView'), cur = ls.cur, next = cur && cur.view === 'txt' ? 'chips' : 'txt';
+  const b = $('lsView'), cur = ls.cur, next = cur && cur.view === 'txt' && !cur.cmp ? 'chips' : 'txt';
   b.disabled = !cur;
   b.querySelector('span').textContent = next === 'txt' ? 'Ver con textos' : 'Ver compacto';
   b.querySelector('svg').innerHTML = VIEW_ICONS[next];
@@ -4014,6 +4015,7 @@ function toggleGroup(g) {
 /* ---------- vista con textos o compacta ---------- */
 /* con textos, salvo que se haya elegido la vista compacta; aun así, un versículo o un pasaje corto se ve con textos */
 function effView() {
+  if (stView === 'tab' || (pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1)) return 'txt';   /* la compacta es una forma de «todo a la vista» */
   if (ls.view) return ls.view;
   if (ls.mode !== 'chips') return 'txt';
   let nv = 0; for (const b of pas.blocks) nv += b.v1 - b.v0 + 1;
@@ -4094,7 +4096,7 @@ function rowFor(it) {
   li.append(a, ex);
   return li;
 }
-function txtGroup(v, arr, full = true) {           /* full: con la cita completa (si no, solo el número; la cita queda para los lectores de pantalla) */
+function txtGroup(v, arr, full = true, chips = false) {   /* chips: la vista compacta (fichas en lugar de filas con texto) */           /* full: con la cita completa (si no, solo el número; la cita queda para los lectores de pantalla) */
   const sec = el('section', 'ls-grp lv' + (ls.open ? '' : ' closed')), boxId = 'lsb' + v;
   sec.dataset.v = String(v);
   const head = el('div', 'lv-head'), h1 = el('div', 'lv-h1'), hl = el('span', 'lv-hl');
@@ -4116,6 +4118,7 @@ function txtGroup(v, arr, full = true) {           /* full: con la cita completa
   head.append(h1, vt);
   const box = el('div', 'ls-box'); box.id = boxId;
   if (!arr.length) box.append(el('p', 'ls-none', 'Sin conexiones con estos filtros.'));
+  else if (chips) { const ul = el('ul', 'ls-refs'); for (const it of arr) ul.append(listRef(it)); box.append(ul); }
   else {
     const all = ls.showAll.has(v), ul = el('ul', 'lv-refs');
     for (const it of shownItems(arr, v)) ul.append(rowFor(it));
@@ -4234,7 +4237,7 @@ const FULL_ICONS = {
 };
 function syncFullItem() {
   const b = $('lsFull'), cur = ls.cur;
-  b.hidden = !(cur && cur.view === 'txt');            /* solo en la vista con textos */
+  b.hidden = !(cur && cur.view === 'txt' && !cur.cmp);   /* solo en la vista con textos */
   b.querySelector('span').textContent = ls.full ? 'Ver textos en 3 líneas' : 'Ver textos completos';
   b.querySelector('svg').innerHTML = ls.full ? FULL_ICONS.off : FULL_ICONS.on;
 }
@@ -4657,6 +4660,10 @@ function stViewSet(v) {
   if (v === stView) return;
   stView = v;
   try { localStorage.setItem(STV_KEY, v); } catch (_) { /* sin memoria */ }
+  if (ls.cur && ls.cur.mode === 'pasajes' && !!ls.cur.cmp !== (effView() === 'chips')) {
+    keepPlace(placeRef(null), () => { if (v === 'all') stActSet(-1); renderLista(); });
+    stViewItemSync(); syncMenuItems(); return;
+  }
   keepPlace(placeRef(null), () => {                    /* lo que se ve se queda en su lugar */
     if (v === 'all') stActSet(-1);
     rdMirSync(); rd.runKey = null; rdRunLabel(); checkSticky($('listBody'));
@@ -6406,8 +6413,10 @@ function renderLista() {
   for (const it of items) { const g = groups.get(it.g); if (g) g.push(it); else groups.set(it.g, [it]); }
   const cmp = sortCmp();
   for (const g of groups.values()) g.sort(cmp);
-  const view = effView(), single = pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1;
-  const cur = { mode: 'pasajes', view, c, groups, items, blocks: pas.blocks, step: single ? 'verse' : 'chap' };
+  let view = effView(); const single = pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1;
+  const ch0 = verseChap[pas.blocks[0].v0], cpt = view === 'chips' && pas.blocks.every((b) => verseChap[b.v0] === ch0 && verseChap[b.v1] === ch0);
+  if (cpt) view = 'txt';                               /* compacta en un capítulo: con el formato de todo a la vista (y sus fichas) */
+  const cur = { mode: 'pasajes', view, cmp: cpt, c, groups, items, blocks: pas.blocks, step: single ? 'verse' : 'chap' };
   ls.cur = cur;
   const inBook = ls.book !== 'all' ? ' en ' + bookLabel(ls.book, true) : '';
   const coTxt = kindsFilterText() ? ' · ' + kindsFilterText() : '';
@@ -6428,7 +6437,7 @@ function renderLista() {
   sr.textContent = label + ': ' + plural(items.length, 'referencia', 'referencias') + '.';
   const frag = document.createDocumentFragment();
   if (view === 'txt') {
-    for (const b of pas.blocks) for (let v = b.v0; v <= b.v1; v++) frag.append(txtGroup(v, groups.get(v) || [], v === b.v0 || verseChap[v] !== verseChap[v - 1]));   /* la cita completa al empezar cada pasaje o capítulo */
+    for (const b of pas.blocks) for (let v = b.v0; v <= b.v1; v++) frag.append(txtGroup(v, groups.get(v) || [], v === b.v0 || verseChap[v] !== verseChap[v - 1], cpt));   /* la cita completa al empezar cada pasaje o capítulo */
   } else {
     for (const b of pas.blocks) {
       const sec = el('section', 'ps-blk'), wide = verseChap[b.v0] !== verseChap[b.v1];
@@ -10509,6 +10518,7 @@ function syncMenuItems() {
     $('lsClose').hidden = gs.length < 2 || closed === gs.length;
     $('lsOpen').hidden = gs.length < 2 || closed === 0;
   }
+  if (!words && !rd.on) $('lsView').hidden = stView === 'tab' || (pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1);   /* compacto: solo desde «todo a la vista» */
   stViewItemSync();
   $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull', 'lsStView'].every((id) => $(id).hidden);
 }
@@ -11146,7 +11156,7 @@ function wireLista() {
   $('lsStView').addEventListener('click', () => stViewSet(stAll() ? 'tab' : 'all'));
   $('lsView').addEventListener('click', () => {
     if (!ls.cur) return;
-    ls.view = ls.mode = ls.cur.view === 'txt' ? 'chips' : 'txt';   /* se queda para las búsquedas siguientes */
+    ls.view = ls.mode = ls.cur.view === 'txt' && !ls.cur.cmp ? 'chips' : 'txt';   /* se queda para las búsquedas siguientes */
     renderLista(); scrollToResults();
   });
   $('lsBack').addEventListener('click', goBack);
