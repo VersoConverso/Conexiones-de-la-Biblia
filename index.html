@@ -372,6 +372,7 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-vst[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
 @media (hover: hover) { .lv-vst:hover { color: var(--ink); background: var(--grid); } }
 .lv-h1 .lv-sb, .lv-h1 .lv-nb, .lv-pin .lv-h1 .lv-sb, .lv-pin .lv-h1 .lv-nb, #rdMir .rdm-sb { display: none !important; }   /* la nota y el estudio se ven al final del texto del versículo */
+.lv-pin:not(.ico) .lv-pt > .lv-vnt, .lv-pin:not(.ico) .lv-pt > .lv-vst { visibility: hidden; }   /* ocupan su lugar, pero se ven cuando los del final del versículo se empiezan a tapar */
 .lv-vnt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lv-vnt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
 @media (hover: hover) { .lv-vnt:hover { color: var(--ink); background: var(--grid); } }
@@ -4299,7 +4300,9 @@ function pinSync() {
   for (const p of $('listBody').querySelectorAll('.lv-pin')) {
     const hd = p.nextElementSibling, ht = hd ? hd.getBoundingClientRect().top : 1e9;
     p.classList.toggle('on', bar && ht < RUNH - 1 && p.getBoundingClientRect().bottom > RUNH + 1);
-    p.classList.toggle('tts-cur', !!hd && hd.classList.contains('tts-cur'));   /* si la voz lee este versículo, también se marca */
+    p.classList.toggle('tts-cur', !!hd && hd.classList.contains('tts-cur'));
+    const ri = hd ? hd.querySelectorAll(':scope > .lv-vt > .lv-vnt, :scope > .lv-vt > .lv-vst') : [], pb = p.getBoundingClientRect().bottom;
+    p.classList.toggle('ico', ri.length > 0 && ri[ri.length - 1].getBoundingClientRect().top < pb - 1);   /* el último ícono de verdad ya empieza a quedar bajo la copia */   /* si la voz lee este versículo, también se marca */
   }
 }
 const lvCover = (g) => {                                /* lo que tapa arriba dentro de un versículo: su encabezado fijo o el corto */
