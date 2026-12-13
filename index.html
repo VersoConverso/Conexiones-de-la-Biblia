@@ -1956,9 +1956,11 @@ body.st-multi .lv-head .lv-vt { cursor: pointer; }
 body.st-multi:not(.st-all) .ls-grp.lv { padding-bottom: 0; }
 body.st-multi:not(.st-all) .ls-grp.lv + .ls-grp.lv { margin-top: 0; }
 body.st-multi:not(.st-all) .ls-grp.lv:not(.act) > .lv-head { padding-top: 6px; padding-bottom: 6px; border-bottom: 0; }   /* los demás versículos, como texto corrido */
-body.st-multi .ls-grp.act { margin: 10px 0; }
-body.st-all .ls-grp.lv.closed { padding-bottom: 0; }   /* todo a la vista: los versículos con sus conexiones cerradas van juntos, sin hueco entre ellos */
-body.st-all .ls-grp.lv.closed + .ls-grp.lv { margin-top: 0; }
+body.st-multi .ls-grp.act { margin: 0; }   /* con pestañas: el versículo siguiente va pegado, sin hueco */
+body.st-all .ls-grp.lv { padding-bottom: 4px; }   /* todo a la vista: sin hueco entre versículos, y una línea que los separa */
+body.st-all .ls-grp.lv + .ls-grp.lv { margin-top: 0; border-top: 1px solid var(--grid); }
+body.st-all .ls-grp.lv.closed { padding-bottom: 0; }
+body.st-all .ls-grp.lv.closed > .lv-head { border-bottom: 0; }   /* (la línea es la de arriba del siguiente) */
 @media (max-width: 640px) { body.st-multi .ls-grp.act > .lv-tabs { margin: 0 -12px; padding: 0 14px; } }
 @media (pointer: coarse) { body.rd-on .rd-v, body.st-multi .lv-vt, body.st-one .lv-vt, .lv-pt { -webkit-touch-callout: none; user-select: none; } }   /* la pulsación larga abre la hoja: sin selección de texto */
 body.st-multi .lv-vt[data-n]::before, body.st-multi .lv-pt[data-n]::before { content: attr(data-n); margin-right: 6px; font: 700 0.72em/1 var(--font-body); color: var(--ink-2); font-variant-numeric: lining-nums; vertical-align: 0.2em; }
