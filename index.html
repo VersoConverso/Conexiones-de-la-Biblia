@@ -371,7 +371,6 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-vst svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lv-vst[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
 @media (hover: hover) { .lv-vst:hover { color: var(--ink); background: var(--grid); } }
-.lv-h1 .lv-sb, .lv-h1 .lv-nb, .lv-pin .lv-h1 .lv-sb, .lv-pin .lv-h1 .lv-nb, #rdMir .rdm-sb { display: none !important; }   /* la nota y el estudio se ven al final del texto del versículo */
 .lv-vnt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lv-vnt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
 @media (hover: hover) { .lv-vnt:hover { color: var(--ink); background: var(--grid); } }
@@ -993,7 +992,6 @@ a.cite { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 .ls-chev { width: 7px; height: 7px; margin: 0 2px 2px 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.12s; }
 .ls-grp[open] .ls-chev { transform: rotate(45deg); }
 .ls-refs { list-style: none; margin: 9px 0 0 40px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.ls-grp.lv .ls-refs { margin-left: 0; }
 .ls-refs li { display: inline-flex; align-items: center; gap: 6px; }
 .ls-own { color: var(--ink-2); font-size: calc(11.5px * var(--fsr)); font-variant-numeric: tabular-nums; }
 .ls-ref { display: inline-flex; align-items: baseline; gap: 7px; padding: 3px 9px 3px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: calc(13px * var(--fsr)); line-height: 1.35; text-decoration: none; }
@@ -2087,6 +2085,34 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 .mz-res .mz-row .btn > span { white-space: nowrap; }
 @media (max-width: 340px) { .mz-res .mz-row { gap: 8px; } .mz-res .mz-row .btn { font-size: 14.5px; gap: 5px; padding: 0 8px; } .mz-res .mz-row .btn svg { width: 17px; height: 17px; } }
 @media (max-width: 340px) { .mz-dt { width: 22px; } .mz-dt[aria-current="step"] { width: 34px; } .mz-dt[aria-current="step"]::before { width: 22px; } }
+.mz-note { margin: 0; min-height: 22px; text-align: center; color: var(--ink-2); font: 500 13.5px/22px var(--font-body); overflow-wrap: anywhere; }   /* el renglón del aviso (la nota del versículo), siempre reservado: el texto no se mueve al ir y venir */
+.mzd:not(.mz-focus) .mz-note { display: none; }
+.mzd.mz-focus .mz-top { margin-bottom: 0; }
+
+/* ---------- 1.2.0-beta: dictar en Ocultar, Iniciales y De memoria ----------
+   Dos botones redondos, centrados, uno al lado del otro: el micrófono (un 20 % más chico que el de «En voz alta») y, solo en
+   De memoria, el teclado. Escribiendo, quedan solo «Pista» y el teclado. Dictando, solo el micrófono (para terminar). */
+.mz-ans { display: none; justify-content: center; align-items: center; gap: 22px; padding: 12px 0 10px; }
+.mz-foot[data-p="ocultar"] .mz-ans, .mz-foot[data-p="letras"] .mz-ans, .mz-foot[data-p="memoria"] .mz-ans, .mz-foot[data-p="voz"] .mz-ans { display: flex; }
+.mz-foot[data-p="voz"] .mz-ans { padding: 30px 0 22px; }
+.mz-foot:is(.mz-mt, .mz-rs, .mz-dr) .mz-ans { display: none; }
+.mz-ans .btn { margin: 0; }
+.mz-kb { display: none; }
+.mz-foot[data-p="memoria"] .mz-kb { display: grid; }
+.mz-ans .mz-kb { place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--grid); color: var(--ink); }
+.mz-kb svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.mzd.mz-focus .mz-foot:not([data-p="voz"]) .btn.mz-mic, .mzd.mz-focus .mz-ans .btn.mz-kb { width: 70px; height: 70px; }
+.mzd.mz-focus .mz-foot:not([data-p="voz"]) #mzMicI, .mzd.mz-focus .mz-foot:not([data-p="voz"]) .mz-mic svg { width: 32px; height: 32px; }
+.mzd.mz-focus .mz-foot:not([data-p="voz"]) .mz-mic.on { box-shadow: 0 0 0 9px color-mix(in srgb, var(--go) 22%, transparent), 0 0 0 20px color-mix(in srgb, var(--go) 10%, transparent); }
+.mz-foot[data-p="memoria"]:not(.mz-mt) .mz-typ { height: 0; min-height: 0; margin: 0; overflow: hidden; }   /* (sin teclado: la fila no se ve, pero el campo sigue ahí para que salga el teclado) */
+.mz-foot[data-p="memoria"]:not(.mz-mt) #mzHint { visibility: hidden; }
+.mz-foot:is(.mz-dl, .mz-dr) #mzOcultar { display: none; }
+.mz-foot.mz-dl .mz-kb { display: none; }   /* dictando, solo el micrófono (para terminar) */
+.mzd.mz-focus .mz-foot.mz-dl #mzCtl { display: none; }
+.mz-foot > .mz-voz { margin: 0; padding: 0; border: 0; }
+.mz-foot > .mz-voz .mz-voz-t { margin: 6px 2px 0; }
+.mz-foot > .mz-voz #mzVozB { margin-top: 10px; }
+.mz-tx.mz-dic .mz-w.ok { background: var(--mk-verde); }   /* dictando en cualquier paso: lo dicho bien, en verde */
 </style>
 </head>
 <body>
@@ -2415,6 +2441,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
       <div class="mz-rbox"><button class="mz-xb mz-mb" type="button" id="mzRate" aria-haspopup="menu" aria-expanded="false" aria-controls="mzRates" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
         <div class="menu-pop" id="mzRates" role="menu" aria-label="Más opciones" hidden></div></div>
     </div>
+    <p class="mz-note" id="mzNote" role="status"></p>
     <div class="mz-tx" id="mzTx"></div>
     </div>
     <div class="mz-opts" id="mzOpts" hidden>
@@ -2464,14 +2491,11 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
         <input type="range" id="mzSl" min="1" max="4" step="1" value="1" aria-label="Cuántas palabras ocultar">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>
       </div>
+      <div class="mz-ans" id="mzAns"><button class="btn mz-mic" type="button" id="mzMic" aria-label="Decirlo en voz alta" title="Decirlo en voz alta"><span id="mzMicI"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span></button><button class="btn mz-kb" type="button" id="mzKb" aria-label="Escribir con el teclado" title="Escribir con el teclado"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></svg></button></div>
+      <div class="mz-voz" id="mzVoz" hidden><p class="mz-voz-t" id="mzVozT" aria-live="polite"></p><div class="mz-row" id="mzVozB" hidden><button class="btn" type="button" id="mzVozAg">Otra vez</button><button class="btn pri" type="button" id="mzVozOk">Calificar</button></div></div>
       <div class="mz-mem" id="mzMem" hidden>
         <div id="mzType">
           <div class="mz-row mz-typ"><button class="mz-pista" type="button" id="mzHint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Pista</span></button><input class="mz-in" id="mzIn" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Escribe la primera letra de cada palabra, en orden"></div>
-          <div class="mz-voz" id="mzVoz" hidden>
-            <button class="btn mz-mic" type="button" id="mzMic" aria-label="Decirlo en voz alta" title="Decirlo en voz alta"><span id="mzMicI"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span></button>
-            <p class="mz-voz-t" id="mzVozT" aria-live="polite"></p>
-            <div class="mz-row" id="mzVozB" hidden><button class="btn" type="button" id="mzVozAg">Otra vez</button><button class="btn pri" type="button" id="mzVozOk">Calificar</button></div>
-          </div>
         </div>
         <div class="mz-res" id="mzRes" hidden>
           <div class="mz-rh"><span class="mz-ring" id="mzRing" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="mz-rtx"><p class="mz-rt" id="mzRt" role="status"></p><p class="mz-rs" id="mzRs"></p></div></div>
@@ -3964,7 +3988,7 @@ const VIEW_ICONS = {
   chips: '<rect x="3.5" y="5" width="7" height="5" rx="1.5"/><rect x="13.5" y="5" width="7" height="5" rx="1.5"/><rect x="3.5" y="14" width="7" height="5" rx="1.5"/><rect x="13.5" y="14" width="7" height="5" rx="1.5"/>'
 };
 function syncViewItem() {
-  const b = $('lsView'), cur = ls.cur, next = cur && cur.view === 'txt' && !cur.cmp ? 'chips' : 'txt';
+  const b = $('lsView'), cur = ls.cur, next = cur && cur.view === 'txt' ? 'chips' : 'txt';
   b.disabled = !cur;
   b.querySelector('span').textContent = next === 'txt' ? 'Ver con textos' : 'Ver compacto';
   b.querySelector('svg').innerHTML = VIEW_ICONS[next];
@@ -3988,7 +4012,6 @@ function toggleGroup(g) {
 /* ---------- vista con textos o compacta ---------- */
 /* con textos, salvo que se haya elegido la vista compacta; aun así, un versículo o un pasaje corto se ve con textos */
 function effView() {
-  if (stView === 'tab' || (pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1)) return 'txt';   /* la compacta es una forma de «todo a la vista» */
   if (ls.view) return ls.view;
   if (ls.mode !== 'chips') return 'txt';
   let nv = 0; for (const b of pas.blocks) nv += b.v1 - b.v0 + 1;
@@ -4069,7 +4092,7 @@ function rowFor(it) {
   li.append(a, ex);
   return li;
 }
-function txtGroup(v, arr, full = true, chips = false) {   /* chips: la vista compacta (fichas en lugar de filas con texto) */           /* full: con la cita completa (si no, solo el número; la cita queda para los lectores de pantalla) */
+function txtGroup(v, arr, full = true) {           /* full: con la cita completa (si no, solo el número; la cita queda para los lectores de pantalla) */
   const sec = el('section', 'ls-grp lv' + (ls.open ? '' : ' closed')), boxId = 'lsb' + v;
   sec.dataset.v = String(v);
   const head = el('div', 'lv-head'), h1 = el('div', 'lv-h1'), hl = el('span', 'lv-hl');
@@ -4091,7 +4114,6 @@ function txtGroup(v, arr, full = true, chips = false) {   /* chips: la vista com
   head.append(h1, vt);
   const box = el('div', 'ls-box'); box.id = boxId;
   if (!arr.length) box.append(el('p', 'ls-none', 'Sin conexiones con estos filtros.'));
-  else if (chips) { const ul = el('ul', 'ls-refs'); for (const it of arr) ul.append(listRef(it)); box.append(ul); }
   else {
     const all = ls.showAll.has(v), ul = el('ul', 'lv-refs');
     for (const it of shownItems(arr, v)) ul.append(rowFor(it));
@@ -4210,7 +4232,7 @@ const FULL_ICONS = {
 };
 function syncFullItem() {
   const b = $('lsFull'), cur = ls.cur;
-  b.hidden = !(cur && cur.view === 'txt' && !cur.cmp);   /* solo en la vista con textos */
+  b.hidden = !(cur && cur.view === 'txt');            /* solo en la vista con textos */
   b.querySelector('span').textContent = ls.full ? 'Ver textos en 3 líneas' : 'Ver textos completos';
   b.querySelector('svg').innerHTML = ls.full ? FULL_ICONS.off : FULL_ICONS.on;
 }
@@ -4238,8 +4260,7 @@ function checkSticky(root) {
       for (const b of c.querySelectorAll('button')) b.tabIndex = -1;
       pin.append(c);
     }
-    const copy = (src, cls) => { const q = el('p', cls); if (src && src.dataset.n) q.dataset.n = src.dataset.n; if (src) q.append(...[...src.childNodes].filter((n) => !(n.nodeType === 3 && n.data === '\u00a0') && !(n.classList && (n.classList.contains('lv-vnt') || n.classList.contains('lv-vst')))).map((n) => n.cloneNode(true))); pin.append(q); return q; };
-    const icons = vt ? [...vt.querySelectorAll(':scope > .lv-vnt, :scope > .lv-vst')].map((n) => n.cloneNode(true)) : [];
+    const copy = (src, cls) => { const q = el('p', cls); if (src && src.dataset.n) q.dataset.n = src.dataset.n; if (src) q.append(...[...src.childNodes].map((n) => n.cloneNode(true))); pin.append(q); return q; };
     const pt = copy(vt, 'lv-pt'), pt2 = v2 ? copy(v2, 'lv-pt lv-pt2') : null;   /* con «Las dos», también la BES */
     pin.style.height = '';
     const lh = parseFloat(getComputedStyle(pt).lineHeight) || 24, lh2 = pt2 ? parseFloat(getComputedStyle(pt2).lineHeight) || lh : lh;
@@ -4248,26 +4269,10 @@ function checkSticky(root) {
     let a = n;
     if (pt2) { a = Math.min(l1, Math.max(2, Math.ceil(n / 2))); if (l2 < n - a) a = Math.min(l1, n - l2); pt2.style.webkitLineClamp = String(Math.max(2, n - a)); }
     pt.style.webkitLineClamp = String(a);
-    if (icons.length) pinIcons(pt, a, lh, icons);
     const h = pin.offsetHeight; pin.style.height = h + 'px';
     x.style.marginTop = -h + 'px';                      /* el encabezado sube debajo de ella; así, al llegar el siguiente, ella sale igual que cualquier encabezado */
   });
   pinSync(); stActPos();
-}
-function pinIcons(pt, lines, lh, icons) {               /* texto recortado: los íconos de nota y estudio van pegados a su final, tras los puntos suspensivos */
-  const add = () => { for (const i of icons) { if (i === icons[0]) pt.append('\u00a0'); pt.append(i); } };
-  pt.style.webkitLineClamp = 'unset'; pt.style.display = 'block'; pt.style.overflow = 'visible';
-  const w = document.createTreeWalker(pt, NodeFilter.SHOW_TEXT), tn = []; for (let n = w.nextNode(); n; n = w.nextNode()) tn.push([n, n.data]);
-  const total = tn.reduce((x, [, d]) => x + d.length, 0), tail = document.createTextNode('');
-  const set = (k, dots) => { let r = k; for (const [n, d] of tn) { n.data = d.slice(0, Math.max(0, r)); r -= d.length; } tail.data = dots ? '…' : ''; };
-  const fits = () => pt.offsetHeight <= lines * lh + 2;
-  pt.append(tail); add();
-  set(total, false);
-  if (fits()) return;                                   /* cabe entero: no hay recorte */
-  let lo = 0, hi = total;
-  while (lo < hi) { const m = (lo + hi + 1) >> 1; set(m, true); if (fits()) lo = m; else hi = m - 1; }
-  set(lo, true);
-  for (const [n] of tn.slice().reverse()) if (n.data) { n.data = n.data.replace(/[\s,;:.]+$/, ''); break; }
 }
 /* la copia se ve desde que el encabezado empieza a pasar debajo de la barra, hasta que llega el versículo siguiente */
 function pinSync() {
@@ -4631,10 +4636,6 @@ function stViewSet(v) {
   if (v === stView) return;
   stView = v;
   try { localStorage.setItem(STV_KEY, v); } catch (_) { /* sin memoria */ }
-  if (ls.cur && ls.cur.mode === 'pasajes' && !!ls.cur.cmp !== (effView() === 'chips')) {
-    keepPlace(placeRef(null), () => { if (v === 'all') stActSet(-1); renderLista(); });
-    stViewItemSync(); syncMenuItems(); return;
-  }
   keepPlace(placeRef(null), () => {                    /* lo que se ve se queda en su lugar */
     if (v === 'all') stActSet(-1);
     rdMirSync(); rd.runKey = null; rdRunLabel(); checkSticky($('listBody'));
@@ -6384,10 +6385,8 @@ function renderLista() {
   for (const it of items) { const g = groups.get(it.g); if (g) g.push(it); else groups.set(it.g, [it]); }
   const cmp = sortCmp();
   for (const g of groups.values()) g.sort(cmp);
-  let view = effView(); const single = pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1;
-  const ch0 = verseChap[pas.blocks[0].v0], cpt = view === 'chips' && pas.blocks.every((b) => verseChap[b.v0] === ch0 && verseChap[b.v1] === ch0);
-  if (cpt) view = 'txt';                               /* compacta en un capítulo: con el formato de todo a la vista (y sus fichas) */
-  const cur = { mode: 'pasajes', view, cmp: cpt, c, groups, items, blocks: pas.blocks, step: single ? 'verse' : 'chap' };
+  const view = effView(), single = pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1;
+  const cur = { mode: 'pasajes', view, c, groups, items, blocks: pas.blocks, step: single ? 'verse' : 'chap' };
   ls.cur = cur;
   const inBook = ls.book !== 'all' ? ' en ' + bookLabel(ls.book, true) : '';
   const coTxt = kindsFilterText() ? ' · ' + kindsFilterText() : '';
@@ -6408,7 +6407,7 @@ function renderLista() {
   sr.textContent = label + ': ' + plural(items.length, 'referencia', 'referencias') + '.';
   const frag = document.createDocumentFragment();
   if (view === 'txt') {
-    for (const b of pas.blocks) for (let v = b.v0; v <= b.v1; v++) frag.append(txtGroup(v, groups.get(v) || [], v === b.v0 || verseChap[v] !== verseChap[v - 1], cpt));   /* la cita completa al empezar cada pasaje o capítulo */
+    for (const b of pas.blocks) for (let v = b.v0; v <= b.v1; v++) frag.append(txtGroup(v, groups.get(v) || [], v === b.v0 || verseChap[v] !== verseChap[v - 1]));   /* la cita completa al empezar cada pasaje o capítulo */
   } else {
     for (const b of pas.blocks) {
       const sec = el('section', 'ps-blk'), wide = verseChap[b.v0] !== verseChap[b.v1];
@@ -7405,10 +7404,11 @@ function mzTipSet(p, ok) {                              /* el consejo de un paso
 function mzStep(p) {
   if (p !== mz.p) { mzHush(); if (mz.p && mzFocusOn()) hintDone('mzt-' + mz.p); }   /* otro paso: la voz se calla; el consejo del anterior ya se vio */
   mz.p = p;
+  if (!mzMemo(p)) mz.done = false;
   for (const b of $('mzSeg').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.p === p));
   const ok = mz.ws.length > 0;
   mzTipSet(p, ok);
-  $('mzFoot').hidden = !ok;
+  $('mzFoot').hidden = !ok; $('mzFoot').dataset.p = p;
   $('mzOcultar').hidden = p !== 'ocultar'; $('mzMem').hidden = !mzMemo(p); $('mzMem').classList.toggle('mz-ov', p === 'voz');
   $('mzOpts').hidden = p !== 'leer';                   /* cuántos versículos, la cita y el texto: al leerlo */
   $('mzTx').className = 'mz-tx p-' + (p === 'voz' ? 'memoria p-voz' : p);
@@ -7459,7 +7459,7 @@ function mzRound() {                                    /* De memoria: otra vez 
   for (const w of mz.ws) w.e.classList.remove('v', 'ok', 'mal', 'pista', 'cur');
   if (mz.ws[0] && mz.p === 'memoria') mz.ws[0].e.classList.add('cur');
   mzProg(); mzTipSync();
-  if (mz.p === 'memoria') try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
+  if (mz.p === 'memoria' && !MZ_SR) try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }   /* sin voz, el teclado de una vez */
   else inp.blur();
   if (mzFocusOn()) mzWake();
 }
@@ -7467,9 +7467,12 @@ function mzProg() { /* sin «Palabra 1 de 30»; los errores y las pistas salen e
 /* con el resultado a la vista (o lo dicho en voz alta por calificar), sin la instrucción de arriba; «Otra vez» la trae de nuevo */
 function mzTipSync() {
   const f = $('mzFoot');
-  f.classList.toggle('mz-rs', !!(mzMemo() && (mz.done || (mz.voz && mz.voz.state === 'review'))));
-  f.classList.toggle('mz-mt', mz.p === 'memoria' && !mz.done);   /* escribiendo: solo «Pista», arriba del teclado */
+  const v = mz.voz;
+  f.classList.toggle('mz-rs', !!(mzMemo() && (mz.done || (v && v.state === 'review' && v.mode !== 'mark'))));
+  f.classList.toggle('mz-mt', mz.p === 'memoria' && !mz.done && document.activeElement === $('mzIn'));   /* escribiendo: solo «Pista», arriba del teclado */
   f.classList.toggle('mz-vo', mz.p === 'voz' && !mz.done);       /* en voz alta: solo el micrófono */
+  f.classList.toggle('mz-dl', !!v && v.state === 'on');          /* dictando: solo el micrófono (para terminar) */
+  f.classList.toggle('mz-dr', !!v && v.state === 'review');      /* revisando lo dicho */
 }
 function mzSee(e) {                                     /* que se vea la palabra que sigue, arriba de lo fijo de abajo (el consejo, lo de escribir y los
                                                            botones, aunque estén escondidos: al mostrarlos, nada se encima) */
@@ -7540,10 +7543,8 @@ function mzFinish(vz) {                                /* vz: lo dicho en voz al
 }
 /* arriba: la versión y el repaso; si no está en la lista (se llegó con ‹ ›), «Agregar» */
 function mzToast(msg) {                                 /* sin distracciones no se ve lo de arriba: el aviso, unos segundos */
-  let t = $('mzToast');
-  if (!t) { t = el('div', 'mz-toast'); t.id = 'mzToast'; t.setAttribute('role', 'status'); $('mzDlg').append(t); }
-  t.textContent = msg; t.hidden = false; clearTimeout(mz.toastT);
-  mz.toastT = setTimeout(() => { t.hidden = true; }, 4200);
+  const t = $('mzNote'); t.textContent = msg; clearTimeout(mz.toastT);   /* en su renglón, debajo de los pasos: no tapa nada */
+  mz.toastT = setTimeout(() => { t.textContent = ''; }, 4200);
 }
 function mzMeta(msg) {
   const it = mz.it, m = $('mzMeta'); if (!it) return;
@@ -7708,10 +7709,11 @@ function mzFit() {
     let below = 0;
     const mem = $('mzMem'), ov = mem.classList.contains('mz-ov');
     const F = $('mzFoot');
-    for (const [id, fc] of focus ? [['mzOcultar', ''], ['mzMem', 'mz-mt'], ['voz', 'mz-vo'], ['res', 'mz-rs']] : [[null, '']]) {   /* lo más alto de abajo, en cualquiera de los pasos (en la configuración no hay pasos) */
+    for (const [id, fc] of focus ? [['mzOcultar', ''], ['mzMem', 'mz-mt'], ['voz', 'mz-vo'], ['res', 'mz-rs']] : [[null, '']]) {
+      F.dataset.p = { mzOcultar: 'ocultar', mzMem: 'memoria', voz: 'voz', res: 'memoria' }[id] || (mz.p || '');   /* lo más alto de abajo, en cualquiera de los pasos (en la configuración no hay pasos) */
       for (const k of ids) $(k).hidden = k !== (id === 'voz' || id === 'res' ? 'mzMem' : id);
       mem.classList.toggle('mz-ov', id === 'voz' || (id !== 'mzMem' && id !== 'res' && ov));
-      F.classList.remove('mz-mt', 'mz-vo', 'mz-rs'); if (fc) F.classList.add(fc);
+      F.classList.remove('mz-mt', 'mz-vo', 'mz-rs', 'mz-dl', 'mz-dr'); if (fc) F.classList.add(fc);
       $('mzType').hidden = id === 'res'; $('mzRes').hidden = id !== 'res';
       below = Math.max(below, $('mzBody').getBoundingClientRect().bottom - tx.getBoundingClientRect().bottom);
     }
@@ -7724,7 +7726,7 @@ function mzFit() {
     tx.style.fontSize = Math.max(Math.floor(f * 4) / 4, floor) + 'px';   /* (redondeado, sin bajar de la de la página) */
   } finally {
     for (const [e, h] of keep) e.hidden = h;
-    tx.style.overflowWrap = ''; d.classList.remove('mz-meas');
+    tx.style.overflowWrap = ''; d.classList.remove('mz-meas'); $('mzFoot').dataset.p = mz.p || '';
     mzTipSync();
     sc.scrollTop = top;                                 /* al medir se oculta lo de «Leer»: que la ventana no suba */
   }
@@ -7781,7 +7783,7 @@ function mzFocus(on) {                                  /* on: la práctica (pan
   if (on === mzFocusOn()) return;
   if (!on) { mzRateMenu(false); mzHush(); }            /* (la configuración no tiene bocina: la voz se calla) */
   d.classList.toggle('mz-focus', on);
-  if (!on && $('mzToast')) $('mzToast').hidden = true;  /* el aviso ya se ve arriba, en su lugar */
+  if (!on) { clearTimeout(mz.toastT); $('mzNote').textContent = ''; }   /* el aviso ya se ve arriba, en su lugar */
   if (!on && mz.p !== 'leer' && mz.ws.length) mzStep('leer');   /* la configuración muestra el texto completo; «Iniciar» empieza en «Leer» */
   mzCtlFit();
   if (on) { mzTipSet(mz.p, mz.ws.length > 0); mzWake(); } else { clearTimeout(mz.calmT); mzCalm(false); }
@@ -7869,32 +7871,41 @@ function mzScore(spoken) {                              /* las palabras del text
   mz.ws.forEach((w, i) => (w.e.closest('.mz-ct') ? cite : body).push({ i, t: mzFold(w.e.textContent) }));
   const b = mzLcs(body.map((x) => x.t), S), ok = new Set();
   for (const k of b.ok) ok.add(body[k].i);
-  let extra = Math.max(0, b.end - b.ok.size);
+  let extra = Math.max(0, b.end - b.ok.size), citeBad = false;
   if (!cite.length) extra += S.length - b.end;
   else {                                                /* la cita, al final: «tres siete», «37» y «3:7» valen lo mismo; los números se comparan cifra por cifra */
     const T0 = S.slice(b.end), T = [];
     T0.forEach((w, k) => { if (/^(capitulos?|versiculos?|puntos?)$/.test(w) || (w === 'dos' && T0[k + 1] === 'puntos')) return; T.push(w); });
     const Q = []; for (const w of mzNums(T)) { if (/^\d+$/.test(w)) Q.push(...w.split('')); else Q.push(w); }
+    {                                                   /* ¿la cita, claramente equivocada? Ya dicho todo el texto, las cifras dichas (todas las que lleva la
+                                                           cita, o más) no empiezan como las de la cita: «tres diecisiete» para 3:16. Con menos cifras, aún no se sabe */
+      const exp = cite.map((x) => (x.t.match(/\d+/g) || []).join('')).join(''), said = Q.filter((x) => /^\d$/.test(x)).join('');
+      const bodyDone = !body.length || b.ok.has(body.length - 1);
+      citeBad = !!exp && bodyDone && said.length >= exp.length && said.slice(0, exp.length) !== exp;
+    }
     const P = [], own = [];
     for (const c of cite) for (const p of (c.t.match(/[a-z0-9]+/g) || [])) { if (/^\d+$/.test(p)) for (const ch of p) { P.push(ch); own.push(c.i); } else { P.push(p); own.push(c.i); } }
     const c = mzLcs(P, Q), need = {}, got = {};
     own.forEach((i, k) => { need[i] = (need[i] || 0) + 1; if (c.ok.has(k)) got[i] = (got[i] || 0) + 1; });
-    for (const i in need) if (got[i] === need[i]) ok.add(+i);
+    for (const i in need) if (got[i] === need[i] && !(citeBad && /\d/.test(mz.ws[+i].e.textContent))) ok.add(+i);   /* (cita equivocada: sus números, en rosa) */
     extra += Q.length - c.ok.size;
   }
-  return { n: mz.ws.length, ok, extra };
+  return { n: mz.ws.length, ok, extra, citeBad };
 }
 function mzVozUi() {
   const v = mz.voz, st = v ? v.state : 'idle', mic = $('mzMic');
   $('mzType').classList.toggle('mz-vz', st !== 'idle');
   mic.hidden = st === 'review'; mic.classList.toggle('on', st === 'on');
   $('mzMicI').innerHTML = st === 'on' ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
-  { const t = st === 'on' ? 'Terminar y calificar' : 'Decirlo en voz alta'; mic.setAttribute('aria-label', t); mic.title = t; }
-  $('mzVozB').hidden = st !== 'review'; mzTipSync();
+  { const t = st === 'on' ? (v && v.mode === 'mark' ? 'Terminar' : 'Terminar y calificar') : 'Decirlo en voz alta'; mic.setAttribute('aria-label', t); mic.title = t; }
+  $('mzVozB').hidden = st !== 'review'; $('mzVozOk').hidden = !!v && v.mode === 'mark'; $('mzTx').classList.toggle('mz-dic', !!v); mzTipSync();
   if (st === 'idle' && !(v && v.msg)) $('mzVozT').textContent = '';
   if (mzFocusOn()) requestAnimationFrame(() => mzFit());
 }
-function mzVozClear() { for (const w of mz.ws) w.e.classList.remove('v', 'ok', 'mal', 'pista', 'cur'); }
+function mzVozClear() {
+  for (const w of mz.ws) w.e.classList.remove('v', 'ok', 'mal', 'pista', 'cur');
+  if (mz.p === 'memoria' && !mz.done && mz.ws[mz.pos]) mz.ws[mz.pos].e.classList.add('cur');   /* (de memoria, la palabra de ahora) */
+}
 function mzVozLive(v) {                                 /* mientras se dicta: cada palabra dicha se escribe en el versículo, en verde (correcta) o rosa (no entendida) */
   const text = (v.fin + ' ' + v.live).trim(); if (!text) return;
   const sc = mzScore(text); let last = -1; for (const i of sc.ok) if (i > last) last = i;
@@ -7905,6 +7916,7 @@ function mzVozLive(v) {                                 /* mientras se dicta: ca
   });
   const lw = last >= 0 && mz.ws[last]; if (lw) mzSee(lw.e);
   if (!v.auto && last === mz.ws.length - 1 && sc.ok.has(last)) { v.auto = true; setTimeout(() => mzVozEnd(v), 700); }   /* dijo la última palabra: se pausa solo y pasa a revisar */
+  else if (!v.auto && v.fin && mzScore(v.fin).citeBad) { v.auto = true; setTimeout(() => mzVozEnd(v), 300); }   /* la cita con otro número (solo con lo ya confirmado por el navegador): termina, y la cita queda en rosa */
 }
 function mzVozAbort() {                                 /* se calla el micrófono (y se quita lo marcado) */
   const v = mz.voz; if (!v) return;
@@ -7917,7 +7929,7 @@ function mzVozShow() {                                  /* la precisión, con lo
   const v = mz.voz; if (!v) return;
   const pct = v.n ? Math.round(v.ok.size / v.n * 100) : 0, bad = v.n - v.ok.size;
   mz.ws.forEach((w, i) => { w.e.classList.remove('cur', 'pista'); w.e.classList.add('v'); w.e.classList.toggle('ok', v.ok.has(i)); w.e.classList.toggle('mal', !v.ok.has(i)); });
-  $('mzVozT').textContent = 'Precisión: ' + pct + ' %' + (bad ? ' · ' + plural(bad, 'palabra', 'palabras') + ' sin acertar' : ' · ¡completo!') + (v.extra ? ' · ' + plural(v.extra, 'palabra', 'palabras') + ' de más' : '') + '.' + (bad ? ' Si dijiste una en rosa y no la entendió, tócala.' : '');
+  $('mzVozT').textContent = 'Precisión: ' + pct + ' %' + (bad ? ' · ' + plural(bad, 'palabra', 'palabras') + ' sin acertar' : ' · ¡completo!') + (v.extra ? ' · ' + plural(v.extra, 'palabra', 'palabras') + ' de más' : '') + '.' + (bad && v.mode !== 'mark' ? ' Si dijiste una en rosa y no la entendió, tócala.' : '');
 }
 function mzVozReview(err) {
   const v = mz.voz; if (!v) return;
@@ -7935,9 +7947,10 @@ function mzVozEnd(v) {                                  /* terminar de escuchar 
   setTimeout(() => { if (mz.voz === v && v.state === 'on') { try { v.rec.abort(); } catch (_) { /* nada */ } mzVozReview(); } }, 1500);
 }
 function mzVozStart() {
-  if (!MZ_SR || mz.p !== 'voz' || mz.done) return;
+  if (!MZ_SR || !['ocultar', 'letras', 'memoria', 'voz'].includes(mz.p) || mz.done) return;
+  if (mz.p === 'memoria' && mz.pos > 0) mzRound();       /* dictarlo de memoria empieza desde cero (lo escrito se quita) */
   mzHush();                                             /* (calla la voz de la bocina y cualquier escucha anterior) */
-  const v = mz.voz = { state: 'on', fin: '', live: '', base: '', tries: 0, stop: false, rec: null, msg: '' }, r = new MZ_SR();
+  const v = mz.voz = { state: 'on', mode: mz.p === 'voz' || mz.p === 'memoria' ? 'grade' : 'mark', fin: '', live: '', base: '', tries: 0, stop: false, rec: null, msg: '' }, r = new MZ_SR();
   v.rec = r; r.lang = /^es/i.test(navigator.language || '') ? navigator.language : 'es-MX'; r.continuous = true; r.interimResults = true;
   r.onresult = (e) => {                                 /* (Android repite lo ya dicho en cada resultado final: se queda el más largo) */
     const F = []; let l = '';
@@ -8768,7 +8781,7 @@ function wireMz() {
       const i = mz.ws.findIndex((x) => x.e === w); if (v.ok.has(i)) v.ok.delete(i); else v.ok.add(i);
       mzVozShow(); return;
     }
-    if (mz.p === 'memoria') { if (!mz.done) inp.focus(); return; }   /* tocar el texto: el teclado */
+    if (mz.p === 'memoria') { if (!mz.done && !mz.voz) inp.focus(); return; }   /* tocar el texto: el teclado */
     const w = e.target.closest && e.target.closest('.mz-w'); if (!w) return;
     if (mz.p === 'letras' || (mz.p === 'ocultar' && w.classList.contains('h'))) w.classList.toggle('v');   /* ver la palabra (y ocultarla otra vez) */
   });
@@ -8786,10 +8799,12 @@ function wireMz() {
   $('mzHint').addEventListener('mousedown', (e) => e.preventDefault());   /* el cuadro no pierde el foco (ni el teclado se cierra) */
   $('mzHint').addEventListener('click', () => { if (mz.p !== 'memoria' || mz.done) return; mz.hint++; mzReveal('pista'); if (!mz.done) inp.focus(); });
   $('mzAgain').addEventListener('click', () => { if (mz.ws.length) mzStep(mzMemo() ? mz.p : 'memoria'); });   /* la misma etapa, otra vez */
-  $('mzVoz').hidden = !MZ_SR;                           /* sin reconocimiento de voz (Firefox), no se ofrece */
+  $('mzVoz').hidden = !MZ_SR; $('mzMic').hidden = !MZ_SR;   /* sin reconocimiento de voz (Firefox), no se ofrece */
+  $('mzKb').addEventListener('click', () => { if (mz.p !== 'memoria' || mz.done) return; if (mz.voz) mzVozAbort(); try { inp.focus({ preventScroll: true }); } catch (_) { /* sin foco */ } });
+  inp.addEventListener('focus', mzTipSync); inp.addEventListener('blur', mzTipSync);   /* escribiendo o no: cambia lo de abajo */
   $('mzSeg').querySelector('[data-p="voz"]').hidden = !MZ_SR; $('mzSeg').classList.toggle('mz-5', !!MZ_SR);
   $('mzMic').addEventListener('click', () => { const v = mz.voz; if (v && v.state === 'on') mzVozEnd(v); else mzVozStart(); });
-  $('mzVozAg').addEventListener('click', () => { if (mz.ws.length) mzStep('voz'); });
+  $('mzVozAg').addEventListener('click', () => { if (mz.voz && mz.voz.mode === 'mark') mzVozAbort(); else if (mz.ws.length) mzStep(mz.p); });   /* en Ocultar, Iniciales y De memoria, solo se quita lo marcado */
   $('mzVozOk').addEventListener('click', mzVozGrade);
   $('mzAddR').addEventListener('click', mzAddCur);
   $('mzFewer').addEventListener('click', () => mzExtent(-1, $('mzFewer')));
@@ -9609,9 +9624,7 @@ function wireMode() {
   });
   $('listBody').addEventListener('click', (e) => {
     const p = e.target.closest && e.target.closest('.lv-pin.on'); if (!p) return;
-    const hd = p.nextElementSibling, vi = e.target.closest('.lv-vnt, .lv-vst');
-    if (vi && hd) { const r = hd.querySelector(':scope > .lv-vt .' + (vi.classList.contains('lv-vst') ? 'lv-vst' : 'lv-vnt')); if (r) { r.click(); return; } }
-    const b = e.target.closest('.og-btn, .ls-tog, .lv-mk, .lv-sb, .lv-nb');
+    const hd = p.nextElementSibling, b = e.target.closest('.og-btn, .ls-tog, .lv-mk, .lv-sb, .lv-nb');
     const cls = b ? ['og-btn', 'lv-mk', 'lv-sb', 'lv-nb', 'ls-tog'].find((c) => b.classList.contains(c)) : '';
     const o = cls && hd ? hd.querySelector('.' + cls) : null;
     if (o) {
@@ -9807,7 +9820,7 @@ function rdFltFit() {                                  /* el embudo, dentro del 
 function rdMirSync() {
   const box = $('rdMir'); if (!box) return;
   const hs = rd.on ? [] : [...$('listBody').querySelectorAll('.ls-grp[data-v] > .lv-head')];
-  const one = hs.length === 1, multi = hs.length > 1;
+  const one = hs.length === 1, multi = hs.length > 1 && hs.every((h) => verseChap[+h.parentElement.dataset.v] === verseChap[+hs[0].parentElement.dataset.v]);
   document.body.classList.toggle('st-one', one);                        /* un solo versículo en Estudio: su cita ya está arriba, no se repite */
   document.body.classList.toggle('st-multi', multi);
   document.body.classList.toggle('st-all', multi && stView === 'all');                    /* un capítulo: sin renglón por versículo, los botones del que va arriba suben a la barra */
@@ -9818,7 +9831,7 @@ function rdMirSync() {
   const on = !!h1 && !$('rdRun').hidden;                                /* con el buscador fijo a la vista; si no, quedan sus botones en su renglón */
   document.body.classList.toggle('st-mir', on);
   if (!on) { box.textContent = ''; box.dataset.k = ''; rdFltFit(); return; }
-  const parts = [['og', '.og-btn'], ['mk', '.lv-mk'], ['tog', '.ls-tog']].map(([c, q]) => [c, h1.querySelector(q)]).filter(([, r]) => r && !r.hidden);
+  const parts = [['og', '.og-btn'], ['mk', '.lv-mk'], ['sb', '.lv-sb'], ['tog', '.ls-tog']].map(([c, q]) => [c, h1.querySelector(q)]).filter(([, r]) => r && !r.hidden);
   const k = g.dataset.v + '#' + parts.map(([c, r]) => [c, r.getAttribute('aria-expanded'), r.textContent, r.getAttribute('aria-label')].join('~')).join('|');
   if (box.dataset.k === k) { rdFltFit(); return; }
   const fc = box.contains(document.activeElement) ? document.activeElement.dataset.c : '';
@@ -10473,7 +10486,6 @@ function syncMenuItems() {
     $('lsClose').hidden = gs.length < 2 || closed === gs.length;
     $('lsOpen').hidden = gs.length < 2 || closed === 0;
   }
-  if (!words && !rd.on) $('lsView').hidden = stView === 'tab' || (pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1);   /* compacto: solo desde «todo a la vista» */
   stViewItemSync();
   $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull', 'lsStView'].every((id) => $(id).hidden);
 }
@@ -10615,9 +10627,9 @@ const NOVEDADES = {
   consejos: [   /* solo lo nuevo de esta versión; como máximo 5 puntos (quita los de la anterior) */
     ['El repaso, más simple:', ' arriba, la ×, los pasos (toca uno para ir a él) y el ⋮ con la velocidad de la voz, compartir y la configuración; abajo, un solo botón.'],
     ['Ocultar:', ' un deslizador te deja ocultar más o menos palabras.'],
-    ['De memoria:', ' sin cuadro: escribes la primera letra y la palabra aparece en su lugar. La Pista queda arriba del teclado.'],
+    ['De memoria:', ' sin cuadro: toca el teclado, escribe la primera letra y la palabra aparece en su lugar. La Pista queda arriba del teclado.'],
     ['El resultado:', ' una tarjeta dice cómo te fue; elige «Otra vez» o sigue con el paso que viene.'],
-    ['En voz alta:', ' solo el micrófono, grande; lo que dices se escribe en el versículo, y al decir la última palabra se pausa solo.'],
+    ['Dictar mientras practicas:', ' en Ocultar, Iniciales y De memoria, un micrófono marca lo que dices; en voz alta, que se pausa solo al decir la última palabra, también.'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';
@@ -11111,7 +11123,7 @@ function wireLista() {
   $('lsStView').addEventListener('click', () => stViewSet(stAll() ? 'tab' : 'all'));
   $('lsView').addEventListener('click', () => {
     if (!ls.cur) return;
-    ls.view = ls.mode = ls.cur.view === 'txt' && !ls.cur.cmp ? 'chips' : 'txt';   /* se queda para las búsquedas siguientes */
+    ls.view = ls.mode = ls.cur.view === 'txt' ? 'chips' : 'txt';   /* se queda para las búsquedas siguientes */
     renderLista(); scrollToResults();
   });
   $('lsBack').addEventListener('click', goBack);
