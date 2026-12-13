@@ -7563,15 +7563,58 @@ function mzNear(a, b) {
   let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
   return a.length === b.length ? a.slice(i + 1) === b.slice(i + 1) : a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
 }
-function mzScore(spoken) {                              /* las palabras del texto que sí se dijeron, en orden */
-  const E = [], S = mzFold(spoken).match(/[a-z0-9]+/g) || [];
-  mz.ws.forEach((w, i) => E.push({ i, t: mzFold(w.e.textContent) }));   /* v121: también la cita, si se memoriza */
-  const n = E.length, m = S.length, d = [];
+const MZ_NW = { cero: 0, uno: 1, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veintiuno: 21, veintiun: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100, ciento: 100, doscientos: 200, trescientos: 300, cuatrocientos: 400, quinientos: 500, seiscientos: 600, setecientos: 700, ochocientos: 800, novecientos: 900 };
+const MZ_ORD = { primera: 1, primero: 1, segunda: 2, segundo: 2, tercera: 3, tercero: 3 };
+function mzNums(T) {                                    /* «tres», «treinta y siete», «ciento cinco» → 3, 37, 105 (solo para leer la cita dicha) */
+  const out = []; let cur = null;
+  const flush = () => { if (cur) { out.push(String(cur.v)); cur = null; } };
+  for (let k = 0; k < T.length; k++) {
+    const w = T[k], n = MZ_NW[w];
+    if (/^\d+$/.test(w)) { flush(); out.push(w); continue; }
+    if (MZ_ORD[w]) { flush(); out.push(String(MZ_ORD[w])); continue; }
+    if (w === 'y' && cur && cur.t && !cur.u && MZ_NW[T[k + 1]] > 0 && MZ_NW[T[k + 1]] < 10) continue;
+    if (n === undefined) { flush(); out.push(w); continue; }
+    const kind = n >= 100 ? 'h' : (n >= 20 && n % 10 === 0) ? 't' : 'u';
+    let can = !cur;
+    if (cur) {
+      if (kind === 'h') can = !cur.h && !cur.t && !cur.u;
+      else if (kind === 't') can = !cur.t && !cur.u;
+      else can = !cur.u && n > 0 && (!cur.t || n < 10);
+    }
+    if (!can) flush();
+    if (!cur) cur = { v: 0, h: 0, t: 0, u: 0 };
+    cur.v += n; cur[kind] = 1;
+  }
+  flush();
+  return out;
+}
+function mzLcs(A, B) {                                  /* las palabras de A que están en B, en orden, y hasta dónde llegó B */
+  const n = A.length, m = B.length, d = [];
   for (let i = 0; i <= n; i++) d.push(new Array(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = mzNear(E[i].t, S[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
-  const ok = new Set(); let i = 0, j = 0;
-  while (i < n && j < m) { if (mzNear(E[i].t, S[j])) { ok.add(E[i].i); i++; j++; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
-  return { n, ok, extra: Math.max(0, m - ok.size) };
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = mzNear(A[i], B[j]) ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+  const ok = new Set(); let i = 0, j = 0, end = 0;
+  while (i < n && j < m) { if (mzNear(A[i], B[j])) { ok.add(i); i++; j++; end = j; } else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++; }
+  return { ok, end };
+}
+function mzScore(spoken) {                              /* las palabras del texto que sí se dijeron, en orden */
+  const S = mzFold(spoken).match(/[a-z0-9]+/g) || [], body = [], cite = [];
+  mz.ws.forEach((w, i) => (w.e.closest('.mz-ct') ? cite : body).push({ i, t: mzFold(w.e.textContent) }));
+  const b = mzLcs(body.map((x) => x.t), S), ok = new Set();
+  for (const k of b.ok) ok.add(body[k].i);
+  let extra = Math.max(0, b.end - b.ok.size);
+  if (!cite.length) extra += S.length - b.end;
+  else {                                                /* la cita, al final: «tres siete», «37» y «3:7» valen lo mismo; los números se comparan cifra por cifra */
+    const T0 = S.slice(b.end), T = [];
+    T0.forEach((w, k) => { if (/^(capitulos?|versiculos?|puntos?)$/.test(w) || (w === 'dos' && T0[k + 1] === 'puntos')) return; T.push(w); });
+    const Q = []; for (const w of mzNums(T)) { if (/^\d+$/.test(w)) Q.push(...w.split('')); else Q.push(w); }
+    const P = [], own = [];
+    for (const c of cite) for (const p of (c.t.match(/[a-z0-9]+/g) || [])) { if (/^\d+$/.test(p)) for (const ch of p) { P.push(ch); own.push(c.i); } else { P.push(p); own.push(c.i); } }
+    const c = mzLcs(P, Q), need = {}, got = {};
+    own.forEach((i, k) => { need[i] = (need[i] || 0) + 1; if (c.ok.has(k)) got[i] = (got[i] || 0) + 1; });
+    for (const i in need) if (got[i] === need[i]) ok.add(+i);
+    extra += Q.length - c.ok.size;
+  }
+  return { n: mz.ws.length, ok, extra };
 }
 function mzVozUi() {
   const v = mz.voz, st = v ? v.state : 'idle', mic = $('mzMic');
