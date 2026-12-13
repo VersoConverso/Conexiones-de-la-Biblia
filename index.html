@@ -1957,7 +1957,9 @@ body.st-multi:not(.st-all) .ls-grp.lv { padding-bottom: 0; }
 body.st-multi:not(.st-all) .ls-grp.lv + .ls-grp.lv { margin-top: 0; }
 body.st-multi:not(.st-all) .ls-grp.lv:not(.act) > .lv-head { padding-top: 6px; padding-bottom: 6px; border-bottom: 0; }   /* los demás versículos, como texto corrido */
 body.st-multi .ls-grp.act { margin: 0; }   /* con pestañas: el versículo siguiente va pegado, sin hueco */
-body.st-all .ls-grp.lv { padding-bottom: 4px; }   /* todo a la vista: sin hueco entre versículos, y una línea que los separa */
+body.st-all .ls-grp.lv { padding-bottom: 0; }   /* todo a la vista: sin hueco entre versículos, y una línea que los separa */
+body.st-all .ls-grp.lv > .ls-box .lv-row:last-child .lv-go { padding-bottom: 4px; }   /* (el último renglón de las conexiones, sin tanto aire abajo) */
+body.st-all .ls-grp.lv + .ls-grp.lv > .lv-head { padding-top: 6px; }
 body.st-all .ls-grp.lv + .ls-grp.lv { margin-top: 0; border-top: 1px solid var(--grid); }
 body.st-all .ls-grp.lv.closed { padding-bottom: 0; }
 body.st-all .ls-grp.lv.closed > .lv-head { border-bottom: 0; }   /* (la línea es la de arriba del siguiente) */
