@@ -4208,7 +4208,7 @@ function onListClick(e) {
     const T = calc(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let moved = false; const stop = () => { moved = true; };
     for (const ev of ['wheel', 'touchstart', 'keydown']) window.addEventListener(ev, stop, { once: true, passive: true });
-    window.scrollTo({ top: T, behavior: calm || Math.abs(T - window.scrollY) < 8 ? 'auto' : 'smooth' });   /* deslizando, no de golpe */
+    window.scrollTo({ top: T, behavior: calm || T > y0 + 8 || Math.abs(T - window.scrollY) < 8 ? 'auto' : 'smooth' });   /* solo el versículo se desliza; si la pestaña trae contenido, aparece donde queda */
     setTimeout(() => {                                  /* (el griego llega después: al terminar se ajusta, si la persona no movió la página) */
       for (const ev of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(ev, stop);
       if (moved || !g.isConnected) return;
