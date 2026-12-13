@@ -366,6 +366,10 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 .lv-ni svg { display: block; width: 1.05em; height: 1.05em; margin-top: 0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rd-nt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lv-nt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lv-vnt { display: inline-block; margin-left: 4px; padding: 3px 3px; border-radius: 4px; color: var(--ink-2); font-size: 0.8em; line-height: 1; vertical-align: baseline; text-decoration: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.lv-vnt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lv-vnt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
+@media (hover: hover) { .lv-vnt:hover { color: var(--ink); background: var(--grid); } }
 .rd-nt { padding: 4px 2px; border-radius: 4px; color: var(--ink-2); font: 600 0.8em/1 var(--font-body); text-decoration: none; cursor: pointer; }
 .rd-nt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }  @media (hover: hover) { .rd-nt:hover { color: var(--ink); background: var(--grid); } }
 /* Lectura: la nota, ahí mismo debajo del versículo (el ✎ la muestra u oculta; tocarla la cambia) */
@@ -3696,6 +3700,16 @@ function fillOwn(span) {
     }
     span.after(p);
   }
+  if (span.classList.contains('lv-vt')) { const x = mkGet(v); vtNote(span, v, !!(x && x.n && x.n.trim()), false); }
+}
+function vtNote(vt, v, has, on) {                     /* el ícono de la nota al final del texto del versículo (en Estudio) */
+  let a = vt.querySelector(':scope > .lv-vnt');
+  if (!has || vt.classList.contains('wait')) { if (a) a.remove(); return; }
+  if (!a) {
+    a = el('a', 'lv-vnt'); a.innerHTML = NOTE_SVG; a.href = '#'; a.setAttribute('role', 'button'); a.dataset.v = String(v);
+    a.setAttribute('aria-label', 'Tu nota en ' + refText(v, 0)); vt.append('\u00a0', a);
+  } else if (a !== vt.lastElementChild) vt.append(a);
+  a.setAttribute('aria-expanded', String(!!on));
 }
 const fillOwnAll = () => document.querySelectorAll('#listBody .ls-vt').forEach(fillOwn);
 function listRef(it) {
@@ -4236,6 +4250,15 @@ function onListClick(e) {
   const ob = t.closest('.og-btn');
   if (ob) { ogToggle(ob); const g = ob.closest('.ls-grp'); if (g && ob.getAttribute('aria-expanded') === 'true') lvSee(g, g.querySelector(':scope > .og')); return; }
   const ow = t.closest('.og-w'); if (ow) { hintDone('og'); ogShow(+ow.dataset.v, +ow.dataset.i); return; }
+  const vn = t.closest('.lv-vnt');                      /* el ícono de la nota al final del versículo: muestra u oculta su nota */
+  if (vn) {
+    e.preventDefault(); const g = vn.closest('.ls-grp[data-v]'), v = g ? +g.dataset.v : -1; if (!g) return;
+    if (stAll() || !stMulti() && !document.body.classList.contains('st-one')) { lvToggle({ dataset: { v: String(v) }, classList: { contains: () => false } }); return; }
+    const was = stAct === v; if (stMulti() && !was) stActSet(v, 'keep');
+    const tb = g.querySelector(':scope > .lv-tabs .lv-tab[data-t="no"]');
+    if (tb && !(stMulti() && !was && g.dataset.tab === 'no')) tb.click();   /* (si al activarlo ya quedó en Mis notas, no se cierra) */
+    return;
+  }
   const hv = t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-head .lv-hr');   /* el versículo que se estudia: su texto o su cita */
   if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { if (stAll()) { mkSheetOpen(+g.dataset.v, false); return; } if (stMulti()) stActSet(+g.dataset.v === stAct ? -1 : +g.dataset.v); return; } }   /* con pestañas, la hoja es la pulsación larga */
   const kk = t.closest('.lv-meta .ls-k'); if (kk) { e.preventDefault(); toast(kk.title); return; }   /* el punto de «paralelo» o «eco»: dice qué es */
@@ -4376,6 +4399,7 @@ function mkPaintEl(e, x, v) {
     if (mb) mb.setAttribute('aria-label', 'Agregar color, nota o estudio a ' + refText(v, 0) + (x && x.c ? ' (marcado en ' + mkName(x.c).toLowerCase() + ')' : ''));
     lvTabsSync(g, v, !!n, inSt);
     const stOn = inSt && lvStOpen.has(v), ntOn = !!n && lvNtOpen.has(v);
+    const vtn = e.querySelector(':scope > .lv-vt'); if (vtn) vtNote(vtn, v, !!n, ntOn);
     for (const [cls, show, on] of [['lv-sb', inSt, stOn], ['lv-nb', !!n, ntOn]]) {   /* también en la copia fija del encabezado */
       for (const b of [e.querySelector('.' + cls), pin ? pin.querySelector('.' + cls) : null]) {
         if (!b) continue;
