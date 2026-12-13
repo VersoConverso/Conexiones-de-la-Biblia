@@ -4183,6 +4183,12 @@ function onListClick(e) {
     const go = tt !== 'off' && from !== tt && past > 0;   /* (sin haber bajado al contenido, nada se mueve) */
     if (go) g.style.minHeight = g.offsetHeight + 'px';  /* que la página no se encoja mientras cambia */
     lvTabSet(g, tt); stActPos();
+    if (tt === 'off' && past > 0) {
+      g.style.minHeight = '';
+      const max = document.documentElement.scrollHeight - (rd.tail || 0) - window.innerHeight;
+      if (max < y0) g.style.minHeight = (g.offsetHeight + y0 - max + 1) + 'px';   /* al final del pasaje: un poco de espacio abajo para que el versículo llegue arriba */
+      window.scrollTo(0, Math.max(0, y0)); return;
+    }   /* al cerrar, la página se encoge: el versículo activo se queda arriba, con sus pestañas */
     if (!go) { g.style.minHeight = ''; return; }
     const T = y0 + (ty[tt] || 0); let n = 10, last = -1;   /* la otra: donde se quedó, o desde su principio (justo debajo de las pestañas) */
     const put = () => {                                 /* (el griego llega después: se intenta un momento, hasta que la persona mueve la página) */
@@ -4429,7 +4435,7 @@ function stActSet(v, how) {                            /* activa el versículo v
     old.classList.remove('act'); old.style.minHeight = '';
     if (old._shut) { setGroup(old, false); old._shut = false; }   /* si lo abrió el activar, vuelve a quedar cerrado */
     const ov = +old.dataset.v, ob = old.querySelector(':scope > .lv-head .og-btn');
-    if (ob && old.querySelector(':scope > .og')) ogToggle(ob);
+    if (ob && old.querySelector(':scope > .og')) ogToggle(ob, true);
     lvNtOpen.delete(ov); lvStOpen.delete(ov); mkPaintV(ov);
   }
   stAct = g ? v : -1;
@@ -9742,11 +9748,16 @@ function ogCard(w, k, t) {
   b.setAttribute('aria-label', parts.join('') + ', ' + w.tr + ': ' + w.g);
   return b;
 }
-function ogToggle(btn) {
+function ogToggle(btn, still) {
   const sec = btn.closest('.ls-grp'), v = +btn.dataset.v;
   if (!sec) return;
   const cur = sec.querySelector(':scope > .og');
-  if (cur) { cur.remove(); ogOpen.delete(v); btn.setAttribute('aria-expanded', 'false'); return; }
+  if (cur) {
+    const top0 = sec.getBoundingClientRect().top;
+    cur.remove(); ogOpen.delete(v); btn.setAttribute('aria-expanded', 'false');
+    if (!still && top0 < RUNH) window.scrollTo({ top: Math.max(0, grpTop(sec) - RUNH), behavior: 'auto' });   /* al cerrarlo estando abajo, la página se encoge: el versículo se queda arriba */
+    return;
+  }
   ogOpen.add(v); btn.setAttribute('aria-expanded', 'true');
   (sec.querySelector(':scope > .lv-stp') || sec.querySelector(':scope > .lv-ntp') || sec.querySelector(':scope > .lv-tabs') || sec.querySelector(':scope > .lv-head')).after(ogPanel(v));   /* después de la nota y los estudios */
 }
