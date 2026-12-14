@@ -250,6 +250,10 @@ html.rd-nl .rd-p > .rd-v:first-child { margin-top: 0; }
 .rds-top { position: sticky; top: -6px; z-index: 2; margin: -6px -16px 0; padding: 6px 16px 6px; background: var(--surface); touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab; }
 .rds-top:active { cursor: grabbing; }
 .rds.scrolled .rds-top { box-shadow: 0 1px 0 var(--grid); }
+.rds-i#rdsCopyL { display: none; }
+.rds.lite #rdsCopyL { display: flex; }
+.rds.lite :is(#rdsMeta, #rdsStudy, #rdsStAdd, #rdsMoreBtn, .rds-more, .rds-sec, #rdsIn) { display: none; }   /* la hoja reducida (toque en Lectura): colores, copiar, compartir, nota y Memorizar */
+.rds.lite #rdsCopyL { order: 1; } .rds.lite #rdsShare { order: 2; } .rds.lite #rdsNoteBtn { order: 3; } .rds.lite #rdsMz { order: 4; }
 .rds.mk-only :is(#rdsMeta, #rdsStudy, #rdsShare, #rdsMoreBtn, .rds-more, .rds-sec) { display: none; }   /* el «+»: el texto, los colores, la nota y el estudio */
 .rds-txt .rds-tx { transition: background-color 0.15s, box-shadow 0.15s; }
 .rds-txt[data-mk] .rds-tx { background: var(--mkt); box-shadow: 0 0 0 4px var(--mkt); border-radius: 6px; }   /* el color elegido, como se verá en la página */
@@ -2709,7 +2713,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
   <div class="rds-txt" id="rdsTxt" hidden></div>
   <section class="rds-mk" aria-label="Marcador, nota y estudio">
     <div class="mk-row" id="rdsMk" role="group" aria-label="Color del marcador"><button type="button" class="mk-b" data-mk="amarillo" aria-pressed="false" aria-label="Amarillo" title="Amarillo"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="verde" aria-pressed="false" aria-label="Verde" title="Verde"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="azul" aria-pressed="false" aria-label="Azul" title="Azul"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="rosa" aria-pressed="false" aria-label="Rosa" title="Rosa"><span class="mk-dot"></span></button><button type="button" class="mk-b" data-mk="morado" aria-pressed="false" aria-label="Morado" title="Morado"><span class="mk-dot"></span></button></div>
-    <div class="mk-acts" role="group" aria-label="Acciones con el versículo"><button class="rds-i" type="button" id="rdsNoteBtn" aria-label="Escribir una nota" title="Escribir una nota"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h14v9.5l-5.5 5.5H5z"/><path d="M13.5 19.5V14H19"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg><span>Nota</span></button><button class="rds-i" type="button" id="rdsStAdd" aria-label="Agregar a un estudio" title="Agregar a un estudio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 19.5h-8A1.5 1.5 0 0 1 3 18V7.5A1.5 1.5 0 0 1 4.5 6h5.9l1.9 2.5h7.2A1.5 1.5 0 0 1 21 10v2.5"/><path d="M18 14.5v6M15 17.5h6"/></svg><span>Estudio</span></button><button class="rds-i" type="button" id="rdsMz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4a1.4 1.4 0 0 1 1.4-1.4h11.2A1.4 1.4 0 0 1 19 4v2.9l-5.9 4.6a1.8 1.8 0 0 1-2.2 0L5 6.9z"/><path d="M9.5 2.6v7M14.5 2.6v7"/><path d="M12 11.7l1.53 3.29 3.6.43-2.66 2.47.7 3.56L12 19.69l-3.17 1.76.7-3.56-2.66-2.47 3.6-.43z"/></svg><span>Memorizar</span></button><button class="rds-i" type="button" id="rdsShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button><button class="rds-i" type="button" id="rdsMoreBtn" aria-expanded="false" aria-controls="rdsMoreBox" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="f" cx="5.5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18.5" cy="12" r="1.7"/></svg><span>Más</span></button></div>
+    <div class="mk-acts" role="group" aria-label="Acciones con el versículo"><button class="rds-i" type="button" id="rdsNoteBtn" aria-label="Escribir una nota" title="Escribir una nota"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h14v9.5l-5.5 5.5H5z"/><path d="M13.5 19.5V14H19"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg><span>Nota</span></button><button class="rds-i" type="button" id="rdsCopyL" aria-label="Copiar el versículo" title="Copiar el versículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar</span></button><button class="rds-i" type="button" id="rdsStAdd" aria-label="Agregar a un estudio" title="Agregar a un estudio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 19.5h-8A1.5 1.5 0 0 1 3 18V7.5A1.5 1.5 0 0 1 4.5 6h5.9l1.9 2.5h7.2A1.5 1.5 0 0 1 21 10v2.5"/><path d="M18 14.5v6M15 17.5h6"/></svg><span>Estudio</span></button><button class="rds-i" type="button" id="rdsMz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4a1.4 1.4 0 0 1 1.4-1.4h11.2A1.4 1.4 0 0 1 19 4v2.9l-5.9 4.6a1.8 1.8 0 0 1-2.2 0L5 6.9z"/><path d="M9.5 2.6v7M14.5 2.6v7"/><path d="M12 11.7l1.53 3.29 3.6.43-2.66 2.47.7 3.56L12 19.69l-3.17 1.76.7-3.56-2.66-2.47 3.6-.43z"/></svg><span>Memorizar</span></button><button class="rds-i" type="button" id="rdsShare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Compartir</span></button><button class="rds-i" type="button" id="rdsMoreBtn" aria-expanded="false" aria-controls="rdsMoreBox" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="f" cx="5.5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18.5" cy="12" r="1.7"/></svg><span>Más</span></button></div>
     <p class="rds-st" id="rdsSt" role="status"></p>
     <div class="rds-more" id="rdsMoreBox" role="group" aria-label="Más con el versículo" hidden><button class="rds-mi" type="button" id="rdsChap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg><span>Leer capítulo</span></button><button class="rds-mi" type="button" id="rdsListen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg><span>Escuchar</span></button><button class="rds-mi" type="button" id="rdsCopy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar</span></button><button class="rds-mi" type="button" id="rdsProj"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4.5h18"/><path d="M4.5 4.5v10h15v-10"/><path d="M12 14.5V18"/><path d="M8.5 21l3.5-3 3.5 3"/></svg><span>Proyectar</span></button></div>
     <p class="mk-in" id="rdsIn" hidden></p>
@@ -4493,7 +4497,7 @@ function onListClick(e) {
     return;
   }
   const hv = t.closest('.lv-head .lv-vt, .lv-head .lv-vt2, .lv-head .lv-hr');   /* el versículo que se estudia: su texto o su cita */
-  if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { if (stAll()) { mkSheetOpen(+g.dataset.v, false); return; } if (stMulti()) stActSet(+g.dataset.v === stAct ? -1 : +g.dataset.v); return; } }   /* con pestañas, la hoja es la pulsación larga */
+  if (hv && !e.defaultPrevented) { const g = hv.closest('.ls-grp[data-v]'); if (g) { if (stAll()) { toggleGroup(g); return; } if (stMulti()) stActSet(+g.dataset.v === stAct ? -1 : +g.dataset.v); return; } }   /* con pestañas, la hoja es la pulsación larga */
   const kk = t.closest('.lv-meta .ls-k'); if (kk) { e.preventDefault(); toast(kk.title); return; }   /* el punto de «paralelo» o «eco»: dice qué es */
   const go = t.closest('a.lv-go, a.ls-go');
   if (go) {                                             /* una cita: su hoja («Ver sus conexiones» lleva a ella) */
@@ -6959,7 +6963,7 @@ function rdSheetOpen(v, e, span, note, o) {
   const d = $('rdSheet'), ctx = o.ctx || 'rd', x = e - v;
   if (!o.keep) rdsStack = [];
   rdsCur = { v, e, span, ctx, tts: o.tts || span || null, meta: o.meta || '' };
-  d.classList.toggle('mk-only', !!o.mk);
+  d.classList.toggle('mk-only', !!o.mk); d.classList.toggle('lite', !!o.lite);
   mkSheetSync(v);
   $('rdsTitle').textContent = refText(v, x);
   $('rdsBack').hidden = !rdsStack.length;
@@ -9789,7 +9793,7 @@ function wireMode() {
     if (!b) { let sel = ''; try { sel = String(window.getSelection() || ''); } catch (_) { sel = ''; } if (sel.trim()) return; }   /* si se está seleccionando texto, no */
     e.preventDefault();
     clearTimeout(DT.t); DT.v = +sp.dataset.v; DT.at = performance.now();
-    if (!b) { DT.t = setTimeout(() => { DT.t = 0; }, 350); return; }   /* el texto: el toque solo espera un segundo toque (el marcador); la hoja, con pulsación larga */
+    if (!b) { DT.t = setTimeout(() => { DT.t = 0; if (sp.isConnected) rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, false, { ctx: 'rd', mk: false, lite: true }); }, 300); return; }   /* el texto: espera un segundo toque (el marcador); si no, la hoja reducida. La completa, con pulsación larga o el número */
     if (e.detail === 0) { DT.t = 0; rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, false, { ctx: 'rd', mk: false }); return; }   /* con el teclado: ya */
     DT.t = setTimeout(() => { DT.t = 0; if (sp.isConnected) rdSheetOpen(+sp.dataset.v, +sp.dataset.e, sp, false, { ctx: 'rd', mk: false }); }, 300);   /* por si es un doble toque */
   });
@@ -9819,6 +9823,7 @@ function wireMode() {
   $('rdsMoreBtn').addEventListener('click', () => rdsMore($('rdsMoreBox').hidden));
   $('rdsWordsAll').addEventListener('click', () => rdStudy(true));
   $('rdsListen').addEventListener('click', rdListenHere);
+  $('rdsCopyL').addEventListener('click', rdsCopy);
   $('rdsChap').addEventListener('click', rdsReadChapter);
   $('rdsCopy').addEventListener('click', rdsCopy);
   $('rdsShare').addEventListener('click', rdsShare);
