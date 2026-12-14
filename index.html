@@ -1462,7 +1462,7 @@ body.bars-hid { --tabv: 0px; }
 .rd-run, #tabbar { transition: transform 0.22s ease; }
 body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 @media (min-width: 900px) { body.bars-hid #tabbar { transform: translate(-50%, calc(100% + 2px)); } }
-/* ---------- 4 pestañas de una palabra (Biblia, Lo mío, Memorizar y Perfil); en Perfil, la foto o la inicial de la
+/* ---------- 4 pestañas de una palabra (Biblia, Apuntes, Memorizar y Perfil); en Perfil, la foto o la inicial de la
    cuenta ocupa el ícono (sin sesión, la silueta) ---------- */
 .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 374px) { .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1473,7 +1473,7 @@ body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 .tab-cfg .tab-ac:not(.sync):not(.err) { box-shadow: none; }
 .tab-cfg[aria-current="page"] .tab-ac.in:not(.sync):not(.err) { box-shadow: 0 0 0 1px var(--tab-bg), 0 0 0 2.5px var(--ink); }
 .tab-cfg .tab-ac .ac-ini { font-size: 11.5px; }
-/* Lo mío: Estudios y Notas, dos pestañas debajo del título (la de la ventana abierta, subrayada) */
+/* Apuntes: Estudios y Notas, dos pestañas debajo del título (la de la ventana abierta, subrayada) */
 .src-head:has(.lm-seg) { flex-wrap: wrap; row-gap: 4px; padding-bottom: 0; }
 .lm-seg { order: 9; flex: 1 0 100%; display: flex; }
 .lm-seg button { flex: 1 1 0; padding: 9px 0 10px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); font: 600 15px/1.2 var(--font-body); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -2268,7 +2268,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 
   <footer class="credit"><span id="appVer"></span> · Hecho por <a id="authorMail" href="mailto:isperval@gmail.com" title="Escribirle un correo">Ismael Pérez Valdez</a></footer>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page" aria-label="Biblia" title="Biblia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg></button><button type="button" class="tab" data-tab="mio" aria-label="Lo mío" title="Lo mío"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></button><button type="button" class="tab" data-tab="mz" aria-label="Memorizar" title="Memorizar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4a1.4 1.4 0 0 1 1.4-1.4h11.2A1.4 1.4 0 0 1 19 4v2.9l-5.9 4.6a1.8 1.8 0 0 1-2.2 0L5 6.9z"/><path d="M9.5 2.6v7M14.5 2.6v7"/><path d="M12 11.7l1.53 3.29 3.6.43-2.66 2.47.7 3.56L12 19.69l-3.17 1.76.7-3.56-2.66-2.47 3.6-.43z"/></svg><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Perfil" title="Perfil"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="3.3"/><path d="M6.1 18.7c1.3-2.3 3.5-3.6 5.9-3.6s4.6 1.3 5.9 3.6"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Secciones"><button type="button" class="tab" data-tab="biblia" aria-current="page" aria-label="Biblia" title="Biblia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5C6.5 4.5 9.5 4.6 12 6.2c2.5-1.6 5.5-1.7 8-.7V19c-2.5-1-5.5-.9-8 .7-2.5-1.6-5.5-1.7-8-.7z"/><path d="M12 6.2v13.5"/></svg></button><button type="button" class="tab" data-tab="mio" aria-label="Apuntes" title="Apuntes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></button><button type="button" class="tab" data-tab="mz" aria-label="Memorizar" title="Memorizar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4a1.4 1.4 0 0 1 1.4-1.4h11.2A1.4 1.4 0 0 1 19 4v2.9l-5.9 4.6a1.8 1.8 0 0 1-2.2 0L5 6.9z"/><path d="M9.5 2.6v7M14.5 2.6v7"/><path d="M12 11.7l1.53 3.29 3.6.43-2.66 2.47.7 3.56L12 19.69l-3.17 1.76.7-3.56-2.66-2.47 3.6-.43z"/></svg><b class="tab-n" hidden></b></button><button type="button" class="tab tab-cfg" data-tab="cfg" aria-label="Perfil" title="Perfil"><span class="cfg-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="3.3"/><path d="M6.1 18.7c1.3-2.3 3.5-3.6 5.9-3.6s4.6 1.3 5.9 3.6"/></svg><span class="tab-ac" aria-hidden="true" hidden><svg class="ac-sil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.3" r="4.4"/><path d="M3.6 23c.5-5.1 3.9-8.3 8.4-8.3s7.9 3.2 8.4 8.3z"/></svg><span class="ac-ini"></span></span></span></button></nav>
 <div class="rd-chap" id="rdChap" hidden><button class="rdc-nav" type="button" id="rdcPrev" aria-label="Capítulo anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button><span class="rdc-t" id="rdcT"><button class="rdc-p" type="button" id="rdcB" aria-haspopup="dialog" title="Elegir otro libro"><span id="rdcL"></span></button><button class="rdc-p" type="button" id="rdcN" aria-haspopup="dialog" title="Elegir otro capítulo o versículo"><span id="rdcC"></span></button></span><button class="rdc-mode" type="button" id="rdcMode"></button><button class="rdc-nav" type="button" id="rdcNext" aria-label="Capítulo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
 <dialog class="src pkd" id="pkDlg" aria-labelledby="pkTitle">
   <div class="pk-head">
@@ -2284,8 +2284,8 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 </dialog>
 <dialog class="src stl" id="stList" aria-labelledby="stLTitle">
   <div class="src-head">
-    <h2 id="stLTitle">Lo mío</h2>
-    <div class="lm-seg" role="tablist" aria-label="Lo mío"><button type="button" role="tab" data-lm="st" aria-selected="true">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="false">Notas</button></div>
+    <h2 id="stLTitle">Apuntes</h2>
+    <div class="lm-seg" role="tablist" aria-label="Apuntes"><button type="button" role="tab" data-lm="st" aria-selected="true">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="false">Notas</button></div>
     <div class="mz-plus" id="stLPlusW" hidden><button class="src-x mz-plusb" type="button" id="stLPlus" aria-label="Nuevo estudio" title="Nuevo estudio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <button class="src-x" type="button" id="stLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
@@ -2357,8 +2357,8 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 </dialog>
 <dialog class="src mkl" id="mkList" aria-labelledby="mkTitle">
   <div class="src-head">
-    <h2 id="mkTitle">Lo mío</h2>
-    <div class="lm-seg" role="tablist" aria-label="Lo mío"><button type="button" role="tab" data-lm="st" aria-selected="false">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="true">Notas</button></div>
+    <h2 id="mkTitle">Apuntes</h2>
+    <div class="lm-seg" role="tablist" aria-label="Apuntes"><button type="button" role="tab" data-lm="st" aria-selected="false">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="true">Notas</button></div>
     <button class="src-x" type="button" id="mkX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
   <div class="src-body">
@@ -8272,8 +8272,8 @@ function mzFrom(v, x) {
   mzOpen(it, { msg: isNew ? 'Se agregó a «Memorizar».' : '' });
 }
 /* ---- la lista ---- */
-/* ---------- abajo: Biblia, Lo mío, Memorizar y Perfil ----------
-   Lo mío (Estudios y Notas: dos ventanas con dos pestañas arriba para pasar de una a otra), Memorizar y Perfil (los
+/* ---------- abajo: Biblia, Apuntes, Memorizar y Perfil ----------
+   Apuntes (Estudios y Notas: dos ventanas con dos pestañas arriba para pasar de una a otra), Memorizar y Perfil (los
    ajustes) abren su ventana (en el teléfono, a toda la pantalla, con la misma barra abajo); Biblia la cierra. En
    Memorizar, cuántos hay para repasar hoy; en Perfil, la foto de la cuenta. */
 const TABS = { mk: ['mkList', 'mkX', () => mkListOpen()], st: ['stList', 'stLX', () => stListOpen()], mz: ['mzList', 'mzLX', () => mzListOpen()],
@@ -8295,7 +8295,7 @@ function lmGo(k) {
   const f = $(TABS[k][0]).querySelector('.lm-seg [aria-selected="true"]'); if (f) try { f.focus({ preventScroll: true }); } catch (_) { /* sin foco */ }
 }
 function tabGo(k) {
-  if (k === 'mio') { if ($('stList').open || $('mkList').open) return; k = lmLast(); }   /* ya en Lo mío: nada */
+  if (k === 'mio') { if ($('stList').open || $('mkList').open) return; k = lmLast(); }   /* ya en Apuntes: nada */
   const was = Object.values(TABS).some(([id]) => $(id).open);
   for (const [kk, [id, x]] of Object.entries(TABS)) if (kk !== k && $(id).open) $(x).click();   /* cierra la otra (como su ×) */
   if (TABS[k] && !$(TABS[k][0]).open) TABS[k][2]();
