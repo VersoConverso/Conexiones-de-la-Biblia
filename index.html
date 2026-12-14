@@ -7608,14 +7608,14 @@ function mzRnText(it, ok) {
 const MZ_PRAISE = [                                     /* el título del resultado, según cómo salió (uno al azar, sin repetir el anterior; cortas, que quepan) */
   [100, ['¡Perfecto!', '¡Excelente!', '¡Impecable!', '¡Palabra por palabra!', '¡Lo tienes grabado!', '¡Sin un solo error!', '¡Gloria a Dios!', '¡Escondida en tu corazón!', '¡Palabra guardada!', '¡Lámpara a tus pies!']],
   [95, ['¡Muy bien!', '¡Casi perfecto!', '¡Gran trabajo!', '¡Vas muy bien!', '¡Qué buen repaso!', '¡Firme en la Palabra!', '¡Tu esfuerzo da fruto!', '¡La Palabra en tu mente!']],
-  [70, ['¡Bien hecho!', 'Ya casi lo tienes', 'Vas por buen camino', '¡Buen avance!', 'Sigue en la Palabra', 'Más de la mitad ya es tuyo', 'Va echando raíces', 'La fe viene por oír']],
-  [40, ['Sigue así', 'Cada repaso cuenta', 'Poco a poco se queda', 'Un paso más', 'Su Palabra no vuelve vacía', 'Poco a poco, con Dios', 'Repetir es aprender', 'Medita y repasa']],
-  [0, ['Sigue practicando', 'No te rindas', 'Inténtalo otra vez', 'Todos empezamos así', 'Siembra hoy, cosecha mañana', 'Dios te da fuerzas', 'Con Dios, un paso más', 'No temas, sigue adelante']]];
+  [70, ['¡Bien hecho!', 'Ya casi lo tienes', 'Vas por buen camino', '¡Buen avance!', 'El Espíritu te hará recordar', 'Más de la mitad ya es tuyo', 'Va echando raíces', 'La fe viene por oír']],
+  [40, ['Sigue así', 'Cada repaso cuenta', 'Poco a poco se queda', 'Dios te hará recordar', 'Su Palabra no vuelve vacía', 'Poco a poco, con Dios', 'Repetir es aprender', 'Medita y repasa']],
+  [0, ['Sigue practicando', 'No te rindas', 'Inténtalo otra vez', 'Todos empezamos así', 'Siembra hoy, cosecha mañana', 'Dios te da fuerzas', 'El Espíritu te lo recordará', 'No temas, sigue adelante']]];
 const MZ_BETTER = ['¡Mejoraste!', '¡Subiste!', 'Vas mejorando', '¡Mejor que la vez anterior!', '¡Así se avanza!', '¡Se nota el progreso!', '¡Dios bendice tu esfuerzo!', '¡Más palabras que antes!', '¡Creces en la Palabra!', '¡Qué buen avance!']   /* subió respecto al intento anterior */
 const MZ_BETTER_TOP = ['¡Ahora sí, perfecto!', '¡Lo lograste!', '¡Esta vez sin errores!', '¡Por fin perfecto!', '¡Alabado sea Dios!', '¡Tu constancia da fruto!']   /* subió hasta el 100 % */
 const MZ_SAME_TOP = ['¡Otra vez perfecto!', '¡Constante!', '¡Firme como roca!', '¡Sin errores otra vez!', '¡Palabra firme en ti!', '¡Arraigado en la Palabra!']   /* 100 % otra vez */
-const MZ_SAME = ['Igual que la vez anterior', 'Te mantienes', 'Mismo resultado', 'Sin cambios esta vez', 'Sigue perseverando', 'Vas parejo']
-const MZ_WORSE = ['Esta vez costó más', 'Un tropiezo, otra vez', 'Respira y vuelve a intentarlo', 'Fue más difícil que antes', 'No te desanimes', 'El justo se levanta', 'Dios es tu fortaleza', 'Tómalo con calma', 'Su gracia te sostiene']   /* bajó: nada de «mejoras» */
+const MZ_SAME = ['Igual que la vez anterior', 'Te mantienes', 'Mismo resultado', 'Sin cambios esta vez', 'Sigue perseverando', 'El Espíritu te recordará']
+const MZ_WORSE = ['Esta vez costó más', 'Un tropiezo, otra vez', 'Respira y vuelve a intentarlo', 'Fue más difícil que antes', 'No te desanimes', 'El justo se levanta', 'Dios es tu fortaleza', 'Él te hará recordar', 'Su gracia te sostiene']   /* bajó: nada de «mejoras» */
 const MZ_PREV = new Map();                              /* último resultado por versículo y etapa (mientras la página esté abierta, hasta 30 min) */
 function mzPraise(pct) {
   const k = mz.it ? mz.it.v + ':' + mz.it.x + ':' + (mz.it.k || 0) + ':' + mz.p : '', pv = k ? MZ_PREV.get(k) : null, now = Date.now();
