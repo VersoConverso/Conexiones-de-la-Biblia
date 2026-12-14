@@ -189,7 +189,7 @@ select { padding-right: 6px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: var(--axis); } }
 body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.ord-on) #fltBox { display: none !important; }   /* solo en Estudio y con resultados */
 /* lectura de corrido */
-.rd { max-width: 38em; margin: 0 auto; padding: 4px calc(2px + min(5vw, 24px)) 8px; font: 400 calc(18px * var(--fs)) / 1.815 var(--font-display); color: var(--ink); }   /* margen lateral: +5 % del ancho; interlineado +10 % (era 1.65) */
+.rd { max-width: 38em; margin: 0 auto; padding: 4px calc(2px + min(2.5vw, 12px)) 8px; font: 400 calc(18px * var(--fs)) / 1.7325 var(--font-display); color: var(--ink); }   /* margen lateral: +2.5 % del ancho por lado; interlineado +5 % (era 1.65) */
 @media (max-width: 480px) { .rd { font-size: calc(17px * var(--fs)); } }
 .rd.two { max-width: 90em; }
 .rd-blk + .rd-blk { margin-top: 1.3em; padding-top: 1em; border-top: 1px solid var(--grid); }
@@ -203,7 +203,7 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .rd-tit { margin: 0.2em 0 0.45em; font-style: italic; font-size: 0.9em; color: var(--ink-2); }
 .rd-book { margin: 1.1em 0 0.35em; font: 600 1.12em/1.25 var(--font-display); }
 .rd-ch { margin: 1em 0 0.3em; font: 600 0.8em/1.3 var(--font-body); color: var(--ink-2); }
-.rd-sub { margin: 1.15em 0 0.35em; font: italic 600 1.06em/1.43 var(--font-display); color: var(--ink); letter-spacing: 0.005em; }   /* subtítulo de sección */
+.rd-sub { margin: 1.15em 0 0.35em; font: italic 600 1.06em/1.365 var(--font-display); color: var(--ink); letter-spacing: 0.005em; }   /* subtítulo de sección */
 .rd-sub.s2 { margin-top: 0.9em; font-weight: 400; font-size: 0.94em; color: var(--ink-2); }
 .rd-col > .rd-sub:first-child, .rd-lab + .rd-sub { margin-top: 0.2em; }
 .rd-n { padding: 8px 3px 8px 1px; border-radius: 4px; color: var(--ink-2); font: 600 0.58em/1 var(--font-body); vertical-align: 0.55em; font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08); }
