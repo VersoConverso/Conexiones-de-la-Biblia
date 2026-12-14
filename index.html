@@ -7606,16 +7606,16 @@ function mzRnText(it, ok) {
   return again && mz.pend ? mz.pend : r;
 }
 const MZ_PRAISE = [                                     /* el título del resultado, según cómo salió (uno al azar, sin repetir el anterior) */
-  [100, ['¡Perfecto!', '¡Excelente!', '¡Impecable!', '¡Palabra por palabra!', '¡Lo tienes grabado!']],
-  [95, ['¡Muy bien!', '¡Casi perfecto!', '¡Gran trabajo!', '¡Vas muy bien!']],
-  [70, ['¡Bien hecho!', 'Ya casi lo tienes', 'Vas por buen camino', '¡Buen avance!']],
-  [40, ['Sigue así', 'Cada repaso cuenta', 'Poco a poco se queda', 'Un paso más']],
-  [0, ['Sigue practicando', 'No te rindas', 'Inténtalo otra vez', 'La práctica hace al maestro']]];
-const MZ_BETTER = ['¡Mejoraste!', '¡Subiste!', 'Vas mejorando', '¡Mejor que la vez anterior!', '¡Así se avanza!'];   /* subió respecto al intento anterior */
-const MZ_BETTER_TOP = ['¡Ahora sí, perfecto!', '¡Lo lograste!', '¡Esta vez sin errores!'];            /* subió hasta el 100 % */
-const MZ_SAME_TOP = ['¡Otra vez perfecto!', '¡Constante!', '¡Firme como roca!'];                      /* 100 % otra vez */
-const MZ_SAME = ['Igual que la vez anterior', 'Te mantienes', 'Mismo resultado'];
-const MZ_WORSE = ['Esta vez costó más', 'Un tropiezo, inténtalo otra vez', 'Respira y vuelve a intentarlo', 'Fue más difícil que la anterior'];   /* bajó: nada de «mejoras» */
+  [100, ['¡Perfecto!', '¡Excelente!', '¡Impecable!', '¡Palabra por palabra!', '¡Lo tienes grabado!', '¡Sin un solo error!', '¡Qué memoria!', '¡Clavado!', '¡Fantástico!', '¡Así se hace!']],
+  [95, ['¡Muy bien!', '¡Casi perfecto!', '¡Gran trabajo!', '¡Vas muy bien!', '¡Muy cerca de la perfección!', '¡Qué buen repaso!', '¡Se nota que lo has practicado!', '¡Sólido!']],
+  [70, ['¡Bien hecho!', 'Ya casi lo tienes', 'Vas por buen camino', '¡Buen avance!', '¡Buen intento!', 'Más de la mitad ya es tuyo', 'Solo falta pulir', 'Se va quedando']],
+  [40, ['Sigue así', 'Cada repaso cuenta', 'Poco a poco se queda', 'Un paso más', 'Lo importante es repasar', 'Ya hay una buena base', 'Vale la pena seguir', 'Repetir es aprender']],
+  [0, ['Sigue practicando', 'No te rindas', 'Inténtalo otra vez', 'La práctica hace al maestro', 'Todos empezamos así', 'Con calma, otra vez', 'Lo difícil es empezar', 'Hoy se siembra, mañana se cosecha']]];
+const MZ_BETTER = ['¡Mejoraste!', '¡Subiste!', 'Vas mejorando', '¡Mejor que la vez anterior!', '¡Así se avanza!', '¡Se nota el progreso!', '¡Lo repetido funciona!', '¡Más palabras que antes!', '¡Vas subiendo!', '¡Qué buen avance!']   /* subió respecto al intento anterior */
+const MZ_BETTER_TOP = ['¡Ahora sí, perfecto!', '¡Lo lograste!', '¡Esta vez sin errores!', '¡Por fin perfecto!', '¡Valió la pena repetir!', '¡Eso es! Sin un error']   /* subió hasta el 100 % */
+const MZ_SAME_TOP = ['¡Otra vez perfecto!', '¡Constante!', '¡Firme como roca!', '¡Sin errores otra vez!', '¡Eso no fue casualidad!', '¡Siempre perfecto!']   /* 100 % otra vez */
+const MZ_SAME = ['Igual que la vez anterior', 'Te mantienes', 'Mismo resultado', 'Sin cambios esta vez', 'Estable', 'Vas parejo']
+const MZ_WORSE = ['Esta vez costó más', 'Un tropiezo, inténtalo otra vez', 'Respira y vuelve a intentarlo', 'Fue más difícil que la anterior', 'No te desanimes', 'Hasta los mejores tropiezan', 'Una más y sale', 'Tómalo con calma', 'Se vale equivocarse']   /* bajó: nada de «mejoras» */
 const MZ_PREV = new Map();                              /* último resultado por versículo y etapa (mientras la página esté abierta, hasta 30 min) */
 function mzPraise(pct) {
   const k = mz.it ? mz.it.v + ':' + mz.it.x + ':' + (mz.it.k || 0) + ':' + mz.p : '', pv = k ? MZ_PREV.get(k) : null, now = Date.now();
