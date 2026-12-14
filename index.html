@@ -189,7 +189,7 @@ select { padding-right: 6px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: var(--axis); } }
 body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.ord-on) #fltBox { display: none !important; }   /* solo en Estudio y con resultados */
 /* lectura de corrido */
-.rd { max-width: 38em; margin: 0 auto; padding: 4px 2px 8px; font: 400 calc(18px * var(--fs)) / 1.65 var(--font-display); color: var(--ink); }
+.rd { max-width: 38em; margin: 0 auto; padding: 4px calc(2px + min(5vw, 24px)) 8px; font: 400 calc(18px * var(--fs)) / 1.815 var(--font-display); color: var(--ink); }   /* margen lateral: +5 % del ancho; interlineado +10 % (era 1.65) */
 @media (max-width: 480px) { .rd { font-size: calc(17px * var(--fs)); } }
 .rd.two { max-width: 90em; }
 .rd-blk + .rd-blk { margin-top: 1.3em; padding-top: 1em; border-top: 1px solid var(--grid); }
@@ -203,7 +203,7 @@ body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.o
 .rd-tit { margin: 0.2em 0 0.45em; font-style: italic; font-size: 0.9em; color: var(--ink-2); }
 .rd-book { margin: 1.1em 0 0.35em; font: 600 1.12em/1.25 var(--font-display); }
 .rd-ch { margin: 1em 0 0.3em; font: 600 0.8em/1.3 var(--font-body); color: var(--ink-2); }
-.rd-sub { margin: 1.15em 0 0.35em; font: italic 600 1.06em/1.3 var(--font-display); color: var(--ink); letter-spacing: 0.005em; }   /* subtítulo de sección */
+.rd-sub { margin: 1.15em 0 0.35em; font: italic 600 1.06em/1.43 var(--font-display); color: var(--ink); letter-spacing: 0.005em; }   /* subtítulo de sección */
 .rd-sub.s2 { margin-top: 0.9em; font-weight: 400; font-size: 0.94em; color: var(--ink-2); }
 .rd-col > .rd-sub:first-child, .rd-lab + .rd-sub { margin-top: 0.2em; }
 .rd-n { padding: 8px 3px 8px 1px; border-radius: 4px; color: var(--ink-2); font: 600 0.58em/1 var(--font-body); vertical-align: 0.55em; font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08); }
@@ -373,6 +373,10 @@ a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; widt
 @media (hover: hover) { .lv-vst:hover { color: var(--ink); background: var(--grid); } }
 .lv-h1 .lv-sb, .lv-h1 .lv-nb, .lv-pin .lv-h1 .lv-sb, .lv-pin .lv-h1 .lv-nb, #rdMir .rdm-sb { display: none !important; }   /* la nota y el estudio se ven al final del texto del versículo */
 .lv-pin:not(.ico) .lv-pt > .lv-vnt, .lv-pin:not(.ico) .lv-pt > .lv-vst { visibility: hidden; }   /* ocupan su lugar, pero se ven cuando los del final del versículo se empiezan a tapar */
+.tg-pop { min-width: 250px; }
+.tg-pop[hidden] { display: none; }
+.tg-pop button[aria-checked="true"] { font-weight: 600; }
+.tg-pop .mn-chk { margin-left: auto; }
 .lv-vnt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lv-vnt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
 @media (hover: hover) { .lv-vnt:hover { color: var(--ink); background: var(--grid); } }
@@ -2794,7 +2798,7 @@ const BIN_LABELS = ['1–2', '3–4', '5–7', '8–12', '13–20', '21–34', '
 const binOf = (v) => { let k = 7; while (k > 0 && v < BIN_LO[k]) k--; return k; };
 const RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0f4a96', '#0e3d7e']; /* azul, pasos 100-700 */
 const DEFAULTS = { minIdx: 2, mode: 'tipo', view: 'pasajes' };
-const LIMIT = 20, TXT_MAX = 6, PRESS_MS = 500;   /* 20 referencias por versículo antes de «Ver las N»; en la vista compacta, hasta 6 versículos se ven con textos; medio segundo = mantener pulsado */
+const LIMIT = 10, TXT_MAX = 6, PRESS_MS = 500;   /* 20 referencias por versículo antes de «Ver las N»; en la vista compacta, hasta 6 versículos se ven con textos; medio segundo = mantener pulsado */
 /* Filtro «Libros»: el libro del otro extremo de la conexión, por testamento, sección o libro */
 const BGROUPS = [
   { id: 'at', name: 'Antiguo Testamento', en: 'el Antiguo Testamento', a: 0, z: 38 },
@@ -4042,7 +4046,8 @@ function toggleGroup(g) {
 /* ---------- vista con textos o compacta ---------- */
 /* con textos, salvo que se haya elegido la vista compacta; aun así, un versículo o un pasaje corto se ve con textos */
 function effView() {
-  if (stView === 'tab' || (pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1)) return 'txt';   /* la compacta es una forma de «todo a la vista» */
+  if (pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1) return 'txt';
+  if (stView === 'tab' && ls.view !== 'chips') return 'txt';   /* con pestañas, con textos, salvo que se haya pedido la compacta */
   if (ls.view) return ls.view;
   if (ls.mode !== 'chips') return 'txt';
   let nv = 0; for (const b of pas.blocks) nv += b.v1 - b.v0 + 1;
@@ -4089,8 +4094,27 @@ function shownItems(arr, v) {
 }
 const hashFor = (v, x) => '#' + pasHash([{ v0: v, v1: Math.min(TOTAL - 1, v + x), label: refText(v, x) }]);
 const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+function tgMenuOpen(anchor) {                          /* pulsación larga en ⌄: solo los versículos o todas las conexiones */
+  let m = $('tgMenu');
+  if (!m) {
+    m = el('div', 'menu-pop tg-pop'); m.id = 'tgMenu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Conexiones'); m.hidden = true;
+    const mk = (id, txt, svg, fn) => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.id = id; b.innerHTML = svg; b.append(el('span', null, txt)); const chk = chkEl('mn-chk'); chk.setAttribute('aria-hidden', 'true'); b.append(chk); b.addEventListener('click', () => { tgMenuClose(); fn(); }); return b; };
+    m.append(mk('tgClose', 'Mostrar solo los versículos', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></svg>', () => keepPlace(placeRef(null), () => setAllGroups(false))),
+             mk('tgOpen', 'Mostrar todas las conexiones', '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9l5-5 5 5"/><path d="M7 15l5 5 5-5"/></svg>', () => keepPlace(placeRef(null), () => setAllGroups(true))));
+    document.body.append(m);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { tgMenuClose(); } });
+  }
+  $('tgClose').setAttribute('aria-checked', String(!ls.open)); $('tgOpen').setAttribute('aria-checked', String(ls.open));
+  m.hidden = false; m.style.position = 'fixed'; m.style.visibility = 'hidden';
+  const r = anchor.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + 'px';
+  m.style.top = (r.bottom + 6 + h > window.innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+  m.style.right = 'auto'; m.style.visibility = '';
+}
+function tgMenuClose() { const m = $('tgMenu'); if (m) m.hidden = true; }
+MENUS.push(['tgMenu', tgMenuClose]);
 function groupToggle(n, boxId) {
-  const t = el('button', 'ls-vc ls-tog'); t.type = 'button';
+  const t = el('button', 'ls-vc ls-tog'); t.type = 'button'; t.hold = () => tgMenuOpen(t);
   t.setAttribute('aria-expanded', String(ls.open)); t.setAttribute('aria-controls', boxId);
   t.title = 'Mostrar u ocultar sus referencias';
   t.append(document.createTextNode(fmt(n)), el('span', 'sr', n === 1 ? ' referencia' : ' referencias'), el('i', 'ls-chev'));
@@ -4151,7 +4175,7 @@ function txtGroup(v, arr, full = true, chips = false) {   /* chips: la vista com
     for (const it of shownItems(arr, v)) ul.append(rowFor(it));
     box.append(ul);
     if (arr.length > LIMIT) {
-      const mb = el('button', 'btn lv-more', all ? 'Ver menos' : 'Ver las ' + fmt(arr.length)); mb.type = 'button';
+      const mb = el('button', 'btn lv-more', all ? 'Ver menos' : 'Ver más (' + fmt(arr.length - LIMIT) + ')'); mb.type = 'button';
       mb.dataset.v = String(v); mb.setAttribute('aria-expanded', String(all));
       box.append(mb);
     }
@@ -6464,7 +6488,7 @@ function renderLista() {
   const cmp = sortCmp();
   for (const g of groups.values()) g.sort(cmp);
   let view = effView(); const single = pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1;
-  const ch0 = verseChap[pas.blocks[0].v0], cpt = view === 'chips' && pas.blocks.every((b) => verseChap[b.v0] === ch0 && verseChap[b.v1] === ch0);
+  const ch0 = verseChap[pas.blocks[0].v0], cpt = view === 'chips' && (stView === 'tab' || pas.blocks.every((b) => verseChap[b.v0] === ch0 && verseChap[b.v1] === ch0));
   if (cpt) view = 'txt';                               /* compacta en un capítulo: con el formato de todo a la vista (y sus fichas) */
   const cur = { mode: 'pasajes', view, cmp: cpt, c, groups, items, blocks: pas.blocks, step: single ? 'verse' : 'chap' };
   ls.cur = cur;
@@ -9973,6 +9997,7 @@ function rdMirSync() {
   box.dataset.k = k; box.textContent = '';
   for (const [c, r] of parts) {
     const b = el('button', 'rdm rdm-' + c + (c === 'tog' ? ' ls-vc' : '')); b.type = 'button'; b.dataset.c = c; b.innerHTML = r.innerHTML; b._real = r;
+    if (c === 'tog') b.hold = () => tgMenuOpen(b);
     for (const a of ['aria-label', 'title', 'aria-expanded', 'aria-controls']) if (r.hasAttribute(a)) b.setAttribute(a, r.getAttribute(a));
     box.append(b);
     if (fc === c) b.focus({ preventScroll: true });
@@ -10621,7 +10646,7 @@ function syncMenuItems() {
     $('lsClose').hidden = gs.length < 2 || closed === gs.length;
     $('lsOpen').hidden = gs.length < 2 || closed === 0;
   }
-  if (!words && !rd.on) $('lsView').hidden = stView === 'tab' || (pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1);   /* compacto: solo desde «todo a la vista» */
+  if (!words && !rd.on) $('lsView').hidden = pas.blocks.length === 1 && pas.blocks[0].v0 === pas.blocks[0].v1;   /* compacto: con pestañas y todo a la vista (no con un solo versículo) */
   stViewItemSync();
   $('mnView').hidden = ['lsClose', 'lsOpen', 'lsView', 'lsFull', 'lsStView'].every((id) => $(id).hidden);
 }
