@@ -1462,6 +1462,14 @@ body.bars-hid { --tabv: 0px; }
 .rd-run, #tabbar { transition: transform 0.22s ease; }
 body.bars-hid #tabbar { transform: translateY(calc(100% + 2px)); }
 @media (min-width: 900px) { body.bars-hid #tabbar { transform: translate(-50%, calc(100% + 2px)); } }
+/* ---------- ← «Volver» a la izquierda del título en las pantallas completas y ventanas (en lugar de la ×) ---------- */
+.src-head > .src-x[data-back], .wd-head > .src-x[data-back] { order: -1; }
+.src-head:has(> [data-back]) { padding-left: 8px; justify-content: flex-start; gap: 6px; }
+.src-head:has(> [data-back]) > h2 { flex: 1 1 auto; min-width: 0; }
+.wd-head:has(> [data-back]) { justify-content: flex-start; padding-left: 8px; }
+.wd-head:has(> [data-back]) > div:first-of-type { flex: 1 1 auto; min-width: 0; }
+#stTxX { display: none; }
+#rdsClose.btn.rds-x { display: none; }   /* la hoja del versículo: sin ×; se cierra deslizando hacia abajo, tocando fuera o con Esc (la barrita de arriba lo indica) */   /* en «Texto» del estudio basta la flecha */
 /* ---------- 4 pestañas de una palabra (Biblia, Apuntes, Memorizar y Perfil); en Perfil, la foto o la inicial de la
    cuenta ocupa el ícono (sin sesión, la silueta) ---------- */
 .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -2287,7 +2295,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
     <h2 id="stLTitle">Apuntes</h2>
     <div class="lm-seg" role="tablist" aria-label="Apuntes"><button type="button" role="tab" data-lm="st" aria-selected="true">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="false">Notas</button></div>
     <div class="mz-plus" id="stLPlusW" hidden><button class="src-x mz-plusb" type="button" id="stLPlus" aria-label="Nuevo estudio" title="Nuevo estudio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button></div>
-    <button class="src-x" type="button" id="stLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="stLX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <button class="btn pri stl-new" type="button" id="stLNew"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo estudio</span></button>
@@ -2308,7 +2316,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
         <button type="button" role="menuitem" id="stEdit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10z"/><path d="M13.6 6.2l3.2 3.2"/></svg><span>Editar</span></button>
       </div>
     </div>
-    <button class="src-x" type="button" id="stX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="stX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <div id="stView">
@@ -2339,7 +2347,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src stp" id="stPick" aria-labelledby="stPTitle">
   <div class="src-head">
     <h2 id="stPTitle">Agregar a un estudio</h2>
-    <button class="src-x" type="button" id="stPX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="stPX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <p id="stPWhat"></p>
@@ -2349,7 +2357,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 </dialog>
 <dialog class="src stp stx" id="stTx" aria-labelledby="stTxTitle">
   <div class="src-head">
-    <button class="src-x" type="button" id="stTxBack" aria-label="Volver al estudio" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="src-x" type="button" id="stTxBack" data-back aria-label="Volver al estudio" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <h2 id="stTxTitle"></h2>
     <button class="src-x" type="button" id="stTxX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
   </div>
@@ -2359,7 +2367,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
   <div class="src-head">
     <h2 id="mkTitle">Apuntes</h2>
     <div class="lm-seg" role="tablist" aria-label="Apuntes"><button type="button" role="tab" data-lm="st" aria-selected="false">Estudios</button><button type="button" role="tab" data-lm="mk" aria-selected="true">Notas</button></div>
-    <button class="src-x" type="button" id="mkX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="mkX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <div class="mkl-tools">
@@ -2381,7 +2389,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
         <button type="button" role="menuitem" data-k="g">Grupo de pasajes</button>
       </div>
     </div>
-    <button class="src-x" type="button" id="mzLX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="mzLX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <div class="mz-new" id="mzNewW" hidden><button class="btn pri stl-new" type="button" id="mzNew" aria-haspopup="menu" aria-expanded="false" aria-controls="mzPM"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo pasaje a memorizar</span></button></div>
@@ -2394,7 +2402,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src mzl mzpd std" id="mzPDlg" aria-labelledby="mzPDTitle">
   <div class="src-head">
     <h2 id="mzPDTitle">Agregar pasajes</h2>
-    <button class="src-x" type="button" id="mzPDX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="mzPDX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <label class="std-lb" for="mzPDIn">Pasaje o palabras del versículo</label>
@@ -2415,7 +2423,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src mzl mzgd std" id="mzGDlg" aria-labelledby="mzGDTitle">
   <div class="src-head">
     <h2 id="mzGDTitle">Grupo de pasajes</h2>
-    <button class="src-x" type="button" id="mzGDX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="mzGDX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <form class="src-body" id="mzGDF" autocomplete="off">
     <label class="std-lb" for="mzGDName">Nombre del grupo</label>
@@ -2431,7 +2439,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src mzl mzgd std" id="mzGEDlg" aria-labelledby="mzGETitle">
   <div class="src-head">
     <h2 id="mzGETitle">Editar el grupo</h2>
-    <button class="src-x" type="button" id="mzGEX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="mzGEX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <form class="src-body" id="mzGEF" autocomplete="off">
     <label class="std-lb" for="mzGEName">Nombre del grupo</label>
@@ -2454,7 +2462,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <div class="mz-box" id="mzBox">
   <div class="src-head">
     <h2 class="mz-h"><button class="ls-tb mz-tb" type="button" id="mzTitle" aria-haspopup="dialog" title="Elegir otro versículo">Memorizar</button></h2>
-    <button class="src-x" type="button" id="mzX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="mzX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body" id="mzBody">
     <p class="mz-meta" id="mzMeta"></p>
@@ -2467,7 +2475,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
         <button type="button" data-p="memoria" aria-pressed="false" aria-label="De memoria"><span class="mz-l">De memoria</span><span class="mz-s" aria-hidden="true">Memoria</span></button>
         <button type="button" data-p="voz" aria-pressed="false" aria-label="En voz alta"><span class="mz-l">En voz alta</span><span class="mz-s" aria-hidden="true">Voz</span></button>
       </div>
-      <button class="mz-xb" type="button" id="mzExit" aria-label="Salir de la práctica" title="Salir"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      <button class="mz-xb" type="button" id="mzExit" aria-label="Salir de la práctica" title="Volver"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <div class="mz-stp" id="mzStp"><div class="mz-dots" id="mzDots" role="group" aria-label="Pasos de la práctica"></div><div class="mz-stn" id="mzStn" aria-hidden="true"></div></div>
       <div class="mz-rbox"><button class="mz-xb mz-mb" type="button" id="mzRate" aria-haspopup="menu" aria-expanded="false" aria-controls="mzRates" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
         <div class="menu-pop" id="mzRates" role="menu" aria-label="Más opciones" hidden></div></div>
@@ -2558,7 +2566,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src rep ac cfgd" id="acctDlg" aria-labelledby="acTitle">
   <div class="src-head">
     <h2 id="acTitle" tabindex="-1">Perfil</h2>
-    <button class="src-x" type="button" id="acX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="acX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <section class="cfg-sec" id="cfgAcct" aria-labelledby="cfgAcctH">
@@ -2603,7 +2611,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src rep addd" id="addDlg" aria-labelledby="addTitle">
   <div class="src-head">
     <h2 id="addTitle">Agregar</h2>
-    <button class="src-x" type="button" id="addX" aria-label="Cancelar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="addX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <p class="add-lead" id="addLead"></p>
@@ -2616,7 +2624,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src rep" id="repDlg" aria-labelledby="repTitle">
   <div class="src-head">
     <h2 id="repTitle">Reportar un error</h2>
-    <button class="src-x" type="button" id="repX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="repX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <p>Se abrirá un mensaje para el autor con los datos del reporte ya escritos: el pasaje, la versión, tu dispositivo y el enlace. Solo cuenta qué pasó y, si puedes, adjunta una captura de pantalla.</p>
@@ -2629,7 +2637,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="src" id="fuentes" aria-labelledby="srcTitle">
   <div class="src-head">
     <h2 id="srcTitle">Fuentes y método</h2>
-    <button class="src-x" type="button" id="srcX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="srcX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="src-body">
     <p class="src-lead">Esta página ayuda a encontrar pasajes relacionados; no es una edición crítica ni un comentario. Para un trabajo formal, úsala como punto de partida y comprueba cada conexión en las fuentes que se indican abajo.</p>
@@ -2754,7 +2762,7 @@ body.rd-on .rdc-t { font: 600 20px/1 var(--font-body); }   /* en Lectura, letra 
 <dialog class="wd" id="wd" aria-labelledby="wdWord">
   <div class="wd-head">
     <div><span class="wd-word" id="wdWord"></span><span class="wd-tr" id="wdTr"></span></div>
-    <button class="src-x" type="button" id="wdX" aria-label="Cerrar"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="src-x" type="button" id="wdX" data-back aria-label="Volver" title="Volver"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   </div>
   <div class="wd-body" id="wdBody"></div>
 </dialog>
