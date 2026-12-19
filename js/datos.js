@@ -212,7 +212,30 @@ function resolveBook(t) {
   if (t.replace(/^\d/, '').length < 2 && !bookKeys.some((k) => k.abbr === t)) return -1;
   return findBook(t);
 }
-function parsePassages(text) {
+/* junta los pasajes que se tocan o se enciman («Mateo 2:5; 2:6-8; 2:9» = «Mateo 2:5-9», también entre capítulos);
+   cada grupo queda en el lugar del primero que se escribió */
+function pasMerge(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    let m = { v0: b.v0, v1: b.v1 }, at = -1;
+    const bk = chapBook[verseChap[b.v0]];                 /* (de un libro al siguiente no se juntan: Malaquías 4:6 y Mateo 1:1) */
+    for (let i = 0; i < out.length; i++) {
+      const k = out[i];
+      if (chapBook[verseChap[k.v0]] === bk && m.v0 <= k.v1 + 1 && m.v1 >= k.v0 - 1) { m = { v0: Math.min(k.v0, m.v0), v1: Math.max(k.v1, m.v1) }; if (at < 0) at = i; out[i] = null; }
+    }
+    if (at < 0) out.push(m); else out[at] = m;
+    for (let i = out.length - 1; i >= 0; i--) if (!out[i]) out.splice(i, 1);
+  }
+  return out.map((m) => {
+    const src = blocks.find((b) => b.v0 === m.v0 && b.v1 === m.v1);
+    if (src) return src;
+    const c1 = verseChap[m.v0], c2 = verseChap[m.v1], b = chapBook[c1], name = BOOKS[b][0];
+    const whole = m.v0 === chapStart[c1] && m.v1 === chapStart[c2] + chapVerses[c2] - 1 && chapBook[c2] === b;
+    const label = !whole ? refText(m.v0, m.v1 - m.v0) : BOOKS[b][4] === 1 ? name : c1 === c2 ? chapLabel(c1) : name + ' ' + chapNum[c1] + '-' + chapNum[c2];
+    return { v0: m.v0, v1: m.v1, label, whole };
+  });
+}
+function parsePassages(text, merge) {
   const out = { blocks: [], errors: [], notes: [] };
   let ctx = null;
   for (const raw of String(text || '').split(PAS_SPLIT)) {
@@ -256,6 +279,7 @@ function parsePassages(text) {
     if (!out.blocks.some((x) => x.v0 === a && x.v1 === z)) out.blocks.push({ v0: a, v1: z, label, whole: !verse });
     ctx = { b, c: c2, verse };
   }
+  if (merge) out.blocks = pasMerge(out.blocks);
   let total = 0; const kept = [];
   for (const blk of out.blocks) {
     const n = blk.v1 - blk.v0 + 1;

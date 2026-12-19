@@ -139,9 +139,38 @@ function rdHead() {
   sr.textContent = label + ', de corrido.';
 }
 function rdSub() { $('lsSub').textContent = ''; }     /* en Lectura, nada debajo del título (la versión está arriba) */
+/* un solo pasaje (un versículo o varios seguidos): se muestra el capítulo completo, con el pasaje marcado y la vista en su primer versículo
+   (si abarca varios capítulos, hasta 3, se muestran enteros) */
+function rdFocusSpan() {
+  const bl = pas.blocks;
+  if (bl.length !== 1 || bl[0].whole) return null;
+  const c1 = verseChap[bl[0].v0], c2 = verseChap[bl[0].v1];
+  if (c2 - c1 > 2) return null;
+  const a = chapStart[c1], b = chapStart[c2] + chapVerses[c2] - 1;
+  if (bl[0].v0 === a && bl[0].v1 === b) return null;
+  return { c1, c2, v0: bl[0].v0, v1: bl[0].v1 };
+}
+function rdFocusGo() {
+  let n = 0;
+  const seek = () => {
+    const sp = $('listBody').querySelector('.rd-v.rd-foc');
+    if (!sp) { if (++n < 120) requestAnimationFrame(seek); return; }
+    window.scrollTo(0, Math.max(0, sp.getBoundingClientRect().top + window.scrollY - RUNH - 8));
+    requestAnimationFrame(() => window.scrollTo(0, Math.max(0, sp.getBoundingClientRect().top + window.scrollY - RUNH - 8)));
+  };
+  requestAnimationFrame(seek);
+}
 function rdPassages() {
   rdSub();
-  const body = $('listBody'), bl = pas.blocks, multi = bl.length > 1, box = el('div', 'rd' + (rdTwo() ? ' two' : ''));
+  const body = $('listBody'), bl = pas.blocks, multi = bl.length > 1, box = el('div', 'rd' + (rdTwo() ? ' two' : '')), fo = rdFocusSpan();
+  if (fo) {
+    for (let c = fo.c1; c <= fo.c2; c++) box.append(rdBlock(chapStart[c], chapStart[c] + chapVerses[c] - 1, { head: fo.c1 !== fo.c2 ? chapterName(c) : null, label: chapterName(c) }));
+    for (const sp of box.querySelectorAll('.rd-v[data-v]')) if (+sp.dataset.e >= fo.v0 && +sp.dataset.v <= fo.v1) sp.classList.add('rd-foc');
+    box.classList.add('rd-ctx'); box.append(rdChapNav(fo.c2)); body.append(box); rdFitNav();
+    if (pas.focus) { pas.focus = false; rdFocusGo(); }
+    return;
+  }
+  pas.focus = false;
   for (const b of bl) box.append(rdBlock(b.v0, b.v1, { head: multi ? b.label : null, label: b.label }));
   const c = state.sel;
   if (bl.length === 1 && bl[0].v0 === chapStart[c] && bl[0].v1 === chapStart[c] + chapVerses[c] - 1) box.append(rdChapNav(c));

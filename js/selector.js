@@ -4,7 +4,7 @@
    tocar un capítulo, sus versículos, y tocar uno lo abre en su lugar («Todo el capítulo», el capítulo). En ⋮: las
    búsquedas recientes y el orden de los libros (tradicional o alfabético), que se recuerda en el dispositivo. */
 const PK_KEY = 'conexiones-biblia-libros';
-const pk = { view: 'libros', open: -1, c: -1, pick: null, a: -1, z: -1, direct: false };   /* direct: se abrió directo en los capítulos de un libro (← cierra) */   /* a-z: los versículos elegidos para un cuadro */
+const pk = { view: 'libros', open: -1, c: -1, pick: null, sel: [], multi: false, lp: false, direct: false };   /* direct: se abrió directo en los capítulos de un libro (← cierra); sel/multi: versículos elegidos con pulsación larga */
 const BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 3.5 5.2V19c3.5-.6 6.5-.2 8.5 1.3 2-1.5 5-1.9 8.5-1.3V5.2C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13.8"/><path d="M6 9.2h3M6 12.2h3M6 15.2h3"/><path d="M15 9.2h3M15 12.2h3M15 15.2h3"/></svg>';
 function pkCfg() {
   let o = null;
@@ -35,7 +35,8 @@ function pkOpen(view, pick) {                           /* pick: { v, go(v) }: e
   requestAnimationFrame(pkFitBooks);
 }
 function pkClose() { pkMenu(false); stDlgHide($('pkDlg')); }
-function pkHeadSet(title, back) { $('pkTitle').textContent = title; const b = $('pkBack'); b.setAttribute('aria-label', back); b.title = back; }
+const pkMultiOK = () => !pk.pick || !!pk.pick.fill;       /* elegir varios versículos: en todos los selectores de citas (con one, solo seguidos: una cita) */
+function pkHeadSet(title, back) { $('pkTitle').textContent = title; $('pkTitle').classList.remove('pk-tl'); $('pkTitle').removeAttribute('role'); const b = $('pkBack'); b.setAttribute('aria-label', back); b.title = back; }
 const PK_ABR = { 'Génesis': 'Gén', 'Éxodo': 'Éxo', 'Levítico': 'Lev', 'Números': 'Núm', 'Deuteronomio': 'Deut', 'Josué': 'Jos', 'Jueces': 'Jue', 'Rut': 'Rut', '1 Samuel': '1 Sam', '2 Samuel': '2 Sam', '1 Reyes': '1 Rey', '2 Reyes': '2 Rey', '1 Crónicas': '1 Crón', '2 Crónicas': '2 Crón', 'Esdras': 'Esd', 'Nehemías': 'Neh', 'Ester': 'Est', 'Job': 'Job', 'Salmos': 'Sal', 'Proverbios': 'Prov', 'Eclesiastés': 'Ecl', 'Cantares': 'Cant', 'Isaías': 'Isa', 'Jeremías': 'Jer', 'Lamentaciones': 'Lam', 'Ezequiel': 'Eze', 'Daniel': 'Dan', 'Oseas': 'Ose', 'Joel': 'Joel', 'Amós': 'Amós', 'Abdías': 'Abd', 'Jonás': 'Jon', 'Miqueas': 'Miq', 'Nahúm': 'Nah', 'Habacuc': 'Hab', 'Sofonías': 'Sof', 'Hageo': 'Hag', 'Zacarías': 'Zac', 'Malaquías': 'Mal', 'Mateo': 'Mat', 'Marcos': 'Mar', 'Lucas': 'Luc', 'Juan': 'Juan', 'Hechos': 'Hech', 'Romanos': 'Rom', '1 Corintios': '1 Cor', '2 Corintios': '2 Cor', 'Gálatas': 'Gál', 'Efesios': 'Efe', 'Filipenses': 'Fil', 'Colosenses': 'Col', '1 Tesalonicenses': '1 Ts', '2 Tesalonicenses': '2 Ts', '1 Timoteo': '1 Tim', '2 Timoteo': '2 Tim', 'Tito': 'Tit', 'Filemón': 'Film', 'Hebreos': 'Heb', 'Santiago': 'Sant', '1 Pedro': '1 Ped', '2 Pedro': '2 Ped', '1 Juan': '1 Jn', '2 Juan': '2 Jn', '3 Juan': '3 Jn', 'Judas': 'Jud', 'Apocalipsis': 'Apoc' };
 const pkAbr = (b) => PK_ABR[BOOKS[b][0]] || BOOKS[b][1];
 function pkSec(b) {                                     /* el color: 0–4 (ley, historia, poesía, profetas mayores, profetas menores; evangelios, Hechos, cartas de Pablo, cartas generales, Apocalipsis) */
@@ -123,6 +124,7 @@ function pkGoText(text) {                               /* un pasaje escrito en 
 }
 function pkChapters(b) {                                /* los capítulos del libro */
   pk.view = 'capitulos'; pk.open = b; pkHeadSet(BOOKS[b][0], pk.direct ? 'Cerrar' : 'Volver a los libros');
+  { const t = $('pkTitle'); t.classList.add('pk-tl'); t.setAttribute('role', 'button'); t.title = 'Ver los libros'; }   /* tocar el libro: la lista de libros (← sigue volviendo) */
   const body = $('pkBody'), grid = el('div', 'pk-grid'), c0 = bookFirst[b], v0 = pkCurV(), curC = v0 >= 0 ? verseChap[v0] : -1;
   grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Capítulos de ' + BOOKS[b][0]);
   for (let i = 0; i < BOOKS[b][4]; i++) {
@@ -135,8 +137,8 @@ function pkChapters(b) {                                /* los capítulos del li
 }
 function pkVerses(c) {                                  /* los versículos del capítulo */
   if (pk.pick && pk.pick.fill) { pkFillVerses(c); return; }
-  pk.view = 'versiculos'; pk.c = c; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
-  const body = $('pkBody'), grid = el('div', 'pk-grid');
+  pk.view = 'versiculos'; pk.c = c; pk.sel = []; pk.multi = false; pk.lp = false; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
+  const body = $('pkBody'), grid = el('div', 'pk-grid pk-fill');
   grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Versículos de ' + chapterName(c));
   const v0 = pk.pick ? pk.pick.v : -1;                  /* al elegir para Memorizar, el de ahora marcado */
   for (let i = 0; i < chapVerses[c]; i++) {
@@ -149,12 +151,13 @@ function pkVerses(c) {                                  /* los versículos del c
   else {
     const top = el('div', 'pk-subr'), all = el('button', 'pk-all', 'Todo el capítulo');
     all.type = 'button'; all.dataset.all = String(c);
-    top.append(h, all); body.append(top, grid);
+    const hint = el('p', 'pk-hint'); hint.id = 'pkFCur'; hint.setAttribute('aria-live', 'polite');
+    top.append(h, all); body.append(top, hint, grid); pkMultiPaint();
   }
   $('pkDlg').scrollTop = 0;
 }
 function pkFillVerses(c) {                              /* para un cuadro: un toque lo usa; para varios, pulsación larga en el primero y toque en el último */
-  pk.view = 'versiculos'; pk.c = c; pk.a = pk.z = -1; pk.lp = false; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
+  pk.view = 'versiculos'; pk.c = c; pk.sel = []; pk.multi = false; pk.lp = false; pkHeadSet('Seleccionar versículo', 'Volver a los libros');
   const body = $('pkBody'), grid = el('div', 'pk-grid pk-fill'), top = el('div', 'pk-subr');
   grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Versículos de ' + chapterName(c));
   for (let i = 0; i < chapVerses[c]; i++) {
@@ -164,24 +167,46 @@ function pkFillVerses(c) {                              /* para un cuadro: un to
   top.append(el('h3', 'pk-sub', chapterName(c)));
   if (pk.pick.chap) { const all = el('button', 'pk-all', 'Todo el capítulo'); all.type = 'button'; all.dataset.all = String(c); top.append(all); }
   const hint = el('p', 'pk-hint'); hint.id = 'pkFCur'; hint.setAttribute('aria-live', 'polite');
-  body.textContent = ''; body.append(top, hint, grid); pkFillPaint();
+  body.textContent = ''; body.append(top, hint, grid); pkMultiPaint();
   $('pkDlg').scrollTop = 0;
 }
-function pkFillTap(v, long) {                           /* un toque: ese versículo (o, si ya se empezó un rango, hasta ese); pulsación larga: empieza un rango */
-  const max = pk.pick.max || 0;
-  if (long) { pk.a = pk.z = v; pkFillPaint(); return; }
-  if (pk.a < 0) { pkFillUse(refText(v, 0)); return; }
-  const lo = Math.min(pk.a, v), hi = Math.max(pk.a, v);
-  if (max && hi - lo >= max) { pkFillPaint('Pueden ser hasta ' + max + ' versículos seguidos.'); return; }
-  pkFillUse(refText(lo, hi - lo));
+/* varios versículos: pulsación larga en uno empieza a elegir (no importa que no sean seguidos); toque = agregar o quitar;
+   pulsación larga en otro = todos los de en medio. «Ver (N)» / «Usar (N)» aparece con 2 o más. */
+function pkMultiTap(v, long) {
+  const k = pk.sel.indexOf(v);
+  if (long && pk.multi && pk.sel.length) {
+    const a = pk.sel[pk.sel.length - 1], lo = Math.min(a, v), hi = Math.max(a, v);
+    for (let x = lo; x <= hi; x++) if (pk.sel.indexOf(x) < 0) pk.sel.push(x);
+  } else if (k >= 0) pk.sel.splice(k, 1);
+  else pk.sel.push(v);
+  pk.multi = pk.sel.length > 0;
+  pkMultiPaint();
 }
-function pkFillPaint(warn) {
-  for (const n of $('pkBody').querySelectorAll('.pk-n[data-v]')) n.classList.toggle('cur', pk.a >= 0 && +n.dataset.v === pk.a);
-  const cur = $('pkFCur'), max = pk.pick.max || 0; if (!cur) return;
-  cur.classList.toggle('on', pk.a >= 0);
-  cur.textContent = warn || (pk.a >= 0
-    ? 'Desde ' + refText(pk.a, 0) + ': toca el último versículo' + (max ? ' (hasta ' + max + ')' : '') + '. Si es solo este, tócalo otra vez.'
-    : 'Toca un versículo. Para varios, mantén presionado el primero y toca el último' + (max ? ' (hasta ' + max + ')' : '') + '.');
+function pkMultiGroups() {
+  const l = [...new Set(pk.sel)].sort((a, b) => a - b), out = [];
+  for (const v of l) { const g = out[out.length - 1]; if (g && v === g.hi + 1) g.hi = v; else out.push({ lo: v, hi: v }); }
+  return out;
+}
+function pkMultiPaint(warn) {
+  for (const n of $('pkBody').querySelectorAll('.pk-n[data-v]')) n.classList.toggle('sel', pk.sel.indexOf(+n.dataset.v) >= 0);
+  const cur = $('pkFCur'), max = pk.pick && pk.pick.max || 0, can = pkMultiOK(), nsel = pk.sel.length;
+  if (cur) {
+    cur.classList.toggle('on', pk.multi);
+    cur.hidden = !can && !warn;
+    cur.textContent = warn || (pk.multi ? plural(nsel, 'versículo elegido', 'versículos elegidos') + ': toca para agregar o quitar.'
+      : 'Toca un versículo.' + (max ? ' Pueden ser hasta ' + max + ' seguidos.' : '') + (pk.pick && pk.pick.one ? ' Para varios seguidos, mantén presionado el primero y luego el último.' : ' Para varios, mantén presionado uno.'));
+  }
+  let b = $('pkMulti');
+  if (nsel < 2) { if (b) b.remove(); return; }
+  if (!b) { b = el('button', 'btn pk-multi'); b.type = 'button'; b.id = 'pkMulti'; $('pkBody').append(b); }
+  b.textContent = (pk.pick && pk.pick.fill ? 'Usar' : 'Ver') + ' (' + nsel + ')';
+}
+function pkMultiUse() {
+  const g = pkMultiGroups(), max = pk.pick && pk.pick.max || 0;
+  if (pk.pick && pk.pick.one && g.length > 1) { pkMultiPaint('Aquí va una sola cita: elige versículos seguidos.'); return; }
+  if (max && g.some((x) => x.hi - x.lo >= max)) { pkMultiPaint('Cada grupo de seguidos puede tener hasta ' + max + ' versículos.'); return; }
+  const t = g.map((x) => refText(x.lo, x.hi - x.lo)).join('; ');
+  if (pk.pick && pk.pick.fill) pkFillUse(t); else pkGo(t, null);
 }
 function pkFillUse(t) { const go = pk.pick.go; pkClose(); if (pkIsPas(t)) addRecent(t); go(t); }
 /* dentro del cuadro, a la derecha: la × (borra el texto, solo si hay) y, a su derecha, la ✓ (agrega o cambia; envía el formulario) */
@@ -205,7 +230,7 @@ function bkField(inp, o) {
   b.addEventListener('click', () => {
     let v = -1;                                         /* si ya tiene una cita, se abre en su libro */
     try { const p = parsePassages(inp.value); if (p.blocks.length) v = p.blocks[0].v0; } catch (_) { v = -1; }
-    pkOpen(v >= 0 ? 'cap' : null, { fill: true, v, max: (o && o.max) || 0, chap: !!(o && o.chap), words: !!(o && o.words), go: (t) => {
+    pkOpen(v >= 0 ? 'cap' : null, { fill: true, v, one: !!(o && o.one), max: (o && o.max) || 0, chap: !!(o && o.chap), words: !!(o && o.words), go: (t) => {
       inp.value = t; inp.dispatchEvent(new Event('input', { bubbles: true }));
       const f = inp.form, sb = box.querySelector('.bkgo');
       if (f && !(o && o.keep)) { try { if (sb) f.requestSubmit(sb); else f.requestSubmit(); } catch (_) { f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } return; }
@@ -241,11 +266,13 @@ function pkGo(text, v) {                                /* abrir lo elegido (y, 
 }
 function pkChapGo(c) { pkVerses(c); }                   /* después del capítulo, el versículo */
 function pkChapAll(c) { const b = chapBook[c], t = BOOKS[b][4] === 1 ? BOOKS[b][0] : chapterName(c); if (pk.pick && pk.pick.fill) pkFillUse(t); else pkGo(t); }   /* «Todo el capítulo» */
-function pkVerseGo(v, shift) {                          /* en Lectura, el capítulo con ese versículo; en Estudio, el versículo */
-  if (pk.pick && pk.pick.fill) { if (pk.lp) { pk.lp = false; return; } pkFillTap(v, shift); return; }  /* (para un cuadro: se usa; Mayús o pulsación larga empieza un rango) */
+function pkVerseGo(v) {                          /* en Lectura, el capítulo con ese versículo; en Estudio, el versículo */
+  if (pk.lp) { pk.lp = false; return; }                 /* (el toque que sigue a una pulsación larga ya se atendió) */
+  if (pk.multi) { pkMultiTap(v, false); return; }
+  if (pk.pick && pk.pick.fill) { pkFillUse(refText(v, 0)); return; }  /* (para un cuadro: se usa) */
   if (pk.pick) { const go = pk.pick.go; pkClose(); addRecent(refText(v, 0)); go(v); return; }   /* (o el que se va a memorizar) */
   const c = verseChap[v], b = chapBook[c];
-  if (rd.on) pkGo(BOOKS[b][4] === 1 ? BOOKS[b][0] : chapterName(c), v); else pkGo(refText(v, 0));
+  pkGo(refText(v, 0));                                 /* (en Lectura, el capítulo entero con ese versículo marcado) */
 }
 function pkMenu(open) {
   const m = $('pkMenu'), btn = $('pkMenuBtn');
@@ -277,6 +304,7 @@ function wirePk() {
   const d = $('pkDlg');
   $('lsTitle').addEventListener('click', () => { if (pkHas()) pkOpen('cap'); });   /* el título del pasaje: los libros, con el suyo abierto */
   $('pkBack').addEventListener('click', pkUp);
+  $('pkTitle').addEventListener('click', () => { if (pk.view === 'capitulos') { pk.direct = false; pkBooks(-1, pk.open); } });
   window.addEventListener('resize', () => { if (d.open && pk.view === 'libros') requestAnimationFrame(pkFitBooks); });
   d.addEventListener('cancel', (e) => {                 /* Esc o «atrás»: primero el menú, luego volver a los libros */
     if (!$('pkMenu').hidden) { e.preventDefault(); pkMenu(false); return; }
@@ -288,9 +316,10 @@ function wirePk() {
     const t = e.target.closest && e.target.closest('button'); if (!t) return;
     if (t.classList.contains('pk-b')) { pk.direct = false; pkChapters(+t.dataset.b); }
     else if (t.id === 'pkGoGo') return;
+    else if (t.id === 'pkMulti') pkMultiUse();
     else if (t.dataset.all != null) pkChapAll(+t.dataset.all);
     else if (t.dataset.c != null) pkChapGo(+t.dataset.c);
-    else if (t.dataset.v != null) pkVerseGo(+t.dataset.v, e.shiftKey);
+    else if (t.dataset.v != null) pkVerseGo(+t.dataset.v);
     else if (t.dataset.t != null) { if (pk.pick) pkGoText(t.dataset.t); else pkGo(t.dataset.t); }
   });
   {                                                       /* pulsación larga en un versículo (para un cuadro): empieza un rango */
@@ -298,11 +327,11 @@ function wirePk() {
     const lpStop = () => { clearTimeout(lt); lt = 0; };
     $('pkBody').addEventListener('pointerdown', (e) => {
       const n = e.target.closest && e.target.closest('.pk-n[data-v]'); pk.lp = false; lpStop();
-      if (!n || !pk.pick || !pk.pick.fill || e.button > 0) return;
-      lt = setTimeout(() => { lt = 0; pk.lp = true; pkFillTap(+n.dataset.v, true); try { navigator.vibrate && navigator.vibrate(12); } catch (_) { /* sin vibración */ } }, 450);
+      if (!n || !pkMultiOK() || e.button > 0) return;
+      lt = setTimeout(() => { lt = 0; pk.lp = true; pkMultiTap(+n.dataset.v, true); try { navigator.vibrate && navigator.vibrate(12); } catch (_) { /* sin vibración */ } }, 450);
     });
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('pkBody').addEventListener(ev, lpStop);
-    $('pkBody').addEventListener('contextmenu', (e) => { if (pk.pick && pk.pick.fill && e.target.closest && e.target.closest('.pk-n')) e.preventDefault(); });
+    $('pkBody').addEventListener('contextmenu', (e) => { if (pkMultiOK() && e.target.closest && e.target.closest('.pk-n')) e.preventDefault(); });
   }
   $('pkMenuBtn').addEventListener('click', () => pkMenu($('pkMenu').hidden));
   $('pkRc').addEventListener('click', () => { pkMenu(false); pkRecent(); });

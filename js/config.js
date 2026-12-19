@@ -56,6 +56,7 @@ function acctOpen(ask) {                               /* ask: al abrir la app (
   try { $('acTitle').focus({ preventScroll: true }); } catch (_) { /* sin foco */ }   /* (sin el anillo del foco en la x) */
   d.scrollTop = 0;
   acctUi();
+  if (typeof rsUi === 'function') rsUi();              /* («Volver a lo de antes», si hay) */
 }
 function acctClose() { const d = $('acctDlg'); if (d.close) d.close(); else d.removeAttribute('open'); }
 function acctInit() {

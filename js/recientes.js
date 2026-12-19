@@ -81,9 +81,13 @@ function wireRecent() {
    MENOR, una función nueva (el PARCHE vuelve a 0); PARCHE, un arreglo o un cambio de texto.
    Al publicar una versión, sube version, pon la fecha y cambia los consejos. */
 const NOVEDADES = {
-  version: '1.3.0-beta', fecha: '19 de diciembre de 2026',
+  version: '1.5.0-beta', fecha: '19 de diciembre de 2026',
   consejos: [   /* solo lo nuevo de esta versión; como máximo 5 puntos (quita los de la anterior) */
-    ['Pegar texto:', ' en Memorizar (+ → «Pegar texto» o dentro de «Grupo de pasajes») y en Apuntes («Pegar un bosquejo») pegas un mensaje o un bosquejo; la app reconoce el nombre, las citas, sus notas y los textos, y puedes corregirlos antes de crear.'],
+    ['Citas seguidas:', ' «Mateo 2:5; Mat 2:6 y 7, Mat 2 8» se busca como «Mateo 2:5-8», aunque cruce de capítulo.'],
+    ['Lectura:', ' un versículo o pasaje seguido abre el capítulo completo, con el pasaje marcado.'],
+    ['Varios versículos:', ' en el selector, mantén presionado uno y toca los demás; luego «Ver (N)».'],
+    ['Capítulos:', ' toca el nombre del libro, arriba, para ver todos los libros.'],
+    ['Ajustes en tu cuenta:', ' con la sesión iniciada, el tema, la letra y la voz también llegan a tus otros dispositivos.'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';

@@ -148,7 +148,7 @@ function qmItems() {
     out.push(['Compartir la búsqueda', qmIc('compartir'), () => qmLink('«' + sq + '» · Conexiones de la Biblia', SITE + '#buscar=' + encodeURIComponent(sq))]);
     return out;
   }
-  const bl = parsePassages(t).blocks;
+  const bl = parsePassages(t, true).blocks;
   if (!bl.length) return out;
   const one = bl.length === 1, x = bl[0].v1 - bl[0].v0;
   out.push(['Leer', qmIc('leer'), () => qmRun(t, true)]);
