@@ -1,0 +1,117 @@
+/* ---------- notas y marcadores ---------- */
+[data-mk="amarillo"] { --mkt: var(--mk-amarillo); --mkc: var(--mkc-amarillo); }
+[data-mk="verde"] { --mkt: var(--mk-verde); --mkc: var(--mkc-verde); }
+[data-mk="azul"] { --mkt: var(--mk-azul); --mkc: var(--mkc-azul); }
+[data-mk="rosa"] { --mkt: var(--mk-rosa); --mkc: var(--mkc-rosa); }
+[data-mk="morado"] { --mkt: var(--mk-morado); --mkc: var(--mkc-morado); }
+[data-mk="nota"] { --mkt: transparent; --mkc: var(--ink-2); }
+.rd-v[data-mk] { background: var(--mkt); border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lv-head[data-mk] .lv-vt, .lv-head[data-mk] .lv-vt2, .lv-pin[data-mk] .lv-pt { background: var(--mkt); box-shadow: 0 0 0 4px var(--mkt); }
+a.lv-go[data-mk] .lv-rv > span::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; background: var(--mkc); vertical-align: 0.08em; }
+.lv-mk { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 1px; min-width: 30px; height: 26px; padding: 0 5px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+@media (hover: hover) { .lv-mk:hover { background: var(--grid); color: var(--ink); } }
+.lv-mk svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lv-mk .mk-pl { stroke-width: 2; }
+.lv-ic { flex: none; display: inline-flex; align-items: center; gap: 2px; }   /* «+», estudios y nota */
+.lv-tg { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 26px; padding: 0 5px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.lv-tg[hidden] { display: none; }
+@media (hover: hover) { .lv-tg:hover { background: var(--grid); color: var(--ink); } }
+.lv-tg[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
+.lv-tg svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+/* lo que muestran, debajo del versículo (como las palabras originales) */
+.lv-ntp, .lv-stp { max-width: 860px; padding: 10px 0 12px; border-bottom: 1px solid var(--grid); }
+.lv-nbox { display: flex; align-items: flex-start; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); }
+.lv-ntp .lv-note { flex: 1 1 auto; min-width: 0; margin: 0; border: 0; border-radius: 0; background: none; }
+.lv-ntp .lv-nt { display: block; overflow: visible; }
+.lv-plab { margin: 0 0 6px; font: 600 calc(12px * var(--fsr))/1.3 var(--font-body); color: var(--ink-2); }
+.lv-phd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.lv-phd .lv-plab { margin: 0; }
+/* la × que oculta la nota o «En tu estudio» */
+.lv-px { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.lv-px .xi { width: 16px; height: 16px; }
+@media (hover: hover) { .lv-px:hover { color: var(--ink); background: rgba(127, 127, 127, 0.14); } }
+.lv-nbox .lv-px { margin: 2px 2px 0 0; }
+.lv-phd .lv-px { margin: -6px 2px -6px 0; }   /* alineada con la × de la nota */
+/* dónde empiezan las conexiones, si arriba hay nota o estudios (solo desplegadas) */
+.lv-clab { margin: 12px 0 2px; font: 600 calc(12px * var(--fsr))/1.3 var(--font-body); color: var(--ink-2); }
+.ls-grp.closed > .lv-clab { display: none; }
+.lv-stp ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.lv-sti { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; padding: 2px 0; border: 0; background: none; color: var(--ink); font: 600 calc(14px * var(--fsr))/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.lv-sti b { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lv-sti span { color: var(--ink-2); font-weight: 400; font-size: calc(13px * var(--fsr)); }
+.lv-stn { display: block; width: 100%; margin: 4px 0 0; padding: 5px 10px; border: 0; border-left: 3px solid var(--axis); border-radius: 0 6px 6px 0; background: var(--grid); color: var(--ink); font: 400 calc(14px * var(--fsr))/1.45 var(--font-body); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
+.lv-note { display: flex; gap: 6px; width: 100%; max-width: 860px; margin: 10px 0 0; padding: 6px 10px; border: 0; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); color: var(--ink); font: 400 calc(14px * var(--fsr)) / 1.45 var(--font-body); text-align: left; cursor: pointer; }
+.lv-ni { flex: none; color: var(--ink-2); }
+.lv-ni svg { display: block; width: 1.05em; height: 1.05em; margin-top: 0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-nt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lv-nt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lv-vnt { display: inline-block; margin-left: 4px; padding: 3px 3px; border-radius: 4px; color: var(--ink-2); font-size: 0.8em; line-height: 1; vertical-align: baseline; text-decoration: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.lv-vst { display: inline-block; margin-left: 4px; padding: 3px 3px; border-radius: 4px; color: var(--ink-2); font-size: 0.8em; line-height: 1; vertical-align: baseline; text-decoration: none; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.lv-vst svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lv-vst[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
+@media (hover: hover) { .lv-vst:hover { color: var(--ink); background: var(--grid); } }
+.lv-h1 .lv-sb, .lv-h1 .lv-nb, .lv-pin .lv-h1 .lv-sb, .lv-pin .lv-h1 .lv-nb, #rdMir .rdm-sb { display: none !important; }   /* la nota y el estudio se ven al final del texto del versículo */
+.lv-pin:not(.ico) .lv-pt > .lv-vnt, .lv-pin:not(.ico) .lv-pt > .lv-vst { visibility: hidden; }   /* ocupan su lugar, pero se ven cuando los del final del versículo se empiezan a tapar */
+.tg-pop { min-width: 250px; }
+.tg-pop[hidden] { display: none; }
+.tg-pop button[aria-checked="true"] { font-weight: 600; }
+.tg-pop .mn-chk { margin-left: auto; }
+.lv-vnt svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lv-vnt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }
+@media (hover: hover) { .lv-vnt:hover { color: var(--ink); background: var(--grid); } }
+.rd-nt { padding: 4px 2px; border-radius: 4px; color: var(--ink-2); font: 600 0.8em/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.rd-nt[aria-expanded="true"] { color: var(--ink); background: var(--grid); }  @media (hover: hover) { .rd-nt:hover { color: var(--ink); background: var(--grid); } }
+/* Lectura: la nota, ahí mismo debajo del versículo (el ✎ la muestra u oculta; tocarla la cambia) */
+.rd-ntp { display: block; margin: 6px 0 10px; text-indent: 0; }
+.rd-st { margin-left: 4px; padding: 4px 2px; border-radius: 4px; color: var(--ink-2); font: 600 0.8em/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.rd-st svg { width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-st[aria-expanded="true"] { color: var(--ink); background: var(--grid); }  @media (hover: hover) { .rd-st:hover { color: var(--ink); background: var(--grid); } }
+.rd-stp { display: block; margin: 6px 0 10px; text-indent: 0; font-size: calc(16px * var(--fsr, 1)); }
+html.ico-nt-off .rd-nt, html.ico-nt-off .lv-vnt, html.ico-st-off .rd-st, html.ico-st-off .lv-vst { display: none; }   /* Mis ajustes: sin el ícono de la nota o del estudio */
+.rd-nbx { display: flex; align-items: flex-start; max-width: 860px; border-left: 3px solid var(--mkc, var(--axis)); border-radius: 0 6px 6px 0; background: var(--grid); }
+.rd-note { flex: 1 1 auto; min-width: 0; display: flex; gap: 6px; margin: 0; padding: 6px 10px; border: 0; border-radius: 0; background: none; color: var(--ink); font: 400 calc(14px * var(--fsr)) / 1.45 var(--font-body); text-align: left; cursor: pointer; }
+.rd-note .lv-nt { display: block; overflow: visible; }
+.rd-npx { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 2px 2px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.rd-npx .xi { width: 16px; height: 16px; }
+@media (hover: hover) { .rd-npx:hover { color: var(--ink); background: rgba(127, 127, 127, 0.14); } }
+.rds-mk { margin: 12px 0 2px; }
+.mk-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; gap: 2px; }   /* cada color sobre un ícono de la fila de abajo */   /* los colores, también a todo el ancho */
+.mk-b { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; }
+@media (hover: hover) { .mk-b:hover { background: var(--grid); } }
+.mk-b[aria-pressed="true"] { border-color: var(--ink); }
+.mk-b svg { width: 20px; height: 20px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+.mk-b:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) { .mk-b:disabled:hover { background: var(--surface); } }
+.mk-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--mkc); }
+.mk-b .mk-dot { width: 28px; height: 28px; }
+.mk-nb { display: inline-flex; align-items: center; gap: 7px; height: 40px; margin-top: 10px; border-radius: 10px; font-weight: 600; }
+.mk-nb[hidden] { display: none; }
+.mk-nb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.mk-note { display: block; width: 100%; min-height: 90px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); font: 400 16px/1.45 var(--font-body); resize: vertical; }
+.mk-note[hidden] { display: none; }
+.mk-note:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.mk-st { min-height: 1.3em; margin: 4px 2px 0; color: var(--ink-2); font-size: 12.5px; }
+.mk-note[hidden] + .mk-st { min-height: 0; margin: 0; }   /* sin el cuadro de la nota, no ocupa lugar */
+.mkl .src-body { padding-top: 12px; }
+.mkl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mkl-tools input { flex: 1 1 180px; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.mkl-tools select { flex: none; width: auto; height: 40px; padding: 0 8px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.mkl-f { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mkl-f button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--axis); border-radius: 17px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; cursor: pointer; }
+.mkl-f button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.src-body .mkl-n { margin: 12px 0 4px; color: var(--ink-2); font-size: 12.5px; }
+.src-body .mkl-list { margin: 0; padding: 0; list-style: none; }
+.src-body .mkl-list > li { margin: 0; border-top: 1px solid var(--grid); }
+.mkl-it { display: block; padding: 10px 4px; color: inherit; text-decoration: none; border-radius: 6px; }
+@media (hover: hover) { .mkl-it:hover { background: var(--grid); } }
+.mkl-h { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.mkl-c { color: var(--ink-2); font-size: 12.5px; }
+.mkl-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font: 400 15px/1.42 var(--font-bible); }
+.mkl-nt { cursor: pointer; }
+/* en la vista del estudio, el título, la nota y la descripción se editan con pulsación larga: sin seleccionar el texto */
+.std .std-nt, .std #stDe, .src-body .std-th { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.mkl-nt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; padding-left: 8px; border-left: 3px solid var(--mkc, var(--axis)); font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.src-body .mkl-list > .mkl-empty { margin: 14px 0; color: var(--ink-2); font-size: 14px; list-style: none; border: 0 !important; }
+.mk-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; margin-top: 8px; }   /* la nota, el estudio y memorizar: parejos a lo ancho, como los de arriba */
+.mk-in { margin: 10px 2px 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.mk-in button { padding: 0; border: 0; background: none; color: var(--ink); font: 600 14px/1.45 var(--font-body); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }

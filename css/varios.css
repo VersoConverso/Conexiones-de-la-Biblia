@@ -1,0 +1,204 @@
+/* ---------- lista con textos, versículo fijo, ir y copiar ---------- */
+.has-res header h1 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 0; }
+.ls-top h3 { min-width: 0; overflow-wrap: break-word; hyphens: auto; }   /* «1 Tesalonicenses 4:16» en pantallas de 320 px: no empuja los botones fuera de la tarjeta */
+.ls-back { display: block; max-width: 100%; height: 30px; margin: -4px 0 6px -6px; padding: 0 8px 0 6px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font-size: 13.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+@media (hover: hover) { .ls-back:hover { background: var(--grid); color: var(--ink); } }
+.ls-back[hidden] { display: none; }
+/* historial: «← lo anterior» a la izquierda y, después de volver, «lo siguiente →» a la derecha */
+.ls-hist { display: flex; align-items: center; gap: 8px; }
+.ls-hist > .ls-back { flex: 0 1 auto; min-width: 0; }
+.ls-hist.two > .ls-back { max-width: calc(50% - 4px); }
+.ls-fwd { margin: -4px -6px 6px auto; padding: 0 6px 0 8px; text-align: right; }
+/* «Quitar filtros», en el panel y junto a la descripción de la lista */
+.flt-foot { padding: 10px 0 2px; }
+.ls-head p .linkbtn { white-space: nowrap; }
+/* búsquedas recientes, bajo el cuadro vacío */
+.toolbar .field.grow { position: relative; }
+.recent { position: absolute; top: 50px; left: 0; right: 0; z-index: 40; box-sizing: border-box; max-height: var(--rcmax, 60vh); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 6px 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
+.toolbar.flot .recent { position: static; margin: 8px 0 0; box-shadow: none; }
+.recent[hidden] { display: none; }
+.rc-head { position: sticky; top: 0; z-index: 1; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 6px 4px 8px; font-size: 12px; color: var(--ink-2); }
+.rc-head .linkbtn { font-size: 12px; }
+.rc-item { display: flex; align-items: center; }
+.rc-go { flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: 14.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.rc-x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); font-size: 18px; line-height: 1; cursor: pointer; }
+.rc-go:focus-visible, .rc-x:focus-visible { background: var(--grid); color: var(--ink); outline: none; }  @media (hover: hover) { .rc-go:hover, .rc-x:hover { background: var(--grid); color: var(--ink); outline: none; } }
+/* lo nuevo, la primera vez que se abre una versión nueva (máximo 5 puntos) */
+/* «Continuar donde te quedaste», al abrir la página sin un pasaje */
+/* reportar un error */
+.rep { width: min(440px, calc(100vw - 20px)); }
+.rep-go { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+.ac-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.ac .ac-gbox { min-height: 48px; display: flex; justify-content: center; align-items: center; margin: 16px 0 8px; }
+.ac .ac-note { font-size: 14px; color: var(--ink-2); }
+.ac .ac-msg:empty { display: none; }
+.ac .ac-msg { margin-top: 10px; font-size: 15px; }
+.ac .ac-msg.err, .ac .ac-st.err { color: var(--danger); }
+.ac .ac-who { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
+.ac .ac-av { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--grid); display: inline-flex; align-items: center; justify-content: center; font: 600 20px/1 var(--font-display); overflow: hidden; }
+.ac .ac-nm { min-width: 0; display: flex; flex-direction: column; }
+.ac .ac-nm b { font-weight: 600; }
+.ac .ac-nm span { font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.ac .ac-b { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.ac .ac-b svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ac .rep-go .ac-b { flex: 1 1 auto; white-space: nowrap; }   /* si no caben juntos, uno debajo del otro (sin partir su nombre) */
+.ac .rep-go .ac-bye { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }   /* rojo: salir de la cuenta (la x de arriba solo cierra la ventana) */
+@media (hover: hover) { .ac .rep-go .ac-bye:hover { background: var(--danger); color: var(--surface); } }
+.ac .ac-st { margin: 6px 0 0; }
+.ac .ac-later { display: block; width: 100%; height: 44px; margin-top: 16px; font-weight: 600; }
+.ac .ac-later[hidden] { display: none; }
+#acTitle:focus { outline: none; }
+@media (max-width: 374px) { .brand { gap: 8px; } .brand-ic { width: 34px; height: 34px; border-radius: 9px; } .brand h1 { font-size: 18px; } }   /* el nombre, en un renglón */
+.rep-go .btn { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 140px; height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.news { padding: 14px 16px 16px; }
+.news[hidden] { display: none; }
+.news-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.news h2 { margin: 0; font: 600 20px/1.2 var(--font-display); }
+.news-x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: -4px -6px 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); font-size: 20px; line-height: 1; cursor: pointer; }
+.news-x:focus-visible { background: var(--grid); color: var(--ink); }  @media (hover: hover) { .news-x:hover { background: var(--grid); color: var(--ink); } }
+.news-date { margin: 2px 0 10px; color: var(--ink-2); font-size: 12.5px; }
+.news-tips { margin: 0 0 14px; padding-left: 20px; font-size: 14px; line-height: 1.45; max-width: 70ch; }
+.news-tips li + li { margin-top: 6px; }
+/* el menú ⋮ no se sale de la pantalla con nombres de libro largos */
+.menu-pop { max-width: calc(100vw - 32px); }
+.menu-pop button span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* al abrir el capítulo, el versículo de donde se vino se marca un momento */
+@keyframes ls-flash { from { background: rgba(250, 190, 40, 0.32); } to { background: var(--surface); } }
+.ls-grp.flash > .lv-head, .ls-grp.flash > .ls-sum { animation: ls-flash 1.8s ease-out; }
+.ls-sum { display: flex; align-items: baseline; gap: 10px; }
+.ls-go { display: flex; flex: 1 1 auto; align-items: baseline; gap: 10px; min-width: 0; color: inherit; text-decoration: none; border-radius: 6px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+@media (hover: hover) { .ls-go:hover .ls-vt { text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 4px; } }
+.ls-tog { height: 30px; margin: -4px 0; padding: 0 2px 0 8px; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.ls-tog:hover { color: var(--ink); }
+.ls-grp:not(.closed) .ls-chev { transform: rotate(45deg); }
+.ls-grp.closed > .ls-box { display: none; }
+.ls-grp.lv { padding: 0 0 8px; border-top: 0; }
+.ls-grp.lv + .ls-grp.lv { margin-top: 14px; }
+.lv-head { position: sticky; top: 50px; z-index: 4; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+.lv-head.nostick { position: static; }
+/* un versículo muy largo: arriba se queda en corto, con su cita y sus primeros renglones; al tocarlo, se ve completo.
+   Su alto se descuenta con un margen negativo: no mueve nada de la lista */
+/* igual que el encabezado (mismo ancho, misma letra): puesta encima de él, el cambio no se nota */
+.lv-pin { position: sticky; top: 50px; z-index: 5; margin: 0 -16px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--grid); visibility: hidden; pointer-events: none; }
+.lv-pin.on { visibility: visible; pointer-events: auto; cursor: pointer; }
+.lv-pt { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; max-width: 860px; margin: 2px 0 0; font: 400 calc(17px * var(--fs)) /1.45 var(--font-bible); color: var(--ink); }
+/* el renglón de la cita: [cita «Griego»] [+ estudios nota] … [51 ⌄]. Si no cabe, baja «Griego», no los íconos */
+.lv-h1 { display: flex; align-items: flex-start; gap: 8px; min-height: 28px; }
+.lv-h1 > .ls-tog { margin: -2px 0 0 auto; }
+.lv-hr { display: inline-flex; align-items: center; min-height: 26px; font: 600 calc(13px * var(--fsr)) /1.3 var(--font-body); color: var(--ink-2); }
+.lv-hr.vn { min-width: 1.2em; font: 700 calc(18px * var(--fsr)) /1.2 var(--font-bible); color: var(--ink); font-variant-numeric: lining-nums; }   /* el número del versículo, como en una Biblia */
+.vt-lb { display: inline-block; margin-right: 7px; padding: 2px 5px; border: 1px solid var(--axis); border-radius: 4px; font: 600 10.5px/1.2 var(--font-body); letter-spacing: 0.02em; color: var(--ink-2); vertical-align: 3px; }
+.lv-vt2 { max-width: 860px; margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--axis); font: 400 calc(16px * var(--fs)) /1.45 var(--font-bible); color: var(--ink); }
+.lv-pt.lv-pt2 { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--axis); font-size: calc(16px * var(--fs)); }
+.lv-vt2 sup, .lv-pt2 sup { margin-right: 3px; font: 600 11px/1 var(--font-body); color: var(--ink-2); }
+.lv-vt { display: block; max-width: 860px; margin: 2px 0 0; font: 400 calc(17px * var(--fs)) /1.45 var(--font-bible); color: var(--ink); border-radius: 6px; -webkit-touch-callout: none; }
+.lv-refs { max-width: 920px; margin: 0; padding: 0; list-style: none; }
+.ls-grp.lv > .ls-box, .ls-grp.lv > .lv-clab { padding-left: 20px; }   /* las referencias, un poco a la derecha del versículo estudiado */
+/* búsqueda de palabras: cada versículo completo, con su cita a la izquierda */
+.sr-list { max-width: 920px; margin: 0; padding: 0; list-style: none; }
+/* ---------- hebreo, arameo y griego ---------- */
+.lv-hl { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: min-content; }
+.og-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 16px; background: none; color: var(--ink-2); font: 600 21px/1 var(--font-body); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .og-btn:hover { color: var(--ink); } }
+.og-btn[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
+.og-ar { margin-left: 1px; font: 700 8.5px/1 var(--font-body); letter-spacing: 0.03em; align-self: flex-end; padding-bottom: 7px; }   /* «AR» pequeño, como las iniciales de un país */
+.og { max-width: 860px; padding: 10px 0 12px; border-bottom: 1px solid var(--grid); }
+.og-ws { display: flex; flex-wrap: wrap; gap: 6px; }
+.og-w { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; min-width: 44px; padding: 5px 8px 7px; border: 1px solid var(--grid); border-radius: 8px; background: var(--page); color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+.og-w:hover, .og-w:focus-visible { border-color: var(--axis); }
+.og-o { font: 400 calc(22px * var(--fs))/1.4 var(--font-heb); }
+.og-ws[lang="grc"] .og-o { font: 400 calc(19px * var(--fs))/1.4 var(--font-grc); }
+.og-af { color: var(--ink-2); }
+.og-tr { font: italic 400 calc(12px * var(--fsr))/1.25 var(--font-body); color: var(--ink-2); unicode-bidi: isolate; }
+.og-g { unicode-bidi: isolate; max-width: 14em; font: 400 calc(12.5px * var(--fsr))/1.25 var(--font-body); color: var(--ink); overflow-wrap: break-word; }
+.og-vn { align-self: center; padding: 0 2px; font: 600 11px/1 var(--font-body); color: var(--ink-2); }
+.og-hint { margin: 8px 0 0; max-width: 70ch; color: var(--ink-2); font-size: calc(12.5px * var(--fsr)); line-height: 1.4; }
+/* ---------- las pistas: una burbuja de un renglón junto al gesto; se va sola (no se toca: los toques pasan) ---------- */
+.hint-b { position: fixed; z-index: 95; max-width: min(340px, calc(100vw - 16px)); padding: 8px 13px; border-radius: 12px; background: var(--ink); color: var(--surface); font: 500 13.5px/1.3 var(--font-body); text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); pointer-events: none; animation: hintIn 0.25s ease; }
+.hint-b::after { content: ""; position: absolute; left: var(--ax, 50%); width: 10px; height: 10px; border-radius: 2px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.hint-b.up::after { bottom: -4px; }
+.hint-b.dn::after { top: -4px; }
+@keyframes hintIn { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .hint-b { animation: none; } }
+/* Perfil: «Volver a ver las pistas» (un renglón como los interruptores) */
+.cfg-rb { width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+.cfg-rb svg { flex: none; width: 22px; height: 22px; margin-right: 12px; fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cfg-rb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.og-wait { margin: 2px 0; color: var(--ink-2); font-size: 13px; }
+.ls-lemma { font-family: var(--font-heb); font-weight: 400; }
+.ls-lemma:lang(grc) { font-family: var(--font-grc); }
+.ls-ltr { font: italic 400 0.55em/1 var(--font-body); color: var(--ink-2); }
+.wd-more { margin: 12px 0 4px; }
+.wd { width: min(460px, calc(100vw - 20px)); max-height: calc(100vh - 20px); max-height: calc(100% - 20px); padding: 0; border: 1px solid var(--axis); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); overscroll-behavior: contain; }
+.wd::backdrop { background: rgba(0, 0, 0, 0.45); }
+.wd-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 13px 15px 10px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+.wd-word { display: block; font: 400 34px/1.35 var(--font-heb); text-align: left; }
+.wd-word:lang(grc) { font: 400 30px/1.35 var(--font-grc); }
+.wd-tr { display: block; color: var(--ink-2); font-size: 14px; }
+.wd-tr i { font-size: 15px; }
+.wd-body { padding: 4px 18px 18px; font-size: 14.5px; line-height: 1.5; }
+.wd-body h3 { margin: 14px 0 4px; font: 600 12px/1.3 var(--font-body); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2); }
+.wd-body p { margin: 4px 0; }
+.wd-here { margin-top: 10px !important; }
+.wd-parts { margin: 2px 0; padding: 0; list-style: none; }
+.wd-parts li { display: flex; align-items: baseline; gap: 12px; padding: 6px 0; border-top: 1px solid var(--grid); }
+.wd-parts li:first-child { border-top: 0; }
+.wd-po { flex: none; min-width: 2.4em; font: 400 22px/1.3 var(--font-heb); text-align: right; }
+.wd-pg small { display: block; color: var(--ink-2); font-size: 12.5px; line-height: 1.4; }
+.wd-lex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wd-lemma { font: 400 28px/1.3 var(--font-heb); }
+.wd-lemma:lang(grc) { font-family: var(--font-grc); font-size: 26px; }
+.wd-ltr { font-style: italic; color: var(--ink-2); }
+.wd-note { color: var(--ink-2); font-size: 12.5px; }
+.wd-go { margin-top: 10px; }
+@media (max-width: 640px) {
+  .wd { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 14px 14px 0 0; border-bottom: 0; max-height: 86vh; max-height: 86%; }
+  .og-w { padding: 4px 7px 6px; }
+}
+.sr-row { border-top: 1px solid var(--grid); }
+.sr-row:first-child { border-top: 0; }
+.sr-row .lv-txt { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.sr-note { margin: 12px 0 4px; font-size: 13px; color: var(--ink-2); max-width: 70ch; }
+.sr-tier { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--grid); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+#lsMenuBtn[hidden] { display: none; }   /* en la búsqueda de palabras no hay menú ⋮ */
+.lv-row { position: relative; border-top: 1px solid var(--grid); }
+.lv-row:first-child { border-top: 0; }
+.lv-go { display: grid; grid-template-columns: calc(76px * var(--fsr)) minmax(0, 1fr); column-gap: 12px; padding: 10px 2px 11px 0; color: var(--ink); text-decoration: none; border-radius: 8px; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+@media (hover: hover) { .lv-go:hover { background: var(--page); } }
+.lv-row.trunc:not(.open) .lv-go { padding-right: 34px; }
+.lv-row.open.trunc .lv-txt::after { content: ''; display: inline-block; width: 22px; }   /* lugar para ⌃ al final del texto */
+.lv-ref { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 1px; font-size: calc(13px * var(--fsr)); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.lv-rv { display: flex; flex-direction: column; }
+.lv-rv b { font-size: calc(14px * var(--fsr)); font-weight: 600; }
+.lv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; margin-top: 3px; }
+.lv-meta small, .lv-own { color: var(--ink-2); font-size: calc(11.5px * var(--fsr)); }
+.lv-txt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; align-self: start; min-width: 0; font: 400 calc(16px * var(--fs)) /1.45 var(--font-bible); overflow-wrap: break-word; }
+.lv-row.open .lv-txt { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.lv-txt.wait { color: var(--ink-2); font: 13px/1.45 var(--font-body); }
+.lv-txt sup { margin: 0 3px 0 1px; font: 600 calc(10px * var(--fsr)) /1 var(--font-body); color: var(--ink-2); vertical-align: 0.45em; }
+.lv-txt mark.hl { padding: 0 1px; border-radius: 3px; background: linear-gradient(rgba(250, 190, 40, 0.30), rgba(250, 190, 40, 0.30)) center / 100% calc(100% - 0.2em) no-repeat; color: inherit; }
+.lv-exp { position: absolute; right: -4px; bottom: 5px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+@media (hover: hover) { .lv-exp:hover { background: var(--grid); color: var(--ink); } }
+.lv-exp[hidden] { display: none; }
+.lv-exp svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.12s; }
+.lv-row.open .lv-exp svg { transform: rotate(180deg); }
+.lv-more { display: block; margin: 6px 0 2px calc(76px * var(--fsr) + 12px); height: 32px; padding: 0 12px; font-size: 13px; }
+.ls-grp.lv .ls-none { margin: 10px 0 2px; }
+.lv-go.pressed, .ls-go.pressed, .lv-vt.pressed, a.cite.pressed { background: none; }
+@media (pointer: coarse) { .lv-go, .ls-go, .lv-vt { -webkit-user-select: none; user-select: none; } }
+.vtip .vgo { display: block; width: 100%; height: 36px; margin: 4px 0 2px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: 600 13.5px var(--font-body); cursor: pointer; }
+@media (hover: hover) { .vtip .vgo:hover { background: var(--grid); } }
+.toast { position: fixed; left: 50%; bottom: calc(18px + max(var(--tabv), env(safe-area-inset-bottom, 0px))); z-index: 70; max-width: calc(100vw - 32px); transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); pointer-events: none; }
+.toast[hidden] { display: none; }
+.toast.long { width: max-content; max-width: min(420px, calc(100vw - 32px)); white-space: normal; text-align: center; border-radius: 16px; line-height: 1.35; }
+@media (max-width: 640px) {
+  .ls-body { padding: 4px 12px 14px; }
+  .lv-head, .lv-pin { margin: 0 -12px; padding: 9px 12px; }
+  .lv-vt, .lv-pt { font-size: calc(16.5px * var(--fs)); }
+  .lv-go { display: flow-root; }   /* la cita flota a la izquierda: el texto expandido sigue por debajo de ella */
+  .lv-ref { float: left; width: calc(70px * var(--fsr)); margin-right: 10px; }
+  .lv-row.open .lv-ref { min-height: calc(43.5px * var(--fs) + 2px); margin-bottom: 4px; }   /* las 3 primeras líneas siguen junto a la cita, como al estar contraído */
+  .lv-txt { font-size: calc(15px * var(--fs)); }
+  .lv-more { margin-left: calc(70px * var(--fsr) + 10px); }
+  .ls-grp.lv > .ls-box, .ls-grp.lv > .lv-clab { padding-left: 14px; }
+}

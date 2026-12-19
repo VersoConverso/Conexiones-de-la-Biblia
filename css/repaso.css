@@ -1,0 +1,122 @@
+/* ---------- 1.2.0-beta: el repaso, más simple ----------
+   Arriba: la × a la izquierda, los pasos (puntos y su nombre) al centro y el ⋮ a la derecha (velocidad de la voz, compartir,
+   configuración). Abajo: la bocina y un solo botón grande. Ocultar, con un deslizador; De memoria, sin cuadro (se ve la palabra
+   donde va); el resultado, en una tarjeta; En voz alta, solo el micrófono. */
+.mzd.mz-focus .mz-top { float: none; display: flex; align-items: center; gap: 4px; margin: 0 -8px 2px; min-height: 52px; }
+.mzd.mz-focus .mz-top .mz-xb { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; }
+.mzd.mz-focus .mz-top .mz-xb svg { width: 22px; height: 22px; }
+.mz-mb svg { fill: currentColor; stroke: none; }
+.mz-stp { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.mz-dots { display: flex; align-items: center; }
+.mz-dt { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; transition: width 0.2s ease; }
+.mz-dt::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--ink-2); opacity: 0.35; transition: width 0.2s ease, opacity 0.2s ease; }
+.mz-dt.done::before { background: var(--go); opacity: 0.6; }
+.mz-dt[aria-current="step"] { width: 40px; }
+.mz-dt[aria-current="step"]::before { width: 26px; background: var(--go); opacity: 1; }
+.mz-dt:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 8px; }
+.mz-stn { font: 600 11.5px/1.2 var(--font-body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.mz-top .mz-rbox { flex: none; }
+.mz-top #mzRates { top: calc(100% + 4px); bottom: auto; right: 0; left: auto; min-width: 230px; }
+.mz-top #mzRates .mn-h { padding: 8px 12px 2px; font: 600 11.5px/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.mz-top #mzRates .mn-sep { height: 1px; margin: 6px 4px; background: var(--grid); }
+.mz-top #mzRates button[data-act] svg { fill: none; }
+/* abajo */
+.mzd.mz-focus .mz-ctl { grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.mzd.mz-focus .mz-ctl.mz-novoz { grid-template-columns: minmax(0, 1fr); }
+.mzd.mz-focus .mz-ctl.mz-novoz .mz-aud { display: none; }
+.mzd.mz-focus :is(.mz-fwd, #mzBack) { display: none; }
+.mzd.mz-focus .mz-aud .mz-t { width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--grid); }
+.mzd.mz-focus .mz-mid { display: flex; }
+.mzd.mz-focus .mz-mid > :is(#mzOn, #mzOk) { flex: 1 1 auto; height: 54px; border-radius: 27px; flex-direction: row; gap: 8px; padding: 0 12px; }
+.mzd.mz-focus .mz-mid > :is(#mzOn, #mzOk) > span { font-size: 17px; letter-spacing: 0; white-space: nowrap; overflow: visible; }
+.mzd.mz-focus .mz-foot { border-top: 0; padding-top: 6px; }
+.mzd.mz-focus .mz-foot:is(.mz-mt, .mz-vo, .mz-rs) #mzCtl { display: none; }
+.mzd.mz-focus .mz-foot.mz-mt { border-top: 1px solid var(--grid); }
+.src-body .mz-foot .mz-tip:empty { margin: 0; }
+/* Ocultar: el deslizador */
+.mz-slr { flex-wrap: nowrap; gap: 12px; margin: 0 0 10px; align-items: center; color: var(--ink-2); }
+.mz-slr svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#mzSl { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
+#mzSl::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--go) var(--p), var(--grid) var(--p)); }
+#mzSl::-moz-range-track { height: 6px; border-radius: 3px; background: var(--grid); }
+#mzSl::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--go); }
+#mzSl::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); }
+#mzSl::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); }
+#mzSl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+/* De memoria: sin cuadro; «Pista» arriba del teclado. El campo sigue ahí (invisible) para que salga el teclado */
+.mz-typ { position: relative; margin-top: 0; min-height: 44px; }
+.mz-typ .mz-in { position: absolute; left: 0; top: 0; width: 1px; height: 1px; min-width: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.mz-pista { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 8px; border: 0; border-radius: 22px; background: none; color: var(--ink-2); font: 600 15px/1 var(--font-body); cursor: pointer; }
+.mz-pista svg { width: 22px; height: 22px; fill: none; stroke: var(--mkc-amarillo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mz-pista:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (hover: hover) { .mz-pista:hover { background: var(--grid); } }
+/* el resultado, en una tarjeta */
+.src-body .mz-res { margin: 0 0 4px; padding: 14px 14px 14px; border: 1px solid var(--grid); border-radius: 22px; background: var(--surface); }
+.mz-meas #mzRes { min-height: 196px; }
+.mz-rh { display: flex; align-items: center; gap: 14px; }
+.mz-ring { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--go); color: var(--go-ink); }
+.mz-ring svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mz-res.mz-bad .mz-ring { background: var(--mkc-amarillo); color: #3a2c00; }
+.mz-rtx { min-width: 0; }
+.src-body .mz-res .mz-rt { margin: 0; font: 650 20px/1.25 var(--font-body); color: var(--ink); }
+.src-body .mz-res .mz-rs { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.src-body .mz-res .mz-rn { margin: 10px 2px 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.4; }
+.src-body .mz-res .mz-rn:empty, .src-body .mz-res .mz-rs:empty { display: none; }
+.mz-res .mz-row { flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.mz-res .mz-row .btn { flex: 1 1 0; min-width: 0; height: 50px; border-radius: 25px; font-size: 16px; }
+.mz-res .mz-row .btn svg { width: 20px; height: 20px; }
+.mz-nx { background: var(--go); border-color: var(--go); color: var(--go-ink); }
+.mz-nx .i-ok, .mz-nx.last .i-nx { display: none; }
+.mz-nx.last .i-ok { display: block; }
+#mzVozAg, .mz-res .mz-row .btn:not(.mz-nx):not(.pri) { gap: 8px; background: var(--surface); border: 1.5px solid var(--axis); font-weight: 600; }   /* «Otra vez»: con su ícono, borde marcado */
+#mzVozAg svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mz-res .mz-row .btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mz-res.mz-bad #mzVrAg { background: var(--go); border-color: var(--go); color: var(--go-ink); }
+.mz-res.mz-bad #mzVrNx { background: var(--surface); border-color: var(--axis); color: var(--ink); }
+.mz-foot > .mz-voz #mzVr { margin: 4px 0 0; text-align: left; }
+.mz-foot.mz-vr #mzCtl, .mz-foot.mz-vr #mzTip { display: none; }   /* con la tarjeta del dictado: sin los botones de abajo (la tarjeta trae «Siguiente») */
+.mz-res.mz-bad #mzAgain { background: var(--go); border-color: var(--go); color: var(--go-ink); }
+.mz-res.mz-bad .mz-nx { background: var(--surface); border-color: var(--axis); color: var(--ink); }
+.mz-res #mzAddR { order: 3; flex: 1 1 100%; height: 44px; }
+/* En voz alta: el micrófono grande, redondo y verde */
+.mzd.mz-focus .btn.mz-mic { width: 88px; height: 88px; border: 0; background: var(--go); color: var(--go-ink); }
+.mzd.mz-focus #mzMicI { width: 40px; height: 40px; }
+.mzd.mz-focus .mz-mic svg { width: 40px; height: 40px; }
+.mzd.mz-focus .mz-mic.on { background: var(--go); color: var(--go-ink); box-shadow: 0 0 0 12px color-mix(in srgb, var(--go) 22%, transparent), 0 0 0 26px color-mix(in srgb, var(--go) 10%, transparent); }
+.mzd.mz-focus .mz-voz { padding-top: 0; }
+.mz-mem.mz-ov .mz-voz { padding: 30px 0 22px; }
+.mz-voz-t { text-align: center; }
+#mzVozB .btn { flex: 1 1 0; height: 50px; border-radius: 25px; font-size: 16px; }
+.mz-res .mz-row .btn > span { white-space: nowrap; }
+@media (max-width: 340px) { .mz-res .mz-row { gap: 8px; } .mz-res .mz-row .btn { font-size: 14.5px; gap: 5px; padding: 0 8px; } .mz-res .mz-row .btn svg { width: 17px; height: 17px; } }
+@media (max-width: 340px) { .mz-dt { width: 22px; } .mz-dt[aria-current="step"] { width: 34px; } .mz-dt[aria-current="step"]::before { width: 22px; } }
+.mz-note { margin: 0; min-height: 22px; text-align: center; color: var(--ink-2); font: 500 13.5px/22px var(--font-body); overflow-wrap: anywhere; }   /* el renglón del aviso (la nota del versículo), siempre reservado: el texto no se mueve al ir y venir */
+.mzd:not(.mz-focus) .mz-note { display: none; }
+.mzd.mz-focus .mz-top { margin-bottom: 0; }
+
+/* ---------- 1.2.0-beta: dictar en Ocultar, Iniciales y De memoria ----------
+   Dos botones redondos, centrados, uno al lado del otro: el micrófono (un 20 % más chico que el de «En voz alta») y, solo en
+   De memoria, el teclado. Escribiendo, quedan solo «Pista» y el teclado. Dictando, solo el micrófono (para terminar). */
+.mz-ans { display: none; justify-content: center; align-items: center; gap: 22px; padding: 12px 0 10px; }
+.mz-foot[data-p="ocultar"] .mz-ans, .mz-foot[data-p="letras"] .mz-ans, .mz-foot[data-p="memoria"] .mz-ans, .mz-foot[data-p="voz"] .mz-ans { display: flex; }
+.mz-foot[data-p="voz"] .mz-ans { padding: 30px 0 22px; }
+.mz-foot:is(.mz-mt, .mz-rs, .mz-dr) .mz-ans { display: none; }
+.mz-ans .btn { margin: 0; }
+.mz-kb { display: none; }
+.mz-foot[data-p="memoria"] .mz-kb { display: grid; }
+.mz-ans .mz-kb { place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--grid); color: var(--ink); }
+.mz-kb svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.mzd.mz-focus .mz-foot:not([data-p="voz"]) .btn.mz-mic, .mzd.mz-focus .mz-ans .btn.mz-kb { width: 70px; height: 70px; }
+.mzd.mz-focus .mz-foot:not([data-p="voz"]) #mzMicI, .mzd.mz-focus .mz-foot:not([data-p="voz"]) .mz-mic svg { width: 32px; height: 32px; }
+.mzd.mz-focus .mz-foot:not([data-p="voz"]) .mz-mic.on { box-shadow: 0 0 0 9px color-mix(in srgb, var(--go) 22%, transparent), 0 0 0 20px color-mix(in srgb, var(--go) 10%, transparent); }
+.mz-foot[data-p="memoria"]:not(.mz-mt) .mz-typ { height: 0; min-height: 0; margin: 0; overflow: hidden; }   /* (sin teclado: la fila no se ve, pero el campo sigue ahí para que salga el teclado) */
+.mz-foot[data-p="memoria"]:not(.mz-mt) #mzHint { visibility: hidden; }
+.mz-foot:is(.mz-dl, .mz-dr) #mzOcultar { display: none; }
+.mz-foot.mz-dl .mz-kb { display: none; }
+.mz-foot[data-p="memoria"].mz-dl #mzType.mz-vz > .mz-typ { display: flex; justify-content: center; height: auto; min-height: 44px; margin: 16px 0 4px; overflow: visible; }   /* dictando de memoria: «Pista» sigue a la mano */
+.mz-foot[data-p="memoria"].mz-dl #mzHint { visibility: visible; }   /* dictando, solo el micrófono (para terminar) */
+.mzd.mz-focus .mz-foot.mz-dl #mzCtl { display: none; }
+.mz-foot > .mz-voz { margin: 0; padding: 0; border: 0; }
+.mz-foot > .mz-voz .mz-voz-t { margin: 6px 2px 0; }
+.mz-foot > .mz-voz #mzVozB { margin-top: 10px; }
+.mz-tx.mz-dic .mz-w.ok { background: var(--mk-verde); }   /* dictando en cualquier paso: lo dicho bien, en verde */

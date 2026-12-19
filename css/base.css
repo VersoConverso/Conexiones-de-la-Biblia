@@ -1,0 +1,229 @@
+/* ---------- arriba: el ícono con el nombre; el buscador (la lupa es «Ver»); y Lectura o Estudio. Abajo, fija, la barra de
+   las secciones, con el engrane de la configuración a la derecha ---------- */
+.wrap > .toolbar, .wrap > .tb-space { min-width: 0; margin: -22px -16px 0; }   /* el espacio que guarda su lugar mientras flota: igual */
+.toolbar.toolbar { display: block; padding: 0; border: 0; border-radius: 0; background: none; }
+.tb-top { position: relative; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px; border-image: conic-gradient(var(--surface) 0 0) fill 0 / / 0 100vmax; }   /* el fondo llega a las orillas sin agregar desplazamiento */
+.tb-top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; border-image: conic-gradient(var(--border) 0 0) fill 0 / / 0 100vmax; }
+.tb-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.brand { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.brand-ic { flex: none; width: 40px; height: 40px; border-radius: 10px; }
+.brand h1 { min-width: 0; font: 400 21px/1.08 var(--font-display); letter-spacing: -0.01em; }
+:root[data-theme="dark"] .brand-ic { box-shadow: 0 0 0 1px var(--axis); }   /* en oscuro, el ícono con su orilla */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-ic { box-shadow: 0 0 0 1px var(--axis); } }
+.brand h1 b { font-weight: 700; }
+.toolbar .field.grow { max-width: 760px; }
+.toolbar .jumpbox #jump { height: 44px; padding: 0 82px 0 46px; border-radius: 12px; font-size: 16px; }   /* a la izquierda, el libro */
+.toolbar .jumpbox #jump:placeholder-shown { padding-right: 46px; }
+.toolbar .jumpbox #jump { text-overflow: ellipsis; }
+.toolbar .jumpbox #jump::placeholder { font-size: 14.5px; }
+.toolbar .jumpbox .jclear { right: 44px; }
+.jgo { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.jgo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; }
+@media (hover: hover) { .jgo:hover { background: var(--grid); } }
+.jgo:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.tb-nav { display: flex; align-items: center; gap: 8px; max-width: 792px; padding: 14px 16px 0; }
+.tb-nav .seg { flex: 1 1 auto; max-width: 420px; }     /* «Lectura | Estudio», a lo ancho (el libro y el capítulo: en el título) */
+.tb-nav .seg button { height: 34px; padding: 0 12px; }
+@media (max-width: 400px) { .tb-nav { gap: 6px; } .tb-nav .seg button { padding: 0 8px; } }
+.toolbar .ord-row { max-width: 792px; padding: 12px 16px 0; }
+.toolbar .flt { padding: 4px 16px 0; }
+/* flotando (la lupa de la barra de arriba): como tarjeta */
+.toolbar.toolbar.flot { margin: 0; padding: 0 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.toolbar.flot .tb-top { padding-top: 12px; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 72px; gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border); }
+.tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 58px; padding: 3px 2px; border: 0; border-radius: 12px; background: none; color: var(--ink-2); font: 600 11.5px/1.15 var(--font-body); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tab svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tab span { max-width: 100%; text-wrap: balance; }
+.tab[aria-current="page"] { background: var(--grid); color: var(--ink); }
+.tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (hover: hover) { .tab:hover { color: var(--ink); } }
+.tab-n { position: absolute; top: 3px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ink); color: var(--surface); font: 700 11px/18px var(--font-body); }
+.tab-n[hidden] { display: none; }
+:root { --tabh: calc(71px + env(safe-area-inset-bottom, 0px)); }   /* su alto (al abrir se mide) */
+.wrap { padding-bottom: calc(44px + var(--tabh) + var(--tail, 0px)); }
+@media (min-width: 900px) { .tabbar { left: 50%; right: auto; width: 560px; transform: translateX(-50%); border: 1px solid var(--border); border-bottom: 0; border-radius: 16px 16px 0 0; } }
+/* en el teléfono, «Notas y marcadores», «Mis estudios», «Memorizar» y la configuración ocupan la pantalla, con su barra abajo */
+.tabbar.in-dlg { position: sticky; z-index: 2; margin-top: auto; }
+@media (min-width: 641px) { .tabbar.in-dlg { display: none; } }
+@media (max-width: 640px) {
+  .src.stl, .src.mkl, .src.mzl, .src.std, .src.stp, .src.cfgd:not(.ask) { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .src.stl[open], .src.mkl[open], .src.mzl[open], .src.std[open], .src.stp[open], .src.cfgd:not(.ask)[open] { display: flex; flex-direction: column; }
+  :is(.src.stl, .src.mkl, .src.mzl, .src.std, .src.stp, .src.cfgd:not(.ask)) > .src-body { flex: 1 0 auto; }
+  :is(.src.stl, .src.mkl, .src.mzl, .src.std, .src.stp, .src.cfgd:not(.ask)) > .src-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-right: 16px; }
+}
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+
+/* Barra de controles: una sola fila sobre lo que filtran */
+.toolbar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; padding: 14px 16px; margin: 0; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.field > label, .field > legend { font-size: 12px; color: var(--ink-2); padding: 0; }
+.field output { color: var(--ink); font-weight: 600; margin-left: 4px; }
+input[type="text"], select { height: 34px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); padding: 0 10px; min-width: 0; }
+select { padding-right: 6px; }
+.jumprow { display: flex; gap: 6px; }
+.jbook { position: absolute; top: 50%; left: 4px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
+.jbook svg, .bkin svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .jbook:hover, .bkin:hover { background: var(--grid); } }
+.jbook:focus-visible, .bkin:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* el mismo libro dentro de los demás cuadros donde se escribe una cita */
+.bkbox { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.bkbox > input { width: 100%; }
+.std .bkbox > input, .bkbox > input { padding-left: 44px; }
+.bkin { position: absolute; top: 50%; left: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.jumprow input { width: 190px; }
+.toolbar .field.grow { flex: 1 1 380px; max-width: 680px; }
+.jumpbox { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
+#jump { flex: 1 1 auto; width: 100%; padding-right: 36px; }
+#jump:placeholder-shown { padding-right: 10px; }   /* vacío no hay ×: el ejemplo usa todo el ancho */
+.jclear { position: absolute; top: 50%; right: 3px; transform: translateY(-50%); display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); font-size: 20px; line-height: 1; cursor: pointer; }
+@media (hover: hover) { .jclear:hover { background: var(--grid); color: var(--ink); } }
+.jclear:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.jclear[hidden] { display: none; }
+.ord-row { display: flex; align-items: flex-end; gap: 8px; }
+/* Estudio o Lectura (debajo del buscador). En Lectura no hacen falta «Ordenar por» ni «Filtros» (son para las conexiones) */
+.mode-row { display: flex; align-items: center; gap: 8px; flex: 1 1 250px; max-width: 420px; }
+.seg { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 10px; background: var(--grid); }
+.seg button { height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); font-weight: 600; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16); }
+.seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: var(--axis); }   /* en oscuro, el elegido más claro que el fondo */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: var(--axis); } }
+body.rd-on .ord-row, body.rd-on #fltBox, body:not(.ord-on) .ord-row, body:not(.ord-on) #fltBox { display: none !important; }   /* solo en Estudio y con resultados */
+/* lectura de corrido */
+.rd { max-width: 38em; margin: 0 auto; padding: 4px calc(2px + min(2.5vw, 12px)) 8px; font: 400 calc(18px * var(--fs)) / 1.7325 var(--font-bible); color: var(--ink); }   /* margen lateral: +2.5 % del ancho por lado; interlineado +5 % (era 1.65) */
+@media (max-width: 480px) { .rd { font-size: calc(17px * var(--fs)); } }
+.rd.two { max-width: 90em; }
+.rd-blk + .rd-blk { margin-top: 1.3em; padding-top: 1em; border-top: 1px solid var(--grid); }
+.rd-h { margin: 0 0 0.45em; font: 600 1.08em/1.25 var(--font-display); }
+.rd-cols.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 760px) { .rd-cols.two { grid-template-columns: minmax(0, 1fr); gap: 1.1em; } }
+.rd-lab { margin: 0 0 0.3em; font: 600 12px/1.3 var(--font-body); color: var(--ink-2); }
+.rd-p { margin: 0 0 0.7em; text-wrap: pretty; }
+.rd-poem { margin: 0 0 0.7em; }
+html.rd-nl .rd-p > .rd-v { display: block; margin-top: 0.38em; }   /* Mis ajustes: cada versículo en un renglón nuevo, con un pequeño margen */
+html.rd-nl .rd-p > .rd-v:first-child { margin-top: 0; }
+.rd-q { margin: 0 0 0.28em; padding-left: 1.5em; text-indent: -1.5em; }
+.rd-tit { margin: 0.2em 0 0.45em; font-style: italic; font-size: 0.9em; color: var(--ink-2); }
+.rd-book { margin: 1.1em 0 0.35em; font: 600 1.12em/1.25 var(--font-display); }
+.rd-ch { margin: 1em 0 0.3em; font: 600 0.8em/1.3 var(--font-body); color: var(--ink-2); }
+.rd-sub { margin: 1.15em 0 0.35em; font: italic 600 1.06em/1.365 var(--font-bible); color: var(--ink); letter-spacing: 0.005em; }   /* subtítulo de sección */
+.rd-sub.s2 { margin-top: 0.9em; font-weight: 400; font-size: 0.94em; color: var(--ink-2); }
+.rd-col > .rd-sub:first-child, .rd-lab + .rd-sub { margin-top: 0.2em; }
+.rd-n { padding: 8px 6px 8px 1px; border-radius: 4px; color: var(--ink-2); font: 700 0.72em/1 var(--font-body); vertical-align: 0.2em; font-variant-numeric: lining-nums; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08); }
+.rd-n:hover, .rd-cn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.rd-cn { float: left; display: block; margin: 0.1em 0.14em 0 0; color: var(--ink); font: 600 2.9em/0.8 var(--font-bible); text-decoration: none; cursor: pointer; }
+.rd-v.tts-cur, .rd-v.flash { background: var(--grid); border-radius: 4px; box-shadow: 0 0 0 3px var(--grid); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* letra de botón, no la del texto (con «Muy grande» llegaba a 24 px y se recortaba): crece poco con el tamaño de letra (--fsr).
+   Lado a lado si caben; si no, uno debajo del otro. Nunca «…»: un nombre largo pasa a otro renglón dentro del botón */
+.rd-nav { margin: 24px 0 6px; padding-top: 16px; border-top: 1px solid var(--grid); font: 600 calc(15px * var(--fsr)) / 1.25 var(--font-body); }
+.rd-end { margin: 0 0 10px; font-size: 13px; font-weight: 400; color: var(--ink-2); text-align: center; }
+/* siempre en un renglón: el anterior a la izquierda, el siguiente a la derecha, con el nombre del libro lo más largo que quepa */
+.rd-nav-b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin: 0 auto; }
+.rd-nav-b.one { grid-template-columns: minmax(0, 1fr); }
+.rd-nav-b .btn { height: 46px; padding: 0 10px; font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-nav-b .rd-next { grid-column: 2; }
+.rd-nav-b .rd-next { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+@media (hover: hover) { .rd-nav-b .rd-next:hover { background: var(--ink); opacity: 0.88; } }
+/* encima del texto (el margen negativo evita que el texto salte al aparecer) */
+.rd-run { position: sticky; top: 0; z-index: 6; height: 50px; margin-bottom: -50px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 0 16px; background: var(--surface); border-bottom: 1px solid var(--grid); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06); }
+.rd-run[hidden] { display: none; }
+.rd-run-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 17px/1.2 var(--font-display); }
+/* la cita de la barra, con su lupa: abre el buscador ahí mismo */
+.rd-run-q { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px; height: 40px; margin-left: -8px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: inherit; text-align: left; cursor: pointer; }
+@media (hover: hover) { .rd-run-q:hover { background: var(--grid); } }
+.rd-run-q:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.rd-run-q svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; }
+/* el buscador flotante: el mismo de arriba, encima de la página (con su lugar guardado para que nada se mueva) */
+.toolbar.flot { position: fixed; z-index: 80; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); width: var(--qw, auto); max-width: calc(100vw - 16px); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32); }
+.toolbar.flot:has(#fltBox:not([hidden])) { max-height: calc(100% - 16px); overflow-y: auto; overscroll-behavior: contain; }
+.q-veil { position: fixed; inset: 0; z-index: 79; background: rgba(0, 0, 0, 0.28); touch-action: none; }
+.q-veil[hidden] { display: none; }
+.rd-run-b { display: flex; gap: 6px; flex: none; }
+.rd-run-b .btn { width: 36px; padding: 0; display: grid; place-items: center; }
+.rd-run-b .btn[hidden] { display: none; }
+#rdListen svg, .rds svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#rdListen svg .f, .rds svg .f { fill: currentColor; }
+#rdListen[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+/* hoja de un versículo: abajo en el teléfono, al centro en la computadora */
+.rds { width: min(560px, 100vw); max-width: 100vw; max-height: 88vh; max-height: 88%; margin: auto auto 0; padding: 6px 16px 18px; border: 0; border-radius: 16px 16px 0 0; background: var(--surface); color: var(--ink); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25); overscroll-behavior: contain; box-sizing: border-box; }
+.rds::backdrop { background: rgba(0, 0, 0, 0.4); opacity: calc(1 - var(--rds-drag, 0)); }   /* se aclara al deslizar la hoja hacia abajo */
+.rds { scroll-padding-top: 66px; }                     /* lo que se enfoca no queda debajo del encabezado fijo */
+.rds-top { position: sticky; top: -6px; z-index: 2; margin: -6px -16px 0; padding: 6px 16px 6px; background: var(--surface); touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab; }
+.rds-top:active { cursor: grabbing; }
+.rds.scrolled .rds-top { box-shadow: 0 1px 0 var(--grid); }
+.rds-i#rdsCopyL { display: none; }
+.rds.lite #rdsCopyL { display: flex; }
+.rds.lite :is(#rdsMeta, #rdsStudy, #rdsStAdd, #rdsMoreBtn, .rds-more, .rds-sec, #rdsIn) { display: none; }   /* la hoja reducida (toque en Lectura): colores, copiar, compartir, nota y Memorizar */
+.rds.lite #rdsCopyL { order: 1; } .rds.lite #rdsShare { order: 2; } .rds.lite #rdsNoteBtn { order: 3; } .rds.lite #rdsMz { order: 4; }
+.rds.mk-only :is(#rdsMeta, #rdsStudy, #rdsShare, #rdsMoreBtn, .rds-more, .rds-sec) { display: none; }   /* el «+»: el texto, los colores, la nota y el estudio */
+.rds-txt .rds-tx { transition: background-color 0.15s, box-shadow 0.15s; }
+.rds-txt[data-mk] .rds-tx { background: var(--mkt); box-shadow: 0 0 0 4px var(--mkt); border-radius: 6px; }   /* el color elegido, como se verá en la página */
+@media (min-width: 700px) { .rds { margin: auto; border-radius: 14px; padding-top: 14px; } .rds-grab { display: none; } }
+.rds-grab { width: 38px; height: 4px; margin: 4px auto 8px; border-radius: 2px; background: var(--axis); }
+.rds-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rds-head h2 { flex: 1 1 auto; min-width: 0; }
+.btn.rds-back { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; padding: 0; }
+.btn.rds-back[hidden] { display: none; }
+.rds-meta { margin: 3px 0 0; color: var(--ink-2); font-size: 13px; }
+.rds-txt { margin-top: 8px; }
+.rds-tx { margin: 0; font: 400 calc(16.5px * var(--fsr)) / 1.5 var(--font-bible); overflow-wrap: anywhere; }
+.rds-tx + .rds-tx { margin-top: 8px; }
+.rds-tl { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid var(--axis); border-radius: 4px; color: var(--ink-2); font: 600 11px/1.5 var(--font-body); vertical-align: 0.15em; }
+.rds-row { display: flex; align-items: baseline; gap: 8px; width: 100%; min-height: 40px; margin: 0; padding: 18px 0 6px; border: 0; border-bottom: 1px solid var(--grid); border-radius: 0; background: none; color: var(--ink-2); font: 600 12px/1.3 var(--font-body); letter-spacing: 0.03em; text-transform: uppercase; text-align: left; cursor: pointer; }   /* como la etiqueta «Pasajes» de Grupo de pasajes */
+.rds-row[hidden] { display: none; }
+.rds-row:hover { color: var(--ink); }
+.rds-rl { flex: none; }
+.rds-rn { flex: 1 1 auto; font-weight: 500; }
+.rds-rn:empty { display: none; }
+.rds-chev { flex: none; align-self: flex-end; margin-left: auto; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rds-i { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; min-height: 56px; padding: 8px 2px 4px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: 600 12.5px/1.2 var(--font-body); cursor: pointer; }
+@media (hover: hover) { .rds-i:hover { background: var(--grid); } }
+.rds-i[hidden] { display: none; }
+.rds-i svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.rds-i svg .f { fill: currentColor; stroke: none; }
+.rds-i span { max-width: 100%; margin-block: auto; text-align: center; overflow-wrap: break-word; }   /* los iconos, todos a la misma altura; el nombre, centrado debajo */   /* si no cabe, en dos renglones («Leer / capítulo») */
+/* con cinco botones en un teléfono angosto, el nombre se achica un poco para que quepa su palabra más larga («Compartir», 4.9 veces el tamaño de la letra) */
+.rds-i { container-type: inline-size; }
+.rds-i span { font-size: clamp(9.5px, 16.5cqi, 12.5px); color: var(--ink-2); font-weight: 500; }
+.rds-i svg { width: 24px; height: 24px; }
+.rds-sec.no-lab .rds-lab { display: none; }
+.rds-sec.no-lab .rds-refs li:first-child { border-top: 0; }
+.rds-more { margin: 2px 0 0; border-top: 1px solid var(--grid); }
+.rds-more[hidden] { display: none; }
+.rds-mi { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--grid); background: none; color: var(--ink); font: 500 15px/1.2 var(--font-body); text-align: left; cursor: pointer; }
+@media (hover: hover) { .rds-mi:hover { background: var(--grid); } }
+.rds-mi[hidden] { display: none; }
+.rds-mi svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.rds-mi svg .f { fill: currentColor; stroke: none; }
+.rds-i svg .f { fill: currentColor; stroke: none; }
+.rds-st { margin: 6px 2px 0; color: var(--ink-2); font-size: 13px; }
+.rds-st:empty { display: none; }
+.rds-head h2 { margin: 0; font: 600 23px/1.15 var(--font-display); }
+.btn.rds-x { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; padding: 0; font-size: 22px; line-height: 1; }   /* .btn (más abajo) le ponía 14 px a los lados: la × quedaba corrida */
+.xi { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tri { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }   /* el cesto de borrar */
+.rc-x .xi { width: 16px; height: 16px; }
+.news-x .xi, .vtip .vx .xi { width: 16px; height: 16px; }
+.rds-sec { margin-top: 12px; }
+.rds-lab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.rds-lab { padding-bottom: 6px; border-bottom: 1px solid var(--grid); margin-bottom: 0; }
+.rds-lab h3 { margin: 0; font: 600 12px/1.3 var(--font-body); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2); }   /* mayúsculas, como «Pasajes» */
+.rds-lab .linkbtn { font-size: 13px; }
+.rds-refs { margin: 0; padding: 0; list-style: none; }
+.rds-refs li { border-top: 1px solid var(--grid); }
+.rds-refs a { display: block; padding: 9px 2px; color: inherit; text-decoration: none; border-radius: 6px; }
+@media (hover: hover) { .rds-refs a:hover { background: var(--grid); } }
+.rds-rh { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; }
+.rds-rh span { color: var(--ink-2); white-space: nowrap; }
+.rds-rt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font: 400 15px/1.42 var(--font-bible); }
+.rds-none, .rds-wait { margin: 6px 0; font-size: 13px; color: var(--ink-2); list-style: none; }
+.rds-ws { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px; }   /* en una sola línea: se desliza a un lado */
+.rds-ws::-webkit-scrollbar { display: none; }
+.rds-ws .rds-w { flex: none; white-space: nowrap; }
+.rds-ws .rds-wait { margin: 0; }
+.rds-w { display: inline-flex; align-items: baseline; gap: 6px; min-height: 38px; padding: 0 11px; border: 1px solid var(--axis); border-radius: 19px; background: var(--surface); color: var(--ink); cursor: pointer; }
+@media (hover: hover) { .rds-w:hover { background: var(--grid); } }
+.rds-wo { font: 400 18px/1.2 var(--font-grc); }
+.rds-wo:lang(he), .rds-wo:lang(arc) { font: 400 21px/1.25 var(--font-heb); }
+.rds-wg { font-size: 13px; color: var(--ink-2); }
