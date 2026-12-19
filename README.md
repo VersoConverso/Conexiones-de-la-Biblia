@@ -15,7 +15,7 @@ Escribe uno o varios pasajes en el cuadro de arriba y toca la lupa (o Enter). Po
 
 **Citas seguidas, juntas:** al buscar en Biblia, los versículos seguidos o que se encimen se juntan en un solo pasaje, aunque sean de distintos capítulos del mismo libro (`Mateo 2:23; Mateo 3:1` es `Mateo 2:23-3:1`). Los que no son seguidos quedan aparte, en el orden en que los escribiste. En Estudios, grupos de Memorizar y al pegar texto, cada cita sigue como la escribes.
 
-**Lectura de un versículo o de pasajes seguidos:** se muestra el capítulo completo (hasta 3 capítulos si el pasaje cruza), con el pasaje marcado y la vista en su primer versículo.
+**Lectura de un versículo o de pasajes:** si son del mismo libro y caben en hasta 3 capítulos, se muestran los capítulos completos con la vista en el primer versículo buscado; lo buscado queda normal y el resto, atenuado (las letras rojas siguen rojas, más tenues). Al mover la pantalla, todo vuelve a la normalidad.
 
 Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, guardadas en el teléfono y, con la sesión iniciada, en tu cuenta): tócalas para repetirlas o quítalas con la ×. La lista cabe en lo que se ve (con el teclado abierto, queda sobre el teclado) y se desplaza si son más; también en el buscador que aparece al tocar la barra de arriba.
 

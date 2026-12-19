@@ -84,7 +84,7 @@ const NOVEDADES = {
   version: '1.5.0-beta', fecha: '19 de diciembre de 2026',
   consejos: [   /* solo lo nuevo de esta versión; como máximo 5 puntos (quita los de la anterior) */
     ['Citas seguidas:', ' «Mateo 2:5; Mat 2:6 y 7, Mat 2 8» se busca como «Mateo 2:5-8», aunque cruce de capítulo.'],
-    ['Lectura:', ' un versículo o pasaje seguido abre el capítulo completo, con el pasaje marcado.'],
+    ['Lectura:', ' un pasaje abre su capítulo completo, con el resto atenuado hasta que muevas la pantalla.'],
     ['Varios versículos:', ' en el selector, mantén presionado uno y toca los demás; luego «Ver (N)».'],
     ['Capítulos:', ' toca el nombre del libro, arriba, para ver todos los libros.'],
     ['Ajustes en tu cuenta:', ' con la sesión iniciada, el tema, la letra y la voz también llegan a tus otros dispositivos.'],
