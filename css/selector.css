@@ -51,7 +51,11 @@
 .pk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 4px 16px 14px; }
 .pk-n { height: 52px; padding: 0; border: 0; border-radius: 10px; background: var(--grid); color: var(--ink); font: 700 17px/1 var(--font-body); font-variant-numeric: tabular-nums; cursor: pointer; }
 @media (hover: hover) { .pk-n:hover { background: var(--axis); } }
-.pk-n.cur { background: var(--ink); color: var(--surface); }
+.pk-n.cur, .pk-n.sel { background: var(--ink); color: var(--surface); }
+.pk-multi { position: sticky; bottom: 12px; display: block; margin: 14px auto 12px; min-width: 160px; height: 46px; padding: 0 24px; border: 0; border-radius: 23px; background: var(--ink); color: var(--surface); font: 700 16px/1 var(--font-body); box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
+.pk-hint[hidden] { display: none; }
+#pkTitle.pk-tl { cursor: pointer; }
+#pkTitle.pk-tl::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .6; }
 .pk-sub { margin: 14px 20px 12px; font: 700 24px/1.2 var(--font-body); }
 .pk-subr { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 16px 12px 20px; }
 .pk-subr .pk-sub { min-width: 0; margin: 0; }

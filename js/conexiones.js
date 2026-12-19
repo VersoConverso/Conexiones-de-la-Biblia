@@ -58,14 +58,14 @@ function runPassages(text, opts) {
   if (wq) return runWord(wq, opts || {});
   const sq = textQuery(text);
   if (sq) return runSearch(sq, opts || {});
-  const o = opts || {}, r = parsePassages(text), msg = $('jumpMsg');
+  const o = opts || {}, r = parsePassages(text, true), msg = $('jumpMsg');
   if (!r.blocks.length) {
     msg.textContent = r.errors.length ? r.errors.join(' ') : 'Escribe al menos un pasaje; por ejemplo, «Juan 3» o «Juan 3:16».';
     if (r.errors.length && !/\d/.test(text)) msg.textContent += ' Si buscabas esa palabra en el texto, escríbela entre comillas: "' + String(text).trim() + '".';
     msg.classList.add('err');
     return false;
   }
-  pas.blocks = r.blocks; pas.text = pasLabel(r.blocks); pas.search = null; pas.word = null; pas.label = null;
+  pas.blocks = r.blocks; pas.text = pasLabel(r.blocks); pas.search = null; pas.word = null; pas.label = null; pas.focus = !o.restore && rd.on;   /* (Lectura: ir al primer versículo, salvo al volver atrás; en Estudio no queda pendiente para cuando se cambie a Lectura) */
   msg.textContent = r.errors.concat(r.notes).join(' '); msg.classList.toggle('err', r.errors.length > 0);
   if (!r.errors.length) $('jump').value = pas.text;     /* el texto buscado, ya corregido; si hubo un error, queda el original */
   syncClear();
@@ -112,7 +112,7 @@ function syncBack() {
 }
 function goTo(text) {
   if (!ready || !text) return;
-  const r = parsePassages(text);
+  const r = parsePassages(text, true);
   if (!r.blocks.length) return;
   const canon = pasLabel(r.blocks);
   if (canon === pas.text) { scrollToResults(); return; }
@@ -176,7 +176,7 @@ function onHashChange() {
   const pt = pasHashText(); if (!pt) return;
   const hm = hashMode(), mch = !!hm && (hm === 'lectura') !== rd.on;   /* …/lectura o …/estudio */
   if (mch) setMode(hm === 'lectura', false);
-  const wq = wordQuery(pt), sq = wq ? null : textQuery(pt), r = sq || wq ? null : parsePassages(pt);
+  const wq = wordQuery(pt), sq = wq ? null : textQuery(pt), r = sq || wq ? null : parsePassages(pt, true);
   const canon = wq || (sq ? '«' + sq + '»' : r.blocks.length ? pasLabel(r.blocks) : '');
   if (!canon || canon === pas.text) { if (mch && canon) renderLista(); return; }
   const top = nav.stack[nav.stack.length - 1], nx = nav.fwd[nav.fwd.length - 1];

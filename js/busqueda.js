@@ -284,7 +284,7 @@ function syncMenuItems() {
   for (const id of ['lsClose', 'lsOpen', 'lsCopy', 'lsView']) $(id).hidden = words;
   if (words) $('lsFull').hidden = true;
   const ch = $('lsChap');
-  ch.hidden = c < 0;
+  ch.hidden = c < 0 || (rd.on && !!rdFocusSpan());       /* (en Lectura ya se ve el capítulo completo) */
   if (c >= 0) ch.querySelector('span').textContent = (rd.on ? 'Leer ' : 'Ver ') + chapterName(c) + ' completo';
   $('lsCopy').querySelector('span').textContent = rd.on ? 'Copiar el texto' : 'Copiar lista';
   if (rd.on) { for (const id of ['lsClose', 'lsOpen', 'lsView', 'lsFull']) $(id).hidden = true; $('lsCopy').hidden = false; }

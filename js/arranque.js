@@ -104,9 +104,9 @@ function init() {
   const wantSrc = location.hash === '#fuentes';
   const fromHash = pasHashText(), wq0 = fromHash ? wordQuery(fromHash) : null, sq0 = fromHash && !wq0 ? textQuery(fromHash) : null;
   if (fromHash) { const hm = hashMode(); if (hm) setMode(hm === 'lectura', false); }   /* …/lectura o …/estudio: así se abre (sin cambiar lo que se eligió) */
-  const pr = fromHash && !sq0 && !wq0 ? parsePassages(fromHash) : { blocks: [], errors: [] };
+  const pr = fromHash && !sq0 && !wq0 ? parsePassages(fromHash, true) : { blocks: [], errors: [] };
   if (fromHash && pr.errors.length) { $('jumpMsg').textContent = pr.errors.join(' '); $('jumpMsg').classList.add('err'); }
-  pas.blocks = pr.blocks; pas.text = pasLabel(pr.blocks);
+  pas.blocks = pr.blocks; pas.text = pasLabel(pr.blocks); pas.focus = !!rd.on;
   if (sq0) { pas.search = sq0; pas.text = '«' + sq0 + '»'; $('jump').value = sq0; syncClear(); }   /* enlace a una búsqueda de palabras */
   if (wq0) { pas.word = { s: wq0 }; pas.text = wq0; $('jump').value = wq0; syncClear(); }           /* enlace a una concordancia */
   if (pas.blocks.length) state.sel = verseChap[pas.blocks[0].v0];
@@ -127,6 +127,8 @@ function init() {
   new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   window.addEventListener('hashchange', onHashChange);
   acctInit();
+  rsInit();
+  if (FB_ON) delInit();
   if (/^#[me]=/.test(location.hash)) linkOpen();        /* un enlace corto (de un versículo de memoria o de un estudio) */
   prefetchVerseText();
 }

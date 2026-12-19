@@ -1,6 +1,6 @@
 'use strict';
-/* ---------- la configuración (el engrane de abajo): el tamaño de letra (cada dispositivo recuerda el suyo), la versión de
-   la Biblia, las palabras de Dios en rojo y el tema (el del sistema, claro u oscuro; también de cada dispositivo) ---------- */
+/* ---------- la configuración (el engrane de abajo): el tamaño de letra, la versión de la Biblia, las palabras de Dios en rojo
+   y el tema (el del sistema, claro u oscuro). Con la sesión iniciada, todo viaja con tu cuenta (cuenta.js, parte «ajustes») ---------- */
 const SIZES = [['s', 'Pequeña', 0.88], ['m', 'Normal', 1], ['l', 'Grande', 1.15], ['xl', 'Muy grande', 1.32]];
 const SIZE_KEY = 'conexiones-biblia-tamano';
 function savedSize() {

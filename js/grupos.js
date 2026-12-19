@@ -519,7 +519,7 @@ function wireMz() {
     ni.setAttribute('aria-label', 'Nota del pasaje'); ni.value = n;
     const del = document.createElement('button'); del.type = 'button'; del.className = 'mzgd-del'; del.innerHTML = TRASH_SVG;
     del.setAttribute('aria-label', 'Quitar este pasaje'); del.title = 'Quitar este pasaje'; del.innerHTML = XI_SVG;   /* dentro del cuadro: la × (nunca el cesto) */
-    const box = bkField(ci, { max: MZ_MAXV, keep: true }); ci.classList.add('has-go'); box.append(del);   /* el cesto, dentro del cuadro a la derecha */
+    const box = bkField(ci, { max: MZ_MAXV, keep: true, one: true }); ci.classList.add('has-go'); box.append(del);   /* el cesto, dentro del cuadro a la derecha */
     r.append(box, ni); return r;
   };
   const gdOpen = () => {

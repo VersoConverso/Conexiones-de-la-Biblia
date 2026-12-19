@@ -350,7 +350,7 @@ function stRenderEdit() {
         const f = el('form', 'std-add std-addc'), inp = el('input', 'std-cin');
         f.autocomplete = 'off'; f.dataset.k = String(k); inp.value = lab; inp.spellcheck = false; inp.enterKeyHint = 'done';
         inp.placeholder = 'Cita: Juan 14:1-3'; inp.setAttribute('aria-label', 'Cambiar la cita (por ejemplo, Juan 14:1-3)');
-        f.append(inp); bkField(inp, { chap: true }); bkSearch(inp, 'Cambiar la cita');
+        f.append(inp); bkField(inp, { chap: true, one: true }); bkSearch(inp, 'Cambiar la cita');
         h.append(f);
       } else {
         const cit = el('div', 'std-cit'); cit.dataset.k = String(k);

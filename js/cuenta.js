@@ -9,7 +9,7 @@ const FB = {"apiKey": "AIzaSyCF-HuN5Ak3MKi6h6piMs-xYB0ZMvh3Jq0", "projectId": "c
 const FB_ON = !!(FB && FB.apiKey && FB.projectId && FB.clientId);
 const FB_HERE = FB_ON && (location.origin === new URL(SITE).origin || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
 const ACCT_KEY = 'conexiones-biblia-cuenta', SINC_KEY = 'conexiones-biblia-sincronizacion', LINK_KEY = 'conexiones-biblia-enlaces';
-let acct = null, idTok = '', idExp = 0;
+let acct = null, idTok = '', idExp = 0, delStop = false;   /* delStop: mientras se elimina la cuenta, no se sincroniza */
 try { const a = JSON.parse(localStorage.getItem(ACCT_KEY) || 'null'); if (a && typeof a.uid === 'string' && typeof a.rt === 'string') acct = a; } catch (_) { acct = null; }
 if (!FB_ON) acct = null;
 function acctSave() { try { if (acct) localStorage.setItem(ACCT_KEY, JSON.stringify(acct)); else localStorage.removeItem(ACCT_KEY); } catch (_) { /* sin memoria */ } }
@@ -66,7 +66,7 @@ async function fsCall(method, path, body, auth, again) {
 }
 
 /* ---- iniciar sesión: el botón de Google (con FedCM donde el navegador lo tiene: también en la app instalada) ---- */
-let gisP = null, gisReady = false;
+let gisP = null, gisReady = false, acctReauth = null;   /* acctReauth: quién recibe la respuesta de Google (al confirmar antes de eliminar la cuenta) */
 function gisLoad() {
   if (!gisP) {
     gisP = new Promise((ok, ko) => {
@@ -80,16 +80,18 @@ function gisLoad() {
   }
   return gisP;
 }
+function gisInit() {
+  if (gisReady) return;
+  google.accounts.id.initialize({ client_id: FB.clientId, callback: (r) => (acctReauth ? acctReauth(r) : acctCred(r)), ux_mode: 'popup', use_fedcm_for_button: true,
+    itp_support: true, auto_select: false, cancel_on_tap_outside: true, context: 'signin' });
+  gisReady = true;
+}
 function acctButton() {
   const box = $('acGBox');
   box.textContent = ''; box.append(el('p', 'ac-note', 'Cargando el botón de Google…'));
   gisLoad().then(() => {
     if (!$('acctDlg').open || acct) return;
-    if (!gisReady) {
-      google.accounts.id.initialize({ client_id: FB.clientId, callback: acctCred, ux_mode: 'popup', use_fedcm_for_button: true, itp_support: true,
-        auto_select: false, cancel_on_tap_outside: true, context: 'signin' });
-      gisReady = true;
-    }
+    gisInit();
     box.textContent = '';
     google.accounts.id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill',
       logo_alignment: 'left', locale: 'es', width: Math.max(200, Math.min(320, (box.clientWidth || 300) - 8)) });
@@ -99,6 +101,7 @@ function acctButton() {
   });
 }
 async function acctCred(resp) {                        /* Google ya dijo quién es: se abre la sesión en Firebase */
+  if (acct) return;                                     /* (ya hay sesión: una respuesta tardía no la cambia) */
   acctMsg('Iniciando sesión…');
   try {
     const j = await fbJson('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=' + encodeURIComponent(FB.apiKey), {
@@ -135,7 +138,8 @@ const SY = [
   { c: 'estudios', k: ST_KEY, t: 'list', id: (x) => (x && typeof x.id === 'string' ? x.id : null), time: (x) => +x.t || 0 },
   { c: 'memorizar', k: MZ_KEY, t: 'list', id: (x) => (x && x.v != null ? x.v + ':' + x.x + ':' + x.k : null), time: () => 0 },
   { c: 'recientes', k: RECENT_KEY, t: 'whole' },
-  { c: 'ajustes', ks: [VER_KEY, WJ_KEY, MZ_CITE, TTS_RATE_KEY, PJ_KEY, PK_KEY, RD_KEY], t: 'keys' }   /* (el tamaño de letra y la voz son de cada dispositivo) */
+  { c: 'ajustes', ks: [VER_KEY, WJ_KEY, MZ_CITE, TTS_RATE_KEY, PJ_KEY, PK_KEY, RD_KEY,
+    THEME_KEY, SIZE_KEY, TTS_VOICE_KEY, ICO_KEYS.nt, ICO_KEYS.st, NL_KEY, STV_KEY, LVT_KEY, FS_KEY], t: 'keys' }   /* (desde 1.5.0-beta también el tema, la letra, la voz y la vista) */
 ];
 const syDirty = {};                                     /* parte → desde cuándo cambió aquí */
 let syTimer = 0, syApplying = false, syBusy = null, syAgain = false, syLast = 0, syState = { ok: 0, err: '' };
@@ -193,6 +197,7 @@ function syApply(d, out) {                              /* lo que ganó de la nu
         if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, String(v));
         if (k === WJ_KEY) applyWj(v !== '0', false);   /* lo demás vale desde la próxima vez que se abra */
       }
+      syApplyLook();
     } else if (d.t === 'whole') {
       const v = val('_');
       if (v == null) localStorage.removeItem(d.k); else localStorage.setItem(d.k, String(v));
@@ -211,6 +216,17 @@ function syApply(d, out) {                              /* lo que ganó de la nu
       window.dispatchEvent(new StorageEvent('storage', { key: d.k }));   /* lo vuelven a leer y lo redibujan (como desde otra pestaña) */
     }
   } catch (_) { /* sin memoria */ } finally { syApplying = false; }
+}
+/* los ajustes que llegaron de la nube se ven de una vez (tema, letra, íconos, renglón, voz); la vista de Estudio, en el próximo dibujo */
+function syApplyLook() {
+  try {
+    if (document.documentElement.dataset.theme !== ({ claro: 'light', oscuro: 'dark' })[savedTheme()]) applyTheme(savedTheme(), false);
+    if ((document.documentElement.dataset.tam || 'm') !== savedSize()) applySize(savedSize(), false);
+    applyIco('nt', icoOn('nt'), false); applyIco('st', icoOn('st'), false); applyNl(nlOn(), false);
+    const sv = syRaw(STV_KEY) === 'all' ? 'all' : 'tab'; if (sv !== stView) stView = sv;
+    const tg = syRaw(LVT_KEY); if (tg === 'con' || tg === 'gr' || tg === 'no' || tg === 'off') lvTabG = tg;
+    if (TTS_OK && typeof speechSynthesis !== 'undefined') ttsPickVoice();   /* si esa voz no existe en este dispositivo, la primera en español */
+  } catch (_) { /* lo demás vale desde la próxima vez que se abra */ }
 }
 const syOutShadow = (out) => { const o = {}; for (const k of Object.keys(out)) o[k] = [out[k][0], out[k][1] == null ? 0 : syHash(out[k][1])]; return o; };
 const SY_RETRY = /FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED/;
@@ -246,7 +262,7 @@ async function syncOnce() {
   throw new Error('ABORTED');
 }
 function syncRun() {
-  if (!FB_HERE || !acct) return Promise.resolve();
+  if (!FB_HERE || !acct || delStop) return Promise.resolve();
   if (syBusy) { syAgain = true; return syBusy; }
   clearTimeout(syTimer);
   syBusy = syncOnce().then(() => { syState = { ok: Date.now(), err: '' }; }, (e) => { if (acct) syState = { ok: syState.ok, err: fbErr(e) }; })
@@ -255,7 +271,7 @@ function syncRun() {
   return syBusy;
 }
 function syMark(k) {                                    /* algo de lo que se sincroniza cambió aquí: en unos segundos se sube */
-  if (syApplying || !acct || !FB_HERE) return;
+  if (syApplying || !acct || !FB_HERE || delStop) return;
   const d = SY.find((x) => x.k === k || (x.ks && x.ks.includes(k)));
   if (!d) return;
   if (!syDirty[d.c]) syDirty[d.c] = Date.now();

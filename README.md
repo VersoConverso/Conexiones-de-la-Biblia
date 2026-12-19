@@ -11,6 +11,11 @@ Escribe uno o varios pasajes en el cuadro de arriba y toca la lupa (o Enter). Po
 - `Juan 3:16` o `Juan 3 16`
 - `Juan 3` (capítulo completo)
 - `Is 53:4-6; Hch 5:14` (varios pasajes)
+- `Mateo 2:5; Mat 2:6 y 7, Mat 2 8, mat 2 9` (se entiende como `Mateo 2:5-9`)
+
+**Citas seguidas, juntas:** al buscar en Biblia, los versículos seguidos o que se encimen se juntan en un solo pasaje, aunque sean de distintos capítulos del mismo libro (`Mateo 2:23; Mateo 3:1` es `Mateo 2:23-3:1`). Los que no son seguidos quedan aparte, en el orden en que los escribiste. En Estudios, grupos de Memorizar y al pegar texto, cada cita sigue como la escribes.
+
+**Lectura de un versículo o de pasajes seguidos:** se muestra el capítulo completo (hasta 3 capítulos si el pasaje cruza), con el pasaje marcado y la vista en su primer versículo.
 
 Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, guardadas en el teléfono y, con la sesión iniciada, en tu cuenta): tócalas para repetirlas o quítalas con la ×. La lista cabe en lo que se ve (con el teclado abierto, queda sobre el teclado) y se desplaza si son más; también en el buscador que aparece al tocar la barra de arriba.
 
@@ -21,7 +26,9 @@ Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, gua
 - **tocar otra vez Biblia** en la barra de abajo;
 - en la hoja de un versículo: en Lectura, **Conexiones** abre Estudio en ese versículo, con sus conexiones desplegadas; en Estudio, **Ver en el capítulo** abre Lectura en ese versículo. El versículo parpadea un momento para ubicarlo.
 
-**La franja de abajo** (solo en Lectura; alta, con letra y el libro y el capítulo en el centro): toca el **libro** para elegir otro libro y el **capítulo** para ir a los capítulos.
+**La franja de abajo** (solo en Lectura; alta, con letra y el libro y el capítulo en el centro): toca el **libro** para elegir otro libro y el **capítulo** para ir a los capítulos. Ahí, la flecha ← vuelve a Lectura y el **nombre del libro** (arriba, con una flecha ⌄) abre la lista de libros.
+
+**Elegir varios versículos** (en todos los selectores de citas, incluidos los cuadros de Estudios y Memorizar): en la lista de versículos, **mantén presionado** uno y toca los demás (no importa que no sean seguidos); otra pulsación larga marca todos los de en medio. Con dos o más aparece **Ver (N)** (o **Usar (N)** en un cuadro). Los seguidos se juntan en un solo pasaje. Un toque normal sigue eligiendo un solo versículo.
 
 **Pellizcar** el texto (en Lectura y en Estudio) cambia el **tamaño de letra**: separar los dedos la agranda y juntarlos la achica, un tamaño a la vez entre los cuatro de la configuración (si sigues el gesto, da otro paso). Se guarda ahí mismo, y el versículo que queda entre los dedos no se mueve. Por eso, en el texto, dos dedos ya no acercan la página.
 
@@ -35,9 +42,9 @@ Al tocar el cuadro vacío aparecen tus búsquedas recientes (las últimas 8, gua
 - **Texto:** el **tamaño de letra** (pequeña, normal, grande o muy grande; también pellizcando el texto de la Biblia), la **versión de la Biblia** (la Reina-Valera 1909, la Biblia en Español Sencillo o las dos) y **Palabras de Dios en rojo**.
 - **Apariencia:** **Sistema** (claro u oscuro, según el teléfono o la computadora), **Claro** u **Oscuro**; **Pantalla completa** y **Volver a ver las pistas**.
 
-**Pantalla completa** (encendida si no la apagas; de cada dispositivo): solo al memorizar y al proyectar, la página pasa a pantalla completa y oculta también la barra del teléfono (la hora y la batería); al leer, la página se queda como siempre. Apagada, tampoco ahí. Si sales tú (con «atrás», el gesto del sistema o Esc), no se vuelve a pedir hasta la siguiente vez. En el iPhone y dentro de otra página no se puede, y el interruptor no aparece.
+**Pantalla completa** (encendida si no la apagas; viaja con tu cuenta): solo al memorizar y al proyectar, la página pasa a pantalla completa y oculta también la barra del teléfono (la hora y la batería); al leer, la página se queda como siempre. Apagada, tampoco ahí. Si sales tú (con «atrás», el gesto del sistema o Esc), no se vuelve a pedir hasta la siguiente vez. En el iPhone y dentro de otra página no se puede, y el interruptor no aparece.
 
-Cada cambio se ve en ese momento y se guarda solo (arriba, junto a la ×, se ve «Guardado» un momento). El tamaño de letra y el tema son de cada dispositivo; la versión y el rojo también viajan con tu cuenta. La versión sigue también en el menú ⋮.
+Cada cambio se ve en ese momento y se guarda solo (arriba, junto a la ×, se ve «Guardado» un momento). Con la sesión iniciada, todos estos ajustes viajan con tu cuenta. La versión sigue también en el menú ⋮.
 
 **Cuadros para escribir una cita.** En Editar el estudio (al agregar pasajes y en «Otra cita en este título») no hay botón «Agregar»: dentro del cuadro, a la derecha, van la **×** (borra lo escrito; solo se ve si hay texto) y, a su derecha, la **✓** (agrega el pasaje; también Intro; solo se ve si hay texto). En «Editar el estudio» y «Nuevo estudio», el cuadro «Agregar:» lleva arriba la línea que separa los títulos y, a su izquierda, el número del título nuevo. En ningún cuadro de texto hay un cesto: para borrar o quitar lo escrito siempre es una ×.
 
@@ -227,12 +234,22 @@ Para aprender versículos de memoria (los de la Escuela Sabática, los del club 
 
 La cuenta está en **Perfil** (abajo a la derecha, con tu foto o tu inicial, o una silueta sin la sesión iniciada). Al abrir la app sin la sesión iniciada, una ventana pequeña pide solo eso: **Inicia sesión**. **Ahora no** o la x lo dejan para la próxima vez que la abras; si la abre un enlace a un estudio, a un versículo de memoria o un enlace que agrega, se pide al cerrarlo. Iniciar sesión es opcional: sin ella, todo se guarda solo en el dispositivo, como siempre.
 
-- **Continuar con Google** inicia la sesión. Desde entonces, lo tuyo se guarda también en tu cuenta y llega a todos los dispositivos donde la inicies: tus notas y marcadores, tus estudios, tus versículos de memoria (con sus repasos), tus búsquedas recientes y los ajustes (la versión, las palabras de Dios en rojo, Lectura o Estudio, la velocidad de la voz, el orden de los libros, si Memorizar lleva la cita, y la letra y el fondo de Proyectar). El tamaño de letra, el tema y la voz son de cada dispositivo.
+- **Continuar con Google** inicia la sesión. Desde entonces, lo tuyo se guarda también en tu cuenta y llega a todos los dispositivos donde la inicies: tus notas y marcadores, tus estudios, tus versículos de memoria (con sus repasos), tus búsquedas recientes y los ajustes (la versión, las palabras de Dios en rojo, Lectura o Estudio, la velocidad de la voz, el orden de los libros, si Memorizar lleva la cita, la letra y el fondo de Proyectar, el tema, el tamaño de letra, la voz elegida, los íconos de nota y estudio, cada versículo en su renglón, la vista del capítulo en Estudio y su pestaña, y la pantalla completa). El tema y la letra cambian en cuanto llegan; si la voz elegida no existe en ese dispositivo, se usa la primera en español. No viajan el último lugar donde leíste, las novedades y pistas ya vistas ni los grupos cerrados de Memorizar.
 - Se sincroniza solo: al abrir la app, unos segundos después de guardar algo, al volver a ella y al salir; también con **Sincronizar ahora**. Si cambias lo mismo en dos dispositivos, queda lo más reciente (también al borrar). La primera vez, lo que ya tenías en el dispositivo se junta con lo de tu cuenta.
 - Sin conexión todo sigue igual; lo pendiente se sube cuando vuelve. Mientras sincroniza, tu foto o tu inicial (en Perfil, abajo) lleva un anillo verde; si algo falla, el anillo es naranja y «Tu cuenta» dice por qué.
 - **Cerrar sesión** (en rojo, para no confundirlo con la x que solo cierra la ventana) deja lo guardado en el dispositivo. Lo que se guarda en tu cuenta solo lo puedes ver tú.
 - **Enlaces cortos:** con la sesión iniciada, al compartir un versículo de memoria, un grupo o un estudio, el enlace es corto (`…/#m=AbC12xy`, `…/#e=…`) en lugar del largo que lleva todo su contenido. Lo abre cualquiera, sin cuenta (con conexión).
 - La sesión se inicia en la dirección de la página (versoconverso.github.io); en otra copia de la página no se pide, y «Tu cuenta» lleva a ella.
+- **Eliminar mi cuenta** (texto rojo, debajo de Cerrar sesión) abre una hoja desde abajo: se puede **Descargar mis datos** antes; hay que escribir **ELIMINAR** para encender el botón rojo **Eliminar para siempre**. Firebase solo deja borrar una cuenta si se entró hace unos minutos: si no, pide confirmar con el botón de Google (con la misma cuenta). Luego borra los enlaces cortos que creó la cuenta, lo de la nube y la cuenta de Firebase, y cierra la sesión; mientras tanto no sincroniza. Lo del dispositivo se queda; **Borrar también de este dispositivo** (pregunta otra vez) lo quita.
+
+### Tus datos
+
+En **Perfil → Tus datos**, con o sin cuenta:
+
+- **Descargar mis datos** baja un archivo `conexiones-biblia-AAAA-MM-DD.json` con todo lo que la app guarda en el dispositivo: notas y marcadores, estudios, Memorizar, recientes y ajustes. No lleva la sesión ni lo que solo sirve en ese dispositivo.
+- **Restaurar una copia** pide ese archivo, muestra de cuándo es y qué trae (cuántas notas, estudios y versículos de Memorizar) y pregunta. Restaurar **reemplaza** lo de ahora en el dispositivo y, con la sesión iniciada, en la cuenta (antes se pone al día con la nube, para que lo restaurado gane). Luego la app se vuelve a abrir.
+- Antes de restaurar, lo que había se guarda: **Volver a lo de antes** aparece entonces y lo restaura igual.
+- El archivo es JSON: `app`, `formato` (1), `version`, `fecha`, `datos` (cada clave `conexiones-biblia-…` sin ese prefijo, ya leída) y `textos` (lo que no es JSON, tal cual). Una copia ajena, rota o de un formato más nuevo no se restaura, y nunca puede poner la sesión.
 
 ### Enlaces
 
@@ -245,7 +262,7 @@ La cuenta está en **Perfil** (abajo a la derecha, con tu foto o tu inicial, o u
 
 ### Política de privacidad
 
-Abajo de la página, junto a «Reportar un error», el enlace **Privacidad** abre `privacidad.html`: qué se guarda en el dispositivo, qué va a la nube con la cuenta de Google (Firebase Authentication y Cloud Firestore), los enlaces para compartir, los terceros (Google Fonts y el reconocimiento de voz del navegador), cómo pedir por correo la eliminación de la cuenta y la edad mínima (13 años). Es una página sola, con el tema claro u oscuro de la app, y también se guarda para abrir sin conexión. Si cambia lo que la app guarda, hay que actualizarla.
+Abajo de la página, junto a «Reportar un error», el enlace **Privacidad** abre `privacidad.html`: qué se guarda en el dispositivo, qué va a la nube con la cuenta de Google (Firebase Authentication y Cloud Firestore), los enlaces para compartir, los terceros (Google Fonts y el reconocimiento de voz del navegador), cómo descargar tus datos y eliminar tu cuenta desde la app (o pedirlo por correo) y la edad mínima (13 años). Es una página sola, con el tema claro u oscuro de la app, y también se guarda para abrir sin conexión. Si cambia lo que la app guarda, hay que actualizarla.
 
 ### Reportar un error
 
@@ -270,8 +287,8 @@ Abre rápido aunque haya poca señal: al abrir baja solo el libro que se va a le
 | Archivo | Contenido |
 |---|---|
 | `index.html` | La estructura de la página (el HTML) y los vínculos a los estilos y al código |
-| `css/*.css` | Los estilos, en 12 archivos que se cargan en el orden de `index.html` (lo que viene después manda sobre lo anterior, así que el orden no se cambia). `tokens.css` tiene los colores y las letras, en claro y oscuro |
-| `js/*.js` | El código, en 28 archivos, uno por sección (Lectura, Memorizar, Mis estudios, la cuenta…). Se cargan en el orden de `index.html`: cada uno puede usar lo de los anteriores, y `arranque.js`, el último, abre la página. Los subtítulos de sección están en `lectura-datos.js` |
+| `css/*.css` | Los estilos, en 14 archivos que se cargan en el orden de `index.html` (lo que viene después manda sobre lo anterior, así que el orden no se cambia). `tokens.css` tiene los colores y las letras, en claro y oscuro |
+| `js/*.js` | El código, en 33 archivos, uno por sección (Lectura, Memorizar, Mis estudios, la cuenta, tus datos…). Se cargan en el orden de `index.html`: cada uno puede usar lo de los anteriores, y `arranque.js`, el último, abre la página. Los subtítulos de sección están en `lectura-datos.js` |
 | `data/refs.b64.txt` | Conexiones entre capítulos distintos (cuántos versículos tiene cada capítulo va también en la página, para abrir sin esperarlas) |
 | `data/refs-cap.b64.txt` | Conexiones dentro de un mismo capítulo |
 | `data/refs-clase.b64.txt` | Tipo de cada conexión |
@@ -304,6 +321,7 @@ service cloud.firestore {
     }
     match /enlaces/{id} {
       allow get: if true;
+      allow list, delete: if request.auth != null && resource.data.u == request.auth.uid;
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['u', 't', 'd'])
         && request.resource.data.u == request.auth.uid
@@ -329,7 +347,7 @@ service cloud.firestore {
 
 ## Versiones
 
-La versión actual es la **1.3.0-beta**. Se numera como `MAYOR.MENOR.PARCHE` ([versionado semántico](https://semver.org/lang/es/)):
+La versión actual es la **1.5.0-beta**. Se numera como `MAYOR.MENOR.PARCHE` ([versionado semántico](https://semver.org/lang/es/)):
 
 - **MAYOR** sube con un rediseño grande (la forma de usar la página cambia mucho). MENOR y PARCHE vuelven a 0.
 - **MENOR** sube con una función nueva. PARCHE vuelve a 0.
