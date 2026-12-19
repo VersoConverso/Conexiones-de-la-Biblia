@@ -6,7 +6,7 @@
 const VERSION = 'v4';
 const CACHE = 'conexiones-' + VERSION;
 const CODIGO = ["css/tokens.css", "css/base.css", "css/apuntes.css", "css/memorizar.css", "css/estudios.css", "css/conexiones.css", "css/selector.css", "css/varios.css", "css/ajustes.css", "css/capa-pestanas.css", "css/capa-limpia.css", "css/repaso.css", "css/pegar.css", "js/datos.js", "js/textos.js", "js/ventana.js", "js/conexiones.js", "js/vistas.js", "js/notas.js", "js/estudios.js", "js/interfaz.js", "js/selector.js", "js/lectura-datos.js", "js/lectura.js", "js/hoja.js", "js/proyectar.js", "js/memorizar.js", "js/dictado.js", "js/navegacion.js", "js/filas.js", "js/grupos.js", "js/pegar-grupo.js", "js/pegar-estudio.js", "js/pegar-pantalla.js", "js/buscador.js", "js/barra.js", "js/original.js", "js/busqueda.js", "js/recientes.js", "js/voz.js", "js/ajustes.js", "js/cuenta.js", "js/config.js", "js/arranque.js"];
-const SHELL = ['index.html', ...CODIGO, 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+const SHELL = ['index.html', 'privacidad.html', ...CODIGO, 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const LIBROS = Array.from({ length: 66 }, (_, i) => String(i + 1).padStart(2, '0') + '.txt');
 const DATA = ['data/rojo.txt', ...LIBROS.map((f) => 'data/bes/' + f), 'data/refs.b64.txt', 'data/refs-cap.b64.txt', 'data/refs-clase.b64.txt',
@@ -93,7 +93,11 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
-    if (req.mode === 'navigate') { if (/\/(index\.html)?$/.test(url.pathname)) e.respondWith(pagina(e)); return; }
+    if (req.mode === 'navigate') {
+      if (/\/(index\.html)?$/.test(url.pathname)) e.respondWith(pagina(e));
+      else if (/\/privacidad\.html$/.test(url.pathname)) e.respondWith(codigo(e));   /* la política: de la red y, sin conexión, la guardada */
+      return;
+    }
     e.respondWith(/^\/?(.*\/)?(css|js)\/[^/]+\.(css|js)$/.test(url.pathname) ? codigo(e) : recurso(e));
   } else if (FONTS.test(url.origin)) {
     e.respondWith(recurso(e));
