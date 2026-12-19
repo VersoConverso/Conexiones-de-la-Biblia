@@ -165,6 +165,9 @@ function rdPassages() {
   if (fo) {
     for (let c = fo.c1; c <= fo.c2; c++) box.append(rdBlock(chapStart[c], chapStart[c] + chapVerses[c] - 1, { head: fo.c1 !== fo.c2 ? chapterName(c) : null, label: chapterName(c) }));
     for (const sp of box.querySelectorAll('.rd-v[data-v]')) if (fo.rs.some(([a, z]) => +sp.dataset.e >= a && +sp.dataset.v <= z)) sp.classList.add('rd-foc');
+    { let nx = false;                                   /* un subtítulo sigue normal solo si encabeza versículos buscados; los demás, atenuados */
+      const all = [...box.querySelectorAll('.rd-v[data-v], h5, .rd-tit')];
+      for (let i = all.length - 1; i >= 0; i--) { const x = all[i]; if (x.classList.contains('rd-v')) nx = x.classList.contains('rd-foc'); else if (nx) x.classList.add('rd-foc'); } }
     box.classList.add('rd-ctx'); box.append(rdChapNav(fo.c2)); body.append(box); rdFitNav();
     { /* el primer movimiento de la persona (dedo, rueda o teclas) quita lo atenuado; el salto al pasaje no cuenta */
       const evs = ['touchmove', 'wheel', 'keydown'], off = () => { box.classList.remove('rd-ctx'); for (const ev of evs) window.removeEventListener(ev, off); };
