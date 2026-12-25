@@ -2,22 +2,50 @@
    pasteParse(texto) → { g, items: [{ v, x, label, tx, nt, cv }], skip: [...] }
      g: el nombre del grupo que trae el mensaje ('' si no trae); tx: el texto del pasaje que venía escrito ('' si no venía);
      nt: la nota (de quién o de qué es); cv: la versión si venía junto a la cita («(NVI)»); skip: renglones que no se usaron.
-   Se quitan los formatos de WhatsApp (*negrita*, _cursiva_, ~tachado~, ```mono```), los emojis y las viñetas. Cada cita
-   (con capítulo y versículo) es un pasaje; su texto es lo que va entre comillas (o el párrafo largo) junto a ella, antes o
-   después; lo demás es nota o título. Los párrafos (renglón en blanco) dicen qué va con qué; sin ellos, el acomodo que más
+   Se quitan los formatos de WhatsApp (*negrita*, _cursiva_, ~tachado~, ```mono```), los emojis, las viñetas, los números de
+   una lista y los enlaces. Cada cita (con capítulo y versículo) es un pasaje; su texto es lo que va entre comillas (o el párrafo
+   largo) junto a ella, antes o después; lo demás es nota o título. Los párrafos (renglón en blanco) dicen qué va con qué; sin ellos, el acomodo que más
    se repite. Un mismo pasaje dos veces (para dos edades) queda una vez, con las dos notas («A y B»).
    pasteResolve(items) → promesa: a cada uno le pone k (la versión de la app si el texto es el de ella) o c/cv (texto propio).
    pasteSave(g, items) → como mzAddText: { n, msg }. */
-const PASTE_VER = /^(?:rvr\s*-?\s*(?:19)?60|rv\s*-?\s*(?:19)?60|rv\s*-?\s*1909|rvr\s*-?\s*(?:19)?95|rvc|rvr|rva|rv|nvi|ntv|dhh|tla|lbla|nbla|bes|pdt|blp|nbv|bla|jbs|rv2015)$/i;
-const PASTE_CITE = /(?:(?<![\p{L}\p{N}])(?:[1-3]|i{1,3})\s*(?:ra|era|a|o|ro|er|º|°)?\.?\s*|(?<![\p{L}\p{N}]))(?:(?:san|s)\.?\s+)?\p{L}[\p{L}]*\.?(?:\s+de\s+los\s+cantares)?\s*\d{1,3}\s*[:.]\s*\d{1,3}(?:\s*(?:[-–—]|al|a|y|,|;)\s*\d{1,3}(?:\s*[:.]\s*\d{1,3})?(?!\d)(?!\s*\.?\s*\p{L}{3,}\.?\s*\d))*(?:\s*[([]?\s*(\p{L}{2,5}\s*-?\s*\d{0,4})\s*[)\]]?)?/giu;
+const PASTE_VER = /^(?:rvr\s*-?\s*(?:19)?60|rv\s*-?\s*(?:19)?60|rv\s*-?\s*1909|rvr\s*-?\s*(?:19)?95|rvc|rvr|rva|rv|nvi|ntv|dhh|tla|lbla|nbla|bes|pdt|blp|nbv|bla|jbs|rv[ar]?-?2015|nrv(?:-?(?:1990|2000))?|dhhs?-?94(?:i|pc)?|tlai|blph|nblh)$/i;
+const PASTE_VERS = [/^\s*[([]?\s*(\p{L}{2,5}\s*-?\s*\d{2,4}\p{L}{0,2})(?![\p{L}\d])\s*[)\]]?/u, /^\s*[([]?\s*(\p{L}{2,5})(?![\p{L}\d])\s*[)\]]?/u];   /* «RVR 1960», «(NVI)» */
+/* Las formas en que la gente escribe una cita: [número del libro] libro capítulo:versículo, y más versículos del mismo libro.
+     número: «1», «1.», «1ª», «1.ª», «1a.», «1ra de», «I», «Primera de», «Primera carta a los», «Primer libro de»…
+     libro: su nombre o abreviatura (resolveBook), quizá con «San», «S.», «Sn.», «Libro de», «Carta a los», «Evangelio según»;
+     versículo: «3:16», «3.16», «3 v. 16», «capítulo 3, versículo 16», «3 del 16 al 18»; «16a» y «16ss» son el 16;
+     lo que sigue: «, 18», «y 29», «al 10», «-17», «-4:2», «; 6:9-13».
+   Los libros de un solo capítulo, también sin él: «Judas 24-25», «3 Juan 2». No son citas las horas («Jue 6:30 pm») ni las fechas
+   («Juan 3:16, 25 de diciembre»). Se busca en el renglón en minúsculas y sin acentos (pasteLow). */
+const PASTE_DE = String.raw`(?:del?\s+(?:apostol\s+)?(?:san\s+)?pablo\s+)?(?:(?:del?|a|segun)\s+(?:l[oa]s\s+)?(?:(?:apostol|profeta)\s+)?)?`;
+const PASTE_NUM = String.raw`(?:[123]|i{1,3}(?=[\s.ªº°])|(?:primer|tercer)[ao]?\b|segund[ao]\b)\.?\s?(?:[ªº°]|(?:ra|era|da|ro|ero|er|do|a|o)\b)?\.?\s*(?:(?:carta|epistola|libro)\s+)?${PASTE_DE}`;
+const PASTE_PRE = String.raw`(?:carta|epistola|libro|evangelio)\s+${PASTE_DE}`;
+const PASTE_LIB = String.raw`(?:(?:san|sn|s)(?:\.\s*|\s+)(?=(?:juan|jn|mat|mt|mar|mr|mc|luc|lc|ped|jud))|cantar\s+de\s+(?:los\s+)?(?=cantares))?[a-z]+(?:\s+de\s+los\s+apostoles)?`;
+const PASTE_HORA = String.raw`\s*(?:a(?:\.\s?)?m\b(?!\.?\s*\d)|p(?:\.\s?)?m\b|h(?:rs?|oras?)\b|h\b(?!\.\s*[a-z]))`;
+const PASTE_DIA = String.raw`\/\d|\s*(?:del?\s+)?(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|sep?tiembre|octubre|noviembre|diciembre|ene|feb|abr|may|jun|jul|ago|sept?|oct|nov|dic)\b|\s*(?:vez|veces|dias?|semanas?|mes(?:es)?|anos?|min(?:uto)?s?|personas?|preguntas?|puntos?|capitulos?)\b`;
+const PASTE_VS = String.raw`v(?:ersiculos?|ersos?|ers|rs|v|s)?\.?\s*`;
+const PASTE_SEP = String.raw`\s*(?:[:.]|,?\s*(?:${PASTE_VS}(?:del\s+)?|del\s+(?=\d{1,3}\s+al\s+\d{1,3}(?!\d|${PASTE_DIA}))))\s*`;
+const PASTE_SUF = String.raw`[abcs](?![a-z0-9])|\s?(?:y\s+)?(?:ss|sigs?|siguientes?)(?![a-z0-9])\.?`;
+const PASTE_CITE = new RegExp(String.raw`(?<![a-z0-9])(${PASTE_NUM}|${PASTE_PRE})?(${PASTE_LIB})\.?\s*(?:,?\s*cap(?:itulo)?\.?\s*)?(\d{1,3})(?!\d)(?:(${PASTE_SEP})(\d{1,3})(?!\d)(${PASTE_SUF})?)?`, 'g');
+const PASTE_HERE = new RegExp(PASTE_CITE.source, 'y');
+const PASTE_NEXT = new RegExp(String.raw`(${PASTE_NUM})(${PASTE_LIB})\.?\s*(\d{1,3})?`, 'y');
+const PASTE_MORE = new RegExp(String.raw`(\s*(?:[-‐‑‒–—―−,;]|(?:al?|y|hasta(?:\s+el)?)(?![a-z]))\s*(?:${PASTE_VS})?)(\d{1,3})(?!\d)(?:(?:\s*:\s*|\.)(\d{1,3})(?!\d)|(?!\s*:\s*\d))(?:${PASTE_SUF})?`, 'y');
+const PASTE_AMPM = new RegExp(PASTE_HORA, 'y'), PASTE_WHEN = new RegExp(PASTE_HORA + '|' + PASTE_DIA, 'y');
+const PASTE_LIST = /\b(?:dia|semana|leccion|sesion|tema|clase|parte|punto|paso|nivel|etapa|reto|pregunta|grupo)\s+$/;   /* «Día 1 Juan 3:16»: el 1 es del día */
+const PASTE_NOT = /^(?:de|la|es|este)$/;                       /* «de 5:15 a 6:00», «a la 1:15»: no son Deuteronomio ni Lamentaciones */
+const PASTE_ABBR = { __proto__: null, ruth: 'rut', sm: 'sam', slm: 'sal', prv: 'prov', qo: 'ecl', ct: 'cant', ag: 'hag', ageo: 'hageo', ml: 'mal', tm: 'tim', tt: 'tit', snt: 'stg', jds: 'jud' };   /* las que el buscador no conoce */
 const PASTE_QUOTE = [['«', '»'], ['“', '”'], ['"', '"'], ['„', '“']];
 const pasteWords = (s) => (s.match(/[\p{L}\p{N}]+/gu) || []).length;
 function pasteClean(t, keepNum) {
-  return String(t || '').replace(/\r\n?/g, '\n').replace(/[\u00a0\u2007\u202f]/g, ' ')
-    .replace(/[\u200b-\u200f\u2060\ufeff]/g, '')
-    .replace(/\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\ufe0e\ufe0f\u20e3]/gu, ' ')   /* emojis */
+  return String(t || '').normalize('NFC').replace(/\r\n?|[\v\f\u2028\u2029]/g, '\n')
+    .replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/[^\S\n]+/g, ' ')           /* signos que no se ven (los traen los textos copiados de otras apps) y espacios */
+    .replace(keepNum ? /(?!)/ : /\bhttps?:\/\/\S+|\bwww\.\S+/gi, ' ')                                          /* enlaces (en un bosquejo se quedan en la nota) */
+    .replace(/\ufe0f(?=\u20e3)/g, '').replace(/\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\ufe0e\ufe0f]/gu, ' ')   /* emojis */
     .replace(/```|`/g, '').replace(/[*_~]/g, '')                                                               /* formato de WhatsApp */
-    .replace(keepNum ? /^[ \t]*(?:>|[•●▪▫◦‣∙·►▶➤➢→⇒-])[ \t]*/gm : /^[ \t]*(?:>|[•●▪▫◦‣∙·►▶➤➢→⇒-]|\d{1,2}[.)](?=\s))[ \t]*/gm, '')   /* citas y viñetas (keepNum: los «1.» se quedan) */
+    .replace(/^[ \t]*((?:\d\u20e3)+)[ \t]*/gm, (_, n) => n.replace(/\D/g, '') + '. ').replace(/\u20e3/g, '')   /* 1️⃣ → «1. » */
+    .replace(/^[ \t]*(?:(?:>|[•●▪▫◦‣∙·►▶➤➢→⇒-])[ \t]*)+/gm, '')                                               /* citas y viñetas */
+    .replace(keepNum ? /(?!)/                                                                                  /* números de lista: «1.», «1)», «1.-», «1- » (keepNum: se quedan); en «1. Corintios 13:4» es del libro */
+      : /^\d{1,2}(?:\.-|-(?=\s+[^\s\d])|[.)](?=\s)(?!\s+(?:s|r|p|sm|re|pe|c[or]|t[eims]|(?:sam|rey|cor|cr[oó]|tes|tim|ped)\p{L}*)\.?\s*\d))[ \t]*/gimu, '')
     .replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n');
 }
 /* el texto en trozos: Q (entre comillas), C (cita) y P (lo demás), cada uno con su párrafo */
@@ -48,12 +76,12 @@ function pasteUnits(t) {
         const qm = /^\u0001(\d+)\u0002$/.exec(part);
         if (qm) { units.push({ t: 'Q', s: qs[+qm[1]].replace(/\s+/g, ' ').trim(), p: pi, l: li }); continue; }
         let last = 0;
-        const plain = (x) => {
+        const plain = (x, bef) => {                            /* bef: va antes de una cita; ahí no cuentan los números de lista ni las palabras sueltas («2.», «en») */
           x = x.replace(/^[\s,;:|.\-–—)\]]+|[\s,;:|\-–—([]+$/g, '').replace(/^\((.*)\)$/, '$1').trim();
-          if (x && /[\p{L}\p{N}]/u.test(x) && !/^(?:y|e|o|u)$/i.test(x)) units.push({ t: 'P', s: x, p: pi, l: li, w: pasteWords(x) });
+          if (x && /[\p{L}\p{N}]/u.test(x) && !(bef ? /^(?:y|o|u|al|en|del?|el|l[ao]s?|(?:[a-h]|\d{1,2})[.)]?)$/i : /^(?:y|e|o|u)$/i).test(x)) units.push({ t: 'P', s: x, p: pi, l: li, w: pasteWords(x) });
         };
         for (const m of pasteFind(part)) {
-          plain(part.slice(last, m.i));
+          plain(part.slice(last, m.i), true);
           units.push({ t: 'C', b: m.b, q: m.q, cv: m.cv, p: pi, l: li });
           last = m.e;
         }
@@ -63,26 +91,85 @@ function pasteUnits(t) {
   });
   return units;
 }
-/* las citas de un renglón: [{ b: pasajes, q: como se escribió, cv: versión, i: dónde empieza, e: dónde acaba }] */
-function pasteFind(part) {
-  const out = [];
-  for (const m of part.matchAll(PASTE_CITE)) {
-    let q = m[0], ver = '';
-    if (m[1]) {                                              /* ¿lo de al final es una versión («(NVI)») o otra palabra? */
-      if (PASTE_VER.test(m[1].replace(/\s+/g, ''))) ver = m[1].replace(/\s+/g, '').toUpperCase();
-      else q = q.slice(0, q.length - m[0].length + m[0].lastIndexOf(m[1])).replace(/[\s([]+$/, '');
-    }
-    const r = pasteCite(ver ? q.replace(/[\s([]*\p{L}{2,5}\s*-?\s*\d{0,4}\s*[)\]]?$/u, '') : q);
-    if (!r) continue;                                        /* no es un libro de la Biblia («Semana 13, 19» no es cita) */
-    const lead = q.length - q.trimStart().length;
-    out.push({ b: r, q: q.trim(), cv: ver, i: m.index + lead, e: m.index + q.trimEnd().length });
-  }
-  return out;
+/* en minúsculas y sin acentos, letra por letra: los lugares son los mismos que en el original */
+const pasteLow = (s) => s.replace(/[^\x00-\x7f]/g, (c) => c.normalize('NFD').toLowerCase()[0]).toLowerCase();
+const pasteAt = (re, s, k) => { re.lastIndex = k; return re.exec(s); };
+const pasteWord = (s) => s.replace(/^(?:san|sn|s)(?:\.\s*|\s+)|^cantar\s+de\s+(?:los\s+)?|\s+de\s+los\s+apostoles$/g, '');
+const pasteNo = (s) => (/^[123]/.test(s) ? +s[0] : /^i/.test(s) ? /^i+/.exec(s)[0].length : { p: 1, s: 2, t: 3 }[s[0]] || '');
+const pasteLib = (n, w) => resolveBook(n + (PASTE_ABBR[w] || w));
+const pasteHas = (b, c, v) => b >= 0 && c >= 1 && c <= BOOKS[b][4] && v >= 1 && v <= chapVerses[bookFirst[b] + c - 1];
+/* de qué libro es una cita, y cuántas letras de su principio no son de ella: el número puede ser de una lista («2. Romanos 8:28»).
+   list: ese número, de seguro, es de una lista; «Primero Juan 3:16» (sin «de») tampoco es 1 Juan */
+function pasteBook(num, lib, c, v, list) {
+  const w = pasteWord(lib), one = PASTE_NOT.test(w) ? -1 : pasteLib('', w), two = num ? pasteLib(pasteNo(num), w) : -1;
+  if ((list || /^(?:primero|segundo|tercero)\s+$/.test(num)) && pasteHas(one, c, v)) return [one, num.length];
+  if (pasteHas(two, c, v)) return [two, 0];
+  if (two >= 0 && !/^(?:\d|i+)\.\s*$/.test(num)) return [-1, 0];                                               /* «1 Juan 4:30» no existe, y no es Juan 4:30 */
+  return pasteHas(one, c, v) ? [one, num.length] : [-1, 0];
 }
-/* una cita escrita → los pasajes ([{ v0, v1, label }]); los versículos seguidos («16 y 17») son uno solo */
+/* ¿ahí empieza la cita de un libro con número? («… y 1 Jn 4:19», «…, 2 Corintios 5») */
+function pasteNext(low, k) {
+  const m = pasteAt(PASTE_NEXT, low, k), w = m && pasteWord(m[2]), b = m ? pasteLib(pasteNo(m[1]), w) : -1;
+  return b >= 0 && (m[3] ? +m[3] <= BOOKS[b][4] : w.length > 2);
+}
+/* ¿el número que acaba ahí es el de una lista? («Juan 3:16, 2. Romanos 8:28») */
+function pasteItem(low, k) {
+  const s = /^[.)]\s+/.exec(low.slice(k, k + 9)), m = s && pasteAt(PASTE_HERE, low, k + s[0].length);
+  return !!m && !!m[5] && pasteBook(m[1] || '', m[2], +m[3], +m[5])[0] >= 0;
+}
+/* la versión, si viene junto a la cita: [cuál, cuántas letras ocupa] */
+function pasteVer(s) {
+  for (const re of PASTE_VERS) { const m = re.exec(s), v = m && m[1].replace(/\s+/g, ''); if (m && PASTE_VER.test(v)) return [v.toUpperCase(), m[0].length]; }
+  return ['', 0];
+}
+/* las citas de un renglón: [{ b: pasajes, q: como se escribió, cv: versión, i: dónde empieza, e: dónde acaba }];
+   ini: el renglón puede empezar con el número de una lista («1. Juan 3:16» es Juan 3:16) */
+function pasteFind(part, ini) {
+  const cs = [], low = pasteLow(part).replace(/\b(?:https?:\/\/|www\.)\S+/g, (u) => ' '.repeat(u.length));
+  let at = 0, prev = 0, m;
+  while ((m = pasteAt(PASTE_CITE, low, at))) {
+    const all = m.index + m[0].length, num = m[1] || '';
+    at = all - m.slice(3).join('').length;                     /* el capítulo; si no es una cita, se sigue buscando desde ahí («Día 1: 1 Juan 4:19») */
+    const p1 = at + m[3].length, solo = !m[5] || (/^\s*\.\s/.test(m[4]) && !!(pasteNext(low, p1 + m[4].length) || pasteAt(PASTE_WHEN, low, all)));   /* solo: sin versículo; en «Salmo 23. 1 Juan 4:19», el 1 no lo es */
+    const end = solo ? p1 : all, c = solo ? 1 : +m[3], v = +(solo ? m[3] : m[5]);
+    const list = (ini && !m.index && /^(?:\d|i+)\.\s*$/.test(num)) || PASTE_LIST.test(low.slice(Math.max(0, m.index - 12), m.index));
+    const [b, extra] = pasteBook(num, m[2], c, v, list);
+    if (b < 0) continue;
+    if (solo) {                                                /* solo es una cita si el libro es de un capítulo */
+      const r = low.slice(end, end + 24), more = /^\s*(?:[-‐‑‒–—―−,;]|al?\b|y\b)\s*\d/.test(r);
+      if (BOOKS[b][4] !== 1 || /^(?:\s*:\s*|\.)\d/.test(r) || pasteNext(low, at) || pasteAt(PASTE_WHEN, low, end)) continue;
+      if (!more && (v === 1 || (!num && /^\s*\p{Ll}/u.test(part.slice(end, end + 24)) && !pasteVer(part.slice(end))[1]))) continue;   /* «Judas 1» es el capítulo; «Judas 3 veces» no es cita */
+    } else if (pasteAt(PASTE_AMPM, low, end) || (m[2] === 'am' && /\d\s*$/.test(low.slice(prev, m.index)))) continue;   /* «Jue 6:30 pm»; «8:00 am 9:15» no es Amós */
+    const T = [[c, v, c, v]];                                  /* tramos: capítulo y versículo donde empieza y donde acaba */
+    let e = end, x;
+    while ((x = pasteAt(PASTE_MORE, low, e))) {
+      const u = T[T.length - 1], n = +x[2], w = x[3] ? +x[3] : 0, fin = e + x[0].length;
+      const has = (d) => pasteHas(b, w ? n : u[2], (w || n) - d || 1), far = !has(0), out = far && !has(3);   /* far: ese versículo no existe; hasta 3 de más («3 Juan 5-15»), se recorta al último */
+      if (!n || (x[3] && !w) || pasteAt(PASTE_WHEN, low, fin) || (!w && (pasteNext(low, e + x[1].length) || (n <= u[3] && pasteItem(low, fin))))) break;
+      if (/[,;y]/.test(x[1])) {                                /* otro versículo («, 18») o de otro capítulo («; 6:9») */
+        if (far) break;
+        T.push(w ? [n, w, n, w] : [u[2], n, u[2], n]);
+      } else if (w) {                                          /* hasta otro capítulo: «-4:2» */
+        if (out || n < u[2]) break;
+        u[2] = n; u[3] = w;
+      } else {                                                 /* hasta otro versículo: «-17», «al 10» */
+        if (/a/.test(x[1]) ? out || n <= u[3] : out && /\s/.test(x[1])) break;
+        u[3] = n;
+      }
+      e = fin;
+    }
+    const r = pasteCite(BOOKS[b][0] + ' ' + T.map(([c1, v1, c2, v2]) => c1 + ':' + v1 + (c2 > c1 ? '-' + c2 + ':' + v2 : v2 !== v1 ? '-' + v2 : '')).join('; '));
+    if (!r) continue;
+    const [cv, len] = pasteVer(part.slice(e)), i = m.index + extra;
+    cs.push({ b: r, q: part.slice(i, e), cv, i, e: e + len });
+    prev = at = e + len;
+  }
+  return cs;
+}
+/* una cita ya con su forma completa → los pasajes ([{ v0, v1, label }]); los versículos seguidos («16 y 17») son uno solo */
 function pasteCite(q) {
-  const r = parsePassages(q.replace(/\s+(?:al|a)\s+(?=\d)/gi, '-').replace(/(\d)\s*\.\s*(?=\d)/g, '$1:'));
-  if (r.errors.length || !r.blocks.length || r.blocks.some((b) => b.whole)) return null;
+  const r = parsePassages(q);
+  if (r.errors.length || !r.blocks.length) return null;
   const out = [];
   for (const b of r.blocks) {
     const p = out[out.length - 1];

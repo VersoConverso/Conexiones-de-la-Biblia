@@ -10,14 +10,23 @@
    las dos van con ese título y la nota que sigue, con la última.
    studySave(r) → el estudio nuevo (guardado). */
 const ST_HEADW = /^(?:introducci[oó]n|conclusi[oó]n(?:\s+y\s+llamado)?|llamado(?:\s+final)?|reflexi[oó]n(?:\s+final)?|aplicaci[oó]n(?:\s+personal)?|desarrollo|resumen|oraci[oó]n(?:\s+final)?|texto\s+(?:central|clave|b[ií]blico|base|de\s+introducci[oó]n|para\s+memorizar))\b/i;
-const ST_NUMH = /^(?:\d{1,2}|[ivx]{1,5}|[a-h])\s*[.)]\s*(?=\S)/i;
+const ST_NUMH = /^(?:(?:\d{1,2}|[ivx]{1,5}|[a-h])\s*[.)]\s*-?|\d{1,2}-(?=\s+[^\s\d]))\s*(?=\S)/i;   /* «1.», «IV)», «1.-», «1- » */
+/* de qué clase es el número de un renglón y cuál: «3.-» = ['1', 3]; «IV.» = ['i', 4]; «c)» = ['a', 3] */
+function stNum(t) {
+  const s = /[a-z]+|\d+/i.exec(t)[0].toLowerCase(), R = { i: 1, v: 5, x: 10 };
+  if (/\d/.test(s)) return ['1', +s];
+  return R[s[0]] ? ['i', [...s].reduce((n, l, k) => n + (R[l] < R[s[k + 1]] ? -R[l] : R[l]), 0)] : ['a', s.charCodeAt(0) - 96];
+}
 const stEnds = (s) => /[.!:;,…]$/.test(s.replace(/[»”")\]]+$/, ''));
 function studyParse(text) {
-  const raw = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const raw = String(text || '').replace(/\r\n?|[\v\f\u2028\u2029]/g, '\n').split('\n');
   const L = raw.map((r) => {
     const bold = /^\s*\*[^*\n]+\*\s*[:.]?\s*$/.test(r);
-    const s = pasteClean(r, true).trim();
-    return { s, bold, c: s ? pasteFind(s) : [] };
+    let s = pasteClean(r, true).trim(), c = s ? pasteFind(s, true) : [];
+    const n = ST_NUMH.exec(s), k = n && c.length ? c[0].i - n[0].length : -1;
+    if (k !== 0 && k !== 1) return { s, bold, c };
+    s = s.slice(n[0].length);                                  /* una cita numerada («2. Juan 3:16»): sin su número */
+    return { s, bold, c: pasteFind(s), nu: stNum(n[0]) };
   });
   const out = { ti: '', de: '', G: [], skip: [] }, de = [];
   let cur = null, lastP = null, pend = [];
@@ -29,16 +38,15 @@ function studyParse(text) {
     s += l.s.slice(at);
     return tidy(s.replace(/\(\s*\u0001\s*\)|\[\s*\u0001\s*\]/g, '\u0001').replace(/\u0001(?:\s*(?:[,;]|\by\b|\be\b)\s*\u0001)+/g, '\u0001').replace(/\s*\u0001\s*\.?/g, ' ').replace(/\s+/g, ' '));
   };
-  const nextCite = (k) => { for (let j = k + 1; j < L.length; j++) if (L[j].s) return L[j].c.length > 0 && L[j].c[0].i < 3; return false; };
+  const nextCite = (k) => { for (let j = k + 1; j < L.length; j++) if (L[j].s) return L[j].c.length > 0 && L[j].c[0].i < 3 && !(L[j].nu && L[j].nu[1] > 1); return false; };   /* (antes de «2. Juan 3:16», un renglón es nota de la cita 1, no título) */
   const head = (l, k) => {
     const s = l.s;
     if (!out.ti && !out.G.length && !cur && !l.c.length && !ST_NUMH.test(s) && !ST_HEADW.test(s)) return null;   /* el primer renglón: el nombre */
-    if (ST_NUMH.test(s)) {                                   /* «1. …»: subtítulo, salvo que sea una cita numerada («1. Juan 3:16») */
+    if (ST_NUMH.test(s)) {                                   /* «1. …»: subtítulo, salvo que el número sea de una cita («1.ª Corintios 13:4», «I. Timoteo 4:12») */
+      if (l.c.length && l.c[0].i === 0) return null;
       const t = s.replace(ST_NUMH, '');
       const c0 = l.c.find((m) => m.i >= s.length - t.length - 1);
-      if (c0 && c0.i - (s.length - t.length) < 2) return null;
-      if (/^[1-3]\s/.test(s) && l.c.length && l.c[0].i === 0) return null;
-      return { q: tidy(c0 ? s.slice(s.length - t.length, c0.i) : t) };
+      return { q: tidy(c0 ? s.slice(s.length - t.length, c0.i) : t), nu: stNum(s) };
     }
     if (ST_HEADW.test(s)) {
       const m = ST_HEADW.exec(s), after = s.slice(m[0].length);
@@ -63,7 +71,7 @@ function studyParse(text) {
     if (!l.s) return;
     const h = head(l, k);
     if (h) {
-      flush(); cur = { q: h.q.slice(0, ST_MAXQ), ps: [] }; out.G.push(cur); lastP = null;
+      flush(); cur = { q: h.q.slice(0, ST_MAXQ), ps: [], nu: h.nu }; out.G.push(cur); lastP = null;
       if (!l.c.length) return;
     } else if (!l.c.length) {
       if (lastP) lastP.n.push(l.s);
@@ -72,8 +80,12 @@ function studyParse(text) {
       else de.push(l.s);
       return;
     }
+    if (l.nu) {                                              /* cita numerada: sigue la cuenta de los títulos (y va aparte, sin nombre) o es de una lista bajo su título */
+      const next = (a) => !!a && a[0] === l.nu[0] && a[1] + 1 === l.nu[1];
+      if (!cur || (next(cur.nu) && !next(cur.li))) { flush(); cur = { q: '', ps: [], nu: l.nu }; out.G.push(cur); lastP = null; } else cur.li = l.nu;
+    }
     if (!cur) { cur = { q: '', ps: [] }; out.G.push(cur); }
-    const rest = h ? tidy(l.s.slice(l.c[l.c.length - 1].e)) : restOf(l);
+    const rest = h ? tidy(l.s.slice(l.c[l.c.length - 1].e).replace(/^[\s)\]»”"]+/, '')) : restOf(l);
     let p = null;
     for (const m of l.c) for (const b of m.b) {
       const x = b.v1 - b.v0;
