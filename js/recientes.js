@@ -81,13 +81,11 @@ function wireRecent() {
    MENOR, una función nueva (el PARCHE vuelve a 0); PARCHE, un arreglo o un cambio de texto.
    Al publicar una versión, sube version, pon la fecha y cambia los consejos. */
 const NOVEDADES = {
-  version: '1.5.0-beta', fecha: '19 de diciembre de 2026',
+  version: '1.5.1-beta', fecha: '25 de diciembre de 2026',
   consejos: [   /* solo lo nuevo de esta versión; como máximo 5 puntos (quita los de la anterior) */
-    ['Citas seguidas:', ' «Mateo 2:5; Mat 2:6 y 7, Mat 2 8» se busca como «Mateo 2:5-8», aunque cruce de capítulo.'],
-    ['Lectura:', ' un versículo o pasaje seguido abre el capítulo completo, con el pasaje marcado.'],
-    ['Varios versículos:', ' en el selector, mantén presionado uno y toca los demás; luego «Ver (N)».'],
-    ['Capítulos:', ' toca el nombre del libro, arriba, para ver todos los libros.'],
-    ['Ajustes en tu cuenta:', ' con la sesión iniciada, el tema, la letra y la voz también llegan a tus otros dispositivos.'],
+    ['Pegar texto:', ' ahora encuentra citas como «1ª Corintios 13:4», «Primera de Juan 4:19» o «Judas 24-25».'],
+    ['Listas con números:', ' «1. Juan 3:16», «2) Romanos 8:28»… se leen completas, también en «Pegar un bosquejo».'],
+    ['Horas y fechas:', ' «Mar 7:30 pm» o «25 de diciembre» ya no se toman por citas.'],
   ]
 };
 const SEEN_KEY = 'conexiones-biblia-version';

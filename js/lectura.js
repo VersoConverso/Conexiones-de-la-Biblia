@@ -141,14 +141,13 @@ function rdHead() {
 function rdSub() { $('lsSub').textContent = ''; }     /* en Lectura, nada debajo del título (la versión está arriba) */
 /* un solo pasaje (un versículo o varios seguidos): se muestra el capítulo completo, con el pasaje marcado y la vista en su primer versículo
    (si abarca varios capítulos, hasta 3, se muestran enteros) */
-function rdFocusSpan() {
+function rdFocusSpan() {                                /* también varios versículos sueltos del mismo libro (hasta 3 capítulos): todos marcados */
   const bl = pas.blocks;
-  if (bl.length !== 1 || bl[0].whole) return null;
-  const c1 = verseChap[bl[0].v0], c2 = verseChap[bl[0].v1];
-  if (c2 - c1 > 2) return null;
-  const a = chapStart[c1], b = chapStart[c2] + chapVerses[c2] - 1;
-  if (bl[0].v0 === a && bl[0].v1 === b) return null;
-  return { c1, c2, v0: bl[0].v0, v1: bl[0].v1 };
+  if (!bl.length || bl.some((b) => b.whole)) return null;
+  const v0 = Math.min(...bl.map((b) => b.v0)), v1 = Math.max(...bl.map((b) => b.v1)), c1 = verseChap[v0], c2 = verseChap[v1];
+  if (c2 - c1 > 2 || chapBook[c1] !== chapBook[c2]) return null;
+  if (bl.length === 1 && v0 === chapStart[c1] && v1 === chapStart[c2] + chapVerses[c2] - 1) return null;
+  return { c1, c2, v0, v1, rs: bl.map((b) => [b.v0, b.v1]) };
 }
 function rdFocusGo() {
   let n = 0;
@@ -165,8 +164,15 @@ function rdPassages() {
   const body = $('listBody'), bl = pas.blocks, multi = bl.length > 1, box = el('div', 'rd' + (rdTwo() ? ' two' : '')), fo = rdFocusSpan();
   if (fo) {
     for (let c = fo.c1; c <= fo.c2; c++) box.append(rdBlock(chapStart[c], chapStart[c] + chapVerses[c] - 1, { head: fo.c1 !== fo.c2 ? chapterName(c) : null, label: chapterName(c) }));
-    for (const sp of box.querySelectorAll('.rd-v[data-v]')) if (+sp.dataset.e >= fo.v0 && +sp.dataset.v <= fo.v1) sp.classList.add('rd-foc');
+    for (const sp of box.querySelectorAll('.rd-v[data-v]')) if (fo.rs.some(([a, z]) => +sp.dataset.e >= a && +sp.dataset.v <= z)) sp.classList.add('rd-foc');
+    { let nx = false;                                   /* un subtítulo sigue normal solo si encabeza versículos buscados; los demás, atenuados */
+      const all = [...box.querySelectorAll('.rd-v[data-v], h5, .rd-tit')];
+      for (let i = all.length - 1; i >= 0; i--) { const x = all[i]; if (x.classList.contains('rd-v')) nx = x.classList.contains('rd-foc'); else if (nx) x.classList.add('rd-foc'); } }
     box.classList.add('rd-ctx'); box.append(rdChapNav(fo.c2)); body.append(box); rdFitNav();
+    { /* el primer movimiento de la persona (dedo, rueda o teclas) quita lo atenuado; el salto al pasaje no cuenta */
+      const evs = ['touchmove', 'wheel', 'keydown'], off = () => { box.classList.remove('rd-ctx'); for (const ev of evs) window.removeEventListener(ev, off); };
+      setTimeout(() => { if (box.isConnected) for (const ev of evs) window.addEventListener(ev, off, { passive: true }); }, 350);
+    }
     if (pas.focus) { pas.focus = false; rdFocusGo(); }
     return;
   }
